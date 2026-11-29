@@ -8,6 +8,7 @@
   const STANDINGS_URL = "./data/standings.json";
   const GOAL_PREDICTIONS_URL = "./data/goal-predictions.json";
   const OVER_UNDER_V2_URL = "./data/over-under-v2-predictions.json";
+  const OVER_UNDER_V2_URL = "./data/over-under-v2-predictions.json";
 
   // Codes d'affichage uniques des 12 compétitions suivies.
   // Les identifiants PitchAPI et les slugs de données restent inchangés.
@@ -149,6 +150,10 @@
     const source = data?.matches && typeof data.matches === "object" ? data.matches : {};
     return new Map(Object.entries(source).map(([key, value]) => [String(key), value]));
   };
+  const buildOverUnderV2Index = (data) => {
+    const source = data?.matches && typeof data.matches === "object" ? data.matches : {};
+    return new Map(Object.entries(source).map(([key, value]) => [String(key), value]));
+  };
 
   const competitionCountryFlags = {
     "be-first-division-a":"BE",
@@ -268,6 +273,9 @@
     fetch(OVER_UNDER_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Pronostics V2 Over/Under indisponibles.", error); return null; }),
+    fetch(OVER_UNDER_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("Pronostics V2 Over/Under indisponibles.", error); return null; }),
     fetch("./data/match-analytics.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Statistiques détaillées et tirs récents indisponibles.", error); return null; }),
@@ -281,6 +289,7 @@
 
       const standingsIndex = buildStandingsIndex(standings);
       const goalPredictionsIndex = buildGoalPredictionsIndex(goalPredictions);
+      const overUnderV2Index = buildOverUnderV2Index(overUnderV2);
       const overUnderV2Index = buildOverUnderV2Index(overUnderV2);
       const predictionHistoryIndex = new Map((Array.isArray(predictionHistory?.records) ? predictionHistory.records : [])
         .map(record => [String(record.match_id || ""), record]));
