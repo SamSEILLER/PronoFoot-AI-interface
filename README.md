@@ -10,7 +10,7 @@ Interface web publique du projet Football Prediction Lab. Elle présente les mat
 
 ## Données consommées
 
-Les fichiers JSON sont publiés dans `data/` par le moteur V2 ou synchronisés depuis celui-ci :
+Les fichiers JSON sont publiés dans `data/` par le dépôt backend privé `SamSEILLER/PronoFoot-AI-V2` :
 
 - `matches_future.json` — calendrier futur.
 - `standings.json` — classements.
@@ -32,7 +32,7 @@ L'indicateur de statut résume l'état technique et la fraîcheur des collectes.
 ## Développement
 
 - Les changements de l'interface sont publiés sur `main`.
-- Les données sont générées par le dépôt moteur privé `SamSEILLER/PronoFoot-AI-V2`.
+- Les données sont générées par le dépôt backend privé `SamSEILLER/PronoFoot-AI-V2`.
 - Le workflow central du moteur publie les JSON nécessaires à l'interface (calendrier, classements, forme, confrontations, analyses, cotes, météo, compositions et statut) vers ce dépôt.
 - Les tests du moteur ne remplacent pas un contrôle navigateur de l'interface.
 
