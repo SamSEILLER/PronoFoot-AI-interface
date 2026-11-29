@@ -2,7 +2,7 @@
   "schema_version": 2,
   "engine": "V2",
   "model": "independent_poisson_total_goals_v1",
-  "generated_at_utc": "2026-11-29T14:33:06.106699Z",
+  "generated_at_utc": "2026-11-29T14:41:26.860064Z",
   "description": "Archive mêlant snapshots pré-match réels et backfill rétroactif. Backfill calculé uniquement avec résultats strictement antérieurs, même compétition/saison, et matchs à kickoff identique traités en lot. Les probabilités rétroactives ne sont pas des snapshots réellement enregistrés avant match.",
   "markets": [
     "over_1_5",
@@ -11,7 +11,7 @@
   "threshold": 70,
   "calibration_status": "not_calibrated",
   "backfill": {
-    "created_this_run": 0,
+    "created_this_run": 1,
     "skipped_insufficient_features": 53
   },
   "records": [
@@ -7500,6 +7500,55 @@
       },
       "evaluation_status": "pending",
       "evaluation": {}
+    },
+    {
+      "match_id": "m_3B1YkJ",
+      "competition_slug": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-29T12:30:00Z",
+      "home_team": "St.Truiden",
+      "away_team": "Genk",
+      "source_type": "historical_backfill",
+      "snapshot_stage": "retroactive_pre_match_reconstruction",
+      "model": "independent_poisson_total_goals_v1",
+      "lambda_home": 1.75,
+      "lambda_away": 1.1666,
+      "lambda_total": 2.9166,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 78.8,
+          "probability_no": 21.2,
+          "prediction": "OUI",
+          "prediction_probability": 78.8,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 55.79,
+          "probability_no": 44.21,
+          "prediction": "NON",
+          "prediction_probability": 44.21,
+          "threshold": 70
+        }
+      },
+      "actual": {
+        "home_score": 3,
+        "away_score": 3
+      },
+      "evaluation_status": "evaluated",
+      "evaluation": {
+        "over_1_5": {
+          "predicted": "OUI",
+          "correct": true
+        },
+        "over_2_5": {
+          "predicted": "NON",
+          "correct": false
+        }
+      },
+      "history_cutoff_exclusive_utc": "2026-11-29T12:30:00Z",
+      "backfill_generated_at_utc": "2026-11-29T14:41:26.860064Z"
     },
     {
       "match_id": "m_30gNoT",
