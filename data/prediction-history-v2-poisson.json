@@ -2,7 +2,7 @@
   "schema_version": 2,
   "engine": "V2",
   "model": "independent_poisson_total_goals_v1",
-  "generated_at_utc": "2026-11-29T13:51:35.756581Z",
+  "generated_at_utc": "2026-11-29T14:27:57.530540Z",
   "description": "Archive mêlant snapshots pré-match réels et backfill rétroactif. Backfill calculé uniquement avec résultats strictement antérieurs, même compétition/saison, et matchs à kickoff identique traités en lot. Les probabilités rétroactives ne sont pas des snapshots réellement enregistrés avant match.",
   "markets": [
     "over_1_5",
@@ -11,7 +11,7 @@
   "threshold": 70,
   "calibration_status": "not_calibrated",
   "backfill": {
-    "created_this_run": 0,
+    "created_this_run": 1,
     "skipped_insufficient_features": 53
   },
   "records": [
@@ -7500,6 +7500,55 @@
       },
       "evaluation_status": "pending",
       "evaluation": {}
+    },
+    {
+      "match_id": "m_30gNoT",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-29T12:00:00Z",
+      "home_team": "Everton",
+      "away_team": "Liverpool",
+      "source_type": "historical_backfill",
+      "snapshot_stage": "retroactive_pre_match_reconstruction",
+      "model": "independent_poisson_total_goals_v1",
+      "lambda_home": 1.2,
+      "lambda_away": 1.5,
+      "lambda_total": 2.7,
+      "threshold": 70,
+      "calibration_status": "not_calibrated",
+      "prediction": {
+        "over_1_5": {
+          "probability_yes": 75.13,
+          "probability_no": 24.87,
+          "prediction": "OUI",
+          "prediction_probability": 75.13,
+          "threshold": 70
+        },
+        "over_2_5": {
+          "probability_yes": 50.64,
+          "probability_no": 49.36,
+          "prediction": "NON",
+          "prediction_probability": 49.36,
+          "threshold": 70
+        }
+      },
+      "actual": {
+        "home_score": 1,
+        "away_score": 1
+      },
+      "evaluation_status": "evaluated",
+      "evaluation": {
+        "over_1_5": {
+          "predicted": "OUI",
+          "correct": true
+        },
+        "over_2_5": {
+          "predicted": "NON",
+          "correct": true
+        }
+      },
+      "history_cutoff_exclusive_utc": "2026-11-29T12:00:00Z",
+      "backfill_generated_at_utc": "2026-11-29T14:27:57.530540Z"
     },
     {
       "match_id": "m_1HNA3N",
