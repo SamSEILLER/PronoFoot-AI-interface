@@ -1061,15 +1061,18 @@
             && record.season === selectedDetailMatch.season);
           const market = scoped && record.status === "available" ? record.markets?.[marketKey] : null;
           const section = document.createElement("section");
-          section.style.cssText = "margin-top:12px;padding:12px;border:1px solid var(--border-color,#dbe3ed);border-radius:10px";
+          section.style.cssText = "margin-top:12px;padding:14px;border:1px solid var(--border-color,#dbe3ed);border-radius:12px;background:var(--surface-color,#fff)";
           if (!market) {
-            section.innerHTML = '<strong>Moteur V2 · '+label+'</strong><p class="match-detail-empty" style="margin:6px 0 0">Pronostic V2 indisponible pour ce match.</p>';
+            section.innerHTML = '<div style="display:flex;align-items:center;gap:8px"><strong>Moteur V2 · '+label+'</strong><span style="font-size:.72rem;padding:3px 8px;border-radius:999px;background:#f1f5f9;color:#64748b">Indisponible</span></div><p class="match-detail-empty" style="margin:8px 0 0">Pronostic V2 indisponible pour ce match.</p>';
           } else {
             const yes = Number(market.probability_yes), no = Number(market.probability_no);
             const isYes = market.prediction === "OUI";
-            section.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong>Moteur V2 · '+label+'</strong><span style="font-weight:700;color:'+(isYes?'#15803d':'#b45309')+'">'+market.prediction+' · '+Number(market.prediction_probability).toFixed(2)+' %</span></div>'
-              +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;text-align:center"><div><small>OUI</small><div style="font-weight:700">'+yes.toFixed(2)+' %</div></div><div><small>NON</small><div style="font-weight:700">'+no.toFixed(2)+' %</div></div></div>'
-              +'<p style="margin:8px 0 0;font-size:.75rem;color:var(--text-secondary,#64748b)">Seuil de décision : 70 %. Modèle Poisson indépendant, non calibré.</p>';
+            const decisionColor = isYes ? "#15803d" : "#b45309";
+            const decisionBg = isYes ? "#ecfdf5" : "#fffbeb";
+            section.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div style="font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--text-secondary,#64748b);margin-bottom:3px">Modèle Poisson · V2</div><strong style="font-size:1rem">'+label+'</strong></div><span style="font-weight:800;font-size:.9rem;padding:6px 10px;border-radius:999px;color:'+decisionColor+';background:'+decisionBg+'">'+market.prediction+' · '+Number(market.prediction_probability).toFixed(2)+' %</span></div>'
+              +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px"><div style="padding:10px;border:1px solid #bbf7d0;border-radius:9px;background:#f0fdf4;text-align:center"><small style="color:#166534;font-weight:600">OUI</small><div style="font-size:1.15rem;font-weight:800;color:#166534;margin-top:3px">'+yes.toFixed(2)+' %</div></div><div style="padding:10px;border:1px solid #fed7aa;border-radius:9px;background:#fff7ed;text-align:center"><small style="color:#9a3412;font-weight:600">NON</small><div style="font-size:1.15rem;font-weight:800;color:#9a3412;margin-top:3px">'+no.toFixed(2)+' %</div></div></div>'
+              +'<div style="height:8px;display:flex;overflow:hidden;border-radius:999px;background:#e2e8f0;margin-top:10px"><div style="width:'+Math.max(0,Math.min(100,yes))+'%;background:#22c55e"></div><div style="width:'+Math.max(0,Math.min(100,no))+'%;background:#f59e0b"></div></div>'
+              +'<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px"><span style="font-size:.75rem;color:var(--text-secondary,#64748b)">Seuil de décision : <strong>70 %</strong></span><span style="font-size:.75rem;color:var(--text-secondary,#64748b)">Poisson indépendant · non calibré</span></div>';
           }
           panel.appendChild(section);
         };
