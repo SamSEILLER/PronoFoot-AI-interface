@@ -1025,14 +1025,6 @@
               +'</p></section>'
           );
           const sufficient = teamStats.every(team=>team.validCount>=2 && team.pct!==null);
-          let tier = null;
-          if (sufficient) {
-            const [homePct,awayPct]=teamStats.map(team=>team.pct);
-            if (homePct>=80 && awayPct>=80) tier=1;
-            else if (homePct>=70 && awayPct>=70) tier=2;
-            else if (homePct>=60 || awayPct>=60) tier=3;
-            else tier=4;
-          }
           const v1Html = (() => {
             const v1Teams = teamStats.map((team,index) => ({
               ...team,
@@ -1052,17 +1044,13 @@
             return '<section class="over15-v1-panel"><header><strong style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#dc2626':'#64748b')+'">Moteur V1 · '+v1Label+'</strong><span>Fréquence +2,5 ≥ 70 % par équipe</span></header></section>';
           })();
           
-          const tierLabels = {1:"Très favorable",2:"Favorable",3:"Mitigé",4:"Défavorable"};
-          const tierHtml = tier===null
-            ? '<div class="over15-prediction over15-tier-unavailable"><span class="over15-prediction-kicker">Pronostic expérimental</span><strong>Données insuffisantes</strong><small>2 matchs valides minimum par équipe requis.</small></div>'
-            : '<div class="over15-prediction over15-tier-'+tier+'"><span class="over15-prediction-kicker">Pronostic expérimental</span><strong>Niveau '+tier+' · '+tierLabels[tier]+'</strong><small>Classement descriptif basé sur les fréquences historiques, pas une probabilité calibrée.</small></div>';
           const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
           const sampleDescription = sampleCounts.length===1
             ? (sampleCounts[0]
               ? "Part des matchs terminés avec au moins 3 buts parmi les "+sampleCounts[0]+" derniers matchs disponibles, dans la même compétition et la même saison."
               : "Aucun match terminé avec un score exploitable n’est disponible dans la même compétition et la même saison.")
             : "Part des matchs terminés avec au moins 3 buts parmi les derniers matchs disponibles, dans la même compétition et la même saison ("+teamStats.map(team=>team.validCount+" pour "+team.name).join(", ")+").";
-          experimentOver25.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique du +2,5 buts</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div>'+v1Html+tierHtml+'<p class="over15-experiment-caveat">Indicateur descriptif du passé. Il ne constitue ni une probabilité de match ni une recommandation de pari. Les matchs sans score valide sont exclus.</p></section>';
+          experimentOver25.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique du +2,5 buts</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div>'+v1Html++'</section>';
         };
         renderOver25Experiment();
         const renderOverUnderV2 = (panel, marketKey, label) => {
@@ -1124,14 +1112,6 @@
               +'</p></section>'
           );
           const sufficient = teamStats.every(team=>team.validCount>=2 && team.pct!==null);
-          let tier = null;
-          if (sufficient) {
-            const [homePct,awayPct]=teamStats.map(team=>team.pct);
-            if (homePct>=80 && awayPct>=80) tier=1;
-            else if (homePct>=70 && awayPct>=70) tier=2;
-            else if (homePct>=60 || awayPct>=60) tier=3;
-            else tier=4;
-          }
           const v1Html = (() => {
             const v1Teams = teamStats.map((team,index) => ({
               ...team,
@@ -1151,17 +1131,13 @@
             return '<section class="over15-v1-panel"><header><strong style="color:'+(labelV1==='OUI'?'#15803d':labelV1==='NON'?'#dc2626':'#64748b')+'">Moteur V1 · '+labelV1+'</strong><span>Équipe marque ≥ 70 %</span></header></section>';
           })();
           
-          const tierLabels = {1:"Très favorable",2:"Favorable",3:"Mitigé",4:"Défavorable"};
-          const tierHtml = tier===null
-            ? '<div class="over15-prediction over15-tier-unavailable"><span class="over15-prediction-kicker">Pronostic expérimental</span><strong>Données insuffisantes</strong><small>2 matchs valides minimum par équipe requis.</small></div>'
-            : '<div class="over15-prediction over15-tier-'+tier+'"><span class="over15-prediction-kicker">Pronostic expérimental</span><strong>Niveau '+tier+' · '+tierLabels[tier]+'</strong><small>Classement descriptif basé sur les fréquences historiques, pas une probabilité calibrée.</small></div>';
           const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
           const sampleDescription = sampleCounts.length===1
             ? (sampleCounts[0]
               ? "Part des matchs où l’équipe a marqué au moins 1 but parmi les "+sampleCounts[0]+" derniers matchs disponibles, dans la même compétition et la même saison."
               : "Aucun match terminé avec un score exploitable n’est disponible dans la même compétition et la même saison.")
             : "Part des matchs où chaque équipe a marqué au moins 1 but parmi les derniers matchs disponibles, dans la même compétition et la même saison ("+teamStats.map(team=>team.validCount+" pour "+team.name).join(", ")+").";
-          experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div>'+v1Html+tierHtml+'<p class="over15-experiment-caveat">Indicateur descriptif du passé. Il ne constitue ni une probabilité de match ni une recommandation de pari. Les matchs sans score valide sont exclus. Le pourcentage mesure les matchs où l’équipe a marqué au moins un but. Ce n’est pas la fréquence du BTTS.</p></section>';
+          experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div>'+v1Html++'</section>';
         };
         renderBttsExperiment();
         const renderRecentTeamStats = () => {
