@@ -1,6 +1,6 @@
 # Modules d'affichage
 
-Les modules JavaScript consomment les JSON publiés par le moteur V2. Ils assurent le rendu navigateur et ne réalisent aucune collecte fournisseur.
+Les modules JavaScript consomment les JSON publiés par le dépôt backend privé PronoFoot-AI-V2. Ils assurent le rendu navigateur et ne réalisent aucune collecte fournisseur.
 
 | Fichier | Rôle | État |
 |---|---|---|
