@@ -176,8 +176,8 @@ function updateKpis(records){
 }
 function tier(value){
  const n=tierOf(value);if(![1,2,3,4].includes(n))return '<span class="tier">—</span>';
- const yes=n===1||n===2;
- return '<span class="tier '+(yes?'t1':'t4')+'">'+(yes?'OUI':'NON')+'</span>';
+ const yes=n===1||n===2,side=yes?"yes":"no",pct=value?.probability_prediction;
+ return '<span class="tier '+(yes?'t1':'t4')+'">'+(yes?'OUI':'NON')+'</span>'+(Number.isFinite(pct)?'<small style="display:block;margin-top:3px;color:var(--text-secondary)">'+pct.toFixed(2)+' %</small>':'');
 }
 function dateLabel(value){
  const d=new Date(value);return Number.isNaN(d.getTime())?"—":d.toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit",year:"numeric"});
@@ -231,7 +231,10 @@ try{
   if(!article)return;
   try{
    const res=await fetch("./data/"+encodeURIComponent(v.archive),{cache:"no-store"});if(!res.ok)throw new Error("Archive indisponible");
-   const archive=await res.json(),records=Array.isArray(archive.records)?archive.records:[];
+   const archive=await res.json();let records=Array.isArray(archive.records)?archive.records:[];
+   if(v.id==="poisson-v2"){
+    records=records.map(r=>{const markets=r.prediction||{};const prediction={};for(const key of ["over_1_5","over_2_5"]){const m=markets[key];if(!m)continue;prediction[key]={status:m.prediction==="OUI"?"yes":m.prediction==="NON"?"no":"unavailable",probability_yes:m.probability_yes,probability_no:m.probability_no,probability_prediction:m.prediction_probability,threshold:m.threshold||70};}return {...r,prediction};});
+   }
    loaded.push({id:v.id,records,version:v});
 
 
