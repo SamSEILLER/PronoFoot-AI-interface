@@ -234,10 +234,21 @@ try{
    const res=await fetch("./data/"+encodeURIComponent(v.archive),{cache:"no-store"});if(!res.ok)throw new Error("Archive indisponible");
    const archive=await res.json();let records=Array.isArray(archive.records)?archive.records:[];
    if(v.id==="poisson-v2"){
-    // L’archive V2 contient aussi un backfill rétroactif massif pour l’évaluation.
-    // La page Historique doit afficher uniquement les snapshots réels, comme V1.
+    // L’archive publiée par le backend est la source de vérité : snapshots réels uniquement.
     records=records.filter(r=>r.source_type!=="historical_backfill");
-    records=records.map(r=>{const markets=r.prediction||{};const prediction={};for(const key of ["over_1_5","over_2_5"]){const m=markets[key];if(!m)continue;prediction[key]={status:m.prediction==="OUI"?"yes":m.prediction==="NON"?"no":"unavailable",probability_yes:m.probability_yes,probability_no:m.probability_no,probability_prediction:m.prediction_probability,threshold:m.threshold||70};}return {...r,competition:r.competition_slug,prediction};});
+    records=records.map(r=>{
+      const markets=r.prediction||{},prediction={};
+      for(const key of ["over_1_5","over_2_5"]){
+        const m=markets[key];if(!m)continue;
+        const choice=m.prediction;
+        prediction[key]={status:choice==="OUI"?"yes":choice==="NON"?"no":"unavailable",
+          probability_yes:m.probability_yes,probability_no:m.probability_no,
+          probability_prediction:m.prediction_probability,threshold:m.threshold||r.threshold||70};
+      }
+      return {...r,competition:r.competition_slug,prediction,
+        actual:r.actual||{home_score:null,away_score:null},
+        evaluation_status:r.evaluation_status||"pending"};
+    });
    }
    loaded.push({id:v.id,records,version:v});
 
