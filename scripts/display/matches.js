@@ -7,6 +7,7 @@
   const NOW = Date.now();
   const STANDINGS_URL = "./data/standings.json";
   const GOAL_PREDICTIONS_URL = "./data/goal-predictions.json";
+  const OVER_UNDER_V2_URL = "./data/over-under-v2-predictions.json";
 
   // Codes d'affichage uniques des 12 compétitions suivies.
   // Les identifiants PitchAPI et les slugs de données restent inchangés.
@@ -144,6 +145,10 @@
     const source = data?.matches && typeof data.matches === "object" ? data.matches : {};
     return new Map(Object.entries(source).map(([key, value]) => [String(key), value]));
   };
+  const buildOverUnderV2Index = (data) => {
+    const source = data?.matches && typeof data.matches === "object" ? data.matches : {};
+    return new Map(Object.entries(source).map(([key, value]) => [String(key), value]));
+  };
 
   const competitionCountryFlags = {
     "be-first-division-a":"BE",
@@ -260,6 +265,9 @@
     fetch(GOAL_PREDICTIONS_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Estimations de buts attendus indisponibles.", error); return null; }),
+    fetch(OVER_UNDER_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("Pronostics V2 Over/Under indisponibles.", error); return null; }),
     fetch("./data/match-analytics.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Statistiques détaillées et tirs récents indisponibles.", error); return null; }),
@@ -267,12 +275,13 @@
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
   ])
-    .then(([matches, standings, goalPredictions, matchAnalytics, predictionHistory]) => {
+    .then(([matches, standings, goalPredictions, overUnderV2, matchAnalytics, predictionHistory]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
       const standingsIndex = buildStandingsIndex(standings);
       const goalPredictionsIndex = buildGoalPredictionsIndex(goalPredictions);
+      const overUnderV2Index = buildOverUnderV2Index(overUnderV2);
       const predictionHistoryIndex = new Map((Array.isArray(predictionHistory?.records) ? predictionHistory.records : [])
         .map(record => [String(record.match_id || ""), record]));
       const matchAnalyticsIndex = new Map();
@@ -1069,6 +1078,28 @@
           experimentOver25.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique du +2,5 buts</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div>'+v1Html+tierHtml+'<p class="over15-experiment-caveat">Indicateur descriptif du passé. Il ne constitue ni une probabilité de match ni une recommandation de pari. Les matchs sans score valide sont exclus.</p></section>';
         };
         renderOver25Experiment();
+        const renderOverUnderV2 = (panel, marketKey, label) => {
+          if (!panel) return;
+          const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
+          const record = overUnderV2Index.get(predictionKey);
+          const scoped = Boolean(record && record.competition_slug === selectedDetailMatch.competition_slug
+            && record.season === selectedDetailMatch.season);
+          const market = scoped && record.status === "available" ? record.markets?.[marketKey] : null;
+          const section = document.createElement("section");
+          section.style.cssText = "margin-top:12px;padding:12px;border:1px solid var(--border-color,#dbe3ed);border-radius:10px";
+          if (!market) {
+            section.innerHTML = '<strong>Moteur V2 · '+label+'</strong><p class="match-detail-empty" style="margin:6px 0 0">Pronostic V2 indisponible pour ce match.</p>';
+          } else {
+            const yes = Number(market.probability_yes), no = Number(market.probability_no);
+            const isYes = market.prediction === "OUI";
+            section.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong>Moteur V2 · '+label+'</strong><span style="font-weight:700;color:'+(isYes?'#15803d':'#b45309')+'">'+market.prediction+' · '+Number(market.prediction_probability).toFixed(2)+' %</span></div>'
+              +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;text-align:center"><div><small>OUI</small><div style="font-weight:700">'+yes.toFixed(2)+' %</div></div><div><small>NON</small><div style="font-weight:700">'+no.toFixed(2)+' %</div></div></div>'
+              +'<p style="margin:8px 0 0;font-size:.75rem;color:var(--text-secondary,#64748b)">Seuil de décision : 70 %. Modèle Poisson indépendant, non calibré.</p>';
+          }
+          panel.appendChild(section);
+        };
+        renderOverUnderV2(experiment, "over_1_5", "Over 1.5");
+        renderOverUnderV2(experimentOver25, "over_2_5", "Over 2.5");
         const renderBttsExperiment = () => {
           if (!experimentBtts) return;
           if (!analytics) {
