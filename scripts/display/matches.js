@@ -1060,6 +1060,13 @@
           const scoped = Boolean(record && record.competition_slug === selectedDetailMatch.competition_slug
             && record.season === selectedDetailMatch.season);
           const market = scoped && record.status === "available" ? record.markets?.[marketKey] : null;
+          const goalPrediction = goalPredictionsIndex.get(String(selectedDetailMatch.match_id || selectedDetailMatch.id || ""));
+          const expectedGoals = goalPrediction?.expected_goals || {};
+          const lambdaHome = Number(expectedGoals.lambda_home);
+          const lambdaAway = Number(expectedGoals.lambda_away);
+          const lambdaFooter = expectedGoals.status === "estimated" && Number.isFinite(lambdaHome) && Number.isFinite(lambdaAway) && lambdaHome >= 0 && lambdaAway >= 0
+            ? "λ domicile : "+lambdaHome.toFixed(2)+" · λ extérieur : "+lambdaAway.toFixed(2)+" · Poisson indépendant · non calibré"
+            : "λ domicile : indisponible · λ extérieur : indisponible · Poisson indépendant · non calibré";
           const section = document.createElement("section");
           section.className = "over15-v2-design";
           if (!market) {
@@ -1075,7 +1082,7 @@
             section.innerHTML = '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 · <span style="color:'+decisionColor+'">'+decision+'</span></strong><span>Poisson · <b>'+label+'</b></span></header>'
               +'<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+probabilityYes+' %</b></div><div class="no"><strong>NON</strong><b>'+probabilityNo+' %</b></div></div>'
               +'<div class="over15-v2-design-bar" role="img" aria-label="OUI '+probabilityYes+' %, NON '+probabilityNo+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-              +'<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>70 %</b></span><span>Poisson indépendant · non calibré</span></footer>';
+              +'<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>70 %</b></span><span>'+lambdaFooter+'</span></footer>';
           }
           panel.appendChild(section);
         };
