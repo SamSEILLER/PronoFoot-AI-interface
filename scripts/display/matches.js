@@ -1061,18 +1061,21 @@
             && record.season === selectedDetailMatch.season);
           const market = scoped && record.status === "available" ? record.markets?.[marketKey] : null;
           const section = document.createElement("section");
-          section.className = "over15-v2-compact";
+          section.className = "over15-v2-design";
           if (!market) {
-            section.innerHTML = '<div class="over15-v2-compact-head"><strong>Modèle Poisson · V2</strong><span class="over15-v2-compact-verdict is-unavailable">Indisponible</span></div><p class="match-detail-empty">Pronostic V2 indisponible pour ce match.</p>';
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>Moteur V2 · INDISPONIBLE</strong><span>Poisson · '+label+'</span></header><p class="match-detail-empty">Pronostic V2 indisponible pour ce match.</p>';
           } else {
             const yes = Number(market.probability_yes), no = Number(market.probability_no);
-            const isYes = market.prediction === "OUI";
-            const decisionColor = isYes ? "#15803d" : "#b45309";
-            const decisionBg = isYes ? "#ecfdf5" : "#fffbeb";
-            section.innerHTML = '<div class="over15-v2-compact-head"><div><strong>Modèle Poisson · V2</strong><span class="over15-v2-market">'+label+'</span></div><span class="over15-v2-compact-verdict" style="color:'+decisionColor+';background:'+decisionBg+'">'+market.prediction+' · '+Number(market.prediction_probability).toFixed(2).replace(".",",")+' %</span></div>'
-              +'<div class="over15-v2-compact-probabilities"><span class="is-yes"><b>OUI</b> '+yes.toFixed(2).replace(".",",")+' %</span><span class="is-no"><b>NON</b> '+no.toFixed(2).replace(".",",")+' %</span></div>'
-              +'<div class="over15-v2-compact-bar" role="img" aria-label="OUI '+yes.toFixed(2)+' %, NON '+no.toFixed(2)+' %"><span class="is-yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="is-no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-              +'<div class="over15-v2-compact-foot"><span>Seuil de décision : <b>70 %</b></span><span>Poisson indépendant · non calibré</span></div>';
+            const decision = market.prediction || "INDISPONIBLE";
+            const isYes = decision === "OUI";
+            const decisionColor = isYes ? "#087a37" : "#a32b2b";
+            const decisionBg = isYes ? "#eaf8ef" : "#fff0e4";
+            const probabilityYes = yes.toFixed(2).replace(".",",");
+            const probabilityNo = no.toFixed(2).replace(".",",");
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>Moteur V2 · <b style="color:'+decisionColor+'">'+decision+'</b></strong><span>Poisson · <b>'+label+'</b></span></header>'
+              +'<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+probabilityYes+' %</b></div><div class="no"><strong>NON</strong><b>'+probabilityNo+' %</b></div></div>'
+              +'<div class="over15-v2-design-bar" role="img" aria-label="OUI '+probabilityYes+' %, NON '+probabilityNo+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
+              +'<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>70 %</b></span><span>Poisson indépendant · non calibré</span></footer>';
           }
           panel.appendChild(section);
         };
