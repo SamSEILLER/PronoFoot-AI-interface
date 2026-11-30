@@ -1616,6 +1616,16 @@
         const xgHome = hasExpectedGoals ? formatLambda(expectedGoals.lambda_home) : "Indisponible";
         const xgAway = hasExpectedGoals ? formatLambda(expectedGoals.lambda_away) : "Indisponible";
         const xgTotal = hasExpectedGoals ? formatLambda(expectedGoals.total_expected_goals) : "Indisponible";
+        const xgFeatures = goalPredictionRecord?.features || {};
+        const xgHomeSelected = xgFeatures.home?.selected || {};
+        const xgAwaySelected = xgFeatures.away?.selected || {};
+        const xgRate = (value) => Number.isFinite(Number(value)) ? Number(value).toFixed(2) : "—";
+        const xgHomeAttackRate = xgRate(xgHomeSelected.goals_for_per_match);
+        const xgAwayDefenceRate = xgRate(xgAwaySelected.goals_against_per_match);
+        const xgAwayAttackRate = xgRate(xgAwaySelected.goals_for_per_match);
+        const xgHomeDefenceRate = xgRate(xgHomeSelected.goals_against_per_match);
+        const xgSourceHome = xgFeatures.home?.selected_source || "indisponible";
+        const xgSourceAway = xgFeatures.away?.selected_source || "indisponible";
         detailPanel.innerHTML = `
           <div class="match-detail-content">
             <div class="match-detail-top">
@@ -1636,6 +1646,15 @@
                   <div style="min-width:0"><div style="font-size:.75rem;color:var(--text-secondary,#64748b);margin-bottom:3px">Total</div><div style="font-size:1.35rem;font-weight:700;line-height:1.2;color:var(--accent-color,#2563eb);white-space:nowrap">λ ${xgTotal}</div></div>
                 </div>
                 <div style="display:block;width:100%;margin-top:9px;text-align:center;font-size:.72rem;line-height:1.4;color:var(--text-secondary,#64748b)">Échantillon : ${Number(expectedGoals.samples?.home || 0)} matchs domicile · ${Number(expectedGoals.samples?.away || 0)} matchs extérieur</div>
+                <details style="margin:12px 10px 0;padding:10px 12px;border:1px solid #dbe7f3;border-radius:9px;background:#f8fbff;color:#425b76">
+                  <summary style="cursor:pointer;font-size:.78rem;font-weight:700;color:#315d86">Détail des calculs des λ équipes</summary>
+                  <div style="font-size:.76rem;line-height:1.65;margin-top:8px">
+                    <div><b>λ domicile</b> = (attaque domicile \${xgHomeAttackRate} + défense extérieure \${xgAwayDefenceRate}) ÷ 2 = <b>\${xgHome}</b></div>
+                    <div><b>λ extérieur</b> = (attaque extérieure \${xgAwayAttackRate} + défense domicile \${xgHomeDefenceRate}) ÷ 2 = <b>\${xgAway}</b></div>
+                    <div><b>λ total</b> = λ domicile + λ extérieur = <b>\${xgTotal}</b></div>
+                    <div style="margin-top:5px;color:#64748b">Sources des taux : domicile \${escape(xgSourceHome)} · extérieur \${escape(xgSourceAway)}. Moyenne arithmétique attaque/défense, statistiques pré-match de la même compétition et saison, matchs antérieurs uniquement. Modèle expérimental, non calibré.</div>
+                  </div>
+                </details>
               ` : `
                 <div style="font-size:.9rem;color:var(--text-secondary,#64748b)">Estimation indisponible — historique pré-match insuffisant.</div>
               `}
