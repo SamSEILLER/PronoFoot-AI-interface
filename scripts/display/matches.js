@@ -1166,15 +1166,7 @@
               '<div class="over15-v2-design-bar" role="img" aria-label="OUI '+yesPct.toFixed(2)+' %, NON '+noPct.toFixed(2)+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yesPct))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,noPct))+'%"></span></div>' +
               '<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>'+threshold+' %</b></span><span>λ domicile : '+lambdaHome.toFixed(2)+' · λ extérieur : '+lambdaAway.toFixed(2)+' · Poisson indépendant · non calibré</span></footer></section>';
           })();
-          const v2OpinionRecord = overUnderV2Index.get(String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || ""));
-          const v2OpinionScoped = Boolean(v2OpinionRecord && v2OpinionRecord.competition_slug === selectedDetailMatch.competition_slug && v2OpinionRecord.season === selectedDetailMatch.season && v2OpinionRecord.status === "available");
-          const v2OpinionMarkets = ["over_1_5","over_2_5","btts"].map(key=>v2OpinionScoped?v2OpinionRecord.markets?.[key]:null).filter(m=>m && (m.prediction==="OUI"||m.prediction==="NON"));
-          const v2OpinionYes = v2OpinionMarkets.filter(m=>m.prediction==="OUI").length;
-          const v2OpinionNo = v2OpinionMarkets.filter(m=>m.prediction==="NON").length;
-          const v2OpinionLine = v2OpinionMarkets.length
-            ? '<div class="over15-v2-criteria-opinion"><strong>Avis selon les critères V2 :</strong> <span class="yes">'+v2OpinionYes+' OUI</span> · <span class="no">'+v2OpinionNo+' NON</span> <small>('+v2OpinionMarkets.length+' critères disponibles)</small></div>'
-            : '<div class="over15-v2-criteria-opinion"><strong>Avis selon les critères V2 :</strong> données indisponibles</div>';
-          experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+poissonV2Html+'</div>'+v2OpinionLine+'</section>';
+          experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+poissonV2Html+'</div></section>';
         };
         renderBttsExperiment();
         const renderRecentTeamStats = () => {
