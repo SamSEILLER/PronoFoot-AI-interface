@@ -1150,7 +1150,7 @@
             const lambdaAway = Number(expected.lambda_away);
             const threshold = 70;
             if (expected.status !== "estimated" || !Number.isFinite(lambdaHome) || !Number.isFinite(lambdaAway) || lambdaHome < 0 || lambdaAway < 0) {
-              return '<section class="over15-v1-panel" style="margin-top:12px"><header><strong style="color:#111827">Moteur V2 Poisson BTTS · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Paramètres xG indisponibles</span></header></section>';
+              return '<section class="over15-v2-design over15-v2-btts"><header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 BTTS · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · BTTS</span></header><p class="match-detail-empty">Paramètres xG indisponibles</p></section>';
             }
             const pHomeScores = 1 - Math.exp(-lambdaHome);
             const pAwayScores = 1 - Math.exp(-lambdaAway);
@@ -1160,13 +1160,11 @@
             const noPct = pNo * 100;
             const verdict = yesPct >= threshold ? "OUI" : "NON";
             const color = verdict === "OUI" ? "#15803d" : "#b91c1c";
-            return '<section class="over15-v1-panel" style="margin-top:12px;border:1px solid #b8d2eb;border-radius:12px;padding:12px;background:linear-gradient(145deg,#fff,#f4f9ff)">' +
-              '<header style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong style="color:#111827">Moteur V2 Poisson BTTS · <span style="color:'+color+'">'+verdict+'</span></strong><span>Seuil de décision : '+threshold+' %</span></header>' +
-              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">' +
-              '<div style="padding:10px;border-radius:9px;background:#f0fcf5;border:1px solid #a7e8c1;text-align:center"><small style="color:#166534;font-weight:800">OUI · BTTS</small><div style="font-size:24px;font-weight:900;color:#166534">'+yesPct.toFixed(2).replace(".",",")+' %</div></div>' +
-              '<div style="padding:10px;border-radius:9px;background:#fff7ed;border:1px solid #ffd2a5;text-align:center"><small style="color:#9a3412;font-weight:800">NON · BTTS</small><div style="font-size:24px;font-weight:900;color:#9a3412">'+noPct.toFixed(2).replace(".",",")+' %</div></div></div>' +
-              '<div style="height:10px;display:flex;overflow:hidden;border-radius:999px;background:#e5e7eb;margin-top:10px"><span style="width:'+yesPct+'%;background:#22c55e"></span><span style="width:'+noPct+'%;background:#f59e0b"></span></div>' +
-              '<p style="font-size:11px;color:#64748b;margin:8px 0 0">λ domicile : '+lambdaHome.toFixed(2)+' · λ extérieur : '+lambdaAway.toFixed(2)+' · Poisson indépendant · non calibré</p></section>';
+            return '<section class="over15-v2-design over15-v2-btts">' +
+              '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 BTTS · <span style="color:'+color+'">'+verdict+'</span></strong><span>Poisson · BTTS</span></header>' +
+              '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+yesPct.toFixed(2).replace(".",",")+' %</b></div><div class="no"><strong>NON</strong><b>'+noPct.toFixed(2).replace(".",",")+' %</b></div></div>' +
+              '<div class="over15-v2-design-bar" role="img" aria-label="OUI '+yesPct.toFixed(2)+' %, NON '+noPct.toFixed(2)+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yesPct))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,noPct))+'%"></span></div>' +
+              '<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>'+threshold+' %</b></span><span>λ domicile : '+lambdaHome.toFixed(2)+' · λ extérieur : '+lambdaAway.toFixed(2)+' · Poisson indépendant · non calibré</span></footer></section>';
           })();
           const v2OpinionRecord = overUnderV2Index.get(String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || ""));
           const v2OpinionScoped = Boolean(v2OpinionRecord && v2OpinionRecord.competition_slug === selectedDetailMatch.competition_slug && v2OpinionRecord.season === selectedDetailMatch.season && v2OpinionRecord.status === "available");
