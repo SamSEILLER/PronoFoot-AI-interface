@@ -3636,8 +3636,10 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
 /* Verdict OUI/NON : aucune pastille, uniquement texte coloré */
 .over15-v1-panel header strong span,.over15-v2-design-head strong span{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;display:inline!important;white-space:normal!important}
 
-/* Rapproche V1 et V2 dans les expérimentations */
-.over15-v1-panel{margin-bottom:3px!important}
+/* Structure commune V1/V2 dans les trois expérimentations */
+.over15-engine-container{display:flex;flex-direction:column;gap:6px!important}
+.over15-engine-container>.over15-v1-panel,
+.over15-engine-container>.over15-v2-design{margin:0!important}
 .over15-v2-design{margin-top:0!important}
 .over15-experiment{gap:7px!important}
 </style>
