@@ -1083,7 +1083,7 @@
               +'<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+probabilityYes+' %</b></div><div class="no"><strong>NON</strong><b>'+probabilityNo+' %</b></div></div>'
               +'<div class="over15-v2-design-bar" role="img" aria-label="OUI '+probabilityYes+' %, NON '+probabilityNo+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
               +'<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>70 %</b></span><span>'+lambdaFooter+'</span></footer>'
-              +(marketKey === "over_1_5" ? '<div style="margin-top:4px;font-size:10px;color:#94a3b8;text-align:right">Calcul Poisson : P(T ≥ 2) = 1 − e^(−λtotal) × (1 + λtotal), λtotal = λ domicile + λ extérieur</div>' : '');
+              +(marketKey === "over_1_5" ? '<div class="over15-poisson-explanation" style="margin:8px 12px 10px;padding:9px 10px;border:1px solid #dbe7f3;border-radius:8px;background:#f8fbff;color:#425b76"><div style="font-size:10px;font-weight:800;color:#315d86;margin-bottom:5px">COMMENT EST CALCULÉE LA PROBABILITÉ ?</div><div style="font-size:12px;font-weight:750;color:#173f70;line-height:1.55">P(T ≥ 2) = 1 − P(0) − P(1)</div><div style="font-size:11px;color:#355779;line-height:1.5">= 1 − e<sup>−λtotal</sup> × (1 + λtotal)</div><div style="margin-top:5px;font-size:10px;color:#64748b;line-height:1.45"><b>λ total</b> = λ domicile + λ extérieur · P(0) = aucun but · P(1) = exactement 1 but</div></div>' : '');
           }
           panel.appendChild(section);
         };
