@@ -1081,16 +1081,6 @@
         };
         renderOverUnderV2(experiment, "over_1_5", "Over 1.5");
         renderOverUnderV2(experimentOver25, "over_2_5", "Over 2.5");
-        [experiment, experimentOver25].forEach(panel => {
-          if (!panel) return;
-          const v1 = panel.querySelector(".over15-v1-panel");
-          const v2 = panel.querySelector(".over15-v2-compact");
-          if (!v1 || !v2) return;
-          const pair = document.createElement("div");
-          pair.className = "over15-engines-horizontal";
-          v1.parentNode.insertBefore(pair, v1);
-          pair.append(v1, v2);
-        });
         const renderBttsExperiment = () => {
           if (!experimentBtts) return;
           if (!analytics) {
