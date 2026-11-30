@@ -1649,10 +1649,10 @@
                 <details style="margin:12px 10px 0;padding:10px 12px;border:1px solid #dbe7f3;border-radius:9px;background:#f8fbff;color:#425b76">
                   <summary style="cursor:pointer;font-size:.78rem;font-weight:700;color:#315d86">Détail des calculs des λ équipes</summary>
                   <div style="font-size:.76rem;line-height:1.65;margin-top:8px">
-                    <div><b>λ domicile</b> = (attaque domicile \${xgHomeAttackRate} + défense extérieure \${xgAwayDefenceRate}) ÷ 2 = <b>\${xgHome}</b></div>
-                    <div><b>λ extérieur</b> = (attaque extérieure \${xgAwayAttackRate} + défense domicile \${xgHomeDefenceRate}) ÷ 2 = <b>\${xgAway}</b></div>
-                    <div><b>λ total</b> = λ domicile + λ extérieur = <b>\${xgTotal}</b></div>
-                    <div style="margin-top:5px;color:#64748b">Sources des taux : domicile \${escape(xgSourceHome)} · extérieur \${escape(xgSourceAway)}. Moyenne arithmétique attaque/défense, statistiques pré-match de la même compétition et saison, matchs antérieurs uniquement. Modèle expérimental, non calibré.</div>
+                    <div><b>λ domicile</b> = (attaque domicile ${xgHomeAttackRate} + défense extérieure ${xgAwayDefenceRate}) ÷ 2 = <b>${xgHome}</b></div>
+                    <div><b>λ extérieur</b> = (attaque extérieure ${xgAwayAttackRate} + défense domicile ${xgHomeDefenceRate}) ÷ 2 = <b>\${xgAway}</b></div>
+                    <div><b>λ total</b> = λ domicile + λ extérieur = <b>${xgTotal}</b></div>
+                    <div style="margin-top:5px;color:#64748b">Sources des taux : domicile ${escape(xgSourceHome)} · extérieur ${escape(xgSourceAway)}. Moyenne arithmétique attaque/défense, statistiques pré-match de la même compétition et saison, matchs antérieurs uniquement. Modèle expérimental, non calibré.</div>
                   </div>
                 </details>
               ` : `
