@@ -1063,7 +1063,7 @@
           const section = document.createElement("section");
           section.className = "over15-v2-design";
           if (!market) {
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>Moteur V2 · INDISPONIBLE</strong><span>Poisson · '+label+'</span></header><p class="match-detail-empty">Pronostic V2 indisponible pour ce match.</p>';
+            section.innerHTML = '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 · <b style="color:#64748b">INDISPONIBLE</b></strong><span>Poisson · '+label+'</span></header><p class="match-detail-empty">Pronostic V2 indisponible pour ce match.</p>';
           } else {
             const yes = Number(market.probability_yes), no = Number(market.probability_no);
             const decision = market.prediction || "INDISPONIBLE";
@@ -1150,7 +1150,7 @@
             const lambdaAway = Number(expected.lambda_away);
             const threshold = 70;
             if (expected.status !== "estimated" || !Number.isFinite(lambdaHome) || !Number.isFinite(lambdaAway) || lambdaHome < 0 || lambdaAway < 0) {
-              return '<section class="over15-v1-panel" style="margin-top:12px"><header><strong style="color:#64748b">Moteur V2 Poisson BTTS · INDISPONIBLE</strong><span>Paramètres xG indisponibles</span></header></section>';
+              return '<section class="over15-v1-panel" style="margin-top:12px"><header><strong style="color:#111827">Moteur V2 Poisson BTTS · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Paramètres xG indisponibles</span></header></section>';
             }
             const pHomeScores = 1 - Math.exp(-lambdaHome);
             const pAwayScores = 1 - Math.exp(-lambdaAway);
@@ -1159,7 +1159,7 @@
             const yesPct = pYes * 100;
             const noPct = pNo * 100;
             const verdict = yesPct >= threshold ? "OUI" : "NON";
-            const color = verdict === "OUI" ? "#15803d" : "#dc2626";
+            const color = verdict === "OUI" ? "#15803d" : "#b91c1c";
             return '<section class="over15-v1-panel" style="margin-top:12px;border:1px solid #b8d2eb;border-radius:12px;padding:12px;background:linear-gradient(145deg,#fff,#f4f9ff)">' +
               '<header style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong style="color:#111827">Moteur V2 Poisson BTTS · <span style="color:'+color+'">'+verdict+'</span></strong><span>Seuil de décision : '+threshold+' %</span></header>' +
               '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">' +
