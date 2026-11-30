@@ -238,7 +238,7 @@ try{
     records=records.filter(r=>r.source_type!=="historical_backfill");
     records=records.map(r=>{
       const markets=r.prediction||{},prediction={};
-      for(const key of ["over_1_5","over_2_5"]){
+      for(const key of ["over_1_5","over_2_5","btts"]){
         const m=markets[key];if(!m)continue;
         const choice=m.prediction;
         prediction[key]={status:choice==="OUI"?"yes":choice==="NON"?"no":"unavailable",
