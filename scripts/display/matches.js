@@ -1082,7 +1082,8 @@
             section.innerHTML = '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 · <span style="color:'+decisionColor+'">'+decision+'</span></strong><span>Poisson · <b>'+label+'</b></span></header>'
               +'<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+probabilityYes+' %</b></div><div class="no"><strong>NON</strong><b>'+probabilityNo+' %</b></div></div>'
               +'<div class="over15-v2-design-bar" role="img" aria-label="OUI '+probabilityYes+' %, NON '+probabilityNo+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-              +'<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>70 %</b></span><span>'+lambdaFooter+'</span></footer>';
+              +'<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>70 %</b></span><span>'+lambdaFooter+'</span></footer>'
+              +(marketKey === "over_1_5" ? '<div style="margin-top:4px;font-size:10px;color:#94a3b8;text-align:right">Calcul Poisson : P(T ≥ 2) = 1 − e^(−λtotal) × (1 + λtotal), λtotal = λ domicile + λ extérieur</div>' : '');
           }
           panel.appendChild(section);
         };
