@@ -20,7 +20,7 @@
       "engine_model": "independent_poisson_total_goals_v1",
       "created_at_utc": "2026-11-29T13:00:00Z",
       "status": "experimental",
-      "description": "Snapshots V2 Poisson créés uniquement à J-1, comme V1. Archive permanente : les matchs restent conservés après leur coup d’envoi; scores finaux et évaluations Over 1.5 / Over 2.5 ajoutés dès disponibilité. Aucun snapshot rétroactif. Modèle non calibré."
+      "description": "Moteur Poisson indépendant V2 : Over 1.5, Over 2.5 et BTTS. Les trois marchés sont calculés à partir des lambdas domicile et extérieur; BTTS Oui = (1 − e^−λ domicile) × (1 − e^−λ extérieur). Seuil de décision 70 %. Snapshots uniquement à J-1. Modèle non calibré."
     }
   ]
 }
