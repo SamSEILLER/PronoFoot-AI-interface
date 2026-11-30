@@ -976,7 +976,7 @@
             const v1Enough = v1Teams.every(team=>team.validCount>=2 && team.pct!==null);
             const v1Passed = v1Enough && v1Teams.every(team=>team.pct>=70);
             const v1Label = v1Enough ? (v1Passed ? 'OUI' : 'NON') : 'INDISPONIBLE';
-            return '<section class="over15-v1-panel"><header><strong style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#dc2626':'#64748b')+'">Moteur V1 · '+v1Label+'</strong><span>Fréquence +1,5 ≥ 70 % par équipe</span></header></section>';
+            return '<section class="over15-v1-panel"><header><strong style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">Moteur V1 · '+v1Label+'</strong><span>Fréquence +1,5 ≥ 70 % par équipe</span></header></section>';
           })();
           
           const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
@@ -1068,7 +1068,7 @@
             const yes = Number(market.probability_yes), no = Number(market.probability_no);
             const decision = market.prediction || "INDISPONIBLE";
             const isYes = decision === "OUI";
-            const decisionColor = isYes ? "#087a37" : "#a32b2b";
+            const decisionColor = isYes ? "#15803d" : "#b91c1c";
             const decisionBg = isYes ? "#eaf8ef" : "#fff0e4";
             const probabilityYes = yes.toFixed(2).replace(".",",");
             const probabilityNo = no.toFixed(2).replace(".",",");
