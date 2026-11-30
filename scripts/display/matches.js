@@ -1140,7 +1140,32 @@
               ? "Part des matchs où l’équipe a marqué au moins 1 but parmi les "+sampleCounts[0]+" derniers matchs disponibles, dans la même compétition et la même saison."
               : "Aucun match terminé avec un score exploitable n’est disponible dans la même compétition et la même saison.")
             : "Part des matchs où chaque équipe a marqué au moins 1 but parmi les derniers matchs disponibles, dans la même compétition et la même saison ("+teamStats.map(team=>team.validCount+" pour "+team.name).join(", ")+").";
-          experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div>'+v1Html+'</section>';
+          const poissonV2Html = (() => {
+            const prediction = goalPredictionsIndex.get(String(selectedDetailMatch.match_id || selectedDetailMatch.id || ""));
+            const expected = prediction?.expected_goals || {};
+            const lambdaHome = Number(expected.lambda_home);
+            const lambdaAway = Number(expected.lambda_away);
+            const threshold = 70;
+            if (expected.status !== "estimated" || !Number.isFinite(lambdaHome) || !Number.isFinite(lambdaAway) || lambdaHome < 0 || lambdaAway < 0) {
+              return '<section class="over15-v1-panel" style="margin-top:12px"><header><strong style="color:#64748b">Moteur V2 Poisson BTTS · INDISPONIBLE</strong><span>Paramètres xG indisponibles</span></header></section>';
+            }
+            const pHomeScores = 1 - Math.exp(-lambdaHome);
+            const pAwayScores = 1 - Math.exp(-lambdaAway);
+            const pYes = Math.max(0, Math.min(1, pHomeScores * pAwayScores));
+            const pNo = 1 - pYes;
+            const yesPct = pYes * 100;
+            const noPct = pNo * 100;
+            const verdict = yesPct >= threshold ? "OUI" : "NON";
+            const color = verdict === "OUI" ? "#15803d" : "#dc2626";
+            return '<section class="over15-v1-panel" style="margin-top:12px;border:1px solid #b8d2eb;border-radius:12px;padding:12px;background:linear-gradient(145deg,#fff,#f4f9ff)">' +
+              '<header style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong style="color:'+color+'">Moteur V2 Poisson BTTS · '+verdict+'</strong><span>Seuil de décision : '+threshold+' %</span></header>' +
+              '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">' +
+              '<div style="padding:10px;border-radius:9px;background:#f0fcf5;border:1px solid #a7e8c1;text-align:center"><small style="color:#166534;font-weight:800">OUI · BTTS</small><div style="font-size:24px;font-weight:900;color:#166534">'+yesPct.toFixed(2).replace(".",",")+' %</div></div>' +
+              '<div style="padding:10px;border-radius:9px;background:#fff7ed;border:1px solid #ffd2a5;text-align:center"><small style="color:#9a3412;font-weight:800">NON · BTTS</small><div style="font-size:24px;font-weight:900;color:#9a3412">'+noPct.toFixed(2).replace(".",",")+' %</div></div></div>' +
+              '<div style="height:10px;display:flex;overflow:hidden;border-radius:999px;background:#e5e7eb;margin-top:10px"><span style="width:'+yesPct+'%;background:#22c55e"></span><span style="width:'+noPct+'%;background:#f59e0b"></span></div>' +
+              '<p style="font-size:11px;color:#64748b;margin:8px 0 0">λ domicile : '+lambdaHome.toFixed(2)+' · λ extérieur : '+lambdaAway.toFixed(2)+' · Poisson indépendant · non calibré</p></section>';
+          })();
+          experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div>'+v1Html+poissonV2Html+'</section>';
         };
         renderBttsExperiment();
         const renderRecentTeamStats = () => {
