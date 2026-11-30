@@ -976,7 +976,7 @@
             const v1Enough = v1Teams.every(team=>team.validCount>=2 && team.pct!==null);
             const v1Passed = v1Enough && v1Teams.every(team=>team.pct>=70);
             const v1Label = v1Enough ? (v1Passed ? 'OUI' : 'NON') : 'INDISPONIBLE';
-            return '<section class="over15-v1-panel"><header><strong style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">Moteur V1 · '+v1Label+'</strong><span>Fréquence +1,5 ≥ 70 % par équipe</span></header></section>';
+            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Fréquence +1,5 ≥ 70 % par équipe</span></header></section>';
           })();
           
           const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
@@ -1041,7 +1041,7 @@
             const v1Enough = v1Teams.every(team=>team.validCount>=2 && team.pct!==null);
             const v1Passed = v1Enough && v1Teams.every(team=>team.pct>=70);
             const v1Label = v1Enough ? (v1Passed ? 'OUI' : 'NON') : 'INDISPONIBLE';
-            return '<section class="over15-v1-panel"><header><strong style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#dc2626':'#64748b')+'">Moteur V1 · '+v1Label+'</strong><span>Fréquence +2,5 ≥ 70 % par équipe</span></header></section>';
+            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Fréquence +2,5 ≥ 70 % par équipe</span></header></section>';
           })();
           
           const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
@@ -1072,7 +1072,7 @@
             const decisionBg = isYes ? "#eaf8ef" : "#fff0e4";
             const probabilityYes = yes.toFixed(2).replace(".",",");
             const probabilityNo = no.toFixed(2).replace(".",",");
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>Moteur V2 · <b style="color:'+decisionColor+'">'+decision+'</b></strong><span>Poisson · <b>'+label+'</b></span></header>'
+            section.innerHTML = '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 · <b style="color:'+decisionColor+'">'+decision+'</b></strong><span>Poisson · <b>'+label+'</b></span></header>'
               +'<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+probabilityYes+' %</b></div><div class="no"><strong>NON</strong><b>'+probabilityNo+' %</b></div></div>'
               +'<div class="over15-v2-design-bar" role="img" aria-label="OUI '+probabilityYes+' %, NON '+probabilityNo+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
               +'<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>70 %</b></span><span>Poisson indépendant · non calibré</span></footer>';
@@ -1134,7 +1134,7 @@
             const enoughV1 = v1Teams.every(team=>team.validCount>=2 && team.pct!==null);
             const passedV1 = enoughV1 && v1Teams.every(team=>team.pct>=70);
             const labelV1 = enoughV1 ? (passedV1?'OUI':'NON') : 'INDISPONIBLE';
-            return '<section class="over15-v1-panel"><header><strong style="color:'+(labelV1==='OUI'?'#15803d':labelV1==='NON'?'#dc2626':'#64748b')+'">Moteur V1 · '+labelV1+'</strong><span>Équipe marque ≥ 70 %</span></header></section>';
+            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(labelV1==='OUI'?'#15803d':labelV1==='NON'?'#b91c1c':'#64748b')+'">'+labelV1+'</span></strong><span>Équipe marque ≥ 70 %</span></header></section>';
           })();
           
           const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
@@ -1161,14 +1161,22 @@
             const verdict = yesPct >= threshold ? "OUI" : "NON";
             const color = verdict === "OUI" ? "#15803d" : "#dc2626";
             return '<section class="over15-v1-panel" style="margin-top:12px;border:1px solid #b8d2eb;border-radius:12px;padding:12px;background:linear-gradient(145deg,#fff,#f4f9ff)">' +
-              '<header style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong style="color:'+color+'">Moteur V2 Poisson BTTS · '+verdict+'</strong><span>Seuil de décision : '+threshold+' %</span></header>' +
+              '<header style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><strong style="color:#111827">Moteur V2 Poisson BTTS · <span style="color:'+color+'">'+verdict+'</span></strong><span>Seuil de décision : '+threshold+' %</span></header>' +
               '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">' +
               '<div style="padding:10px;border-radius:9px;background:#f0fcf5;border:1px solid #a7e8c1;text-align:center"><small style="color:#166534;font-weight:800">OUI · BTTS</small><div style="font-size:24px;font-weight:900;color:#166534">'+yesPct.toFixed(2).replace(".",",")+' %</div></div>' +
               '<div style="padding:10px;border-radius:9px;background:#fff7ed;border:1px solid #ffd2a5;text-align:center"><small style="color:#9a3412;font-weight:800">NON · BTTS</small><div style="font-size:24px;font-weight:900;color:#9a3412">'+noPct.toFixed(2).replace(".",",")+' %</div></div></div>' +
               '<div style="height:10px;display:flex;overflow:hidden;border-radius:999px;background:#e5e7eb;margin-top:10px"><span style="width:'+yesPct+'%;background:#22c55e"></span><span style="width:'+noPct+'%;background:#f59e0b"></span></div>' +
               '<p style="font-size:11px;color:#64748b;margin:8px 0 0">λ domicile : '+lambdaHome.toFixed(2)+' · λ extérieur : '+lambdaAway.toFixed(2)+' · Poisson indépendant · non calibré</p></section>';
           })();
-          experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div>'+v1Html+poissonV2Html+'</section>';
+          const v2OpinionRecord = overUnderV2Index.get(String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || ""));
+          const v2OpinionScoped = Boolean(v2OpinionRecord && v2OpinionRecord.competition_slug === selectedDetailMatch.competition_slug && v2OpinionRecord.season === selectedDetailMatch.season && v2OpinionRecord.status === "available");
+          const v2OpinionMarkets = ["over_1_5","over_2_5","btts"].map(key=>v2OpinionScoped?v2OpinionRecord.markets?.[key]:null).filter(m=>m && (m.prediction==="OUI"||m.prediction==="NON"));
+          const v2OpinionYes = v2OpinionMarkets.filter(m=>m.prediction==="OUI").length;
+          const v2OpinionNo = v2OpinionMarkets.filter(m=>m.prediction==="NON").length;
+          const v2OpinionLine = v2OpinionMarkets.length
+            ? '<div class="over15-v2-criteria-opinion"><strong>Avis selon les critères V2 :</strong> <span class="yes">'+v2OpinionYes+' OUI</span> · <span class="no">'+v2OpinionNo+' NON</span> <small>('+v2OpinionMarkets.length+' critères disponibles)</small></div>'
+            : '<div class="over15-v2-criteria-opinion"><strong>Avis selon les critères V2 :</strong> données indisponibles</div>';
+          experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div>'+v1Html+poissonV2Html+v2OpinionLine+'</section>';
         };
         renderBttsExperiment();
         const renderRecentTeamStats = () => {
