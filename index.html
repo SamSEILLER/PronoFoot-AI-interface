@@ -3033,7 +3033,7 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
 
 <script src="./scripts/display/sidebar.js" defer></script>
 <script src="./assets/chartjs-loader.js" defer></script>
-<script src="./scripts/display/matches.js?v=20261201-v11-remove-verdict-footer" defer></script>
+<script src="./scripts/display/matches.js?v=20261201-v12-align-adjustment-footer" defer></script>
 
 <style>
 /* Accordéons de la fiche match : en-têtes bleus et chevrons centrés */
@@ -3581,7 +3581,10 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
 .over15-v2-design-bar{height:10px;margin:0 20px;display:flex;border-radius:999px;overflow:hidden;background:#e8edf2}
 .over15-v2-design-bar .yes{background:#12b957}
 .over15-v2-design-bar .no{background:#f59b00}
-.over15-v2-design-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;color:#66758a;font-size:clamp(11px,1vw,16px);flex-wrap:wrap}
+.over15-v2-design-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:7px 12px 9px;color:#66758a;font-size:clamp(11px,1vw,13px)}
+.over15-v2-design-foot .v3-adjust-label{justify-self:start;white-space:nowrap}
+.over15-v2-design-foot .v3-adjust-value{justify-self:center;color:#243d5b;font-weight:800;white-space:nowrap}
+.over15-v2-design-foot .v3-adjust-detail{justify-self:end;text-align:right;color:#66758a;font-size:11px}
 .over15-v2-design-foot b{color:#243d5b;font-weight:800}
 .over15-v2-design .match-detail-empty{padding:10px 20px;margin:0}
 @media(max-width:560px){.over15-v2-design{border-radius:12px;gap:9px;padding-bottom:9px}.over15-v2-design-head{padding:10px 12px;min-height:auto;flex-wrap:wrap}.over15-v2-design-head span{padding:5px 8px}.over15-v2-design-probs{padding:0 12px;gap:7px}.over15-v2-design-probs>div{min-height:70px;border-radius:10px}.over15-v2-design-bar{margin:0 12px;height:7px}.over15-v2-design-foot{padding:0 12px;font-size:10px}}
@@ -3607,7 +3610,7 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
  .over15-v2-design-probs>div{min-height:58px}
  .over15-v2-design-probs b{font-size:21px}
  .over15-v2-design-bar{margin:7px 10px 0;height:6px}
- .over15-v2-design-foot{padding:6px 10px 8px;font-size:9px}
+ .over15-v2-design-foot{grid-template-columns:1fr auto;gap:4px;padding:6px 10px 8px;font-size:9px}.over15-v2-design-foot .v3-adjust-label{justify-self:start}.over15-v2-design-foot .v3-adjust-value{justify-self:end}.over15-v2-design-foot .v3-adjust-detail{grid-column:1/-1;justify-self:start;text-align:left;font-size:9px}
 }
 
 /* Petit espace entre V1 et V2 + couleur de verdict NON harmonisée */
