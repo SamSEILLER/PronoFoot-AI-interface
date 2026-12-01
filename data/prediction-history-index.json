@@ -26,9 +26,9 @@
       "id": "poisson-v3",
       "label": "Moteur V3 — Poisson +1.5 / +2.5 / BTTS",
       "archive": "prediction-history-v3-poisson.json",
-      "engine_model": "v3_snapshot_lambdas_poisson_markets_v1",
+      "engine_model": "v3_snapshot_lambdas_poisson_markets_context_v1",
       "status": "experimental",
-      "description": "Archive V3 : probabilités de base issues du JSON utilisé par le moteur V3 live, avant ajustements contextuels. Les ajustements dynamique, repos/fatigue et météo ne sont pas archivés à ce jour; les pourcentages historiques ne sont donc pas les probabilités V3 finales. Seuil 70 %, modèle non calibré."
+      "description": "Archive V3 : probabilités finales recalculées depuis les probabilités de base live, puis ajustées avec les critères de dynamique, repos/fatigue et météo/température selon les règles V3. Les ajustements et leurs sources sont enregistrés dans chaque snapshot. Ajustements exploratoires non calibrés; seuil 70 %."
     }
   ]
 }
