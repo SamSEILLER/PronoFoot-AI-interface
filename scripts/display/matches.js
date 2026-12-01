@@ -1138,7 +1138,7 @@
         renderOverUnderV2(experiment.querySelector(".over15-engine-container"), "over_1_5", "Over 1.5");
         // Availability criterion for the Over 1.5 experiment: informational only; it does not alter V2 probabilities.
         const over15AvailabilityCard=document.createElement("div");
-        over15AvailabilityCard.style.cssText="margin:8px 12px;padding:10px;border:1px solid #fcd34d;border-radius:9px;background:#fffcf2;color:#6b5426;font-size:12px;line-height:1.5";
+        over15AvailabilityCard.setAttribute("style","margin:8px 12px;padding:10px;border:1px solid #fcd34d;border-radius:9px;background:#fffcf2;color:#6b5426;font-size:12px;line-height:1.5");
         over15AvailabilityCard.innerHTML="<strong>Blessures, absences et suspensions · critère contextuel</strong><br>Chargement des informations...";
         experiment.appendChild(over15AvailabilityCard);
         chatgptAvailabilityPromise.then(records=>{
