@@ -1088,6 +1088,36 @@
           panel.appendChild(section);
         };
         renderOverUnderV2(experiment.querySelector(".over15-engine-container"), "over_1_5", "Over 1.5");
+        const renderOverUnderV3 = (panel) => {
+          if (!panel) return;
+          const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
+          const goalPrediction = goalPredictionsIndex.get(String(selectedDetailMatch.match_id || selectedDetailMatch.id || ""));
+          const expectedGoals = goalPrediction?.expected_goals || {};
+          const lambdaHome = Number(expectedGoals.lambda_home);
+          const lambdaAway = Number(expectedGoals.lambda_away);
+          const valid = expectedGoals.status === "estimated" && Number.isFinite(lambdaHome) && Number.isFinite(lambdaAway) && lambdaHome >= 0 && lambdaAway >= 0;
+          const section = document.createElement("section");
+          section.className = "over15-v2-design";
+          if (!valid) {
+            section.innerHTML = '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V3 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson indépendant · Over 1.5</span></header><p class="match-detail-empty">Lambdas équipe indisponibles pour recalculer la probabilité V3.</p>';
+          } else {
+            const lambdaTotal = lambdaHome + lambdaAway;
+            const yes = (1 - Math.exp(-lambdaTotal) * (1 + lambdaTotal)) * 100;
+            const no = 100 - yes;
+            const decision = yes >= 70 ? "OUI" : "NON";
+            const decisionColor = decision === "OUI" ? "#15803d" : "#b91c1c";
+            const probabilityYes = yes.toFixed(2).replace(".",",");
+            const probabilityNo = no.toFixed(2).replace(".",",");
+            section.innerHTML = '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V3 · <span style="color:'+decisionColor+'">'+decision+'</span></strong><span>Recalcul Poisson · <b>Over 1.5</b></span></header>'
+              +'<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+probabilityYes+' %</b></div><div class="no"><strong>NON</strong><b>'+probabilityNo+' %</b></div></div>'
+              +'<div class="over15-v2-design-bar" role="img" aria-label="V3 OUI '+probabilityYes+' %, NON '+probabilityNo+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
+              +'<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>70 %</b></span><span>λ domicile : '+lambdaHome.toFixed(2)+' · λ extérieur : '+lambdaAway.toFixed(2)+' · λ total : '+lambdaTotal.toFixed(2)+' · Poisson indépendant</span></footer>'
+              +'<div class="over15-poisson-explanation" style="margin:8px 12px 10px;padding:11px 12px;border:1px solid #dbe7f3;border-radius:9px;background:#f8fbff;color:#425b76;text-align:center"><div style="font-size:10px;font-weight:800;color:#315d86;margin-bottom:6px">FORMULE RECALCULÉE PAR V3</div><div style="font-size:14px;font-weight:750;color:#173f70;line-height:1.6">P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)</div><div style="font-size:10px;color:#64748b;margin-top:5px">V3 reprend les λ de buts attendus et recalcule indépendamment la probabilité Over 1.5.</div></div>';
+          }
+          panel.appendChild(section);
+        };
+        renderOverUnderV3(experiment.querySelector(".over15-engine-container"));
+
         renderOverUnderV2(experimentOver25.querySelector(".over15-engine-container"), "over_2_5", "Over 2.5");
         const renderBttsExperiment = () => {
           if (!experimentBtts) return;
