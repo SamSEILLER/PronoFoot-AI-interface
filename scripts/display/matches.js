@@ -1240,7 +1240,7 @@
               '<div class="over15-v2-design-bar" role="img" aria-label="OUI '+yesPct.toFixed(2)+' %, NON '+noPct.toFixed(2)+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yesPct))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,noPct))+'%"></span></div>' +
               '<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>'+threshold+' %</b></span><span>λ domicile : '+lambdaHome.toFixed(2)+' · λ extérieur : '+lambdaAway.toFixed(2)+' · Poisson indépendant · non calibré</span></footer>'+'<div class="over15-poisson-explanation" style="margin:8px 12px 10px;padding:11px 12px;border:1px solid #dbe7f3;border-radius:9px;background:#f8fbff;color:#425b76;text-align:center"><div style="font-size:10px;font-weight:800;color:#315d86;margin-bottom:6px">FORMULE DE POISSON UTILISÉE · BTTS</div><div style="font-size:14px;font-weight:750;color:#173f70;line-height:1.6">P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)</div><div style="font-size:10px;color:#64748b;margin-top:5px">Chaque équipe doit marquer au moins 1 but · Poisson indépendant</div></div></section>';
           })();
-          experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+poissonV2Html+'</div></section>';
+          experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+poissonV2Html+'</div><div class="over15-v3-btts-container"></div></section>';
         };
         renderBttsExperiment();
         const renderRecentTeamStats = () => {
@@ -1631,7 +1631,9 @@
                 if (teamStats) {
           renderRecentTeamStats();
         }
-        renderOverUnderV3(experiment.querySelector(".over15-engine-container"));
+        renderOverUnderV3(experiment.querySelector(".over15-engine-container"), "over_1_5", "Over 1.5");
+        renderOverUnderV3(experimentOver25?.querySelector(".over15-engine-container"), "over_2_5", "Over 2.5");
+        renderOverUnderV3(experimentBtts?.querySelector(".over15-v3-btts-container"), "btts", "BTTS");
         if (shots) shots.innerHTML = renderRecentShots();
       };
       const selectMatch = (card, match) => {
