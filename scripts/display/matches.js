@@ -1116,7 +1116,42 @@
           const rawFatigueAdjustment=loads.reduce((sum,l)=>sum+teamFatigueAdjustment(l),0);
           const dynamicAdjustment=Math.max(-5,Math.min(5,rawDynamicAdjustment));
           const fatigueAdjustment=Math.max(-3,Math.min(1.5,rawFatigueAdjustment));
-          const totalAdjustment=Math.max(-8,Math.min(8,dynamicAdjustment+fatigueAdjustment));
+          const weatherRecords=await weatherDataPromise;if(selectedDetailMatch!==matchSnapshot||!panel.isConnected)return;
+          const weatherRecord=weatherRecords[String(selectedDetailMatch.id||selectedDetailMatch.match_id||"")];
+          const weatherHour=weatherRecord?.forecast_hour||{};
+          const weatherKickoff=Date.parse(selectedDetailMatch.kickoff_utc||"");
+          const weatherTime=Date.parse(weatherHour.time_utc||weatherHour.time_local||"");
+          const weatherRetrieved=Date.parse(weatherRecord?.retrieved_at_utc||weatherRecord?.updated_at_utc||"");
+          const weatherValid=Boolean(weatherRecord&&weatherRecord.stadium?.status==="verified"&&Number.isFinite(weatherTime)&&Number.isFinite(weatherKickoff)&&Math.abs(weatherTime-weatherKickoff)<=2*3600000&&Number.isFinite(weatherRetrieved)&&Date.now()-weatherRetrieved<=48*3600000);
+          const weatherReasons=[];
+          let rawWeatherAdjustment=0;
+          const addWeather=(reason,points)=>{if(points){rawWeatherAdjustment+=points;weatherReasons.push(reason+" "+points.toFixed(2).replace(".",",")+" pt");}};
+          const precip=Number(weatherHour.precipitation??weatherHour.rain??0);
+          if(weatherValid&&Number.isFinite(precip)){if(precip>=5)addWeather("Pluie forte", -1);else if(precip>=2)addWeather("Pluie significative",-0.5);}
+          const wind=Number(weatherHour.wind_speed_10m),gust=Number(weatherHour.wind_gusts_10m);
+          if(weatherValid&&Number.isFinite(wind)&&wind>=30)addWeather("Vent soutenu",-0.75);
+          if(weatherValid&&Number.isFinite(gust)&&gust>=50)addWeather("Rafales fortes",-1.5);
+          const snow=Number(weatherHour.snowfall);
+          if(weatherValid&&Number.isFinite(snow)&&snow>0)addWeather("Neige",-1);
+          const weatherCode=Number(weatherHour.weather_code);
+          if(weatherValid&&(weatherCode===45||weatherCode===48))addWeather("Brouillard dense",-0.5);
+          if(weatherValid&&weatherCode>=95)addWeather("Orage sévère",-1.5);
+          const temp=Number(weatherHour.temperature_2m),feels=Number(weatherHour.apparent_temperature);
+          const heatSignal=Math.max(...[temp,feels].filter(Number.isFinite));
+          const coldSignal=Math.min(...[temp,feels].filter(Number.isFinite));
+          if(weatherValid&&Number.isFinite(heatSignal)){
+            if(heatSignal>=35)addWeather("Chaleur extrême",marketKey==="over_1_5"? -0.5:marketKey==="over_2_5"? -1:-0.75);
+            else if(heatSignal>=30)addWeather("Forte chaleur",marketKey==="over_1_5"? -0.25:-0.5);
+          }
+          if(weatherValid&&Number.isFinite(coldSignal)){
+            if(coldSignal<=0)addWeather("Froid extrême",marketKey==="over_1_5"? -0.5:marketKey==="over_2_5"? -0.75:-0.5);
+            else if(coldSignal<=4)addWeather("Froid marqué",-0.25);
+          }
+          const weatherCap=marketKey==="over_1_5"?1.5:marketKey==="over_2_5"?3:2.5;
+          const weatherAdjustment=weatherValid?Math.max(-weatherCap,Math.min(0,rawWeatherAdjustment)):0;
+          const weatherStatus=weatherValid?"disponible":"indisponible (lieu, horaire ou fraîcheur non validés)";
+          const weatherSummary=weatherValid?(weatherReasons.length?weatherReasons.join(" · "):"Conditions météo sans impact selon les seuils"):"Météo ignorée : "+weatherStatus;
+          const totalAdjustment=Math.max(-8,Math.min(8,dynamicAdjustment+fatigueAdjustment+weatherAdjustment));
           const adjustedYes=Math.max(1,Math.min(99,baseYes+totalAdjustment));
           const adjustedNo=100-adjustedYes;
           let verdict=adjustedYes>=70?"OUI":"NON",label=verdict,notes=[];
@@ -1150,8 +1185,8 @@
           else explanation="La dynamique défavorable réduit la probabilité de "+Math.abs(dynamicAdjustment).toFixed(2).replace(".",",")+" point"+(Math.abs(dynamicAdjustment)>=2?"s":"")+".";
           const explanationHtml='<div style="margin:10px 12px 4px;padding:10px 12px;border:1px solid #dbe4ed;border-radius:9px;background:#f8fafc;color:#334155;font-size:13px;line-height:1.45"><strong style="display:block;margin-bottom:4px;color:#1e293b">Pourquoi la probabilité a changé ?</strong>'+escapeHtml(explanation)+'</div>';
           const cardsHtml='<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 12px">'+teamCards+'</div>';
-          const methodology='<details style="margin:6px 12px 10px;color:#64748b;font-size:11px"><summary style="cursor:pointer">Méthode et limites</summary><p style="margin:6px 0">Ajustements exploratoires en points de pourcentage : dynamique ±2,5 par équipe (plafond ±5), repos/fatigue : −0,75 (repos réduit), −1,5 (fatigue élevée), +0,75 (repos favorable : 5 à 7 jours avec charge faible) par équipe, plafond −3/+1,5 ; total plafonné à ±8. Historique partiel (5 matchs max/compétition). Non calibré et non backtesté.</p></details>';
-          section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(label)+'</span></strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header><div class="over15-v2-design-probs"><div class="yes"><strong>OUI ajusté</strong><b>'+pY+' %</b></div><div class="no"><strong>NON ajusté</strong><b>'+pN+' %</b></div></div><div class="over15-v2-design-bar"><span class="yes" style="width:'+adjustedYes+'%"></span><span class="no" style="width:'+adjustedNo+'%"></span></div><footer class="over15-v2-design-foot"><span class="v3-adjust-summary"><span class="v3-adjust-label">Ajustement total :</span><strong class="v3-adjust-value">'+totalAdjustment.toFixed(2).replace(".",",")+' points</strong></span><span class="v3-adjust-detail">Dynamique '+dynamicAdjustment.toFixed(2).replace(".",",")+' · Fatigue '+fatigueAdjustment.toFixed(2).replace(".",",")+' · Règles exploratoires non calibrées</span></footer>'+cardsHtml+explanationHtml+methodology;
+          const methodology='<details style="margin:6px 12px 10px;color:#64748b;font-size:11px"><summary style="cursor:pointer">Méthode et limites</summary><p style="margin:6px 0">Ajustements exploratoires en points de pourcentage : dynamique ±2,5 par équipe (plafond ±5), repos/fatigue : −0,75 (repos réduit), −1,5 (fatigue élevée), +0,75 (repos favorable : 5 à 7 jours avec charge faible) par équipe, plafond −3/+1,5 ; total plafonné à ±8. Météo : uniquement prévision fraîche (≤48 h), stade vérifié et horaire prévision/coup d’envoi à ±2 h ; seuils pluie, vent, rafales, neige, brouillard, orage et température/ressenti. Plafond météo selon marché (Over 1.5 ±1,5 ; Over 2.5 ±3 ; BTTS ±2,5). Historique partiel (5 matchs max/compétition). Coefficients exploratoires, non calibrés et non backtestés.</p></details>';
+          section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(label)+'</span></strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header><div class="over15-v2-design-probs"><div class="yes"><strong>OUI ajusté</strong><b>'+pY+' %</b></div><div class="no"><strong>NON ajusté</strong><b>'+pN+' %</b></div></div><div class="over15-v2-design-bar"><span class="yes" style="width:'+adjustedYes+'%"></span><span class="no" style="width:'+adjustedNo+'%"></span></div><footer class="over15-v2-design-foot"><span class="v3-adjust-summary"><span class="v3-adjust-label">Ajustement total :</span><strong class="v3-adjust-value">'+totalAdjustment.toFixed(2).replace(".",",")+' points</strong></span><span class="v3-adjust-detail">Dynamique '+dynamicAdjustment.toFixed(2).replace(".",",")+' · Fatigue '+fatigueAdjustment.toFixed(2).replace(".",",")+' · Météo '+weatherAdjustment.toFixed(2).replace(".",",")+' · Règles exploratoires non calibrées</span></footer>'+cardsHtml+explanationHtml+methodology;
           panel.appendChild(section);
         };
         renderOverUnderV2(experimentOver25.querySelector(".over15-engine-container"), "over_2_5", "Over 2.5");
