@@ -954,6 +954,7 @@
 
       const renderDetailAccordions = () => {
         if (!detailPanel || !selectedDetailMatch) return;
+        const matchSnapshot = selectedDetailMatch;
         const overview = detailPanel.querySelector('[data-detail-panel="overview"]');
         const experiment = detailPanel.querySelector('[data-detail-panel="experimentation"]');
         const experimentOver25 = detailPanel.querySelector('[data-detail-panel="experimentation-over25"]');
