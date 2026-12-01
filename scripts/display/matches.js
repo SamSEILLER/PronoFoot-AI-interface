@@ -285,16 +285,9 @@
         target.matches.push(...(chunk.matches || []));
       });
       return { schema_version: 1, generated_at_utc: manifest.generated_at_utc, competitions: [...competitions.values()].map((item) => ({ ...item, teams: [...item.teams.values()] })) };
-    } catch (partitionError) {
-      console.warn("Format partitionné indisponible; tentative legacy.", partitionError);
-      try {
-        const response = await fetch("./data/match-analytics.json" + cacheBust, { cache: "no-store" });
-        if (!response.ok) throw new Error("Legacy HTTP " + response.status);
-        return await response.json();
-      } catch (error) {
-        console.warn("Statistiques détaillées et tirs récents indisponibles.", error);
-        return null;
-      }
+    } catch (error) {
+      console.error("Chargement des statistiques partitionnées indisponible.", error);
+      return null;
     }
   };
   Promise.all([
