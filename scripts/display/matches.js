@@ -1221,7 +1221,7 @@
           const doubtfulAbsences=availabilityFacts.filter(f=>isRelevantAbsence(f)&&["doubtful","uncertain","unknown"].includes(String(f.confidence||"").toLowerCase()));
           const availabilityCoverage=matchAvailability?.coverage||{};
           const availabilityChecked=Object.values(availabilityCoverage).some(v=>["checked_no_issue","issues_found"].includes(String(v)));
-          const normalizeAbsencePlayer=value=>String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("fr").replace(/[^a-z0-9]+/g," ").trim();
+          const normalizeAbsencePlayer=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr").replace(/[^a-z0-9]+/g," ").trim();
           const absenceCompositionRecords=await compositionDataPromise;
           if(selectedDetailMatch!==matchSnapshot||!panel.isConnected)return;
           const matchCompositionRecords=Array.isArray(absenceCompositionRecords)?absenceCompositionRecords
