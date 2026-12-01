@@ -1109,12 +1109,32 @@
           const loads=names.map(name=>{const rows=history.recentForm?.teams?.[String(name||"").toLowerCase()]?.matches;if(!Array.isArray(rows)||!Number.isFinite(ko))return{rest:null,n7:null,n14:null};const dates=rows.map(r=>Date.parse(r.date||"")).filter(d=>Number.isFinite(d)&&d<ko);const last=dates.length?Math.max(...dates):null;return{rest:last===null?null:Math.floor((ko-last)/86400000),n7:dates.filter(d=>ko-d<=7*86400000).length,n14:dates.filter(d=>ko-d<=14*86400000).length};});
           const fatigue=l=>l.rest===null?"indisponible":l.rest<=2||l.n7>=3||l.n14>=4?"élevée":l.rest<=4||l.n7>=2||l.n14>=3?"réduite":"normal";
           const bothDecline=dyn.length===2&&dyn.every(d=>d&&d.offense==="défavorable"&&d.status!=="insuffisant");
-          let verdict=baseDecision,label=baseDecision,notes=[];
-          if(baseDecision==="OUI"){if(bothDecline){verdict="BOF";label="BOF";notes.push("Les deux équipes ont une dynamique offensive défavorable.");}else if(dyn.some(d=>sig(d)==="défavorable"||sig(d)==="indisponible")||loads.some(l=>fatigue(l)==="élevée"||fatigue(l)==="réduite")){label="OUI prudent";notes.push("Signaux contextuels mixtes/défavorables ou repos réduit.");}else if(dyn.every(d=>sig(d)==="favorable")&&loads.every(l=>fatigue(l)==="normal")){label="OUI renforcé";notes.push("Dynamique favorable et repos normal; aucune hausse de probabilité.");}else{label="OUI conservé";notes.push("Pas de signal fort de déclassement.");}}else{label=bothDecline?"NON renforcé":"NON conservé";notes.push("V3 ne retourne pas automatiquement NON en OUI.");}
-          const color=verdict==="OUI"?"#15803d":verdict==="BOF"?"#b45309":"#b91c1c",pY=baseYes.toFixed(2).replace(".",","),pN=baseNo.toFixed(2).replace(".",",");
+          // Exploratory context adjustment in percentage points; not statistically calibrated.
+          const teamDynamicAdjustment=d=>{const s=sig(d);return s==="favorable"?2.5:s==="défavorable"?-2.5:0;};
+          const teamFatigueAdjustment=l=>fatigue(l)==="élevée"?-1.5:fatigue(l)==="réduite"?-0.75:0;
+          const rawDynamicAdjustment=dyn.reduce((sum,d)=>sum+teamDynamicAdjustment(d),0);
+          const rawFatigueAdjustment=loads.reduce((sum,l)=>sum+teamFatigueAdjustment(l),0);
+          const dynamicAdjustment=Math.max(-5,Math.min(5,rawDynamicAdjustment));
+          const fatigueAdjustment=Math.max(-3,Math.min(0,rawFatigueAdjustment));
+          const totalAdjustment=Math.max(-8,Math.min(8,dynamicAdjustment+fatigueAdjustment));
+          const adjustedYes=Math.max(1,Math.min(99,baseYes+totalAdjustment));
+          const adjustedNo=100-adjustedYes;
+          let verdict=adjustedYes>=70?"OUI":"NON",label=verdict,notes=[];
+          if(baseDecision==="OUI"){
+            if(bothDecline&&adjustedYes<70){verdict="BOF";label="BOF";notes.push("Dynamique offensive défavorable des deux équipes: déclassement sous le seuil.");}
+            else if(totalAdjustment<0){label="OUI prudent";notes.push("Les critères contextuels réduisent la probabilité V3.");}
+            else if(totalAdjustment>0){label="OUI renforcé";notes.push("Les critères contextuels augmentent la probabilité V3.");}
+            else{label="OUI conservé";notes.push("Aucun ajustement contextuel net.");}
+          }else{
+            if(adjustedYes>=70){label="OUI (V3)";notes.push("Les facteurs contextuels font franchir le seuil de 70 %; à valider historiquement.");}
+            else if(totalAdjustment<0){label="NON renforcé";notes.push("Les facteurs contextuels réduisent la probabilité V3.");}
+            else if(totalAdjustment>0){label="NON prudent";notes.push("Les facteurs contextuels augmentent la probabilité V3, mais restent sous 70 %.");}
+            else{label="NON conservé";notes.push("Aucun ajustement contextuel net.");}
+          }
+                    const color=verdict==="OUI"?"#15803d":verdict==="BOF"?"#b45309":"#b91c1c",pY=adjustedYes.toFixed(2).replace(".",","),pN=adjustedNo.toFixed(2).replace(".",",");
           const drows=dyn.map((d,i)=>'<div style="padding:8px;border:1px solid #e3eaf2;border-radius:8px"><b>'+escapeHtml(names[i])+'</b><br>Dynamique : '+sig(d)+'<small style="display:block;color:#64748b">'+escapeHtml(d?.label||"Diagnostic indisponible")+'</small></div>').join("");
           const lrows=loads.map((l,i)=>'<div style="padding:8px;border:1px solid #e3eaf2;border-radius:8px"><b>'+escapeHtml(names[i])+'</b><br>Repos : '+(l.rest===null?"—":l.rest+" j")+' · '+fatigue(l)+'<br>Matchs 7 j : '+(l.n7??"—")+' · 14 j : '+(l.n14??"—")+'<small style="display:block;color:#64748b">Couverture partielle (5 max/compétition)</small></div>').join("");
-          section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(label)+'</span></strong><span>Contextuel · Over 1.5</span></header><div class="over15-v2-design-probs"><div class="yes"><strong>OUI (JSON V2)</strong><b>'+pY+' %</b></div><div class="no"><strong>NON (JSON V2)</strong><b>'+pN+' %</b></div></div><div class="over15-v2-design-bar"><span class="yes" style="width:'+baseYes+'%"></span><span class="no" style="width:'+baseNo+'%"></span></div><footer class="over15-v2-design-foot">Verdict V2 : <b>'+baseDecision+'</b> · Verdict V3 : <b>'+verdict+'</b> · Probabilité inchangée · règles non validées</footer><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 12px">'+drows+'</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 12px">'+lrows+'</div><p style="margin:8px 12px;color:#425b76;font-size:12px">'+escapeHtml(notes.join(" "))+' Fatigue n’ajuste pas la probabilité; seuils repos provisoires.</p>';
+          section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(label)+'</span></strong><span>Contextuel · Over 1.5</span></header><div class="over15-v2-design-probs"><div class="yes"><strong>OUI (JSON V2)</strong><b>'+pY+' %</b></div><div class="no"><strong>NON (JSON V2)</strong><b>'+pN+' %</b></div></div><div class="over15-v2-design-bar"><span class="yes" style="width:'+baseYes+'%"></span><span class="no" style="width:'+baseNo+'%"></span></div><footer class="over15-v2-design-foot">Verdict V2 : <b>'+baseDecision+'</b> · Verdict V3 : <b>'+verdict+'</b> · Ajustement : <b>'+totalAdjustment.toFixed(2).replace('.',',')+' points</b> (dynamique '+dynamicAdjustment.toFixed(2).replace('.',',')+' · fatigue '+fatigueAdjustment.toFixed(2).replace('.',',')+') · règles exploratoires non calibrées</footer><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 12px">'+drows+'</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 12px">'+lrows+'</div><p style="margin:8px 12px;color:#425b76;font-size:12px">'+escapeHtml(notes.join(" "))+' Ajustement exploratoire en points de pourcentage: dynamique ±2,5 par équipe (plafond ±5), fatigue -0,75/-1,5 par équipe (plafond -3), total plafonné à ±8. Non calibré/backtesté.</p>';
           panel.appendChild(section);
         };
         renderOverUnderV2(experimentOver25.querySelector(".over15-engine-container"), "over_2_5", "Over 2.5");
