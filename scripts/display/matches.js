@@ -1136,6 +1136,21 @@
           panel.appendChild(section);
         };
         renderOverUnderV2(experiment.querySelector(".over15-engine-container"), "over_1_5", "Over 1.5");
+        // Availability criterion for the Over 1.5 experiment: informational only; it does not alter V2 probabilities.
+        const over15AvailabilityCard=document.createElement("div");
+        over15AvailabilityCard.style.cssText="margin:8px 12px;padding:10px;border:1px solid #fcd34d;border-radius:9px;background:#fffcf2;color:#6b5426;font-size:12px;line-height:1.5";
+        over15AvailabilityCard.innerHTML="<strong>Blessures, absences et suspensions · critère contextuel</strong><br>Chargement des informations...";
+        experiment.appendChild(over15AvailabilityCard);
+        chatgptAvailabilityPromise.then(records=>{
+          if(selectedDetailMatch!==matchSnapshot||!over15AvailabilityCard.isConnected)return;
+          const id=String(selectedDetailMatch.match_id||selectedDetailMatch.provider_match_id||selectedDetailMatch.id||"");
+          const obs=Array.isArray(records)?records.find(r=>String(r.match_id||r.provider_match_id||"")===id):null;
+          const facts=Array.isArray(obs?.facts)?obs.facts:[];
+          const relevant=facts.filter(f=>["injury","suspension","other"].includes(String(f.category||"").toLowerCase())&&["unavailable","doubtful"].includes(String(f.status||"").toLowerCase()));
+          const cov=obs?.coverage||{};
+          const covLabel="Domicile : "+String(cov.home||"non vérifié")+" · Extérieur : "+String(cov.away||"non vérifié");
+          over15AvailabilityCard.innerHTML="<strong>Blessures, absences et suspensions · critère contextuel</strong><br>"+(obs?(relevant.length?relevant.map(f=>escapeHtml(f.player_name||"Joueur")+" — "+escapeHtml(f.category||"absence")+" — "+escapeHtml(f.status||"statut")+" — "+escapeHtml(f.confidence||"confiance inconnue")).join("<br>"):"Aucune absence documentée dans les faits disponibles."):"Recherche indisponible pour ce match.")+"<br><small>"+escapeHtml(covLabel)+"</small><br><em>Ce critère est informatif pour l’expérimentation 1.5 : il ne modifie pas les probabilités V2.</em>";
+        });
         const v3TeamDiagnostics = new Map();
         const renderOverUnderV3 = async (panel, marketKey, marketLabel) => {
           if (!panel) return;
