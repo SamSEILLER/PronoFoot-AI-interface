@@ -1089,16 +1089,16 @@
         };
         renderOverUnderV2(experiment.querySelector(".over15-engine-container"), "over_1_5", "Over 1.5");
         const v3TeamDiagnostics = new Map();
-        const renderOverUnderV3 = async (panel) => {
+        const renderOverUnderV3 = async (panel, marketKey, marketLabel) => {
           if (!panel) return;
           const matchSnapshot = selectedDetailMatch;
           const predictionKey=String(selectedDetailMatch.match_id||selectedDetailMatch.provider_match_id||selectedDetailMatch.id||"");
           const record=overUnderV2Index.get(predictionKey);
           const scoped=Boolean(record&&record.competition_slug===selectedDetailMatch.competition_slug&&record.season===selectedDetailMatch.season);
-          const market=scoped&&record.status==="available"?record.markets?.over_1_5:null;
+          const market=scoped&&record.status==="available"?record.markets?.[marketKey]:null;
           const section=document.createElement("section");section.className="over15-v2-design";
           if(!market||!Number.isFinite(Number(market.probability_yes))||!Number.isFinite(Number(market.probability_no))){
-            section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · INDISPONIBLE</strong><span>Contextuel · Over 1.5</span></header><p class="match-detail-empty">Probabilité JSON V2 indisponible.</p>';panel.appendChild(section);return;
+            section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · INDISPONIBLE</strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header><p class="match-detail-empty">Probabilité JSON V2 indisponible.</p>';panel.appendChild(section);return;
           }
           const baseYes=Number(market.probability_yes),baseNo=Number(market.probability_no),baseDecision=String(market.prediction||(baseYes>=70?"OUI":"NON")).toUpperCase();
           const names=[selectedDetailMatch.home_team,selectedDetailMatch.away_team],ids=[String(selectedDetailMatch.home_team_id||""),String(selectedDetailMatch.away_team_id||"")];
@@ -1151,7 +1151,7 @@
           const explanationHtml='<div style="margin:10px 12px 4px;padding:10px 12px;border:1px solid #dbe4ed;border-radius:9px;background:#f8fafc;color:#334155;font-size:13px;line-height:1.45"><strong style="display:block;margin-bottom:4px;color:#1e293b">Pourquoi la probabilité a changé ?</strong>'+escapeHtml(explanation)+'</div>';
           const cardsHtml='<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 12px">'+teamCards+'</div>';
           const methodology='<details style="margin:6px 12px 10px;color:#64748b;font-size:11px"><summary style="cursor:pointer">Méthode et limites</summary><p style="margin:6px 0">Ajustements exploratoires en points de pourcentage : dynamique ±2,5 par équipe (plafond ±5), fatigue −0,75/−1,5 par équipe (plafond −3), total plafonné à ±8. Historique partiel (5 matchs max/compétition). Non calibré et non backtesté.</p></details>';
-          section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(label)+'</span></strong><span>Contextuel · Over 1.5</span></header><div class="over15-v2-design-probs"><div class="yes"><strong>OUI ajusté</strong><b>'+pY+' %</b></div><div class="no"><strong>NON ajusté</strong><b>'+pN+' %</b></div></div><div class="over15-v2-design-bar"><span class="yes" style="width:'+adjustedYes+'%"></span><span class="no" style="width:'+adjustedNo+'%"></span></div><footer class="over15-v2-design-foot"><span class="v3-adjust-summary"><span class="v3-adjust-label">Ajustement total :</span><strong class="v3-adjust-value">'+totalAdjustment.toFixed(2).replace(".",",")+' points</strong></span><span class="v3-adjust-detail">Dynamique '+dynamicAdjustment.toFixed(2).replace(".",",")+' · Fatigue '+fatigueAdjustment.toFixed(2).replace(".",",")+' · Règles exploratoires non calibrées</span></footer>'+cardsHtml+explanationHtml+methodology;
+          section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(label)+'</span></strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header><div class="over15-v2-design-probs"><div class="yes"><strong>OUI ajusté</strong><b>'+pY+' %</b></div><div class="no"><strong>NON ajusté</strong><b>'+pN+' %</b></div></div><div class="over15-v2-design-bar"><span class="yes" style="width:'+adjustedYes+'%"></span><span class="no" style="width:'+adjustedNo+'%"></span></div><footer class="over15-v2-design-foot"><span class="v3-adjust-summary"><span class="v3-adjust-label">Ajustement total :</span><strong class="v3-adjust-value">'+totalAdjustment.toFixed(2).replace(".",",")+' points</strong></span><span class="v3-adjust-detail">Dynamique '+dynamicAdjustment.toFixed(2).replace(".",",")+' · Fatigue '+fatigueAdjustment.toFixed(2).replace(".",",")+' · Règles exploratoires non calibrées</span></footer>'+cardsHtml+explanationHtml+methodology;
           panel.appendChild(section);
         };
         renderOverUnderV2(experimentOver25.querySelector(".over15-engine-container"), "over_2_5", "Over 2.5");
