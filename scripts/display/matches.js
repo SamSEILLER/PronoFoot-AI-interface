@@ -404,14 +404,30 @@
           return records;
         });
       let chatgptAvailabilityRecords = null;
-      const chatgptAvailabilityPromise = fetch("./data/player-availability.json?v=" + Date.now(), { cache:"no-store" })
-        .then(response => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-        .then(payload => Array.isArray(payload.records) ? payload.records : [])
-        .catch(error => { console.warn("Données de disponibilité ChatGPT indisponibles :", error); return null; })
-        .then(records => {
-          chatgptAvailabilityRecords = records;
+      const chatgptAvailabilityPromise = Promise.all([
+        fetch("./data/player-availability.json?v=" + Date.now(), { cache:"no-store" })
+          .then(response => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+          .then(payload => Array.isArray(payload.records) ? payload.records : [])
+          .catch(error => { console.warn("Données agrégées de disponibilité ChatGPT indisponibles :", error); return null; }),
+        fetch("./data/player-availability/completed.json?v=" + Date.now(), { cache:"no-store" })
+          .then(response => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+          .then(payload => Array.isArray(payload.matches) ? payload.matches : [])
+          .catch(error => { console.warn("completed.json ChatGPT indisponible :", error); return []; })
+      ])
+        .then(([baseRecords, completedMatches]) => {
+          if (baseRecords === null) {
+            chatgptAvailabilityRecords = completedMatches;
+          } else {
+            const merged = new Map(baseRecords.map(record => [String(record.match_id || ""), record]));
+            completedMatches.forEach(record => {
+              const id = String(record.match_id || "");
+              if (!id) return;
+              merged.set(id, { ...(merged.get(id) || {}), ...record });
+            });
+            chatgptAvailabilityRecords = Array.from(merged.values());
+          }
           if (selectedDetailMatch) renderMatchCompositions(selectedDetailMatch);
-          return records;
+          return chatgptAvailabilityRecords;
         });
       let oddsEvents = null;
       const oddsDataPromise = fetch("./data/odds_latest.json?v=" + Date.now(), { cache:"no-store" })
