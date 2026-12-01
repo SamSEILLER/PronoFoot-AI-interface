@@ -256,6 +256,47 @@
     return fragment;
   };
 
+  const loadMatchAnalytics = async () => {
+    const cacheBust = "?v=" + Date.now();
+    try {
+      const manifestResponse = await fetch("./data/match-analytics-manifest.json" + cacheBust, { cache: "no-store" });
+      if (!manifestResponse.ok) throw new Error("Manifest HTTP " + manifestResponse.status);
+      const manifest = await manifestResponse.json();
+      const chunkRefs = (manifest.partitions || []).flatMap((partition) => partition.files || []);
+      const chunks = await Promise.all(chunkRefs.map(async (file) => {
+        const response = await fetch("./data/match-analytics/" + file.path + cacheBust, { cache: "no-store" });
+        if (!response.ok) throw new Error("Chunk HTTP " + response.status + " : " + file.path);
+        return response.json();
+      }));
+      const competitions = new Map();
+      chunks.forEach((chunk) => {
+        const comp = chunk.competition || {};
+        const id = String(comp.id || "unknown");
+        if (!competitions.has(id)) competitions.set(id, { id, name: comp.name || id, teams: new Map(), matches: [] });
+        const target = competitions.get(id);
+        (chunk.teams || []).forEach((team) => {
+          const teamId = String(team.team_id || "");
+          if (!teamId) return;
+          const existing = target.teams.get(teamId) || { ...team, recent_match_ids: [] };
+          existing.recent_match_ids = [...new Set([...(existing.recent_match_ids || []), ...(team.recent_match_ids || [])])];
+          existing.season_matches_count = Math.max(Number(existing.season_matches_count || 0), Number(team.season_matches_count || 0));
+          target.teams.set(teamId, existing);
+        });
+        target.matches.push(...(chunk.matches || []));
+      });
+      return { schema_version: 1, generated_at_utc: manifest.generated_at_utc, competitions: [...competitions.values()].map((item) => ({ ...item, teams: [...item.teams.values()] })) };
+    } catch (partitionError) {
+      console.warn("Format partitionné indisponible; tentative legacy.", partitionError);
+      try {
+        const response = await fetch("./data/match-analytics.json" + cacheBust, { cache: "no-store" });
+        if (!response.ok) throw new Error("Legacy HTTP " + response.status);
+        return await response.json();
+      } catch (error) {
+        console.warn("Statistiques détaillées et tirs récents indisponibles.", error);
+        return null;
+      }
+    }
+  };
   Promise.all([
     fetch(DATA_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); }),
@@ -268,9 +309,7 @@
     fetch(OVER_UNDER_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Pronostics V2 Over/Under indisponibles.", error); return null; }),
-    fetch("./data/match-analytics.json?v=" + Date.now(), { cache: "no-store" })
-      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Statistiques détaillées et tirs récents indisponibles.", error); return null; }),
+    loadMatchAnalytics(),
     fetch("./data/prediction-history.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
