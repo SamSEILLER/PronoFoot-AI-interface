@@ -1088,36 +1088,33 @@
           panel.appendChild(section);
         };
         renderOverUnderV2(experiment.querySelector(".over15-engine-container"), "over_1_5", "Over 1.5");
-        const renderOverUnderV3 = (panel) => {
+        const renderOverUnderV3 = async (panel) => {
           if (!panel) return;
-          const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
-          const goalPrediction = goalPredictionsIndex.get(String(selectedDetailMatch.match_id || selectedDetailMatch.id || ""));
-          const expectedGoals = goalPrediction?.expected_goals || {};
-          const lambdaHome = Number(expectedGoals.lambda_home);
-          const lambdaAway = Number(expectedGoals.lambda_away);
-          const valid = expectedGoals.status === "estimated" && Number.isFinite(lambdaHome) && Number.isFinite(lambdaAway) && lambdaHome >= 0 && lambdaAway >= 0;
-          const section = document.createElement("section");
-          section.className = "over15-v2-design";
-          if (!valid) {
-            section.innerHTML = '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V3 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson indépendant · Over 1.5</span></header><p class="match-detail-empty">Lambdas équipe indisponibles pour recalculer la probabilité V3.</p>';
-          } else {
-            const lambdaTotal = lambdaHome + lambdaAway;
-            const yes = (1 - Math.exp(-lambdaTotal) * (1 + lambdaTotal)) * 100;
-            const no = 100 - yes;
-            const decision = yes >= 70 ? "OUI" : "NON";
-            const decisionColor = decision === "OUI" ? "#15803d" : "#b91c1c";
-            const probabilityYes = yes.toFixed(2).replace(".",",");
-            const probabilityNo = no.toFixed(2).replace(".",",");
-            section.innerHTML = '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V3 · <span style="color:'+decisionColor+'">'+decision+'</span></strong><span>Recalcul Poisson · <b>Over 1.5</b></span></header>'
-              +'<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+probabilityYes+' %</b></div><div class="no"><strong>NON</strong><b>'+probabilityNo+' %</b></div></div>'
-              +'<div class="over15-v2-design-bar" role="img" aria-label="V3 OUI '+probabilityYes+' %, NON '+probabilityNo+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-              +'<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>70 %</b></span><span>λ domicile : '+lambdaHome.toFixed(2)+' · λ extérieur : '+lambdaAway.toFixed(2)+' · λ total : '+lambdaTotal.toFixed(2)+' · Poisson indépendant</span></footer>'
-              +'<div class="over15-poisson-explanation" style="margin:8px 12px 10px;padding:11px 12px;border:1px solid #dbe7f3;border-radius:9px;background:#f8fbff;color:#425b76;text-align:center"><div style="font-size:10px;font-weight:800;color:#315d86;margin-bottom:6px">FORMULE RECALCULÉE PAR V3</div><div style="font-size:14px;font-weight:750;color:#173f70;line-height:1.6">P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)</div><div style="font-size:10px;color:#64748b;margin-top:5px">V3 reprend les λ de buts attendus et recalcule indépendamment la probabilité Over 1.5.</div></div>';
+          const predictionKey=String(selectedDetailMatch.match_id||selectedDetailMatch.provider_match_id||selectedDetailMatch.id||"");
+          const record=overUnderV2Index.get(predictionKey);
+          const scoped=Boolean(record&&record.competition_slug===selectedDetailMatch.competition_slug&&record.season===selectedDetailMatch.season);
+          const market=scoped&&record.status==="available"?record.markets?.over_1_5:null;
+          const section=document.createElement("section");section.className="over15-v2-design";
+          if(!market||!Number.isFinite(Number(market.probability_yes))||!Number.isFinite(Number(market.probability_no))){
+            section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · INDISPONIBLE</strong><span>Contextuel · Over 1.5</span></header><p class="match-detail-empty">Probabilité JSON V2 indisponible.</p>';panel.appendChild(section);return;
           }
+          const baseYes=Number(market.probability_yes),baseNo=Number(market.probability_no),baseDecision=String(market.prediction||(baseYes>=70?"OUI":"NON")).toUpperCase();
+          const names=[selectedDetailMatch.home_team,selectedDetailMatch.away_team],ids=[String(selectedDetailMatch.home_team_id||""),String(selectedDetailMatch.away_team_id||"")];
+          const dyn=ids.map(id=>v3TeamDiagnostics.get(id)||null);
+          const sig=d=>!d?"indisponible":d.offense==="défavorable"?"défavorable":d.offense==="favorable"?"favorable":d.status==="insuffisant"?"indisponible":"neutre";
+          const history=await loadHistoryData();if(selectedDetailMatch!==match||!panel.isConnected)return;
+          const ko=Date.parse(selectedDetailMatch.kickoff_utc||"");
+          const loads=names.map(name=>{const rows=history.recentForm?.teams?.[String(name||"").toLowerCase()]?.matches;if(!Array.isArray(rows)||!Number.isFinite(ko))return{rest:null,n7:null,n14:null};const dates=rows.map(r=>Date.parse(r.date||"")).filter(d=>Number.isFinite(d)&&d<ko);const last=dates.length?Math.max(...dates):null;return{rest:last===null?null:Math.floor((ko-last)/86400000),n7:dates.filter(d=>ko-d<=7*86400000).length,n14:dates.filter(d=>ko-d<=14*86400000).length};});
+          const fatigue=l=>l.rest===null?"indisponible":l.rest<=2||l.n7>=3||l.n14>=4?"élevée":l.rest<=4||l.n7>=2||l.n14>=3?"réduite":"normal";
+          const bothDecline=dyn.length===2&&dyn.every(d=>d&&d.offense==="défavorable"&&d.status!=="insuffisant");
+          let verdict=baseDecision,label=baseDecision,notes=[];
+          if(baseDecision==="OUI"){if(bothDecline){verdict="BOF";label="BOF";notes.push("Les deux équipes ont une dynamique offensive défavorable.");}else if(dyn.some(d=>sig(d)==="défavorable"||sig(d)==="indisponible")||loads.some(l=>fatigue(l)==="élevée"||fatigue(l)==="réduite")){label="OUI prudent";notes.push("Signaux contextuels mixtes/défavorables ou repos réduit.");}else if(dyn.every(d=>sig(d)==="favorable")&&loads.every(l=>fatigue(l)==="normal")){label="OUI renforcé";notes.push("Dynamique favorable et repos normal; aucune hausse de probabilité.");}else{label="OUI conservé";notes.push("Pas de signal fort de déclassement.");}}else{label=bothDecline?"NON renforcé":"NON conservé";notes.push("V3 ne retourne pas automatiquement NON en OUI.");}
+          const color=verdict==="OUI"?"#15803d":verdict==="BOF"?"#b45309":"#b91c1c",pY=baseYes.toFixed(2).replace(".",","),pN=baseNo.toFixed(2).replace(".",",");
+          const drows=dyn.map((d,i)=>'<div style="padding:8px;border:1px solid #e3eaf2;border-radius:8px"><b>'+escapeHtml(names[i])+'</b><br>Dynamique : '+sig(d)+'<small style="display:block;color:#64748b">'+escapeHtml(d?.label||"Diagnostic indisponible")+'</small></div>').join("");
+          const lrows=loads.map((l,i)=>'<div style="padding:8px;border:1px solid #e3eaf2;border-radius:8px"><b>'+escapeHtml(names[i])+'</b><br>Repos : '+(l.rest===null?"—":l.rest+" j")+' · '+fatigue(l)+'<br>Matchs 7 j : '+(l.n7??"—")+' · 14 j : '+(l.n14??"—")+'<small style="display:block;color:#64748b">Couverture partielle (5 max/compétition)</small></div>').join("");
+          section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(label)+'</span></strong><span>Contextuel · Over 1.5</span></header><div class="over15-v2-design-probs"><div class="yes"><strong>OUI (JSON V2)</strong><b>'+pY+' %</b></div><div class="no"><strong>NON (JSON V2)</strong><b>'+pN+' %</b></div></div><div class="over15-v2-design-bar"><span class="yes" style="width:'+baseYes+'%"></span><span class="no" style="width:'+baseNo+'%"></span></div><footer class="over15-v2-design-foot">Verdict V2 : <b>'+baseDecision+'</b> · Verdict V3 : <b>'+verdict+'</b> · Probabilité inchangée · règles non validées</footer><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 12px">'+drows+'</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 12px">'+lrows+'</div><p style="margin:8px 12px;color:#425b76;font-size:12px">'+escapeHtml(notes.join(" "))+' Fatigue n’ajuste pas la probabilité; seuils repos provisoires.</p>';
           panel.appendChild(section);
         };
-
-
         renderOverUnderV2(experimentOver25.querySelector(".over15-engine-container"), "over_2_5", "Over 2.5");
         const renderBttsExperiment = () => {
           if (!experimentBtts) return;
@@ -1595,6 +1592,7 @@
                 if (teamStats) {
           renderRecentTeamStats();
         }
+        renderOverUnderV3(experiment.querySelector(".over15-engine-container"));
         renderOverUnderV3(experiment.querySelector(".over15-engine-container"));
         if (shots) shots.innerHTML = renderRecentShots();
       };
