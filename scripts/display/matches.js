@@ -1088,6 +1088,7 @@
           panel.appendChild(section);
         };
         renderOverUnderV2(experiment.querySelector(".over15-engine-container"), "over_1_5", "Over 1.5");
+        const v3TeamDiagnostics = new Map();
         const renderOverUnderV3 = async (panel) => {
           if (!panel) return;
           const predictionKey=String(selectedDetailMatch.match_id||selectedDetailMatch.provider_match_id||selectedDetailMatch.id||"");
