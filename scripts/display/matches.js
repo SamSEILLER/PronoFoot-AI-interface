@@ -1102,7 +1102,7 @@
           const baseYes=Number(market.probability_yes),baseNo=Number(market.probability_no),baseDecision=String(market.prediction||(baseYes>=70?"OUI":"NON")).toUpperCase();
           const names=[selectedDetailMatch.home_team,selectedDetailMatch.away_team],ids=[String(selectedDetailMatch.home_team_id||""),String(selectedDetailMatch.away_team_id||"")];
           const dyn=ids.map(id=>v3TeamDiagnostics.get(id)||null);
-          const sig=d=>!d?"indisponible":d.offense==="défavorable"?"défavorable":d.offense==="favorable"?"favorable":d.status==="insuffisant"?"indisponible":"neutre";
+          const sig=d=>!d?"indisponible":d.status==="insuffisant"?"indisponible":d.offense==="favorable"&&d.defense==="défavorable"||d.offense==="défavorable"&&d.defense==="favorable"?"mixte":d.offense==="défavorable"||d.defense==="défavorable"?"défavorable":d.offense==="favorable"||d.defense==="favorable"?"favorable":"neutre";
           const history=await loadHistoryData();if(selectedDetailMatch!==match||!panel.isConnected)return;
           const ko=Date.parse(selectedDetailMatch.kickoff_utc||"");
           const loads=names.map(name=>{const rows=history.recentForm?.teams?.[String(name||"").toLowerCase()]?.matches;if(!Array.isArray(rows)||!Number.isFinite(ko))return{rest:null,n7:null,n14:null};const dates=rows.map(r=>Date.parse(r.date||"")).filter(d=>Number.isFinite(d)&&d<ko);const last=dates.length?Math.max(...dates):null;return{rest:last===null?null:Math.floor((ko-last)/86400000),n7:dates.filter(d=>ko-d<=7*86400000).length,n14:dates.filter(d=>ko-d<=14*86400000).length};});
