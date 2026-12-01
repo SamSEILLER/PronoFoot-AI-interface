@@ -763,7 +763,7 @@
         });
         const latest = records.find(hasPlayers) || records[0] || null;
         const latestLineups = lineupsOf(latest);
-        const normalizePlayerName = value => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase("fr").replace(/[^a-z0-9]+/g," ").trim();
+        const normalizePlayerName = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr").replace(/[^a-z0-9]+/g," ").trim();
         const coverage = observation?.coverage || {};
         const currentFacts = Array.isArray(observation?.facts) ? observation.facts : [];
         const historicalFacts = (Array.isArray(observation?.previous_observations) ? observation.previous_observations : [])
