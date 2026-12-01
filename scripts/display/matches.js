@@ -1116,7 +1116,7 @@
           }
           panel.appendChild(section);
         };
-        renderOverUnderV3(experiment.querySelector(".over15-engine-container"));
+
 
         renderOverUnderV2(experimentOver25.querySelector(".over15-engine-container"), "over_2_5", "Over 2.5");
         const renderBttsExperiment = () => {
@@ -1372,6 +1372,12 @@
               formExplanation = "Les buts marqués et les xG reculent nettement, même si les points par match restent stables. La baisse offensive est à surveiller.";
             }
 
+            const v3Offense = (goalDelta !== null && goalDelta <= -0.25) || (xgDelta !== null && xgDelta <= -0.2)
+              ? "défavorable" : (goalDelta !== null && goalDelta >= 0.25) || (xgDelta !== null && xgDelta >= 0.2) ? "favorable" : "neutre";
+            const v3DefenseGoals = concededDelta === null ? "indisponible" : Math.abs(concededDelta)<0.15 ? "neutre" : concededDelta>0 ? "favorable" : "défavorable";
+            const v3DefenseXga = xgaDelta === null ? "indisponible" : Math.abs(xgaDelta)<0.15 ? "neutre" : xgaDelta>0 ? "favorable" : "défavorable";
+            const v3Defense = (v3DefenseGoals==="favorable"||v3DefenseXga==="favorable")?"favorable":(v3DefenseGoals==="défavorable"||v3DefenseXga==="défavorable")?"défavorable":"neutre";
+            v3TeamDiagnostics.set(team.id,{label:formLabel,status:enoughMatches?"ok":"insuffisant",offense:v3Offense,defense:v3Defense});
             const comparisonRows = [
               ["🏆","Points / match",before.points,latest.points,false],
               ["⚽","Buts marqués / match",before.goals,latest.goals,false],
@@ -1589,6 +1595,7 @@
                 if (teamStats) {
           renderRecentTeamStats();
         }
+        renderOverUnderV3(experiment.querySelector(".over15-engine-container"));
         if (shots) shots.innerHTML = renderRecentShots();
       };
       const selectMatch = (card, match) => {
