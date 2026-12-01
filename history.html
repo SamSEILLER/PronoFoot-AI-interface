@@ -120,7 +120,7 @@ th .sort-header[data-sort="match"]{justify-content:flex-start;}
 </section>
 <h2 class="section-heading">Versions du moteur</h2>
 <section aria-label="Versions des moteurs de pronostic"><div class="engine-list" id="engine-list"><div class="empty">Chargement des archives…</div></div></section>
-<section class="global-match-section" aria-label="Liste indépendante des matchs"><h2 class="section-heading">Liste des matchs</h2><div id="global-match-list"><div class="empty">Chargement des matchs…</div></div></section>
+<section class="global-match-section" aria-label="Liste indépendante des matchs"><h2 class="section-heading">Liste des matchs</h2><div id="history-engine-note" hidden style="margin:0 0 12px;padding:12px 14px;border:1px solid #f0c36d;border-radius:9px;background:#fff8e6;color:#80520d;font-size:13px;line-height:1.45"></div><div id="global-match-list"><div class="empty">Chargement des matchs…</div></div></section>
 <div id="engine-error" class="load-error" role="status" hidden></div>
 </main>
 <script>
@@ -211,7 +211,7 @@ function renderMatches(records,container){
 }
 let selectedEngineId=null;
 const loaded=[];
-function updateEngineNote(){ /* Les archives V3 stockent désormais les probabilités finales contextuelles. */ }
+function updateEngineNote(id){const note=document.getElementById("history-engine-note");if(!note)return;const engine=loaded.find(item=>item.id===id);const stale=String(id)==="poisson-v3"&&engine?.records?.some(record=>record.context_adjustments_archived!==true||record.probability_stage!=="final_after_context_adjustments");note.hidden=!stale;note.textContent=stale?"⚠️ Archive V3 encore en attente de mise à jour : ces records sont antérieurs à la correction et contiennent les probabilités de base. La prochaine génération de l’archive enregistrera les probabilités finales contextuelles.":"";}
 function renderVersion(v,index){
  const id=String(v.id||"version-"+index),active=v.status==="active",title=id==="v1"?"Analyse historique":String(v.label||id).replace(/^Moteur\s*V\d+\s*[—-]?\s*/i,"");
  const article=document.createElement("article");article.className="engine-accordion";
