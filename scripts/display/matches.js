@@ -1107,15 +1107,15 @@
           const history=await loadHistoryData();if(selectedDetailMatch!==matchSnapshot||!panel.isConnected)return;
           const ko=Date.parse(selectedDetailMatch.kickoff_utc||"");
           const loads=names.map(name=>{const rows=history.recentForm?.teams?.[String(name||"").toLowerCase()]?.matches;if(!Array.isArray(rows)||!Number.isFinite(ko))return{rest:null,n7:null,n14:null};const dates=rows.map(r=>Date.parse(r.date||"")).filter(d=>Number.isFinite(d)&&d<ko);const last=dates.length?Math.max(...dates):null;return{rest:last===null?null:Math.floor((ko-last)/86400000),n7:dates.filter(d=>ko-d<=7*86400000).length,n14:dates.filter(d=>ko-d<=14*86400000).length};});
-          const fatigue=l=>l.rest===null?"indisponible":l.rest<=2||l.n7>=3||l.n14>=4?"élevée":l.rest<=4||l.n7>=2||l.n14>=3?"réduite":"normal";
+          const fatigue=l=>l.rest===null?"indisponible":l.rest<=2||l.n7>=3||l.n14>=4?"élevée":l.rest<=4||l.n7>=2||l.n14>=3?"réduite":l.rest>=5&&l.rest<=7&&l.n7<=1&&l.n14<=2?"repos favorable":"normal";
           const bothDecline=dyn.length===2&&dyn.every(d=>d&&d.offense==="défavorable"&&d.status!=="insuffisant");
           // Exploratory context adjustment in percentage points; not statistically calibrated.
           const teamDynamicAdjustment=d=>{const s=sig(d);return s==="favorable"?2.5:s==="défavorable"?-2.5:0;};
-          const teamFatigueAdjustment=l=>fatigue(l)==="élevée"?-1.5:fatigue(l)==="réduite"?-0.75:0;
+          const teamFatigueAdjustment=l=>fatigue(l)==="élevée"?-1.5:fatigue(l)==="réduite"?-0.75:fatigue(l)==="repos favorable"?0.75:0;
           const rawDynamicAdjustment=dyn.reduce((sum,d)=>sum+teamDynamicAdjustment(d),0);
           const rawFatigueAdjustment=loads.reduce((sum,l)=>sum+teamFatigueAdjustment(l),0);
           const dynamicAdjustment=Math.max(-5,Math.min(5,rawDynamicAdjustment));
-          const fatigueAdjustment=Math.max(-3,Math.min(0,rawFatigueAdjustment));
+          const fatigueAdjustment=Math.max(-3,Math.min(1.5,rawFatigueAdjustment));
           const totalAdjustment=Math.max(-8,Math.min(8,dynamicAdjustment+fatigueAdjustment));
           const adjustedYes=Math.max(1,Math.min(99,baseYes+totalAdjustment));
           const adjustedNo=100-adjustedYes;
@@ -1137,8 +1137,8 @@
             const dynPts=teamDynamicAdjustment(d),fatiguePts=teamFatigueAdjustment(l),teamPts=dynPts+fatiguePts;
             const dynamicBadge=dynamicSignal==="favorable"?"#dcfce7":dynamicSignal==="défavorable"?"#fee2e2":dynamicSignal==="mixte"?"#fef3c7":"#f1f5f9";
             const dynamicTextColor=dynamicSignal==="favorable"?"#166534":dynamicSignal==="défavorable"?"#991b1b":dynamicSignal==="mixte"?"#92400e":"#475569";
-            const fatigueBadge=fatigueSignal==="élevée"?"#fee2e2":fatigueSignal==="réduite"?"#fef3c7":fatigueSignal==="normal"?"#dcfce7":"#f1f5f9";
-            const fatigueTextColor=fatigueSignal==="élevée"?"#991b1b":fatigueSignal==="réduite"?"#92400e":fatigueSignal==="normal"?"#166534":"#475569";
+            const fatigueBadge=fatigueSignal==="élevée"?"#fee2e2":fatigueSignal==="réduite"?"#fef3c7":fatigueSignal==="repos favorable"?"#dcfce7":fatigueSignal==="normal"?"#f1f5f9":"#f1f5f9";
+            const fatigueTextColor=fatigueSignal==="élevée"?"#991b1b":fatigueSignal==="réduite"?"#92400e":fatigueSignal==="repos favorable"?"#166534":fatigueSignal==="normal"?"#475569":"#475569";
             return '<article style="border:1px solid #dbe4ed;border-radius:10px;padding:12px;background:#fff;min-width:0"><strong style="font-size:14px">'+escapeHtml(name)+'</strong><div style="margin:7px 0;padding:6px 8px;border-radius:7px;background:'+dynamicBadge+';color:'+dynamicTextColor+';font-size:12px;font-weight:700">Dynamique : '+escapeHtml(dynamicSignal)+'</div><small style="color:#64748b;line-height:1.4">'+escapeHtml(d?.label||"Performance proche de la référence")+'</small><div style="border-top:1px solid #e8edf2;margin:9px 0;padding-top:8px"><div style="font-weight:600;font-size:12px">Repos : '+(l.rest===null?"indisponible":l.rest+" jours")+'</div><div style="margin:5px 0;padding:5px 7px;border-radius:7px;background:'+fatigueBadge+';color:'+fatigueTextColor+';font-size:12px;font-weight:700">'+escapeHtml(fatigueSignal)+'</div><small style="color:#64748b">Matchs 7 j : '+(l.n7??"—")+' · 14 j : '+(l.n14??"—")+'</small></div><div style="font-weight:700;color:'+(teamPts<0?"#b45309":teamPts>0?"#15803d":"#64748b")+';font-size:12px">Impact équipe : '+teamPts.toFixed(2).replace(".",",")+' pt</div></article>';
           }).join("");
           let explanation="";
@@ -1150,7 +1150,7 @@
           else explanation="La dynamique des équipes entraîne un ajustement de "+dynamicAdjustment.toFixed(2).replace(".",",")+" point"+(Math.abs(dynamicAdjustment)>=2?"s":"")+".";
           const explanationHtml='<div style="margin:10px 12px 4px;padding:10px 12px;border:1px solid #dbe4ed;border-radius:9px;background:#f8fafc;color:#334155;font-size:13px;line-height:1.45"><strong style="display:block;margin-bottom:4px;color:#1e293b">Pourquoi la probabilité a changé ?</strong>'+escapeHtml(explanation)+'</div>';
           const cardsHtml='<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 12px">'+teamCards+'</div>';
-          const methodology='<details style="margin:6px 12px 10px;color:#64748b;font-size:11px"><summary style="cursor:pointer">Méthode et limites</summary><p style="margin:6px 0">Ajustements exploratoires en points de pourcentage : dynamique ±2,5 par équipe (plafond ±5), fatigue −0,75/−1,5 par équipe (plafond −3), total plafonné à ±8. Historique partiel (5 matchs max/compétition). Non calibré et non backtesté.</p></details>';
+          const methodology='<details style="margin:6px 12px 10px;color:#64748b;font-size:11px"><summary style="cursor:pointer">Méthode et limites</summary><p style="margin:6px 0">Ajustements exploratoires en points de pourcentage : dynamique ±2,5 par équipe (plafond ±5), repos/fatigue : −0,75 (repos réduit), −1,5 (fatigue élevée), +0,75 (repos favorable : 5 à 7 jours avec charge faible) par équipe, plafond −3/+1,5 ; total plafonné à ±8. Historique partiel (5 matchs max/compétition). Non calibré et non backtesté.</p></details>';
           section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(label)+'</span></strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header><div class="over15-v2-design-probs"><div class="yes"><strong>OUI ajusté</strong><b>'+pY+' %</b></div><div class="no"><strong>NON ajusté</strong><b>'+pN+' %</b></div></div><div class="over15-v2-design-bar"><span class="yes" style="width:'+adjustedYes+'%"></span><span class="no" style="width:'+adjustedNo+'%"></span></div><footer class="over15-v2-design-foot"><span class="v3-adjust-summary"><span class="v3-adjust-label">Ajustement total :</span><strong class="v3-adjust-value">'+totalAdjustment.toFixed(2).replace(".",",")+' points</strong></span><span class="v3-adjust-detail">Dynamique '+dynamicAdjustment.toFixed(2).replace(".",",")+' · Fatigue '+fatigueAdjustment.toFixed(2).replace(".",",")+' · Règles exploratoires non calibrées</span></footer>'+cardsHtml+explanationHtml+methodology;
           panel.appendChild(section);
         };
