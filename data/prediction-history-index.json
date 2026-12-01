@@ -14,14 +14,6 @@
       "description": "Classification descriptive des fréquences historiques pour +1,5 buts, +2,5 buts et BTTS. Jusqu'aux 10 derniers matchs de même compétition et saison; minimum 5 matchs valides par équipe; niveaux 1 à 4 identiques à la page Matchs. Aucun pick OUI/NON ni probabilité Poisson. Les snapshots restent figés et les scores finaux sont complétés à mesure de leur disponibilité."
     },
     {
-      "id": "poisson-v3",
-      "label": "Moteur V3 — Poisson +1.5 / +2.5 / BTTS",
-      "archive": "prediction-history-v3-poisson.json",
-      "engine_model": "v3_snapshot_lambdas_poisson_markets_v1",
-      "status": "experimental",
-      "description": "Archive V3 basée sur les snapshots pré-match V3 existants. Probabilités Poisson des marchés +1,5, +2,5 et BTTS, décisions binaires OUI/NON avec seuil 70 %. Modèle non calibré; snapshots source conservés."
-    },
-    {
       "id": "poisson-v2",
       "label": "Moteur V2 — Poisson Over 1.5 / Over 2.5",
       "archive": "prediction-history-v2-poisson.json",
@@ -29,6 +21,14 @@
       "created_at_utc": "2026-11-29T13:00:00Z",
       "status": "experimental",
       "description": "Moteur Poisson indépendant V2 : Over 1.5, Over 2.5 et BTTS. Les trois marchés sont calculés à partir des lambdas domicile et extérieur; BTTS Oui = (1 − e^−λ domicile) × (1 − e^−λ extérieur). Seuil de décision 70 %. Snapshots uniquement à J-1. Modèle non calibré."
+    },
+    {
+      "id": "poisson-v3",
+      "label": "Moteur V3 — Poisson +1.5 / +2.5 / BTTS",
+      "archive": "prediction-history-v3-poisson.json",
+      "engine_model": "v3_snapshot_lambdas_poisson_markets_v1",
+      "status": "experimental",
+      "description": "Archive V3 basée sur les snapshots pré-match V3 existants. Probabilités Poisson des marchés +1,5, +2,5 et BTTS, décisions binaires OUI/NON avec seuil 70 %. Modèle non calibré; snapshots source conservés."
     }
   ]
 }
