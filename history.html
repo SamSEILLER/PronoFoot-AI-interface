@@ -120,7 +120,7 @@ th .sort-header[data-sort="match"]{justify-content:flex-start;}
 </section>
 <h2 class="section-heading">Versions du moteur</h2>
 <section aria-label="Versions des moteurs de pronostic"><div class="engine-list" id="engine-list"><div class="empty">Chargement des archives…</div></div></section>
-<section class="global-match-section" aria-label="Liste indépendante des matchs"><h2 class="section-heading">Liste des matchs</h2><div id="history-engine-note" hidden style="margin:0 0 12px;padding:12px 14px;border:1px solid #f0c36d;border-radius:9px;background:#fff8e6;color:#80520d;font-size:13px;line-height:1.45"></div><div id="global-match-list"><div class="empty">Chargement des matchs…</div></div></section>
+<section class="global-match-section" aria-label="Liste indépendante des matchs"><h2 class="section-heading">Liste des matchs</h2><div id="global-match-list"><div class="empty">Chargement des matchs…</div></div></section>
 <div id="engine-error" class="load-error" role="status" hidden></div>
 </main>
 <script>
@@ -211,7 +211,7 @@ function renderMatches(records,container){
 }
 let selectedEngineId=null;
 const loaded=[];
-function updateEngineNote(id){const note=document.getElementById("history-engine-note");if(!note)return;const isV3=id==="poisson-v3";note.hidden=!isV3;note.textContent=isV3?"⚠️ Historique V3 : les pourcentages archivés sont les probabilités de base du moteur (avant dynamique, repos/fatigue et météo). Les ajustements contextuels appliqués dans Matchs ne sont pas encore enregistrés dans l’archive. Ces chiffres ne sont donc pas les probabilités V3 finales.":"";}
+function updateEngineNote(){ /* Les archives V3 stockent désormais les probabilités finales contextuelles. */ }
 function renderVersion(v,index){
  const id=String(v.id||"version-"+index),active=v.status==="active",title=id==="v1"?"Analyse historique":String(v.label||id).replace(/^Moteur\s*V\d+\s*[—-]?\s*/i,"");
  const article=document.createElement("article");article.className="engine-accordion";
