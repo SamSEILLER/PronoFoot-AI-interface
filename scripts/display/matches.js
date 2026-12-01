@@ -1091,6 +1091,7 @@
         const v3TeamDiagnostics = new Map();
         const renderOverUnderV3 = async (panel) => {
           if (!panel) return;
+          const matchSnapshot = selectedDetailMatch;
           const predictionKey=String(selectedDetailMatch.match_id||selectedDetailMatch.provider_match_id||selectedDetailMatch.id||"");
           const record=overUnderV2Index.get(predictionKey);
           const scoped=Boolean(record&&record.competition_slug===selectedDetailMatch.competition_slug&&record.season===selectedDetailMatch.season);
@@ -1103,7 +1104,7 @@
           const names=[selectedDetailMatch.home_team,selectedDetailMatch.away_team],ids=[String(selectedDetailMatch.home_team_id||""),String(selectedDetailMatch.away_team_id||"")];
           const dyn=ids.map(id=>v3TeamDiagnostics.get(id)||null);
           const sig=d=>!d?"indisponible":d.status==="insuffisant"?"indisponible":d.offense==="favorable"&&d.defense==="défavorable"||d.offense==="défavorable"&&d.defense==="favorable"?"mixte":d.offense==="défavorable"||d.defense==="défavorable"?"défavorable":d.offense==="favorable"||d.defense==="favorable"?"favorable":"neutre";
-          const history=await loadHistoryData();if(selectedDetailMatch!==match||!panel.isConnected)return;
+          const history=await loadHistoryData();if(selectedDetailMatch!==matchSnapshot||!panel.isConnected)return;
           const ko=Date.parse(selectedDetailMatch.kickoff_utc||"");
           const loads=names.map(name=>{const rows=history.recentForm?.teams?.[String(name||"").toLowerCase()]?.matches;if(!Array.isArray(rows)||!Number.isFinite(ko))return{rest:null,n7:null,n14:null};const dates=rows.map(r=>Date.parse(r.date||"")).filter(d=>Number.isFinite(d)&&d<ko);const last=dates.length?Math.max(...dates):null;return{rest:last===null?null:Math.floor((ko-last)/86400000),n7:dates.filter(d=>ko-d<=7*86400000).length,n14:dates.filter(d=>ko-d<=14*86400000).length};});
           const fatigue=l=>l.rest===null?"indisponible":l.rest<=2||l.n7>=3||l.n14>=4?"élevée":l.rest<=4||l.n7>=2||l.n14>=3?"réduite":"normal";
