@@ -1110,12 +1110,12 @@
           const fatigue=l=>l.rest===null?"indisponible":l.rest<=2||l.n7>=3||l.n14>=4?"élevée":l.rest<=4||l.n7>=2||l.n14>=3?"réduite":l.rest>=5&&l.rest<=7&&l.n7<=1&&l.n14<=2?"repos favorable":"normal";
           const bothDecline=dyn.length===2&&dyn.every(d=>d&&d.offense==="défavorable"&&d.status!=="insuffisant");
           // Exploratory context adjustment in percentage points; not statistically calibrated.
-          const teamDynamicAdjustment=d=>{const s=sig(d);return s==="favorable"?2.5:s==="défavorable"?-2.5:0;};
-          const teamFatigueAdjustment=l=>fatigue(l)==="élevée"?-1.5:fatigue(l)==="réduite"?-0.75:fatigue(l)==="repos favorable"?0.75:0;
+          const teamDynamicAdjustment=d=>{const s=sig(d);return s==="favorable"?4:s==="défavorable"?-4:0;};
+          const teamFatigueAdjustment=l=>fatigue(l)==="élevée"?-3:fatigue(l)==="réduite"?-2:fatigue(l)==="repos favorable"?(l.rest>=6?1.5:1):0;
           const rawDynamicAdjustment=dyn.reduce((sum,d)=>sum+teamDynamicAdjustment(d),0);
           const rawFatigueAdjustment=loads.reduce((sum,l)=>sum+teamFatigueAdjustment(l),0);
-          const dynamicAdjustment=Math.max(-5,Math.min(5,rawDynamicAdjustment));
-          const fatigueAdjustment=Math.max(-3,Math.min(1.5,rawFatigueAdjustment));
+          const dynamicAdjustment=Math.max(-6,Math.min(6,rawDynamicAdjustment));
+          const fatigueAdjustment=Math.max(-5,Math.min(2.5,rawFatigueAdjustment));
           const weatherRecords=await weatherDataPromise;if(selectedDetailMatch!==matchSnapshot||!panel.isConnected)return;
           const weatherRecord=weatherRecords[String(selectedDetailMatch.id||selectedDetailMatch.match_id||"")];
           const weatherHour=weatherRecord?.forecast_hour||{};
@@ -1127,31 +1127,31 @@
           let rawWeatherAdjustment=0;
           const addWeather=(reason,points)=>{if(points){rawWeatherAdjustment+=points;weatherReasons.push(reason+" "+points.toFixed(2).replace(".",",")+" pt");}};
           const precip=Number(weatherHour.precipitation??weatherHour.rain??0);
-          if(weatherValid&&Number.isFinite(precip)){if(precip>=5)addWeather("Pluie forte", -1);else if(precip>=2)addWeather("Pluie significative",-0.5);}
+          if(weatherValid&&Number.isFinite(precip)){if(precip>=5)addWeather("Pluie forte", -2);else if(precip>=2)addWeather("Pluie significative",-1);}
           const wind=Number(weatherHour.wind_speed_10m),gust=Number(weatherHour.wind_gusts_10m);
-          if(weatherValid&&Number.isFinite(wind)&&wind>=30)addWeather("Vent soutenu",-0.75);
-          if(weatherValid&&Number.isFinite(gust)&&gust>=50)addWeather("Rafales fortes",-1.5);
+          if(weatherValid&&Number.isFinite(wind)&&wind>=30)addWeather("Vent soutenu",-1.5);
+          if(weatherValid&&Number.isFinite(gust)&&gust>=50)addWeather("Rafales fortes",-2);
           const snow=Number(weatherHour.snowfall);
-          if(weatherValid&&Number.isFinite(snow)&&snow>0)addWeather("Neige",-1);
+          if(weatherValid&&Number.isFinite(snow)&&snow>0)addWeather("Neige",-1.5);
           const weatherCode=Number(weatherHour.weather_code);
-          if(weatherValid&&(weatherCode===45||weatherCode===48))addWeather("Brouillard dense",-0.5);
-          if(weatherValid&&weatherCode>=95)addWeather("Orage sévère",-1.5);
+          if(weatherValid&&(weatherCode===45||weatherCode===48))addWeather("Brouillard dense",-0.75);
+          if(weatherValid&&weatherCode>=95)addWeather("Orage sévère",-2);
           const temp=weatherHour.temperature_2m==null?NaN:Number(weatherHour.temperature_2m),feels=weatherHour.apparent_temperature==null?NaN:Number(weatherHour.apparent_temperature);
           const heatSignal=Math.max(...[temp,feels].filter(Number.isFinite));
           const coldSignal=Math.min(...[temp,feels].filter(Number.isFinite));
           if(weatherValid&&Number.isFinite(heatSignal)){
-            if(heatSignal>=35)addWeather("Chaleur extrême",marketKey==="over_1_5"? -0.5:marketKey==="over_2_5"? -1:-0.75);
-            else if(heatSignal>=30)addWeather("Forte chaleur",marketKey==="over_1_5"? -0.25:-0.5);
+            if(heatSignal>=35)addWeather("Chaleur extrême",marketKey==="over_1_5"? -1:marketKey==="over_2_5"? -2:-1.5);
+            else if(heatSignal>=30)addWeather("Forte chaleur",marketKey==="over_1_5"? -0.5:-1);
           }
           if(weatherValid&&Number.isFinite(coldSignal)){
-            if(coldSignal<=0)addWeather("Froid extrême",marketKey==="over_1_5"? -0.5:marketKey==="over_2_5"? -0.75:-0.5);
-            else if(coldSignal<=4)addWeather("Froid marqué",-0.25);
+            if(coldSignal<=0)addWeather("Froid extrême",marketKey==="over_1_5"? -1:marketKey==="over_2_5"? -1.5:-1);
+            else if(coldSignal<=4)addWeather("Froid marqué",-0.5);
           }
-          const weatherCap=marketKey==="over_1_5"?1.5:marketKey==="over_2_5"?3:2.5;
+          const weatherCap=marketKey==="over_1_5"?2:marketKey==="over_2_5"?4:3.5;
           const weatherAdjustment=weatherValid?Math.max(-weatherCap,Math.min(0,rawWeatherAdjustment)):0;
           const weatherStatus=weatherValid?"disponible":"indisponible (lieu, horaire ou fraîcheur non validés)";
           const weatherSummary=weatherValid?(weatherReasons.length?weatherReasons.join(" · "):"Conditions météo sans impact selon les seuils"):"Météo ignorée : "+weatherStatus;
-          const totalAdjustment=Math.max(-8,Math.min(8,dynamicAdjustment+fatigueAdjustment+weatherAdjustment));
+          const totalAdjustment=Math.max(-10,Math.min(10,dynamicAdjustment+fatigueAdjustment+weatherAdjustment));
           const adjustedYes=Math.max(1,Math.min(99,baseYes+totalAdjustment));
           const adjustedNo=100-adjustedYes;
           let verdict=adjustedYes>=70?"OUI":"NON",label=verdict,notes=[];
@@ -1185,7 +1185,7 @@
           else explanation="La dynamique défavorable réduit la probabilité de "+Math.abs(dynamicAdjustment).toFixed(2).replace(".",",")+" point"+(Math.abs(dynamicAdjustment)>=2?"s":"")+".";
           const explanationHtml='<div style="margin:10px 12px 4px;padding:10px 12px;border:1px solid #dbe4ed;border-radius:9px;background:#f8fafc;color:#334155;font-size:13px;line-height:1.45"><strong style="display:block;margin-bottom:4px;color:#1e293b">Pourquoi la probabilité a changé ?</strong>'+escapeHtml(explanation)+'</div><div style="margin:6px 12px 4px;padding:9px 11px;border:1px solid #dbe4ed;border-radius:9px;background:#f8fafc;color:#334155;font-size:12px;line-height:1.45"><strong style="display:block;margin-bottom:3px;color:#1e293b">Impact météo : '+weatherAdjustment.toFixed(2).replace(".",",")+' pt</strong>'+escapeHtml(weatherSummary)+'</div>';
           const cardsHtml='<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 12px">'+teamCards+'</div>';
-          const methodology='<details style="margin:8px 12px 10px;color:#526174;font-size:12px"><summary style="cursor:pointer;padding:7px 9px;border:1px solid #dbe4ed;border-radius:8px;background:#f8fafc;color:#334155;font-size:13px;font-weight:650">ℹ️ Méthode et limites</summary><div style="display:grid;gap:7px;margin-top:7px"><section style="padding:9px 11px;border:1px solid #bfdbfe;border-radius:8px;background:#f5f9ff;color:#334e75;line-height:1.55"><strong style="display:block;margin-bottom:4px;color:#315b91">🧪 Méthode</strong>Ajustements exploratoires en points de pourcentage : dynamique ±2,5 par équipe (plafond ±5).<br>Repos/fatigue : −0,75 (repos réduit), −1,5 (fatigue élevée), +0,75 (repos favorable : 5 à 7 jours avec charge faible) par équipe ; plafond −3/+1,5.<br>Total plafonné à ±8.<br>Météo : prévision fraîche (≤48 h), stade vérifié, horaire à ±2 h ; seuils pluie, vent, rafales, neige, brouillard, orage et température/ressenti.<br>Plafond météo selon marché : Over 1.5 ±1,5 ; Over 2.5 ±3 ; BTTS ±2,5.</section><section style="padding:9px 11px;border:1px solid #fcd34d;border-radius:8px;background:#fffcf2;color:#6b5426;line-height:1.55"><strong style="display:block;margin-bottom:4px;color:#9a6b13">⚠️ Limites</strong>Historique partiel (5 matchs max/compétition).<br>Coefficients exploratoires, non calibrés et non backtestés.<br>Ces ajustements ne constituent pas une validation statistique de la prédiction.</section></div></details>';
+          const methodology='<details style="margin:8px 12px 10px;color:#526174;font-size:12px"><summary style="cursor:pointer;padding:7px 9px;border:1px solid #dbe4ed;border-radius:8px;background:#f8fafc;color:#334155;font-size:13px;font-weight:650">ℹ️ Méthode et limites</summary><div style="display:grid;gap:7px;margin-top:7px"><section style="padding:9px 11px;border:1px solid #bfdbfe;border-radius:8px;background:#f5f9ff;color:#334e75;line-height:1.55"><strong style="display:block;margin-bottom:4px;color:#315b91">🧪 Méthode</strong>Ajustements exploratoires en points de pourcentage : dynamique ±4 par équipe, plafond global ±6.<br>Repos/fatigue : −2 (repos réduit), −3 (fatigue élevée), +1 (repos favorable à 5 jours) ou +1,5 (6 à 7 jours avec charge faible) par équipe ; plafond −5/+2,5.<br>Total contextuel plafonné à ±10.<br>Météo : prévision fraîche (≤48 h), stade vérifié, horaire à ±2 h ; seuils pluie, vent, rafales, neige, brouillard, orage et température/ressenti.<br>Plafond météo selon marché : Over 1.5 ±2 ; Over 2.5 ±4 ; BTTS ±3,5.</section><section style="padding:9px 11px;border:1px solid #fcd34d;border-radius:8px;background:#fffcf2;color:#6b5426;line-height:1.55"><strong style="display:block;margin-bottom:4px;color:#9a6b13">⚠️ Limites</strong>Historique partiel (5 matchs max/compétition).<br>Coefficients exploratoires, non calibrés et non backtestés.<br>Ces ajustements ne constituent pas une validation statistique de la prédiction.</section></div></details>';
           section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(label)+'</span></strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header><div class="over15-v2-design-probs"><div class="yes"><strong>OUI ajusté</strong><b>'+pY+' %</b></div><div class="no"><strong>NON ajusté</strong><b>'+pN+' %</b></div></div><div class="over15-v2-design-bar"><span class="yes" style="width:'+adjustedYes+'%"></span><span class="no" style="width:'+adjustedNo+'%"></span></div><footer class="over15-v2-design-foot"><span class="v3-adjust-summary"><span class="v3-adjust-label">Ajustement total :</span><strong class="v3-adjust-value">'+totalAdjustment.toFixed(2).replace(".",",")+' points</strong></span><span class="v3-adjust-detail">Dynamique '+dynamicAdjustment.toFixed(2).replace(".",",")+' · Fatigue '+fatigueAdjustment.toFixed(2).replace(".",",")+' · Météo '+weatherAdjustment.toFixed(2).replace(".",",")+' · Règles exploratoires non calibrées</span></footer>'+cardsHtml+explanationHtml+methodology;
           panel.appendChild(section);
         };
