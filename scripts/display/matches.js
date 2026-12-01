@@ -1594,7 +1594,6 @@
           renderRecentTeamStats();
         }
         renderOverUnderV3(experiment.querySelector(".over15-engine-container"));
-        renderOverUnderV3(experiment.querySelector(".over15-engine-container"));
         if (shots) shots.innerHTML = renderRecentShots();
       };
       const selectMatch = (card, match) => {
