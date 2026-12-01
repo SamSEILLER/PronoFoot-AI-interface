@@ -1137,21 +1137,6 @@
           panel.appendChild(section);
         };
         renderOverUnderV2(experiment.querySelector(".over15-engine-container"), "over_1_5", "Over 1.5");
-        // Availability criterion for the Over 1.5 experiment: informational only; it does not alter V2 probabilities.
-        const over15AvailabilityCard=document.createElement("div");
-        over15AvailabilityCard.setAttribute("style","margin:8px 12px;padding:10px;border:1px solid #fcd34d;border-radius:9px;background:#fffcf2;color:#6b5426;font-size:12px;line-height:1.5");
-        over15AvailabilityCard.innerHTML="<strong>Blessures, absences et suspensions · critère contextuel</strong><br>Chargement des informations...";
-        experiment.appendChild(over15AvailabilityCard);
-        chatgptAvailabilityPromise.then(records=>{
-          if(selectedDetailMatch!==matchSnapshot||!over15AvailabilityCard.isConnected)return;
-          const id=String(selectedDetailMatch.match_id||selectedDetailMatch.provider_match_id||selectedDetailMatch.id||"");
-          const obs=Array.isArray(records)?records.find(r=>String(r.match_id||r.provider_match_id||"")===id):null;
-          const facts=Array.isArray(obs?.facts)?obs.facts:[];
-          const relevant=facts.filter(f=>["injury","suspension","other"].includes(String(f.category||"").toLowerCase())&&["unavailable","doubtful"].includes(String(f.status||"").toLowerCase()));
-          const cov=obs?.coverage||{};
-          const covLabel="Domicile : "+String(cov.home||"non vérifié")+" · Extérieur : "+String(cov.away||"non vérifié");
-          over15AvailabilityCard.innerHTML="<strong>Blessures, absences et suspensions · critère contextuel</strong><br>"+(obs?(relevant.length?relevant.map(f=>escapeHtml(f.player_name||"Joueur")+" — "+escapeHtml(f.category||"absence")+" — "+escapeHtml(f.status||"statut")+" — "+escapeHtml(f.confidence||"confiance inconnue")).join("<br>"):"Aucune absence documentée dans les faits disponibles."):"Recherche indisponible pour ce match.")+"<br><small>"+escapeHtml(covLabel)+"</small><br><em>Ce critère est informatif pour l’expérimentation 1.5 : il ne modifie pas les probabilités V2.</em>";
-        });
         const v3TeamDiagnostics = new Map();
         const renderOverUnderV3 = async (panel, marketKey, marketLabel) => {
           if (!panel) return;
@@ -1211,100 +1196,11 @@
             if(coldSignal<=0)addWeather("Froid extrême",marketKey==="over_1_5"? -1:marketKey==="over_2_5"? -1.5:-1);
             else if(coldSignal<=4)addWeather("Froid marqué",-0.5);
           }
-          const availabilityRecords=await chatgptAvailabilityPromise;
-          if(selectedDetailMatch!==matchSnapshot||!panel.isConnected)return;
-          const matchAvailability=Array.isArray(availabilityRecords)?availabilityRecords.find(r=>String(r.match_id||r.provider_match_id||"")===predictionKey):null;
-          const availabilityFacts=Array.isArray(matchAvailability?.facts)?matchAvailability.facts:[];
-          const isRelevantAbsence=f=>["injury","suspension","other"].includes(String(f.category||"").toLowerCase())&&["unavailable","doubtful"].includes(String(f.status||"").toLowerCase());
-          const confirmedAbsences=availabilityFacts.filter(f=>isRelevantAbsence(f)&&String(f.confidence||"").toLowerCase()==="confirmed");
-          const probableAbsences=availabilityFacts.filter(f=>isRelevantAbsence(f)&&["probable","likely"].includes(String(f.confidence||"").toLowerCase()));
-          const doubtfulAbsences=availabilityFacts.filter(f=>isRelevantAbsence(f)&&["doubtful","uncertain","unknown"].includes(String(f.confidence||"").toLowerCase()));
-          const availabilityCoverage=matchAvailability?.coverage||{};
-          const availabilityChecked=Object.values(availabilityCoverage).some(v=>["checked_no_issue","issues_found"].includes(String(v)));
-          const normalizeAbsencePlayer=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr").replace(/[^a-z0-9]+/g," ").trim();
-          const absenceCompositionRecords=await compositionDataPromise;
-          if(selectedDetailMatch!==matchSnapshot||!panel.isConnected)return;
-          const matchCompositionRecords=Array.isArray(absenceCompositionRecords)?absenceCompositionRecords
-            .filter(record=>String(record.match_id||"")===predictionKey&&record.provider==="PitchAPI"): [];
-          const starterEvidence=new Map(),subEvidence=new Map(),captainEvidence=new Set(),snapshotSides=new Map();
-          matchCompositionRecords.forEach(record=>{
-            const lineups=record?.lineups&&typeof record.lineups==="object"?record.lineups:{};
-            ["home","away"].forEach(side=>{
-              const data=lineups[side]||{};
-              if(!Array.isArray(data.starters)&&!Array.isArray(data.subs))return;
-              const sideKey=side+"|"+String(selectedDetailMatch[side==="home"?"home_team":"away_team"]||"");
-              snapshotSides.set(sideKey,(snapshotSides.get(sideKey)||0)+1);
-              (Array.isArray(data.starters)?data.starters:[]).forEach(item=>{
-                const player=item?.player&&typeof item.player==="object"?item.player:item||{};
-                const name=normalizeAbsencePlayer(player.name||player.player_name);
-                if(!name)return;
-                starterEvidence.set(side+"|"+name,(starterEvidence.get(side+"|"+name)||0)+1);
-                if(player.is_captain===true||item?.is_captain===true)captainEvidence.add(side+"|"+name);
-              });
-              (Array.isArray(data.subs)?data.subs:[]).forEach(item=>{
-                const player=item?.player&&typeof item.player==="object"?item.player:item||{};
-                const name=normalizeAbsencePlayer(player.name||player.player_name);
-                if(name)subEvidence.set(side+"|"+name,(subEvidence.get(side+"|"+name)||0)+1);
-              });
-            });
-          });
-          const importanceBase=score=>{
-            if(score>=85)return -3;
-            if(score>=70)return -2.5;
-            if(score>=55)return -1.75;
-            if(score>=40)return -1;
-            return -0.5;
-          };
-          const marketAbsenceMultiplier=marketKey=>{
-            if(marketKey==="over_1_5")return {offense:1,defense:0.65,neutral:0.8,teamCap:4.5,matchCap:7};
-            if(marketKey==="over_2_5")return {offense:1.2,defense:0.7,neutral:0.9,teamCap:6,matchCap:9};
-            return {offense:1.35,defense:0.5,neutral:0.8,teamCap:5,matchCap:8};
-          };
-          const absenceMarket=marketAbsenceMultiplier(marketKey);
-          const absenceImpactRows=[];
-          let rawAbsenceAdjustment=0;
-          availabilityFacts.filter(isRelevantAbsence).forEach(f=>{
-            const side=String(f.team_side||"").toLowerCase();
-            const name=normalizeAbsencePlayer(f.player_name);
-            const key=side+"|"+name;
-            const starterCount=starterEvidence.get(key)||0,subCount=subEvidence.get(key)||0;
-            const snapshotCount=snapshotSides.get(side+"|"+String(selectedDetailMatch[side==="home"?"home_team":"away_team"]||""))||0;
-            let importanceScore=null,importanceLabel="Importance inconnue (provisoire)";
-            if(snapshotCount>0){
-              importanceScore=starterCount>=2?75:starterCount===1?60:subCount>0?30:15;
-              if(captainEvidence.has(key))importanceScore=Math.min(100,importanceScore+15);
-              importanceLabel=importanceScore>=85?"Joueur clé (provisoire)":importanceScore>=70?"Joueur majeur (provisoire)":importanceScore>=55?"Joueur important (provisoire)":importanceScore>=40?"Joueur régulier (provisoire)":"Rotation (provisoire)";
-            }
-            const basePenalty=importanceScore===null?0.75:Math.abs(importanceBase(importanceScore));
-            const confidence=String(f.confidence||"").toLowerCase();
-            const confidenceFactor=confidence==="confirmed"?1:["probable","likely"].includes(confidence)?0.8:["doubtful","uncertain"].includes(confidence)?0.45:0;
-            const roleText=String(f.position||f.role||f.player_position||"").toLowerCase();
-            const role=/goalkeeper|\bkeeper\b|\bgk\b|defender|\bdef\b|\bcb\b|\blb\b|\brb\b/.test(roleText)?"defense":/forward|striker|winger|attacking|\bst\b|\bcf\b/.test(roleText)?"offense":"neutral";
-            const roleMultiplier=absenceMarket[role]||absenceMarket.neutral;
-            const statusFactor=String(f.status||"").toLowerCase()==="doubtful"?0.6:1;
-            const penalty=basePenalty*confidenceFactor*statusFactor*roleMultiplier;
-            rawAbsenceAdjustment-=penalty;
-            absenceImpactRows.push({player:f.player_name||"Joueur inconnu",team_side:side,importance:importanceLabel,confidence:confidence||"inconnue",status:String(f.status||"inconnu"),role,penalty});
-          });
-          const teamAbsenceTotals={home:0,away:0};
-          absenceImpactRows.forEach(row=>{if(row.team_side==="home"||row.team_side==="away")teamAbsenceTotals[row.team_side]+=row.penalty;});
-          const cappedTeamAbsence=Math.min(absenceMarket.teamCap,teamAbsenceTotals.home)+Math.min(absenceMarket.teamCap,teamAbsenceTotals.away);
-          const availabilityAdjustment=-Math.min(absenceMarket.matchCap,cappedTeamAbsence);
-          const availabilitySummary=matchAvailability
-            ? (confirmedAbsences.length?confirmedAbsences.length+" absence(s) confirmée(s)":"Aucune absence confirmée trouvée")+
-              (probableAbsences.length?" · "+probableAbsences.length+" probable(s)":"")+
-              (doubtfulAbsences.length?" · "+doubtfulAbsences.length+" incertaine(s)":"")+
-              " · Couverture domicile/extérieur : "+String(availabilityCoverage.home||"non vérifiée")+"/"+String(availabilityCoverage.away||"non vérifiée")
-            : "Recherche disponibilité non disponible pour ce match.";
-          const availabilityPenaltyDetails=absenceImpactRows.length
-            ?absenceImpactRows.map(row=>escapeHtml(row.player)+" — "+escapeHtml(row.importance)+" — "+escapeHtml(row.confidence)+" — "+row.penalty.toFixed(2).replace(".",",")+" pt").join("<br>")
-            :"Aucune absence exploitable pour appliquer une pénalité.";
-          const availabilityMethodNote="Importance estimée uniquement à partir des instantanés PitchAPI disponibles (titulaire récurrent, titulaire observé, remplaçant, capitaine). Score saison/minutes non disponibles : importance provisoire, jamais SIP confirmé.";
           const weatherCap=marketKey==="over_1_5"?2:marketKey==="over_2_5"?4:3.5;
           const weatherAdjustment=weatherValid?Math.max(-weatherCap,Math.min(0,rawWeatherAdjustment)):0;
           const weatherStatus=weatherValid?"disponible":"indisponible (lieu, horaire ou fraîcheur non validés)";
           const weatherSummary=weatherValid?(weatherReasons.length?weatherReasons.join(" · "):"Conditions météo sans impact selon les seuils"):"Météo ignorée : "+weatherStatus;
-          const totalAdjustment=Math.max(-16,Math.min(10,dynamicAdjustment+fatigueAdjustment+weatherAdjustment+availabilityAdjustment));
+          const totalAdjustment=Math.max(-13,Math.min(10,dynamicAdjustment+fatigueAdjustment+weatherAdjustment));
           const adjustedYes=Math.max(1,Math.min(99,baseYes+totalAdjustment));
           const adjustedNo=100-adjustedYes;
           let verdict=adjustedYes>=70?"OUI":"NON",label=verdict,notes=[];
@@ -1339,7 +1235,7 @@
           const explanationHtml='<div style="margin:10px 12px 4px;padding:10px 12px;border:1px solid #dbe4ed;border-radius:9px;background:#f8fafc;color:#334155;font-size:13px;line-height:1.45"><strong style="display:block;margin-bottom:4px;color:#1e293b">Pourquoi la probabilité a changé ?</strong>'+escapeHtml(explanation)+'</div><div style="margin:6px 12px 4px;padding:9px 11px;border:1px solid #dbe4ed;border-radius:9px;background:#f8fafc;color:#334155;font-size:12px;line-height:1.45"><strong style="display:block;margin-bottom:3px;color:#1e293b">Impact météo : '+weatherAdjustment.toFixed(2).replace(".",",")+' pt</strong>'+escapeHtml(weatherSummary)+'</div>';
           const cardsHtml='<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 12px">'+teamCards+'</div>';
           const methodology='<details style="margin:8px 12px 10px;color:#526174;font-size:12px"><summary style="cursor:pointer;padding:7px 9px;border:1px solid #dbe4ed;border-radius:8px;background:#f8fafc;color:#334155;font-size:13px;font-weight:650">ℹ️ Méthode et limites</summary><div style="display:grid;gap:7px;margin-top:7px"><section style="padding:9px 11px;border:1px solid #bfdbfe;border-radius:8px;background:#f5f9ff;color:#334e75;line-height:1.55"><strong style="display:block;margin-bottom:4px;color:#315b91">🧪 Méthode</strong>Ajustements exploratoires en points de pourcentage : dynamique ±4 par équipe, plafond global ±6.<br>Repos/fatigue : −2 (repos réduit), −3 (fatigue élevée), +1 (repos favorable à 5 jours) ou +1,5 (6 à 7 jours avec charge faible) par équipe ; plafond −5/+2,5.<br>Total contextuel plafonné à ±10.<br>Météo : prévision fraîche (≤48 h), stade vérifié, horaire à ±2 h ; seuils pluie, vent, rafales, neige, brouillard, orage et température/ressenti.<br>Plafond météo selon marché : Over 1.5 ±2 ; Over 2.5 ±4 ; BTTS ±3,5.</section><section style="padding:9px 11px;border:1px solid #fcd34d;border-radius:8px;background:#fffcf2;color:#6b5426;line-height:1.55"><strong style="display:block;margin-bottom:4px;color:#9a6b13">⚠️ Limites</strong>Historique partiel (5 matchs max/compétition).<br>Coefficients exploratoires, non calibrés et non backtestés.<br>Ces ajustements ne constituent pas une validation statistique de la prédiction.</section></div></details>';
-          section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(label)+'</span></strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header><div class="over15-v2-design-probs"><div class="yes"><strong>OUI ajusté</strong><b>'+pY+' %</b></div><div class="no"><strong>NON ajusté</strong><b>'+pN+' %</b></div></div><div class="over15-v2-design-bar"><span class="yes" style="width:'+adjustedYes+'%"></span><span class="no" style="width:'+adjustedNo+'%"></span></div><footer class="over15-v2-design-foot"><span class="v3-adjust-summary"><span class="v3-adjust-label">Ajustement total :</span><strong class="v3-adjust-value">'+totalAdjustment.toFixed(2).replace(".",",")+' points</strong></span><span class="v3-adjust-detail">Dynamique '+dynamicAdjustment.toFixed(2).replace(".",",")+' · Fatigue '+fatigueAdjustment.toFixed(2).replace(".",",")+' · Météo '+weatherAdjustment.toFixed(2).replace(".",",")+' · Absences '+availabilityAdjustment.toFixed(2).replace(".",",")+' · Règles exploratoires non calibrées</span></footer>'+'<div style="margin:8px 12px;padding:10px;border:1px solid #fcd34d;border-radius:9px;background:#fffcf2;color:#6b5426;font-size:12px;line-height:1.5"><strong>Blessures, absences et suspensions</strong><br>'+escapeHtml(availabilitySummary)+'<br>Impact pondéré selon importance provisoire, statut et sensibilité du marché : '+availabilityAdjustment.toFixed(2).replace('.',',')+' pt (plafond équipe '+absenceMarket.teamCap+' pt ; match '+absenceMarket.matchCap+' pt).<br>'+availabilityPenaltyDetails+'<br><small>'+escapeHtml(availabilityMethodNote)+'</small><br>Le critère ne modifie pas les probabilités V2 et ne bloque jamais automatiquement.<br>'+(!availabilityChecked?'⚠️ Couverture non vérifiée/incomplète : absence d’information ≠ absence de joueur.':'')+'</div>'+cardsHtml+explanationHtml+methodology;
+          section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(label)+'</span></strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header><div class="over15-v2-design-probs"><div class="yes"><strong>OUI ajusté</strong><b>'+pY+' %</b></div><div class="no"><strong>NON ajusté</strong><b>'+pN+' %</b></div></div><div class="over15-v2-design-bar"><span class="yes" style="width:'+adjustedYes+'%"></span><span class="no" style="width:'+adjustedNo+'%"></span></div><footer class="over15-v2-design-foot"><span class="v3-adjust-summary"><span class="v3-adjust-label">Ajustement total :</span><strong class="v3-adjust-value">'+totalAdjustment.toFixed(2).replace(".",",")+' points</strong></span><span class="v3-adjust-detail">Dynamique '+dynamicAdjustment.toFixed(2).replace(".",",")+' · Fatigue '+fatigueAdjustment.toFixed(2).replace(".",",")+' · Météo '+weatherAdjustment.toFixed(2).replace(".",",")+' · Règles exploratoires non calibrées</span></footer>'>'+cardsHtml+explanationHtml+methodology;
           panel.appendChild(section);
         };
         renderOverUnderV2(experimentOver25.querySelector(".over15-engine-container"), "over_2_5", "Over 2.5");
