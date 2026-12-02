@@ -1399,18 +1399,6 @@
             const concededDelta = delta(latest.conceded,before.conceded);
             const xgDelta = delta(latest.xg,before.xg);
             const xgaDelta = delta(latest.xga,before.xga);
-            // Diagnostic partagé avec le moteur V3 : buts et xG (ou buts
-            // encaissés et xGA) doivent converger. Des signaux contradictoires
-            // donnent neutre plutôt que de laisser un indicateur dominer.
-            const sharedSignal = (primary, secondary, primaryThreshold, secondaryThreshold, inverse=false) => {
-              const signals = [ [primary,primaryThreshold], [secondary,secondaryThreshold] ]
-                .filter(([value]) => value !== null && value !== undefined)
-                .map(([value,threshold]) => value >= threshold ? "positive" : value <= -threshold ? "negative" : "neutral");
-              if (!signals.length || (signals.includes("positive") && signals.includes("negative")) || signals.includes("neutral")) return "neutre";
-              let direction = signals[0];
-              if (inverse) direction = direction === "positive" ? "negative" : "positive";
-              return direction === "positive" ? "favorable" : "défavorable";
-            };
             const centralDiagnostic = Array.isArray(centralTeamDiagnostics) ? centralTeamDiagnostics[teamIndex] : null;
             const diagnosticsAvailable = centralDiagnostic?.status === "ok";
             const offenseDiagnostic = diagnosticsAvailable ? centralDiagnostic.offense : "données indisponibles";
