@@ -321,6 +321,10 @@
         .map(record => [String(record.match_id || ""), record]));
       const predictionHistoryIndex = new Map((Array.isArray(predictionHistory?.records) ? predictionHistory.records : [])
         .map(record => [String(record.match_id || ""), record]));
+      const getPrecomputedV1Market = (marketKey) => {
+        const matchId = String(selectedDetailMatch?.match_id || selectedDetailMatch?.provider_match_id || selectedDetailMatch?.id || "");
+        return engineResultsIndex.get(matchId)?.engines?.v1?.prediction?.[marketKey] || null;
+      };
       const matchAnalyticsIndex = new Map();
       (Array.isArray(matchAnalytics?.competitions) ? matchAnalytics.competitions : []).forEach((competition) => {
         const matchesById = new Map((Array.isArray(competition.matches) ? competition.matches : [])
@@ -978,32 +982,17 @@
         const analytics = matchAnalyticsIndex.get(String(selectedDetailMatch.competition_slug || ""));
         const renderOver15Experiment = () => {
           if (!experiment) return;
-          if (!analytics) {
-            experiment.innerHTML = '<p class="match-detail-empty">Données de matchs historiques indisponibles pour calculer le taux +1,5 buts.</p>';
-            return;
-          }
           const sides = [
             {id:String(selectedDetailMatch.home_team_id||""),name:selectedDetailMatch.home_team,side:"home"},
             {id:String(selectedDetailMatch.away_team_id||""),name:selectedDetailMatch.away_team,side:"away"}
           ];
-          const teamStats = sides.map(team => {
-            const entry = analytics.teams.get(team.id);
-            // On retient les 10 derniers matchs terminés avec un score exploitable,
-            // dans la même compétition (index analytics), la même saison et avant le match analysé.
-            const recent = (entry?.recent_match_ids||[])
-              .map(id=>analytics.matchesById.get(String(id))).filter(Boolean)
-              .filter(item=>String(item.season||"")===String(selectedDetailMatch.season||""))
-              .filter(item=>Date.parse(item.kickoff_utc||"")<Date.parse(selectedDetailMatch.kickoff_utc||""))
-              .filter(item=>{
-                const hg=Number(item.home_score), ag=Number(item.away_score);
-                return Number.isInteger(hg)&&Number.isInteger(ag)&&hg>=0&&ag>=0;
-              })
-              .sort((a,b)=>String(b.kickoff_utc||"").localeCompare(String(a.kickoff_utc||"")))
-              .slice(0,10);
-            const over = recent.filter(item=>Number(item.home_score)+Number(item.away_score)>=2).length;
-            const count = recent.length;
-            const pct = count ? Math.round(over/count*100) : null;
-            return {name:team.name,over,validCount:count,requestedCount:count,pct};
+          const precomputedMarket = getPrecomputedV1Market("over_1_5");
+          const teamStats = sides.map((team,index) => {
+            const frequency = index===0 ? precomputedMarket?.home_frequency : precomputedMarket?.away_frequency;
+            const count = Number(frequency?.matches || 0);
+            const hits = Number(frequency?.count || 0);
+            const pct = Number.isFinite(Number(frequency?.percentage)) ? Number(frequency.percentage) : null;
+            return {name:team.name,over:hits,scoredAtLeastOne:hits,validCount:count,requestedCount:count,pct};
           });
           const cards = teamStats.map((team,index) =>
             '<section class="over15-team-card">'
@@ -1044,32 +1033,17 @@
         renderOver15Experiment();
         const renderOver25Experiment = () => {
           if (!experimentOver25) return;
-          if (!analytics) {
-            experimentOver25.innerHTML = '<p class="match-detail-empty">Données de matchs historiques indisponibles pour calculer le taux +2,5 buts.</p>';
-            return;
-          }
           const sides = [
             {id:String(selectedDetailMatch.home_team_id||""),name:selectedDetailMatch.home_team,side:"home"},
             {id:String(selectedDetailMatch.away_team_id||""),name:selectedDetailMatch.away_team,side:"away"}
           ];
-          const teamStats = sides.map(team => {
-            const entry = analytics.teams.get(team.id);
-            // Même périmètre que le +1,5 : 10 derniers matchs terminés,
-            // même compétition et saison, antérieurs au coup d'envoi analysé.
-            const recent = (entry?.recent_match_ids||[])
-              .map(id=>analytics.matchesById.get(String(id))).filter(Boolean)
-              .filter(item=>String(item.season||"")===String(selectedDetailMatch.season||""))
-              .filter(item=>Date.parse(item.kickoff_utc||"")<Date.parse(selectedDetailMatch.kickoff_utc||""))
-              .filter(item=>{
-                const hg=Number(item.home_score), ag=Number(item.away_score);
-                return Number.isInteger(hg)&&Number.isInteger(ag)&&hg>=0&&ag>=0;
-              })
-              .sort((a,b)=>String(b.kickoff_utc||"").localeCompare(String(a.kickoff_utc||"")))
-              .slice(0,10);
-            const over = recent.filter(item=>Number(item.home_score)+Number(item.away_score)>=3).length;
-            const count = recent.length;
-            const pct = count ? Math.round(over/count*100) : null;
-            return {name:team.name,over,validCount:count,pct};
+          const precomputedMarket = getPrecomputedV1Market("over_2_5");
+          const teamStats = sides.map((team,index) => {
+            const frequency = index===0 ? precomputedMarket?.home_frequency : precomputedMarket?.away_frequency;
+            const count = Number(frequency?.matches || 0);
+            const hits = Number(frequency?.count || 0);
+            const pct = Number.isFinite(Number(frequency?.percentage)) ? Number(frequency.percentage) : null;
+            return {name:team.name,over:hits,scoredAtLeastOne:hits,validCount:count,requestedCount:count,pct};
           });
           const cards = teamStats.map(team =>
             '<section class="over15-team-card">'
@@ -1170,32 +1144,17 @@
         renderOverUnderV2(experimentOver25.querySelector(".over15-engine-container"), "over_2_5", "Over 2.5");
         const renderBttsExperiment = () => {
           if (!experimentBtts) return;
-          if (!analytics) {
-            experimentBtts.innerHTML = '<p class="match-detail-empty">Données de matchs historiques indisponibles pour calculer le taux BTTS.</p>';
-            return;
-          }
           const sides = [
             {id:String(selectedDetailMatch.home_team_id||""),name:selectedDetailMatch.home_team},
             {id:String(selectedDetailMatch.away_team_id||""),name:selectedDetailMatch.away_team}
           ];
-          const teamStats = sides.map(team => {
-            const entry = analytics.teams.get(team.id);
-            // Même périmètre que les autres expérimentations : 10 derniers matchs
-            // terminés, même compétition et saison, avant le coup d'envoi analysé.
-            const recent = (entry?.recent_match_ids||[])
-              .map(id=>analytics.matchesById.get(String(id))).filter(Boolean)
-              .filter(item=>String(item.season||"")===String(selectedDetailMatch.season||""))
-              .filter(item=>Date.parse(item.kickoff_utc||"")<Date.parse(selectedDetailMatch.kickoff_utc||""))
-              .filter(item=>{
-                const hg=Number(item.home_score), ag=Number(item.away_score);
-                return Number.isInteger(hg)&&Number.isInteger(ag)&&hg>=0&&ag>=0;
-              })
-              .sort((a,b)=>String(b.kickoff_utc||"").localeCompare(String(a.kickoff_utc||"")))
-              .slice(0,10);
-            const scoredAtLeastOne = recent.filter(item => (String(item.home_team_id)===team.id ? Number(item.home_score) : Number(item.away_score)) >= 1).length;
-            const count = recent.length;
-            const pct = count ? Math.round(scoredAtLeastOne/count*100) : null;
-            return {name:team.name,scoredAtLeastOne,validCount:count,pct};
+          const precomputedMarket = getPrecomputedV1Market("btts");
+          const teamStats = sides.map((team,index) => {
+            const frequency = index===0 ? precomputedMarket?.home_frequency : precomputedMarket?.away_frequency;
+            const count = Number(frequency?.matches || 0);
+            const hits = Number(frequency?.count || 0);
+            const pct = Number.isFinite(Number(frequency?.percentage)) ? Number(frequency.percentage) : null;
+            return {name:team.name,over:hits,scoredAtLeastOne:hits,validCount:count,requestedCount:count,pct};
           });
           const cards = teamStats.map(team =>
             '<section class="over15-team-card">'
