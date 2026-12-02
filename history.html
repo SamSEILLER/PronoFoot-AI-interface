@@ -232,25 +232,35 @@ try{
   const article=[...list.querySelectorAll(".engine-accordion")].find(a=>a.dataset.engineId===String(v.id));
   if(!article)return;
   try{
-   const res=await fetch("./data/"+encodeURIComponent(v.archive),{cache:"no-store"});if(!res.ok)throw new Error("Archive indisponible");
-   const archive=await res.json();let records=Array.isArray(archive.records)?archive.records:[];
-   if(v.id==="poisson-v2"||v.id==="poisson-v3"){
-    // L’archive publiée par le backend est la source de vérité : snapshots réels uniquement.
-    records=records.filter(r=>r.source_type!=="historical_backfill");
-    records=records.map(r=>{
-      const markets=r.prediction||{},prediction={};
-      for(const key of ["over_1_5","over_2_5","btts"]){
-        const m=markets[key];if(!m)continue;
-        const choice=m.prediction;
-        prediction[key]={status:choice==="OUI"?"yes":choice==="NON"?"no":"unavailable",
-          probability_yes:m.probability_yes,probability_no:m.probability_no,
-          probability_prediction:m.prediction_probability,threshold:m.threshold||r.threshold||70};
-      }
-      return {...r,competition:r.competition_slug,prediction,
-        actual:r.actual||{home_score:null,away_score:null},
-        evaluation_status:r.evaluation_status||"pending"};
-    });
-   }
+   // Source unique calculée par Python : aucune probabilité ni verdict n'est recalculé ici.
+   const res=await fetch("./data/prediction-engine-results.json",{cache:"no-store"});
+   if(!res.ok)throw new Error("Source unifiée indisponible (HTTP "+res.status+").");
+   const unified=await res.json();
+   const engineKey=v.id==="v1"?"v1":v.id==="poisson-v2"?"v2":v.id==="poisson-v3"?"v3":null;
+   if(!engineKey)throw new Error("Moteur non reconnu : "+v.id);
+   let records=(Array.isArray(unified.matches)?unified.matches:[])
+     .filter(item=>item.historical===true&&item.engines&&item.engines[engineKey])
+     .map(item=>{
+       const engine=item.engines[engineKey],raw=engine.prediction||{},prediction={};
+       for(const key of ["over_1_5","over_2_5","btts"]){
+         const market=raw[key];if(!market)continue;
+         if(engineKey==="v1"){
+           prediction[key]=market;
+         }else{
+           const choice=market.prediction;
+           prediction[key]={status:choice==="OUI"?"yes":choice==="NON"?"no":"unavailable",
+             probability_yes:market.probability_yes,probability_no:market.probability_no,
+             probability_prediction:market.prediction_probability,threshold:market.threshold||engine.threshold||70};
+         }
+       }
+       return {...item,competition:item.competition,prediction,
+         lambda_home:engine.lambda_home,lambda_away:engine.lambda_away,
+         context_adjustments:engine.context_adjustments,
+         actual:item.actual||{home_score:null,away_score:null},
+         evaluation_status:engine.evaluation_status||"pending",
+         source_type:engine.probability_stage||"precomputed"};
+     });
+   records.sort((a,b)=>String(b.kickoff_utc||"").localeCompare(String(a.kickoff_utc||"")));
    loaded.push({id:v.id,records,version:v});
 
 
