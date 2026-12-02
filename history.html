@@ -239,7 +239,13 @@ try{
    const engineKey=v.id==="v1"?"v1":v.id==="poisson-v2"?"v2":v.id==="poisson-v3"?"v3":null;
    if(!engineKey)throw new Error("Moteur non reconnu : "+v.id);
    let records=(Array.isArray(unified.matches)?unified.matches:[])
-     .filter(item=>item.historical===true&&item.engines&&item.engines[engineKey])
+     // Une ligne n'appartient à l'archive d'un moteur que si ce moteur a réellement
+     // enregistré un snapshot. Ne pas utiliser item.historical : cela mélange les
+     // historiques des versions et masque les snapshots J-1 encore à venir.
+     .filter(item=>{
+       const engine=item.engines&&item.engines[engineKey];
+       return engine&&engine.snapshot_at_utc&&engine.prediction&&engine.calculation_status!=="unavailable";
+     })
      .map(item=>{
        const engine=item.engines[engineKey],raw=engine.prediction||{},prediction={};
        for(const key of ["over_1_5","over_2_5","btts"]){
