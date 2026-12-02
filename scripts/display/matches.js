@@ -1406,7 +1406,7 @@
             const centralDiagnostic = Array.isArray(centralTeamDiagnostics) ? centralTeamDiagnostics[teamIndex] : null;
             const diagnosticsAvailable = centralDiagnostic?.status === "ok";
             const offenseDiagnostic = diagnosticsAvailable ? centralDiagnostic.offense : "données indisponibles";
-            const defenseDiagnostic = diagnosticsAvailable ? centralDiagnostic.defense : "données indisponibles";
+            const defenseDiagnostic = diagnosticsAvailable ? (centralDiagnostic.defense === "favorable" ? "défavorable" : centralDiagnostic.defense === "défavorable" ? "favorable" : centralDiagnostic.defense) : "données indisponibles";
             const enoughMatches = previousFive.length >= 3 && latestFive.length >= 3 && latest.points.count >= 3 && before.points.count >= 3;
             const resultsBetter = resultDelta !== null && resultDelta >= 0.45 && (goalDelta === null || goalDelta >= 0.25) && (concededDelta === null || concededDelta <= 0.15);
             const resultsWorse = resultDelta !== null && resultDelta <= -0.45 && (goalDelta === null || goalDelta <= -0.25 || concededDelta >= 0.25);
