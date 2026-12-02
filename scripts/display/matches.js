@@ -1126,7 +1126,7 @@
             : null;
           const section = document.createElement("section");
           section.className = "over15-v2-design";
-          if (!market || !Number.isFinite(Number(market.probability_yes)) || !Number.isFinite(Number(market.probability_no))) {
+          if (!market) {
             section.innerHTML = '<header class="over15-v2-design-head"><strong>Moteur V3 · INDISPONIBLE</strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header><p class="match-detail-empty">Résultat V3 pré-calculé indisponible pour ce match.</p>';
             panel.appendChild(section);
             return;
@@ -1139,12 +1139,62 @@
           const fatigue = Number(breakdown.fatigue_adjustment || 0);
           const weather = Number(breakdown.weather_adjustment || 0);
           const total = Number(breakdown.total_adjustment || 0);
+          const base = Number.isFinite(Number(breakdown.base_probability_yes)) ? Number(breakdown.base_probability_yes) : null;
+          const threshold = Number(market.threshold || engine.threshold || 70);
           const fmt = value => Number(value).toFixed(2).replace(".", ",");
+          const signed = value => (value > 0 ? "+" : "") + fmt(value);
+          const homeName = escapeHtml(selectedDetailMatch.home_team || "Équipe domicile");
+          const awayName = escapeHtml(selectedDetailMatch.away_team || "Équipe extérieur");
+          const diagnostics = Array.isArray(breakdown.team_diagnostics) ? breakdown.team_diagnostics : [];
+          const fatigueRows = Array.isArray(breakdown.fatigue) ? breakdown.fatigue : [];
+          const diagnosticLabel = value => value === "favorable" ? "Favorable" : value === "défavorable" ? "Défavorable" : value ? String(value) : "Non disponible";
+          const diagnosticRows = diagnostics.length
+            ? diagnostics.map((item, index) => '<tr><td>'+ (index === 0 ? homeName : awayName) +'</td><td>'+diagnosticLabel(item.offense)+'</td><td>'+diagnosticLabel(item.defense)+'</td></tr>').join("")
+            : '<tr><td colspan="3">Diagnostics des équipes non disponibles</td></tr>';
+          const fatigueNames = [homeName, awayName];
+          const fatigueDetails = fatigueRows.length
+            ? fatigueRows.map((item, index) => '<tr><td>'+fatigueNames[index]+'</td><td>'+escapeHtml(item.category || "Non disponible")+'</td><td>'+(Number.isFinite(Number(item.rest_days)) ? escapeHtml(String(item.rest_days))+" j" : "—")+'</td><td>'+(Number.isFinite(Number(item.matches_7d)) ? escapeHtml(String(item.matches_7d)) : "—")+'</td><td>'+(Number.isFinite(Number(item.matches_14d)) ? escapeHtml(String(item.matches_14d)) : "—")+'</td><td>'+(Number.isFinite(Number(item.points)) ? signed(Number(item.points))+" pts" : "—")+'</td></tr>').join("")
+            : '<tr><td colspan="6">Données de repos/fatigue non disponibles</td></tr>';
+          const weatherData = breakdown.weather || {};
+          const forecast = weatherData.forecast_hour || {};
+          const weatherMetric = (label, value, suffix) => value === null || value === undefined || value === "" ? "" : '<span><b>'+label+'</b> '+escapeHtml(String(value))+suffix+'</span>';
+          const weatherDetails = weatherData.valid === true
+            ? '<div style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:#334155">'
+              + weatherMetric("Température", forecast.temperature_2m, " °C")
+              + weatherMetric("Ressenti", forecast.apparent_temperature, " °C")
+              + weatherMetric("Pluie probable", forecast.precipitation_probability, " %")
+              + weatherMetric("Précipitations", forecast.precipitation, " mm")
+              + weatherMetric("Vent", forecast.wind_speed_10m, " km/h")
+              + weatherMetric("Rafales", forecast.wind_gusts_10m, " km/h")
+              + '</div><p style="margin:7px 0 0;color:#64748b;font-size:11px">Prévision disponible. Impact appliqué par le moteur : '+signed(weather)+' point(s).</p>'
+            : '<p style="margin:0;color:#64748b;font-size:12px">Prévision météo non disponible ou non validée pour ce match ; aucun ajustement météo n’est appliqué.</p>';
+          const dynamicExplanation = diagnostics.length
+            ? 'Diagnostic offensif : '+diagnosticLabel(diagnostics[0]?.offense)+' pour '+homeName+' et '+diagnosticLabel(diagnostics[1]?.offense)+' pour '+awayName+'. Diagnostic défensif : '+diagnosticLabel(diagnostics[0]?.defense)+' pour '+homeName+' et '+diagnosticLabel(diagnostics[1]?.defense)+' pour '+awayName+'.'
+            : 'Les diagnostics dynamiques détaillés ne sont pas disponibles.';
+          const declineExplanation = breakdown.both_offense_decline === true
+            ? 'Le moteur signale également une baisse offensive simultanée des deux équipes.'
+            : breakdown.both_offense_decline === false
+              ? 'Le moteur ne signale pas de baisse offensive simultanée des deux équipes.'
+              : '';
+          const equation = base === null
+            ? 'Probabilité de départ non disponible.'
+            : fmt(base)+' % '+signed(total)+' points = '+fmt(yes)+' % (écart éventuel lié aux arrondis).';
+          const sourceNote = engine.calibration_status === "not_calibrated"
+            ? 'Modèle exploratoire non calibré : ces probabilités ne constituent pas des fréquences garanties.'
+            : 'Probabilités et ajustements pré-calculés par le moteur Python.';
           section.innerHTML = '<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(decision)+'</span></strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Ajustement total : <b>'+fmt(total)+' points</b></span><span>Dynamique '+fmt(dynamic)+' · Repos/fatigue '+fmt(fatigue)+' · Météo/température '+fmt(weather)+' · Seuil '+(market.threshold || engine.threshold || 70)+' %</span></footer>'
-            + '<p class="match-detail-empty" style="padding:8px 12px">Probabilités et ajustements calculés en amont par le moteur Python. Modèle exploratoire non calibré.</p>';
+            + '<footer class="over15-v2-design-foot"><span>Ajustement total : <b>'+signed(total)+' points</b></span><span>Dynamique '+signed(dynamic)+' · Repos/fatigue '+signed(fatigue)+' · Météo/température '+signed(weather)+' · Seuil '+fmt(threshold)+' %</span></footer>'
+            + '<details class="v3-explanation" style="margin:10px 12px 12px;padding:10px 12px;border:1px solid #dce6f1;border-radius:9px;background:#f8fafc">'
+            + '<summary style="cursor:pointer;font-weight:750;color:#23415f">Comprendre la décision V3</summary>'
+            + '<div style="display:grid;gap:12px;margin-top:12px">'
+            + '<div><strong style="font-size:12px;color:#23415f">1. Probabilité de départ et résultat</strong><p style="margin:5px 0;font-size:12px;color:#334155">'+equation+'</p><p style="margin:0;font-size:12px;color:#334155">Seuil de décision : '+fmt(threshold)+' %. Verdict : '+escapeHtml(decision)+'.</p></div>'
+            + '<div><strong style="font-size:12px;color:#23415f">2. Dynamique des équipes · '+signed(dynamic)+' points</strong><p style="margin:5px 0;font-size:12px;color:#334155">'+dynamicExplanation+' '+declineExplanation+'</p></div>'
+            + '<div><strong style="font-size:12px;color:#23415f">3. Repos et fatigue · '+signed(fatigue)+' points</strong><div style="overflow-x:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:11px;text-align:left"><thead><tr><th>Équipe</th><th>Catégorie</th><th>Repos</th><th>Matchs / 7 j</th><th>Matchs / 14 j</th><th>Impact</th></tr></thead><tbody>'+fatigueDetails+'</tbody></table></div></div>'
+            + '<div><strong style="font-size:12px;color:#23415f">4. Météo et température · '+signed(weather)+' points</strong><div style="margin-top:6px">'+weatherDetails+'</div></div>'
+            + '<p style="margin:0;padding-top:8px;border-top:1px solid #e2e8f0;font-size:11px;color:#64748b">'+sourceNote+' Les facteurs indisponibles sont indiqués comme tels et ne sont pas interprétés comme des signaux favorables.</p>'
+            + '</div></details>';
           panel.appendChild(section);
         };
         renderOverUnderV2(experimentOver25.querySelector(".over15-engine-container"), "over_2_5", "Over 2.5");
