@@ -302,18 +302,23 @@
     fetch(OVER_UNDER_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Pronostics V2 Over/Under indisponibles.", error); return null; }),
+    fetch("./data/prediction-engine-results.json?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("Résultats pré-calculés V1/V2/V3 indisponibles.", error); return null; }),
     loadMatchAnalytics(),
     fetch("./data/prediction-history.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
   ])
-    .then(([matches, standings, goalPredictions, overUnderV2, matchAnalytics, predictionHistory]) => {
+    .then(([matches, standings, goalPredictions, overUnderV2, unifiedResults, matchAnalytics, predictionHistory]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
       const standingsIndex = buildStandingsIndex(standings);
       const goalPredictionsIndex = buildGoalPredictionsIndex(goalPredictions);
       const overUnderV2Index = buildOverUnderV2Index(overUnderV2);
+      const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
+        .map(record => [String(record.match_id || ""), record]));
       const predictionHistoryIndex = new Map((Array.isArray(predictionHistory?.records) ? predictionHistory.records : [])
         .map(record => [String(record.match_id || ""), record]));
       const matchAnalyticsIndex = new Map();
@@ -1105,15 +1110,12 @@
         const renderOverUnderV2 = (panel, marketKey, label) => {
           if (!panel) return;
           const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
-          const record = overUnderV2Index.get(predictionKey);
-          const scoped = Boolean(record && record.competition_slug === selectedDetailMatch.competition_slug
-            && record.season === selectedDetailMatch.season);
-          const market = scoped && record.status === "available" ? record.markets?.[marketKey] : null;
-          const goalPrediction = goalPredictionsIndex.get(String(selectedDetailMatch.match_id || selectedDetailMatch.id || ""));
-          const expectedGoals = goalPrediction?.expected_goals || {};
-          const lambdaHome = Number(expectedGoals.lambda_home);
-          const lambdaAway = Number(expectedGoals.lambda_away);
-          const lambdaFooter = expectedGoals.status === "estimated" && Number.isFinite(lambdaHome) && Number.isFinite(lambdaAway) && lambdaHome >= 0 && lambdaAway >= 0
+          const unifiedMatch = engineResultsIndex.get(predictionKey);
+          const engine = unifiedMatch?.engines?.v2;
+          const market = engine?.calculation_status === "available" ? engine.prediction?.[marketKey] : null;
+          const lambdaHome = Number(engine?.lambda_home);
+          const lambdaAway = Number(engine?.lambda_away);
+          const lambdaFooter = Number.isFinite(lambdaHome) && Number.isFinite(lambdaAway)
             ? "λ domicile : "+lambdaHome.toFixed(2)+" · λ extérieur : "+lambdaAway.toFixed(2)+" · Poisson indépendant · non calibré"
             : "λ domicile : indisponible · λ extérieur : indisponible · Poisson indépendant · non calibré";
           const section = document.createElement("section");
@@ -1137,105 +1139,32 @@
           panel.appendChild(section);
         };
         renderOverUnderV2(experiment.querySelector(".over15-engine-container"), "over_1_5", "Over 1.5");
-        const v3TeamDiagnostics = new Map();
-        const renderOverUnderV3 = async (panel, marketKey, marketLabel) => {
+        const renderOverUnderV3 = (panel, marketKey, marketLabel) => {
           if (!panel) return;
-          const matchSnapshot = selectedDetailMatch;
-          const predictionKey=String(selectedDetailMatch.match_id||selectedDetailMatch.provider_match_id||selectedDetailMatch.id||"");
-          const record=overUnderV2Index.get(predictionKey);
-          const scoped=Boolean(record&&record.competition_slug===selectedDetailMatch.competition_slug&&record.season===selectedDetailMatch.season);
-          const market=scoped&&record.status==="available"?record.markets?.[marketKey]:null;
-          const section=document.createElement("section");section.className="over15-v2-design";
-          if(!market||!Number.isFinite(Number(market.probability_yes))||!Number.isFinite(Number(market.probability_no))){
-            section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · INDISPONIBLE</strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header><p class="match-detail-empty">Probabilité JSON V2 indisponible.</p>';panel.appendChild(section);return;
+          const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
+          const engine = engineResultsIndex.get(predictionKey)?.engines?.v3;
+          const market = engine?.calculation_status === "available" ? engine.prediction?.[marketKey] : null;
+          const section = document.createElement("section");
+          section.className = "over15-v2-design";
+          if (!market || !Number.isFinite(Number(market.probability_yes)) || !Number.isFinite(Number(market.probability_no))) {
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>Moteur V3 · INDISPONIBLE</strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header><p class="match-detail-empty">Résultat V3 pré-calculé indisponible pour ce match.</p>';
+            panel.appendChild(section);
+            return;
           }
-          const baseYes=Number(market.probability_yes),baseNo=Number(market.probability_no),baseDecision=String(market.prediction||(baseYes>=70?"OUI":"NON")).toUpperCase();
-          const names=[selectedDetailMatch.home_team,selectedDetailMatch.away_team],ids=[String(selectedDetailMatch.home_team_id||""),String(selectedDetailMatch.away_team_id||"")];
-          const dyn=ids.map(id=>v3TeamDiagnostics.get(id)||null);
-          const sig=d=>!d?"indisponible":d.status==="insuffisant"?"indisponible":d.offense==="favorable"&&d.defense==="défavorable"||d.offense==="défavorable"&&d.defense==="favorable"?"mixte":d.offense==="défavorable"||d.defense==="défavorable"?"défavorable":d.offense==="favorable"||d.defense==="favorable"?"favorable":"neutre";
-          const history=await loadHistoryData();if(selectedDetailMatch!==matchSnapshot||!panel.isConnected)return;
-          const ko=Date.parse(selectedDetailMatch.kickoff_utc||"");
-          const loads=names.map(name=>{const rows=history.recentForm?.teams?.[String(name||"").toLowerCase()]?.matches;if(!Array.isArray(rows)||!Number.isFinite(ko))return{rest:null,n7:null,n14:null};const dates=rows.map(r=>Date.parse(r.date||"")).filter(d=>Number.isFinite(d)&&d<ko);const last=dates.length?Math.max(...dates):null;return{rest:last===null?null:Math.floor((ko-last)/86400000),n7:dates.filter(d=>ko-d<=7*86400000).length,n14:dates.filter(d=>ko-d<=14*86400000).length};});
-          const fatigue=l=>l.rest===null?"indisponible":l.rest<=2||l.n7>=3||l.n14>=4?"élevée":l.rest<=4||l.n7>=2||l.n14>=3?"réduite":l.rest>=5&&l.rest<=7&&l.n7<=1&&l.n14<=2?"repos favorable":"normal";
-          const bothDecline=dyn.length===2&&dyn.every(d=>d&&d.offense==="défavorable"&&d.status!=="insuffisant");
-          // Exploratory context adjustment in percentage points; not statistically calibrated.
-          const teamDynamicAdjustment=d=>{const s=sig(d);return s==="favorable"?4:s==="défavorable"?-4:0;};
-          const teamFatigueAdjustment=l=>fatigue(l)==="élevée"?-3:fatigue(l)==="réduite"?-2:fatigue(l)==="repos favorable"?(l.rest>=6?1.5:1):0;
-          const rawDynamicAdjustment=dyn.reduce((sum,d)=>sum+teamDynamicAdjustment(d),0);
-          const rawFatigueAdjustment=loads.reduce((sum,l)=>sum+teamFatigueAdjustment(l),0);
-          const dynamicAdjustment=Math.max(-6,Math.min(6,rawDynamicAdjustment));
-          const fatigueAdjustment=Math.max(-5,Math.min(2.5,rawFatigueAdjustment));
-          const weatherRecords=await weatherDataPromise;if(selectedDetailMatch!==matchSnapshot||!panel.isConnected)return;
-          const weatherRecord=weatherRecords[String(selectedDetailMatch.id||selectedDetailMatch.match_id||"")];
-          const weatherHour=weatherRecord?.forecast_hour||{};
-          const weatherKickoff=Date.parse(selectedDetailMatch.kickoff_utc||"");
-          const weatherTime=Date.parse(weatherHour.time_utc||weatherHour.time_local||"");
-          const weatherRetrieved=Date.parse(weatherRecord?.retrieved_at_utc||weatherRecord?.updated_at_utc||"");
-          const weatherValid=Boolean(weatherRecord&&weatherRecord.stadium?.status==="verified"&&Number.isFinite(weatherTime)&&Number.isFinite(weatherKickoff)&&Math.abs(weatherTime-weatherKickoff)<=2*3600000&&Number.isFinite(weatherRetrieved)&&Date.now()-weatherRetrieved<=48*3600000);
-          const weatherReasons=[];
-          let rawWeatherAdjustment=0;
-          const addWeather=(reason,points)=>{if(points){rawWeatherAdjustment+=points;weatherReasons.push(reason+" "+points.toFixed(2).replace(".",",")+" pt");}};
-          const precip=Number(weatherHour.precipitation??weatherHour.rain??0);
-          if(weatherValid&&Number.isFinite(precip)){if(precip>=5)addWeather("Pluie forte", -2);else if(precip>=2)addWeather("Pluie significative",-1);}
-          const wind=Number(weatherHour.wind_speed_10m),gust=Number(weatherHour.wind_gusts_10m);
-          if(weatherValid&&Number.isFinite(wind)&&wind>=30)addWeather("Vent soutenu",-1.5);
-          if(weatherValid&&Number.isFinite(gust)&&gust>=50)addWeather("Rafales fortes",-2);
-          const snow=Number(weatherHour.snowfall);
-          if(weatherValid&&Number.isFinite(snow)&&snow>0)addWeather("Neige",-1.5);
-          const weatherCode=Number(weatherHour.weather_code);
-          if(weatherValid&&(weatherCode===45||weatherCode===48))addWeather("Brouillard dense",-0.75);
-          if(weatherValid&&weatherCode>=95)addWeather("Orage sévère",-2);
-          const temp=weatherHour.temperature_2m==null?NaN:Number(weatherHour.temperature_2m),feels=weatherHour.apparent_temperature==null?NaN:Number(weatherHour.apparent_temperature);
-          const heatSignal=Math.max(...[temp,feels].filter(Number.isFinite));
-          const coldSignal=Math.min(...[temp,feels].filter(Number.isFinite));
-          if(weatherValid&&Number.isFinite(heatSignal)){
-            if(heatSignal>=35)addWeather("Chaleur extrême",marketKey==="over_1_5"? -1:marketKey==="over_2_5"? -2:-1.5);
-            else if(heatSignal>=30)addWeather("Forte chaleur",marketKey==="over_1_5"? -0.5:-1);
-          }
-          if(weatherValid&&Number.isFinite(coldSignal)){
-            if(coldSignal<=0)addWeather("Froid extrême",marketKey==="over_1_5"? -1:marketKey==="over_2_5"? -1.5:-1);
-            else if(coldSignal<=4)addWeather("Froid marqué",-0.5);
-          }
-          const weatherCap=marketKey==="over_1_5"?2:marketKey==="over_2_5"?4:3.5;
-          const weatherAdjustment=weatherValid?Math.max(-weatherCap,Math.min(0,rawWeatherAdjustment)):0;
-          const weatherStatus=weatherValid?"disponible":"indisponible (lieu, horaire ou fraîcheur non validés)";
-          const weatherSummary=weatherValid?(weatherReasons.length?weatherReasons.join(" · "):"Conditions météo sans impact selon les seuils"):"Météo ignorée : "+weatherStatus;
-          const totalAdjustment=Math.max(-13,Math.min(10,dynamicAdjustment+fatigueAdjustment+weatherAdjustment));
-          const adjustedYes=Math.max(1,Math.min(99,baseYes+totalAdjustment));
-          const adjustedNo=100-adjustedYes;
-          let verdict=adjustedYes>=70?"OUI":"NON",label=verdict,notes=[];
-          if(baseDecision==="OUI"){
-            if(bothDecline&&adjustedYes<70){verdict="BOF";label="BOF";notes.push("Dynamique offensive défavorable des deux équipes: déclassement sous le seuil.");}
-            else if(totalAdjustment<0){label="OUI prudent";notes.push("Les critères contextuels réduisent la probabilité V3.");}
-            else if(totalAdjustment>0){label="OUI renforcé";notes.push("Les critères contextuels augmentent la probabilité V3.");}
-            else{label="OUI conservé";notes.push("Aucun ajustement contextuel net.");}
-          }else{
-            if(adjustedYes>=70){label="OUI (V3)";notes.push("Les facteurs contextuels font franchir le seuil de 70 %; à valider historiquement.");}
-            else if(totalAdjustment<0){label="NON renforcé";notes.push("Les facteurs contextuels réduisent la probabilité V3.");}
-            else if(totalAdjustment>0){label="NON prudent";notes.push("Les facteurs contextuels augmentent la probabilité V3, mais restent sous 70 %.");}
-            else{label="NON conservé";notes.push("Aucun ajustement contextuel net.");}
-          }
-                    const color=verdict==="OUI"?"#15803d":verdict==="BOF"?"#b45309":"#b91c1c",pY=adjustedYes.toFixed(2).replace(".",","),pN=adjustedNo.toFixed(2).replace(".",",");
-          const teamCards=names.map((name,i)=>{
-            const d=dyn[i],l=loads[i],dynamicSignal=sig(d),fatigueSignal=fatigue(l);
-            const dynPts=teamDynamicAdjustment(d),fatiguePts=teamFatigueAdjustment(l),teamPts=dynPts+fatiguePts;
-            const dynamicBadge=dynamicSignal==="favorable"?"#dcfce7":dynamicSignal==="défavorable"?"#fee2e2":dynamicSignal==="mixte"?"#fef3c7":"#f1f5f9";
-            const dynamicTextColor=dynamicSignal==="favorable"?"#166534":dynamicSignal==="défavorable"?"#991b1b":dynamicSignal==="mixte"?"#92400e":"#475569";
-            const fatigueBadge=fatigueSignal==="élevée"?"#fee2e2":fatigueSignal==="réduite"?"#fef3c7":fatigueSignal==="repos favorable"?"#dcfce7":fatigueSignal==="normal"?"#f1f5f9":"#f1f5f9";
-            const fatigueTextColor=fatigueSignal==="élevée"?"#991b1b":fatigueSignal==="réduite"?"#92400e":fatigueSignal==="repos favorable"?"#166534":fatigueSignal==="normal"?"#475569":"#475569";
-            return '<article style="border:1px solid #dbe4ed;border-radius:10px;padding:12px;background:#fff;min-width:0"><strong style="font-size:14px">'+escapeHtml(name)+'</strong><div style="margin:7px 0;padding:6px 8px;border-radius:7px;background:'+dynamicBadge+';color:'+dynamicTextColor+';font-size:12px;font-weight:700">Dynamique : '+escapeHtml(dynamicSignal)+'</div><small style="color:#64748b;line-height:1.4">'+escapeHtml(d?.label||"Performance proche de la référence")+'</small><div style="border-top:1px solid #e8edf2;margin:9px 0;padding-top:8px"><div style="font-weight:600;font-size:12px">Repos : '+(l.rest===null?"indisponible":l.rest+" jours")+'</div><div style="margin:5px 0;padding:5px 7px;border-radius:7px;background:'+fatigueBadge+';color:'+fatigueTextColor+';font-size:12px;font-weight:700">'+escapeHtml(fatigueSignal)+'</div><small style="color:#64748b">Matchs 7 j : '+(l.n7??"—")+' · 14 j : '+(l.n14??"—")+'</small></div><div style="font-weight:700;color:'+(teamPts<0?"#b45309":teamPts>0?"#15803d":"#64748b")+';font-size:12px">Impact équipe : '+teamPts.toFixed(2).replace(".",",")+' pt</div></article>';
-          }).join("");
-          let explanation="";
-          if(dynamicAdjustment===0&&fatigueAdjustment===0) explanation="Les critères contextuels ne modifient pas la probabilité.";
-          else if(dynamicAdjustment===0&&fatigueAdjustment>0) explanation="La dynamique des équipes ne modifie pas la probabilité. Le repos favorable des équipes augmente la probabilité de "+fatigueAdjustment.toFixed(2).replace(".",",")+" point"+(fatigueAdjustment>=2?"s":"")+".";
-          else if(dynamicAdjustment===0&&fatigueAdjustment<0) explanation="La dynamique des équipes ne modifie pas la probabilité. "+(loads.every(l=>fatigue(l)==="élevée")?"La fatigue élevée des deux équipes":loads.every(l=>fatigue(l)==="réduite")?"Le repos réduit des deux équipes":"Le repos ou la charge de matchs") +" entraîne une baisse de "+Math.abs(fatigueAdjustment).toFixed(2).replace(".",",")+" point"+(Math.abs(fatigueAdjustment)>=2?"s":"")+".";
-          else if(dynamicAdjustment!==0&&fatigueAdjustment!==0) explanation="La dynamique "+(dynamicAdjustment>0?"augmente":"réduit")+" la probabilité de "+Math.abs(dynamicAdjustment).toFixed(2).replace(".",",")+" point"+(Math.abs(dynamicAdjustment)>=2?"s":"")+", tandis que le repos/la charge "+(fatigueAdjustment>0?"l'augmente":"la réduit")+" de "+Math.abs(fatigueAdjustment).toFixed(2).replace(".",",")+" point"+(Math.abs(fatigueAdjustment)>=2?"s":"")+". Bilan : "+totalAdjustment.toFixed(2).replace(".",",")+" point"+(Math.abs(totalAdjustment)>=2?"s":"")+".";
-          else if(dynamicAdjustment>0) explanation="La dynamique favorable augmente la probabilité de "+dynamicAdjustment.toFixed(2).replace(".",",")+" point"+(dynamicAdjustment>=2?"s":"")+".";
-          else explanation="La dynamique défavorable réduit la probabilité de "+Math.abs(dynamicAdjustment).toFixed(2).replace(".",",")+" point"+(Math.abs(dynamicAdjustment)>=2?"s":"")+".";
-          const explanationHtml='<div style="margin:10px 12px 4px;padding:10px 12px;border:1px solid #dbe4ed;border-radius:9px;background:#f8fafc;color:#334155;font-size:13px;line-height:1.45"><strong style="display:block;margin-bottom:4px;color:#1e293b">Pourquoi la probabilité a changé ?</strong>'+escapeHtml(explanation)+'</div><div style="margin:6px 12px 4px;padding:9px 11px;border:1px solid #dbe4ed;border-radius:9px;background:#f8fafc;color:#334155;font-size:12px;line-height:1.45"><strong style="display:block;margin-bottom:3px;color:#1e293b">Impact météo : '+weatherAdjustment.toFixed(2).replace(".",",")+' pt</strong>'+escapeHtml(weatherSummary)+'</div>';
-          const cardsHtml='<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 12px">'+teamCards+'</div>';
-          const methodology='<details style="margin:8px 12px 10px;color:#526174;font-size:12px"><summary style="cursor:pointer;padding:7px 9px;border:1px solid #dbe4ed;border-radius:8px;background:#f8fafc;color:#334155;font-size:13px;font-weight:650">ℹ️ Méthode et limites</summary><div style="display:grid;gap:7px;margin-top:7px"><section style="padding:9px 11px;border:1px solid #bfdbfe;border-radius:8px;background:#f5f9ff;color:#334e75;line-height:1.55"><strong style="display:block;margin-bottom:4px;color:#315b91">🧪 Méthode</strong>Ajustements exploratoires en points de pourcentage : dynamique ±4 par équipe, plafond global ±6.<br>Repos/fatigue : −2 (repos réduit), −3 (fatigue élevée), +1 (repos favorable à 5 jours) ou +1,5 (6 à 7 jours avec charge faible) par équipe ; plafond −5/+2,5.<br>Total contextuel plafonné à ±10.<br>Météo : prévision fraîche (≤48 h), stade vérifié, horaire à ±2 h ; seuils pluie, vent, rafales, neige, brouillard, orage et température/ressenti.<br>Plafond météo selon marché : Over 1.5 ±2 ; Over 2.5 ±4 ; BTTS ±3,5.</section><section style="padding:9px 11px;border:1px solid #fcd34d;border-radius:8px;background:#fffcf2;color:#6b5426;line-height:1.55"><strong style="display:block;margin-bottom:4px;color:#9a6b13">⚠️ Limites</strong>Historique partiel (5 matchs max/compétition).<br>Coefficients exploratoires, non calibrés et non backtestés.<br>Ces ajustements ne constituent pas une validation statistique de la prédiction.</section></div></details>';
-          section.innerHTML='<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(label)+'</span></strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header><div class="over15-v2-design-probs"><div class="yes"><strong>OUI ajusté</strong><b>'+pY+' %</b></div><div class="no"><strong>NON ajusté</strong><b>'+pN+' %</b></div></div><div class="over15-v2-design-bar"><span class="yes" style="width:'+adjustedYes+'%"></span><span class="no" style="width:'+adjustedNo+'%"></span></div><footer class="over15-v2-design-foot"><span class="v3-adjust-summary"><span class="v3-adjust-label">Ajustement total :</span><strong class="v3-adjust-value">'+totalAdjustment.toFixed(2).replace(".",",")+' points</strong></span><span class="v3-adjust-detail">Dynamique '+dynamicAdjustment.toFixed(2).replace(".",",")+' · Fatigue '+fatigueAdjustment.toFixed(2).replace(".",",")+' · Météo '+weatherAdjustment.toFixed(2).replace(".",",")+' · Règles exploratoires non calibrées</span></footer>'+cardsHtml+explanationHtml+methodology;
+          const yes = Number(market.probability_yes), no = Number(market.probability_no);
+          const decision = String(market.prediction || "INDISPONIBLE");
+          const color = decision === "OUI" ? "#15803d" : "#b91c1c";
+          const breakdown = engine.context_adjustments?.[marketKey] || {};
+          const dynamic = Number(breakdown.dynamic_adjustment || 0);
+          const fatigue = Number(breakdown.fatigue_adjustment || 0);
+          const weather = Number(breakdown.weather_adjustment || 0);
+          const total = Number(breakdown.total_adjustment || 0);
+          const fmt = value => Number(value).toFixed(2).replace(".", ",");
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(decision)+'</span></strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header>'
+            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
+            + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
+            + '<footer class="over15-v2-design-foot"><span>Ajustement total : <b>'+fmt(total)+' points</b></span><span>Dynamique '+fmt(dynamic)+' · Repos/fatigue '+fmt(fatigue)+' · Météo/température '+fmt(weather)+' · Seuil '+(market.threshold || engine.threshold || 70)+' %</span></footer>'
+            + '<p class="match-detail-empty" style="padding:8px 12px">Probabilités et ajustements calculés en amont par le moteur Python. Modèle exploratoire non calibré.</p>';
           panel.appendChild(section);
         };
         renderOverUnderV2(experimentOver25.querySelector(".over15-engine-container"), "over_2_5", "Over 2.5");
