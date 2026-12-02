@@ -1168,8 +1168,11 @@
               + weatherMetric("Rafales", forecast.wind_gusts_10m, " km/h")
               + '</div><p style="margin:7px 0 0;color:#64748b;font-size:11px">Prévision disponible. Impact appliqué par le moteur : '+signed(weather)+' point(s).</p>'
             : '<p style="margin:0;color:#64748b;font-size:12px">Prévision météo non disponible ou non validée pour ce match ; aucun ajustement météo n’est appliqué.</p>';
+          const marketDefenseLabel = value => (marketKey === "over_1_5" || marketKey === "over_2_5")
+            ? diagnosticLabel(value === "favorable" ? "défavorable" : value === "défavorable" ? "favorable" : value)
+            : diagnosticLabel(value);
           const dynamicExplanation = diagnostics.length
-            ? 'Diagnostic offensif : '+diagnosticLabel(diagnostics[0]?.offense)+' pour '+homeName+' et '+diagnosticLabel(diagnostics[1]?.offense)+' pour '+awayName+'. Diagnostic défensif : '+diagnosticLabel(diagnostics[0]?.defense)+' pour '+homeName+' et '+diagnosticLabel(diagnostics[1]?.defense)+' pour '+awayName+'.'
+            ? 'Diagnostic offensif : '+diagnosticLabel(diagnostics[0]?.offense)+' pour '+homeName+' et '+diagnosticLabel(diagnostics[1]?.offense)+' pour '+awayName+'. Signal défensif pour le marché : '+marketDefenseLabel(diagnostics[0]?.defense)+' pour '+homeName+' et '+marketDefenseLabel(diagnostics[1]?.defense)+' pour '+awayName+'.'
             : 'Les diagnostics dynamiques détaillés ne sont pas disponibles.';
           const declineExplanation = breakdown.both_offense_decline === true
             ? 'Le moteur signale également une baisse offensive simultanée des deux équipes.'
