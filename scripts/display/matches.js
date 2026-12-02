@@ -1182,7 +1182,7 @@
           const sourceNote = engine.calibration_status === "not_calibrated"
             ? 'Modèle exploratoire non calibré : ces probabilités ne constituent pas des fréquences garanties.'
             : 'Probabilités et ajustements pré-calculés par le moteur Python.';
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(decision)+'</span></strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header>'
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(decision)+'</span></strong><span>Poisson · '+escapeHtml(marketLabel)+' · Repos · Tendance · Météo</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Ajustement total : <b>'+signed(total)+' points</b></span><span>Dynamique '+signed(dynamic)+' · Repos/fatigue '+signed(fatigue)+' · Météo/température '+signed(weather)+' · Seuil '+fmt(threshold)+' %</span></footer>'
