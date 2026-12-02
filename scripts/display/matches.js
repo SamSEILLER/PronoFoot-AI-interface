@@ -1494,7 +1494,7 @@
             const mainTone = formTone==="positive"?"positive":formTone==="negative"?"negative":(formTone==="warning"||formTone==="info")?"warning":"neutral";
             const mainDelta = before.points.value==null||latest.points.value==null||Math.abs(before.points.value)<0.001 ? "—" : ((latest.points.value-before.points.value)/Math.abs(before.points.value)*100);
             const mainDeltaText = mainDelta==="—"?"—":(mainDelta>0?"+":"")+Math.round(mainDelta)+" %";
-            const quickStatus = enoughMatches ? "Attaque "+offenseDiagnostic : "Données limitées";
+            const quickStatus = enoughMatches ? "Attaque "+offenseDiagnostic+" · Défense "+defenseDiagnostic : "Données limitées";
             const quickMetrics = [
               ["Points",before.points,latest.points,false],
               ["xG",before.xg,latest.xg,false],
