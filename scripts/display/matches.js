@@ -342,7 +342,7 @@
       });
 
       const normalizePlayerNameForMatch = value => String(value || "")
-        .normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
         .toLocaleLowerCase("fr").replace(/[^a-z0-9]+/g," ").trim();
       const getUnavailableGoalScorers = targetMatch => {
         const matchId = String(targetMatch?.match_id || targetMatch?.provider_match_id || targetMatch?.id || "");
