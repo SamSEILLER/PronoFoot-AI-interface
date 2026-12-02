@@ -1184,27 +1184,23 @@
               : "Aucun match terminé avec un score exploitable n’est disponible dans la même compétition et la même saison.")
             : "Part des matchs où chaque équipe a marqué au moins 1 but parmi les derniers matchs disponibles, dans la même compétition et la même saison ("+teamStats.map(team=>team.validCount+" pour "+team.name).join(", ")+").";
           const poissonV2Html = (() => {
-            const prediction = goalPredictionsIndex.get(String(selectedDetailMatch.match_id || selectedDetailMatch.id || ""));
-            const expected = prediction?.expected_goals || {};
-            const lambdaHome = Number(expected.lambda_home);
-            const lambdaAway = Number(expected.lambda_away);
-            const threshold = 70;
-            if (expected.status !== "estimated" || !Number.isFinite(lambdaHome) || !Number.isFinite(lambdaAway) || lambdaHome < 0 || lambdaAway < 0) {
-              return '<section class="over15-v2-design over15-v2-btts"><header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 BTTS · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · BTTS</span></header><p class="match-detail-empty">Paramètres xG indisponibles</p></section>';
+            const matchId = String(selectedDetailMatch.match_id || selectedDetailMatch.id || "");
+            const engine = engineResultsIndex.get(matchId)?.engines?.v2;
+            const market = engine?.calculation_status === "available" ? engine.prediction?.btts : null;
+            if (!market || !Number.isFinite(Number(market.probability_yes)) || !Number.isFinite(Number(market.probability_no))) {
+              return '<section class="over15-v2-design over15-v2-btts"><header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 BTTS · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · BTTS</span></header><p class="match-detail-empty">Résultat V2 pré-calculé indisponible.</p></section>';
             }
-            const pHomeScores = 1 - Math.exp(-lambdaHome);
-            const pAwayScores = 1 - Math.exp(-lambdaAway);
-            const pYes = Math.max(0, Math.min(1, pHomeScores * pAwayScores));
-            const pNo = 1 - pYes;
-            const yesPct = pYes * 100;
-            const noPct = pNo * 100;
-            const verdict = yesPct >= threshold ? "OUI" : "NON";
+            const yes = Number(market.probability_yes), no = Number(market.probability_no);
+            const verdict = String(market.prediction || "INDISPONIBLE");
             const color = verdict === "OUI" ? "#15803d" : "#b91c1c";
-            return '<section class="over15-v2-design over15-v2-btts">' +
-              '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 BTTS · <span style="color:'+color+'">'+verdict+'</span></strong><span>Poisson · BTTS</span></header>' +
-              '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+yesPct.toFixed(2).replace(".",",")+' %</b></div><div class="no"><strong>NON</strong><b>'+noPct.toFixed(2).replace(".",",")+' %</b></div></div>' +
-              '<div class="over15-v2-design-bar" role="img" aria-label="OUI '+yesPct.toFixed(2)+' %, NON '+noPct.toFixed(2)+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yesPct))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,noPct))+'%"></span></div>' +
-              '<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>'+threshold+' %</b></span><span>λ domicile : '+lambdaHome.toFixed(2)+' · λ extérieur : '+lambdaAway.toFixed(2)+' · Poisson indépendant · non calibré</span></footer>'+'<div class="over15-poisson-explanation" style="margin:8px 12px 10px;padding:11px 12px;border:1px solid #dbe7f3;border-radius:9px;background:#f8fbff;color:#425b76;text-align:center"><div style="font-size:10px;font-weight:800;color:#315d86;margin-bottom:6px">FORMULE DE POISSON UTILISÉE · BTTS</div><div style="font-size:14px;font-weight:750;color:#173f70;line-height:1.6">P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)</div><div style="font-size:10px;color:#64748b;margin-top:5px">Chaque équipe doit marquer au moins 1 but · Poisson indépendant</div></div></section>';
+            const fmt = value => value.toFixed(2).replace(".",",");
+            const lh = Number(engine.lambda_home), la = Number(engine.lambda_away);
+            const lambdaText = Number.isFinite(lh) && Number.isFinite(la) ? "λ domicile : "+lh.toFixed(2)+" · λ extérieur : "+la.toFixed(2) : "Paramètres λ indisponibles";
+            return '<section class="over15-v2-design over15-v2-btts">'
+              + '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 BTTS · <span style="color:'+color+'">'+verdict+'</span></strong><span>Poisson · BTTS</span></header>'
+              + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
+              + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
+              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+(market.threshold || engine.threshold || 70)+' %</b></span><span>'+lambdaText+' · non calibré</span></footer></section>';
           })();
           experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+poissonV2Html+'</div><div class="over15-v3-btts-container"></div></section>';
         };
