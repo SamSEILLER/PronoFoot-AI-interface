@@ -1082,7 +1082,12 @@
           const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
           const unifiedMatch = engineResultsIndex.get(predictionKey);
           const engine = unifiedMatch?.engines?.v2;
-          const market = engine?.calculation_status === "available" ? engine.prediction?.[marketKey] : null;
+          const candidateMarket = engine?.prediction?.[marketKey];
+          const market = candidateMarket
+            && Number.isFinite(Number(candidateMarket.probability_yes))
+            && Number.isFinite(Number(candidateMarket.probability_no))
+            ? candidateMarket
+            : null;
           const lambdaHome = Number(engine?.lambda_home);
           const lambdaAway = Number(engine?.lambda_away);
           const lambdaFooter = Number.isFinite(lambdaHome) && Number.isFinite(lambdaAway)
@@ -1113,7 +1118,12 @@
           if (!panel) return;
           const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
           const engine = engineResultsIndex.get(predictionKey)?.engines?.v3;
-          const market = engine?.calculation_status === "available" ? engine.prediction?.[marketKey] : null;
+          const candidateMarket = engine?.prediction?.[marketKey];
+          const market = candidateMarket
+            && Number.isFinite(Number(candidateMarket.probability_yes))
+            && Number.isFinite(Number(candidateMarket.probability_no))
+            ? candidateMarket
+            : null;
           const section = document.createElement("section");
           section.className = "over15-v2-design";
           if (!market || !Number.isFinite(Number(market.probability_yes)) || !Number.isFinite(Number(market.probability_no))) {
