@@ -305,12 +305,15 @@
     fetch("./data/prediction-engine-results.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Résultats pré-calculés V1/V2/V3 indisponibles.", error); return null; }),
+    fetch("./data/team-diagnostics.json?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("Diagnostics équipes indépendants indisponibles.", error); return null; }),
     loadMatchAnalytics(),
     fetch("./data/prediction-history.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
   ])
-    .then(([matches, standings, goalPredictions, overUnderV2, unifiedResults, matchAnalytics, predictionHistory]) => {
+    .then(([matches, standings, goalPredictions, overUnderV2, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -319,6 +322,10 @@
       const overUnderV2Index = buildOverUnderV2Index(overUnderV2);
       const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
         .map(record => [String(record.match_id || ""), record]));
+      const teamDiagnosticsIndex = new Map(Object.entries(
+        teamDiagnosticsPayload?.matches && typeof teamDiagnosticsPayload.matches === "object"
+          ? teamDiagnosticsPayload.matches : {}
+      ));
       const predictionHistoryIndex = new Map((Array.isArray(predictionHistory?.records) ? predictionHistory.records : [])
         .map(record => [String(record.match_id || ""), record]));
       const getPrecomputedV1Market = (marketKey) => {
@@ -1280,11 +1287,7 @@
           const chartPayloads = [];
           const quickSummaries = [];
           const comparisonPeriods = [];
-          const centralMatchRecord = engineResultsIndex.get(String(selectedDetailMatch.match_id || ""));
-          const centralV3 = centralMatchRecord?.engines?.v3 || {};
-          const centralTeamDiagnostics = centralV3.team_diagnostics
-            || centralV3.context_adjustments?.over_1_5?.team_diagnostics
-            || null;
+          const centralTeamDiagnostics = teamDiagnosticsIndex.get(String(selectedDetailMatch.match_id || ""))?.teams || null;
           const cards = sides.map((team, teamIndex) => {
             const entry = analytics.teams.get(team.id);
             const recent = (entry?.recent_match_ids || []).map((id) => analytics.matchesById.get(String(id))).filter(Boolean)
