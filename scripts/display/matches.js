@@ -1280,6 +1280,11 @@
           const chartPayloads = [];
           const quickSummaries = [];
           const comparisonPeriods = [];
+          const centralMatchRecord = engineResultsIndex.get(String(selectedDetailMatch.match_id || ""));
+          const centralV3 = centralMatchRecord?.engines?.v3 || {};
+          const centralTeamDiagnostics = centralV3.team_diagnostics
+            || centralV3.context_adjustments?.over_1_5?.team_diagnostics
+            || null;
           const cards = sides.map((team, teamIndex) => {
             const entry = analytics.teams.get(team.id);
             const recent = (entry?.recent_match_ids || []).map((id) => analytics.matchesById.get(String(id))).filter(Boolean)
@@ -1406,8 +1411,10 @@
               if (inverse) direction = direction === "positive" ? "negative" : "positive";
               return direction === "positive" ? "favorable" : "défavorable";
             };
-            const offenseDiagnostic = sharedSignal(goalDelta,xgDelta,0.25,0.2);
-            const defenseDiagnostic = sharedSignal(concededDelta,xgaDelta,0.15,0.15);
+            const centralDiagnostic = Array.isArray(centralTeamDiagnostics) ? centralTeamDiagnostics[teamIndex] : null;
+            const diagnosticsAvailable = centralDiagnostic?.status === "ok";
+            const offenseDiagnostic = diagnosticsAvailable ? centralDiagnostic.offense : "données indisponibles";
+            const defenseDiagnostic = diagnosticsAvailable ? centralDiagnostic.defense : "données indisponibles";
             const enoughMatches = previousFive.length >= 3 && latestFive.length >= 3 && latest.points.count >= 3 && before.points.count >= 3;
             const resultsBetter = resultDelta !== null && resultDelta >= 0.45 && (goalDelta === null || goalDelta >= 0.25) && (concededDelta === null || concededDelta <= 0.15);
             const resultsWorse = resultDelta !== null && resultDelta <= -0.45 && (goalDelta === null || goalDelta <= -0.25 || concededDelta >= 0.25);
@@ -1494,7 +1501,7 @@
             const mainTone = formTone==="positive"?"positive":formTone==="negative"?"negative":(formTone==="warning"||formTone==="info")?"warning":"neutral";
             const mainDelta = before.points.value==null||latest.points.value==null||Math.abs(before.points.value)<0.001 ? "—" : ((latest.points.value-before.points.value)/Math.abs(before.points.value)*100);
             const mainDeltaText = mainDelta==="—"?"—":(mainDelta>0?"+":"")+Math.round(mainDelta)+" %";
-            const quickStatus = enoughMatches ? "Attaque "+offenseDiagnostic+" · Défense "+defenseDiagnostic : "Données limitées";
+            const quickStatus = diagnosticsAvailable ? "Attaque "+offenseDiagnostic+" · Défense "+defenseDiagnostic : "Diagnostics V3 indisponibles";
             const quickMetrics = [
               ["Points",before.points,latest.points,false],
               ["xG",before.xg,latest.xg,false],
@@ -1509,7 +1516,7 @@
             }).join("");
             if (hasPreviousPeriod) quickSummaries.push('<article class="match-form-quick-team"><div class="match-form-quick-team-identity"><strong>'+escapeHtml(team.name)+'</strong><span class="match-form-quick-status is-'+mainTone+'">'+quickStatus+'</span></div><div class="match-form-quick-metrics">'+quickMetricHtml+'</div></article>');
             const trendHeader = hasPreviousPeriod
-              ? '<div class="match-form-hero"><div><h5>Attaque '+escapeHtml(offenseDiagnostic)+' · Défense (potentiel buts) '+escapeHtml(defenseDiagnostic)+'</h5><p>'+escapeHtml(formExplanation)+'</p></div><div class="match-form-main-delta"><strong>'+(mainDeltaText==="—"?"→":mainDeltaText.startsWith("-")?"↘":"↗")+' '+mainDeltaText+'</strong><small>(pts/match)</small></div></div>'
+              ? '<div class="match-form-hero"><div><h5>Attaque '+escapeHtml(offenseDiagnostic)+' · Défense (potentiel buts) '+escapeHtml(defenseDiagnostic)+'</h5><p>'+escapeHtml(diagnosticsAvailable ? formExplanation : "Les diagnostics centralisés du moteur V3 ne sont pas disponibles pour ce match.")+'</p></div><div class="match-form-main-delta"><strong>'+(mainDeltaText==="—"?"→":mainDeltaText.startsWith("-")?"↘":"↗")+' '+mainDeltaText+'</strong><small>(pts/match)</small></div></div>'
               : '';
             const trendTableHead = hasPreviousPeriod
               ? '<tr><th>Indicateur</th><th>Période précédente<br>('+previousFive.length+' matchs)</th><th>'+latestFive.length+' derniers matchs</th><th>Écart</th></tr>'
