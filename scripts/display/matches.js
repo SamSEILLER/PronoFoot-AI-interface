@@ -1176,7 +1176,7 @@
               + '</div><p style="margin:7px 0 0;color:#64748b;font-size:11px">Prévision disponible. Impact appliqué par le moteur : '+signed(weather)+' point(s).</p>'
             : '<p style="margin:0;color:#64748b;font-size:12px">Prévision météo non disponible ou non validée pour ce match ; aucun ajustement météo n’est appliqué.</p>';
           const marketDefenseLabel = value => (marketKey === "over_1_5" || marketKey === "over_2_5")
-            ? diagnosticLabel(value === "favorable" ? "défavorable" : value === "défavorable" ? "favorable" : value)
+            ? diagnosticLabel(value)
             : diagnosticLabel(value);
           const dynamicExplanation = diagnostics.length
             ? 'Diagnostic offensif : '+escapeHtml(diagnosticLabel(diagnostics[0]?.offense))+' pour '+homeName+' et '+escapeHtml(diagnosticLabel(diagnostics[1]?.offense))+' pour '+awayName+'.'
@@ -1406,7 +1406,7 @@
             const centralDiagnostic = Array.isArray(centralTeamDiagnostics) ? centralTeamDiagnostics[teamIndex] : null;
             const diagnosticsAvailable = centralDiagnostic?.status === "ok";
             const offenseDiagnostic = diagnosticsAvailable ? centralDiagnostic.offense : "données indisponibles";
-            const defenseDiagnostic = diagnosticsAvailable ? (centralDiagnostic.defense === "favorable" ? "défavorable" : centralDiagnostic.defense === "défavorable" ? "favorable" : centralDiagnostic.defense) : "données indisponibles";
+            const defenseDiagnostic = diagnosticsAvailable ? centralDiagnostic.defense : "données indisponibles";
             const enoughMatches = previousFive.length >= 3 && latestFive.length >= 3 && latest.points.count >= 3 && before.points.count >= 3;
             const resultsBetter = resultDelta !== null && resultDelta >= 0.45 && (goalDelta === null || goalDelta >= 0.25) && (concededDelta === null || concededDelta <= 0.15);
             const resultsWorse = resultDelta !== null && resultDelta <= -0.45 && (goalDelta === null || goalDelta <= -0.25 || concededDelta >= 0.25);
