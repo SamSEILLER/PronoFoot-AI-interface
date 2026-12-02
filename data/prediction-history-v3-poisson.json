@@ -2,7 +2,7 @@
   "schema_version": 3,
   "engine": "V3",
   "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
-  "generated_at_utc": "2026-12-02T14:14:33.295435Z",
+  "generated_at_utc": "2026-12-02T22:42:07.623803Z",
   "description": "Archive V3 : import V2 strictement ponctuel pour constituer l’historique initial, puis sélection autonome des matchs J-1 depuis goal-predictions.json, probabilités Poisson propres depuis les lambdas, ajustements contextuels et évaluations V3. Les lignes importées sont explicitement marquées comme base V2 non contextualisée; aucun nouvel import V2 après le bootstrap.",
   "markets": [
     "over_1_5",
@@ -21,7 +21,7 @@
       "away_team": "Fulham",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:14:33.295435Z",
+      "snapshot_at_utc": "2026-12-02T22:42:07.623803Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -61,6 +61,10 @@
           "dynamic_adjustment": -2,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -7,
           "total_adjustment": -7,
           "weather": {
             "valid": true,
@@ -69,19 +73,19 @@
             "forecast_hour": {
               "time_local": "2026-12-03T20:00:00+00:00",
               "time_utc": "2026-12-03T20:00:00+00:00",
-              "temperature_2m": 10.0,
-              "apparent_temperature": 8.5,
-              "relative_humidity_2m": 100,
-              "precipitation_probability": 1,
-              "precipitation": 0.1,
-              "rain": 0.1,
+              "temperature_2m": 10.4,
+              "apparent_temperature": 9.4,
+              "relative_humidity_2m": 99,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
               "showers": 0.0,
               "snowfall": 0.0,
-              "weather_code": 51,
+              "weather_code": 3,
               "cloud_cover": 100,
-              "wind_speed_10m": 10.1,
-              "wind_gusts_10m": 5.0,
-              "wind_direction_10m": 18
+              "wind_speed_10m": 7.6,
+              "wind_gusts_10m": 16.2,
+              "wind_direction_10m": 86
             }
           },
           "team_diagnostics": [
@@ -120,6 +124,10 @@
           "dynamic_adjustment": -2,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -7,
           "total_adjustment": -7,
           "weather": {
             "valid": true,
@@ -128,19 +136,19 @@
             "forecast_hour": {
               "time_local": "2026-12-03T20:00:00+00:00",
               "time_utc": "2026-12-03T20:00:00+00:00",
-              "temperature_2m": 10.0,
-              "apparent_temperature": 8.5,
-              "relative_humidity_2m": 100,
-              "precipitation_probability": 1,
-              "precipitation": 0.1,
-              "rain": 0.1,
+              "temperature_2m": 10.4,
+              "apparent_temperature": 9.4,
+              "relative_humidity_2m": 99,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
               "showers": 0.0,
               "snowfall": 0.0,
-              "weather_code": 51,
+              "weather_code": 3,
               "cloud_cover": 100,
-              "wind_speed_10m": 10.1,
-              "wind_gusts_10m": 5.0,
-              "wind_direction_10m": 18
+              "wind_speed_10m": 7.6,
+              "wind_gusts_10m": 16.2,
+              "wind_direction_10m": 86
             }
           },
           "team_diagnostics": [
@@ -179,6 +187,10 @@
           "dynamic_adjustment": -2,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -7,
           "total_adjustment": -7,
           "weather": {
             "valid": true,
@@ -187,19 +199,19 @@
             "forecast_hour": {
               "time_local": "2026-12-03T20:00:00+00:00",
               "time_utc": "2026-12-03T20:00:00+00:00",
-              "temperature_2m": 10.0,
-              "apparent_temperature": 8.5,
-              "relative_humidity_2m": 100,
-              "precipitation_probability": 1,
-              "precipitation": 0.1,
-              "rain": 0.1,
+              "temperature_2m": 10.4,
+              "apparent_temperature": 9.4,
+              "relative_humidity_2m": 99,
+              "precipitation_probability": 0,
+              "precipitation": 0.0,
+              "rain": 0.0,
               "showers": 0.0,
               "snowfall": 0.0,
-              "weather_code": 51,
+              "weather_code": 3,
               "cloud_cover": 100,
-              "wind_speed_10m": 10.1,
-              "wind_gusts_10m": 5.0,
-              "wind_direction_10m": 18
+              "wind_speed_10m": 7.6,
+              "wind_gusts_10m": 16.2,
+              "wind_direction_10m": 86
             }
           },
           "team_diagnostics": [
@@ -276,7 +288,7 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:14:33.295435Z"
+      "context_recalculated_at_utc": "2026-12-02T22:42:07.623803Z"
     },
     {
       "match_id": "m_2z5NAl",
@@ -287,7 +299,7 @@
       "away_team": "Houston Dynamo FC",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:14:33.295435Z",
+      "snapshot_at_utc": "2026-12-02T22:42:07.623803Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -327,6 +339,10 @@
           "dynamic_adjustment": 0,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -5,
           "total_adjustment": -5,
           "weather": {
             "valid": true,
@@ -335,19 +351,19 @@
             "forecast_hour": {
               "time_local": "2026-12-02T19:00:00-08:00",
               "time_utc": "2026-12-03T03:00:00+00:00",
-              "temperature_2m": 11.8,
-              "apparent_temperature": 10.4,
-              "relative_humidity_2m": 76,
-              "precipitation_probability": 1,
+              "temperature_2m": 12.1,
+              "apparent_temperature": 10.8,
+              "relative_humidity_2m": 78,
+              "precipitation_probability": 0,
               "precipitation": 0.0,
               "rain": 0.0,
               "showers": 0.0,
               "snowfall": 0.0,
-              "weather_code": 3,
-              "cloud_cover": 100,
-              "wind_speed_10m": 4.8,
-              "wind_gusts_10m": 21.2,
-              "wind_direction_10m": 191
+              "weather_code": 2,
+              "cloud_cover": 65,
+              "wind_speed_10m": 5.8,
+              "wind_gusts_10m": 13.7,
+              "wind_direction_10m": 68
             }
           },
           "team_diagnostics": [
@@ -386,6 +402,10 @@
           "dynamic_adjustment": 0,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -5,
           "total_adjustment": -5,
           "weather": {
             "valid": true,
@@ -394,19 +414,19 @@
             "forecast_hour": {
               "time_local": "2026-12-02T19:00:00-08:00",
               "time_utc": "2026-12-03T03:00:00+00:00",
-              "temperature_2m": 11.8,
-              "apparent_temperature": 10.4,
-              "relative_humidity_2m": 76,
-              "precipitation_probability": 1,
+              "temperature_2m": 12.1,
+              "apparent_temperature": 10.8,
+              "relative_humidity_2m": 78,
+              "precipitation_probability": 0,
               "precipitation": 0.0,
               "rain": 0.0,
               "showers": 0.0,
               "snowfall": 0.0,
-              "weather_code": 3,
-              "cloud_cover": 100,
-              "wind_speed_10m": 4.8,
-              "wind_gusts_10m": 21.2,
-              "wind_direction_10m": 191
+              "weather_code": 2,
+              "cloud_cover": 65,
+              "wind_speed_10m": 5.8,
+              "wind_gusts_10m": 13.7,
+              "wind_direction_10m": 68
             }
           },
           "team_diagnostics": [
@@ -445,6 +465,10 @@
           "dynamic_adjustment": 0,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -5,
           "total_adjustment": -5,
           "weather": {
             "valid": true,
@@ -453,19 +477,19 @@
             "forecast_hour": {
               "time_local": "2026-12-02T19:00:00-08:00",
               "time_utc": "2026-12-03T03:00:00+00:00",
-              "temperature_2m": 11.8,
-              "apparent_temperature": 10.4,
-              "relative_humidity_2m": 76,
-              "precipitation_probability": 1,
+              "temperature_2m": 12.1,
+              "apparent_temperature": 10.8,
+              "relative_humidity_2m": 78,
+              "precipitation_probability": 0,
               "precipitation": 0.0,
               "rain": 0.0,
               "showers": 0.0,
               "snowfall": 0.0,
-              "weather_code": 3,
-              "cloud_cover": 100,
-              "wind_speed_10m": 4.8,
-              "wind_gusts_10m": 21.2,
-              "wind_direction_10m": 191
+              "weather_code": 2,
+              "cloud_cover": 65,
+              "wind_speed_10m": 5.8,
+              "wind_gusts_10m": 13.7,
+              "wind_direction_10m": 68
             }
           },
           "team_diagnostics": [
@@ -542,7 +566,7 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:14:33.295435Z"
+      "context_recalculated_at_utc": "2026-12-02T22:42:07.623803Z"
     },
     {
       "match_id": "m_3xll0y",
@@ -553,7 +577,7 @@
       "away_team": "Los Angeles FC",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:14:33.295435Z",
+      "snapshot_at_utc": "2026-12-02T22:42:07.623803Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -593,6 +617,10 @@
           "dynamic_adjustment": 3,
           "fatigue_adjustment": -2.5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": 0.5,
           "total_adjustment": 0.5,
           "weather": {
             "valid": true,
@@ -602,8 +630,8 @@
               "time_local": "2026-12-02T19:00:00-06:00",
               "time_utc": "2026-12-03T01:00:00+00:00",
               "temperature_2m": 10.9,
-              "apparent_temperature": 8.8,
-              "relative_humidity_2m": 91,
+              "apparent_temperature": 8.4,
+              "relative_humidity_2m": 89,
               "precipitation_probability": 0,
               "precipitation": 0.0,
               "rain": 0.0,
@@ -611,9 +639,9 @@
               "snowfall": 0.0,
               "weather_code": 3,
               "cloud_cover": 100,
-              "wind_speed_10m": 12.9,
-              "wind_gusts_10m": 24.8,
-              "wind_direction_10m": 167
+              "wind_speed_10m": 15.7,
+              "wind_gusts_10m": 29.5,
+              "wind_direction_10m": 175
             }
           },
           "team_diagnostics": [
@@ -652,6 +680,10 @@
           "dynamic_adjustment": 3,
           "fatigue_adjustment": -2.5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": 0.5,
           "total_adjustment": 0.5,
           "weather": {
             "valid": true,
@@ -661,8 +693,8 @@
               "time_local": "2026-12-02T19:00:00-06:00",
               "time_utc": "2026-12-03T01:00:00+00:00",
               "temperature_2m": 10.9,
-              "apparent_temperature": 8.8,
-              "relative_humidity_2m": 91,
+              "apparent_temperature": 8.4,
+              "relative_humidity_2m": 89,
               "precipitation_probability": 0,
               "precipitation": 0.0,
               "rain": 0.0,
@@ -670,9 +702,9 @@
               "snowfall": 0.0,
               "weather_code": 3,
               "cloud_cover": 100,
-              "wind_speed_10m": 12.9,
-              "wind_gusts_10m": 24.8,
-              "wind_direction_10m": 167
+              "wind_speed_10m": 15.7,
+              "wind_gusts_10m": 29.5,
+              "wind_direction_10m": 175
             }
           },
           "team_diagnostics": [
@@ -711,6 +743,10 @@
           "dynamic_adjustment": 3,
           "fatigue_adjustment": -2.5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": 0.5,
           "total_adjustment": 0.5,
           "weather": {
             "valid": true,
@@ -720,8 +756,8 @@
               "time_local": "2026-12-02T19:00:00-06:00",
               "time_utc": "2026-12-03T01:00:00+00:00",
               "temperature_2m": 10.9,
-              "apparent_temperature": 8.8,
-              "relative_humidity_2m": 91,
+              "apparent_temperature": 8.4,
+              "relative_humidity_2m": 89,
               "precipitation_probability": 0,
               "precipitation": 0.0,
               "rain": 0.0,
@@ -729,9 +765,9 @@
               "snowfall": 0.0,
               "weather_code": 3,
               "cloud_cover": 100,
-              "wind_speed_10m": 12.9,
-              "wind_gusts_10m": 24.8,
-              "wind_direction_10m": 167
+              "wind_speed_10m": 15.7,
+              "wind_gusts_10m": 29.5,
+              "wind_direction_10m": 175
             }
           },
           "team_diagnostics": [
@@ -808,7 +844,7 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:14:33.295435Z"
+      "context_recalculated_at_utc": "2026-12-02T22:42:07.623803Z"
     },
     {
       "match_id": "m_0TZ0Y6",
@@ -819,7 +855,7 @@
       "away_team": "Philadelphia Union",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:14:33.295435Z",
+      "snapshot_at_utc": "2026-12-02T22:42:07.623803Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -859,6 +895,10 @@
           "dynamic_adjustment": -2,
           "fatigue_adjustment": -5,
           "weather_adjustment": -4.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -11.0,
           "total_adjustment": -11.0,
           "weather": {
             "valid": true,
@@ -872,10 +912,10 @@
             "forecast_hour": {
               "time_local": "2026-12-02T19:00:00-05:00",
               "time_utc": "2026-12-03T00:00:00+00:00",
-              "temperature_2m": 1.5,
-              "apparent_temperature": -2.3,
-              "relative_humidity_2m": 70,
-              "precipitation_probability": 1,
+              "temperature_2m": 2.1,
+              "apparent_temperature": -1.6,
+              "relative_humidity_2m": 72,
+              "precipitation_probability": 0,
               "precipitation": 0.0,
               "rain": 0.0,
               "showers": 0.0,
@@ -883,8 +923,8 @@
               "weather_code": 0,
               "cloud_cover": 0,
               "wind_speed_10m": 7.9,
-              "wind_gusts_10m": 15.5,
-              "wind_direction_10m": 172
+              "wind_gusts_10m": 13.3,
+              "wind_direction_10m": 166
             }
           },
           "team_diagnostics": [
@@ -923,6 +963,10 @@
           "dynamic_adjustment": -2,
           "fatigue_adjustment": -5,
           "weather_adjustment": -4.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -11.0,
           "total_adjustment": -11.0,
           "weather": {
             "valid": true,
@@ -936,10 +980,10 @@
             "forecast_hour": {
               "time_local": "2026-12-02T19:00:00-05:00",
               "time_utc": "2026-12-03T00:00:00+00:00",
-              "temperature_2m": 1.5,
-              "apparent_temperature": -2.3,
-              "relative_humidity_2m": 70,
-              "precipitation_probability": 1,
+              "temperature_2m": 2.1,
+              "apparent_temperature": -1.6,
+              "relative_humidity_2m": 72,
+              "precipitation_probability": 0,
               "precipitation": 0.0,
               "rain": 0.0,
               "showers": 0.0,
@@ -947,8 +991,8 @@
               "weather_code": 0,
               "cloud_cover": 0,
               "wind_speed_10m": 7.9,
-              "wind_gusts_10m": 15.5,
-              "wind_direction_10m": 172
+              "wind_gusts_10m": 13.3,
+              "wind_direction_10m": 166
             }
           },
           "team_diagnostics": [
@@ -987,6 +1031,10 @@
           "dynamic_adjustment": -2,
           "fatigue_adjustment": -5,
           "weather_adjustment": -4.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -11.0,
           "total_adjustment": -11.0,
           "weather": {
             "valid": true,
@@ -1000,10 +1048,10 @@
             "forecast_hour": {
               "time_local": "2026-12-02T19:00:00-05:00",
               "time_utc": "2026-12-03T00:00:00+00:00",
-              "temperature_2m": 1.5,
-              "apparent_temperature": -2.3,
-              "relative_humidity_2m": 70,
-              "precipitation_probability": 1,
+              "temperature_2m": 2.1,
+              "apparent_temperature": -1.6,
+              "relative_humidity_2m": 72,
+              "precipitation_probability": 0,
               "precipitation": 0.0,
               "rain": 0.0,
               "showers": 0.0,
@@ -1011,8 +1059,8 @@
               "weather_code": 0,
               "cloud_cover": 0,
               "wind_speed_10m": 7.9,
-              "wind_gusts_10m": 15.5,
-              "wind_direction_10m": 172
+              "wind_gusts_10m": 13.3,
+              "wind_direction_10m": 166
             }
           },
           "team_diagnostics": [
@@ -1089,7 +1137,7 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:14:33.295435Z"
+      "context_recalculated_at_utc": "2026-12-02T22:42:07.623803Z"
     },
     {
       "match_id": "m_0fuQ35",
@@ -1100,7 +1148,7 @@
       "away_team": "Atlético Madrid",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:14:33.295435Z",
+      "snapshot_at_utc": "2026-12-02T14:49:03.720959Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -1140,6 +1188,10 @@
           "dynamic_adjustment": -3,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -8,
           "total_adjustment": -8,
           "weather": {
             "valid": true,
@@ -1199,6 +1251,10 @@
           "dynamic_adjustment": -3,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -8,
           "total_adjustment": -8,
           "weather": {
             "valid": true,
@@ -1258,6 +1314,10 @@
           "dynamic_adjustment": -3,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -8,
           "total_adjustment": -8,
           "weather": {
             "valid": true,
@@ -1337,10 +1397,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -1355,7 +1415,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:14:33.295435Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_32EZEH",
@@ -1366,7 +1443,7 @@
       "away_team": "Arsenal",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:14:33.295435Z",
+      "snapshot_at_utc": "2026-12-02T14:49:03.720959Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -1406,6 +1483,10 @@
           "dynamic_adjustment": -5,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -10,
           "total_adjustment": -10,
           "weather": {
             "valid": true,
@@ -1465,6 +1546,10 @@
           "dynamic_adjustment": -5,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -10,
           "total_adjustment": -10,
           "weather": {
             "valid": true,
@@ -1524,6 +1609,10 @@
           "dynamic_adjustment": -5,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -10,
           "total_adjustment": -10,
           "weather": {
             "valid": true,
@@ -1603,10 +1692,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -1621,7 +1710,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:14:33.295435Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_2q2SV8",
@@ -1632,7 +1738,7 @@
       "away_team": "Brighton & Hove Albion",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:14:33.295435Z",
+      "snapshot_at_utc": "2026-12-02T14:49:03.720959Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -1672,6 +1778,10 @@
           "dynamic_adjustment": 3,
           "fatigue_adjustment": -2.5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": 0.5,
           "total_adjustment": 0.5,
           "weather": {
             "valid": true,
@@ -1731,6 +1841,10 @@
           "dynamic_adjustment": 3,
           "fatigue_adjustment": -2.5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": 0.5,
           "total_adjustment": 0.5,
           "weather": {
             "valid": true,
@@ -1790,6 +1904,10 @@
           "dynamic_adjustment": 3,
           "fatigue_adjustment": -2.5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": 0.5,
           "total_adjustment": 0.5,
           "weather": {
             "valid": true,
@@ -1869,10 +1987,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 0
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -1887,7 +2005,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:14:33.295435Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        }
+      }
     },
     {
       "match_id": "m_1J5cPp",
@@ -1898,7 +2033,7 @@
       "away_team": "Manchester United",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:14:33.295435Z",
+      "snapshot_at_utc": "2026-12-02T14:49:03.720959Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -1938,6 +2073,10 @@
           "dynamic_adjustment": 2,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -5.0,
           "total_adjustment": -5.0,
           "weather": {
             "valid": true,
@@ -2002,6 +2141,10 @@
           "dynamic_adjustment": 2,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -5.0,
           "total_adjustment": -5.0,
           "weather": {
             "valid": true,
@@ -2066,6 +2209,10 @@
           "dynamic_adjustment": 2,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -5.0,
           "total_adjustment": -5.0,
           "weather": {
             "valid": true,
@@ -2150,10 +2297,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -2168,7 +2315,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:14:33.295435Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_0clzxH",
@@ -2179,7 +2343,7 @@
       "away_team": "Everton",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:14:33.295435Z",
+      "snapshot_at_utc": "2026-12-02T14:49:03.720959Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -2219,6 +2383,10 @@
           "dynamic_adjustment": 6,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": 1,
           "total_adjustment": 1,
           "weather": {
             "valid": true,
@@ -2278,6 +2446,10 @@
           "dynamic_adjustment": 6,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": 1,
           "total_adjustment": 1,
           "weather": {
             "valid": true,
@@ -2337,6 +2509,10 @@
           "dynamic_adjustment": 6,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": 1,
           "total_adjustment": 1,
           "weather": {
             "valid": true,
@@ -2416,10 +2592,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -2434,7 +2610,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:14:33.295435Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_1mNrnL",
@@ -2445,7 +2638,7 @@
       "away_team": "Nottingham Forest",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:14:33.295435Z",
+      "snapshot_at_utc": "2026-12-02T14:49:03.720959Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -2485,6 +2678,10 @@
           "dynamic_adjustment": 3,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -4.0,
           "total_adjustment": -4.0,
           "weather": {
             "valid": true,
@@ -2549,6 +2746,10 @@
           "dynamic_adjustment": 3,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -4.0,
           "total_adjustment": -4.0,
           "weather": {
             "valid": true,
@@ -2613,6 +2814,10 @@
           "dynamic_adjustment": 3,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -4.0,
           "total_adjustment": -4.0,
           "weather": {
             "valid": true,
@@ -2697,10 +2902,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 1,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -2715,7 +2920,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:14:33.295435Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_45PBCV",
@@ -2726,7 +2948,7 @@
       "away_team": "Leeds United",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:14:33.295435Z",
+      "snapshot_at_utc": "2026-12-02T14:49:03.720959Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -2766,7 +2988,20 @@
           "dynamic_adjustment": -2,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
-          "total_adjustment": -9.0,
+          "scorer_absence_adjustment": -5,
+          "unavailable_goal_scorers": [
+            {
+              "name": "Jayden Bogle",
+              "player_id": "p_02iv5F",
+              "team_side": "away",
+              "category": "suspension",
+              "details": "Reported suspended ahead of Leeds United's match against Manchester City.",
+              "source_url": "https://m.dongqiudi.com/en/news/301269"
+            }
+          ],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -9.0,
+          "total_adjustment": -14.0,
           "weather": {
             "valid": true,
             "points": -2.0,
@@ -2830,7 +3065,20 @@
           "dynamic_adjustment": -2,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
-          "total_adjustment": -9.0,
+          "scorer_absence_adjustment": -5,
+          "unavailable_goal_scorers": [
+            {
+              "name": "Jayden Bogle",
+              "player_id": "p_02iv5F",
+              "team_side": "away",
+              "category": "suspension",
+              "details": "Reported suspended ahead of Leeds United's match against Manchester City.",
+              "source_url": "https://m.dongqiudi.com/en/news/301269"
+            }
+          ],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -9.0,
+          "total_adjustment": -14.0,
           "weather": {
             "valid": true,
             "points": -2.0,
@@ -2894,7 +3142,20 @@
           "dynamic_adjustment": -2,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
-          "total_adjustment": -9.0,
+          "scorer_absence_adjustment": -5,
+          "unavailable_goal_scorers": [
+            {
+              "name": "Jayden Bogle",
+              "player_id": "p_02iv5F",
+              "team_side": "away",
+              "category": "suspension",
+              "details": "Reported suspended ahead of Leeds United's match against Manchester City.",
+              "source_url": "https://m.dongqiudi.com/en/news/301269"
+            }
+          ],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -9.0,
+          "total_adjustment": -14.0,
           "weather": {
             "valid": true,
             "points": -2.0,
@@ -2956,32 +3217,32 @@
       },
       "prediction": {
         "over_1_5": {
-          "probability_yes": 67.03,
-          "probability_no": 32.97,
+          "probability_yes": 62.03,
+          "probability_no": 37.97,
           "prediction": "NON",
-          "prediction_probability": 67.03,
+          "prediction_probability": 62.03,
           "threshold": 70
         },
         "over_2_5": {
-          "probability_yes": 42.85,
-          "probability_no": 57.15,
+          "probability_yes": 37.85,
+          "probability_no": 62.15,
           "prediction": "NON",
-          "prediction_probability": 57.15,
+          "prediction_probability": 62.15,
           "threshold": 70
         },
         "btts": {
-          "probability_yes": 46.43,
-          "probability_no": 53.57,
+          "probability_yes": 41.43,
+          "probability_no": 58.57,
           "prediction": "NON",
-          "prediction_probability": 53.57,
+          "prediction_probability": 58.57,
           "threshold": 70
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 0
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -2996,7 +3257,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:14:33.295435Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        }
+      }
     },
     {
       "match_id": "m_109S60",
@@ -3007,7 +3285,7 @@
       "away_team": "Crystal Palace",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:14:33.295435Z",
+      "snapshot_at_utc": "2026-12-02T14:49:03.720959Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -3047,6 +3325,10 @@
           "dynamic_adjustment": -2,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -9.0,
           "total_adjustment": -9.0,
           "weather": {
             "valid": true,
@@ -3111,6 +3393,10 @@
           "dynamic_adjustment": -2,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -9.0,
           "total_adjustment": -9.0,
           "weather": {
             "valid": true,
@@ -3175,6 +3461,10 @@
           "dynamic_adjustment": -2,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -9.0,
           "total_adjustment": -9.0,
           "weather": {
             "valid": true,
@@ -3259,10 +3549,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -3277,7 +3567,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:14:33.295435Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_2ca0e2",
@@ -3288,7 +3595,7 @@
       "away_team": "Sunderland",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:14:33.295435Z",
+      "snapshot_at_utc": "2026-12-02T14:49:03.720959Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -3328,6 +3635,10 @@
           "dynamic_adjustment": 0,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -7.0,
           "total_adjustment": -7.0,
           "weather": {
             "valid": true,
@@ -3392,6 +3703,10 @@
           "dynamic_adjustment": 0,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -7.0,
           "total_adjustment": -7.0,
           "weather": {
             "valid": true,
@@ -3456,6 +3771,10 @@
           "dynamic_adjustment": 0,
           "fatigue_adjustment": -5,
           "weather_adjustment": -2.0,
+          "scorer_absence_adjustment": 0,
+          "unavailable_goal_scorers": [],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -7.0,
           "total_adjustment": -7.0,
           "weather": {
             "valid": true,
@@ -3540,10 +3859,10 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 1
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -3558,7 +3877,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:14:33.295435Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_44JFxH",
@@ -3569,7 +3905,7 @@
       "away_team": "Real Madrid",
       "home_team_id": null,
       "away_team_id": null,
-      "snapshot_at_utc": "2026-12-02T14:14:33.295435Z",
+      "snapshot_at_utc": "2026-12-02T14:49:03.720959Z",
       "snapshot_stage": "J-1",
       "source_type": "v3_live_base_plus_context_recalculated",
       "probability_stage": "final_after_context_adjustments",
@@ -3609,7 +3945,20 @@
           "dynamic_adjustment": -8,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
-          "total_adjustment": -13,
+          "scorer_absence_adjustment": -5,
+          "unavailable_goal_scorers": [
+            {
+              "name": "Jude Bellingham",
+              "player_id": "p_4A3eca",
+              "team_side": "away",
+              "category": "suspension",
+              "details": "Reported suspended for the match; Real Madrid have reportedly appealed, but current reports identify him as suspended.",
+              "source_url": "https://footballtoday.com/2026/12/01/real-madrid-appeal-jude-bellingham-red-card-ahead-of-real-sociedad-clash/"
+            }
+          ],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -13,
+          "total_adjustment": -18,
           "weather": {
             "valid": true,
             "points": 0,
@@ -3668,7 +4017,20 @@
           "dynamic_adjustment": -8,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
-          "total_adjustment": -13,
+          "scorer_absence_adjustment": -5,
+          "unavailable_goal_scorers": [
+            {
+              "name": "Jude Bellingham",
+              "player_id": "p_4A3eca",
+              "team_side": "away",
+              "category": "suspension",
+              "details": "Reported suspended for the match; Real Madrid have reportedly appealed, but current reports identify him as suspended.",
+              "source_url": "https://footballtoday.com/2026/12/01/real-madrid-appeal-jude-bellingham-red-card-ahead-of-real-sociedad-clash/"
+            }
+          ],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -13,
+          "total_adjustment": -18,
           "weather": {
             "valid": true,
             "points": 0,
@@ -3727,7 +4089,20 @@
           "dynamic_adjustment": -8,
           "fatigue_adjustment": -5,
           "weather_adjustment": 0,
-          "total_adjustment": -13,
+          "scorer_absence_adjustment": -5,
+          "unavailable_goal_scorers": [
+            {
+              "name": "Jude Bellingham",
+              "player_id": "p_4A3eca",
+              "team_side": "away",
+              "category": "suspension",
+              "details": "Reported suspended for the match; Real Madrid have reportedly appealed, but current reports identify him as suspended.",
+              "source_url": "https://footballtoday.com/2026/12/01/real-madrid-appeal-jude-bellingham-red-card-ahead-of-real-sociedad-clash/"
+            }
+          ],
+          "scorer_absence_coverage": "available",
+          "contextual_adjustment_before_scorers": -13,
+          "total_adjustment": -18,
           "weather": {
             "valid": true,
             "points": 0,
@@ -3784,32 +4159,32 @@
       },
       "prediction": {
         "over_1_5": {
-          "probability_yes": 67.09,
-          "probability_no": 32.91,
+          "probability_yes": 62.09,
+          "probability_no": 37.91,
           "prediction": "NON",
-          "prediction_probability": 67.09,
+          "prediction_probability": 62.09,
           "threshold": 70
         },
         "over_2_5": {
-          "probability_yes": 44.68,
-          "probability_no": 55.32,
+          "probability_yes": 39.68,
+          "probability_no": 60.32,
           "prediction": "NON",
-          "prediction_probability": 55.32,
+          "prediction_probability": 60.32,
           "threshold": 70
         },
         "btts": {
-          "probability_yes": 45.52,
-          "probability_no": 54.48,
+          "probability_yes": 40.52,
+          "probability_no": 59.48,
           "prediction": "NON",
-          "prediction_probability": 54.48,
+          "prediction_probability": 59.48,
           "threshold": 70
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 4
       },
-      "evaluation_status": "pending",
+      "evaluation_status": "evaluated",
       "team_diagnostics": [
         {
           "status": "ok",
@@ -3824,7 +4199,24 @@
           "label": "Diagnostic V3 calculé"
         }
       ],
-      "context_recalculated_at_utc": "2026-12-02T14:14:33.295435Z"
+      "context_recalculated_at_utc": "2026-12-02T14:49:03.720959Z",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        }
+      }
     },
     {
       "match_id": "m_2auuWk",
@@ -4117,9 +4509,9 @@
     }
   ],
   "snapshots_created_this_run": 0,
-  "snapshots_refreshed_this_run": 14,
-  "snapshots_preserved": 1,
-  "evaluated_this_run": 1,
+  "snapshots_refreshed_this_run": 4,
+  "snapshots_preserved": 11,
+  "evaluated_this_run": 11,
   "upcoming_matches_without_v3_prediction": 0,
   "initial_history_bootstrap_completed": true,
   "initial_history_bootstrap_imported_this_run": 0,
