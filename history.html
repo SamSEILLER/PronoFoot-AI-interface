@@ -262,6 +262,10 @@ try{
        return {...item,competition:item.competition,prediction,
          lambda_home:engine.lambda_home,lambda_away:engine.lambda_away,
          context_adjustments:engine.context_adjustments,
+         // Conserver les métadonnées d'archive pour que le bandeau distingue
+         // les vrais anciens snapshots des enregistrements V3 contextualisés.
+         probability_stage:engine.probability_stage||null,
+         context_adjustments_archived:engine.context_adjustments_archived===true,
          actual:item.actual||{home_score:null,away_score:null},
          evaluation_status:engine.evaluation_status||"pending",
          source_type:engine.probability_stage||"precomputed"};
