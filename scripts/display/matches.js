@@ -1179,7 +1179,8 @@
             ? diagnosticLabel(value === "favorable" ? "défavorable" : value === "défavorable" ? "favorable" : value)
             : diagnosticLabel(value);
           const dynamicExplanation = diagnostics.length
-            ? 'Diagnostic offensif : '+diagnosticLabel(diagnostics[0]?.offense)+' pour '+homeName+' et '+diagnosticLabel(diagnostics[1]?.offense)+' pour '+awayName+'. Signal défensif pour le marché : '+marketDefenseLabel(diagnostics[0]?.defense)+' pour '+homeName+' et '+marketDefenseLabel(diagnostics[1]?.defense)+' pour '+awayName+'.'
+            ? 'Diagnostic offensif : '+escapeHtml(diagnosticLabel(diagnostics[0]?.offense))+' pour '+homeName+' et '+escapeHtml(diagnosticLabel(diagnostics[1]?.offense))+' pour '+awayName+'.'
+              + '<br>Signal défensif pour le marché : '+escapeHtml(marketDefenseLabel(diagnostics[0]?.defense))+' pour '+homeName+' et '+escapeHtml(marketDefenseLabel(diagnostics[1]?.defense))+' pour '+awayName+'.'
             : 'Les diagnostics dynamiques détaillés ne sont pas disponibles.';
           const declineExplanation = breakdown.both_offense_decline === true
             ? 'Le moteur signale également une baisse offensive simultanée des deux équipes.'
@@ -1200,7 +1201,7 @@
             + '<summary style="cursor:pointer;font-weight:750;color:#23415f">Comprendre la décision V3</summary>'
             + '<div style="display:grid;gap:12px;margin-top:12px">'
             + '<div><strong style="font-size:12px;color:#23415f">1. Probabilité de départ et résultat</strong><p style="margin:5px 0;font-size:12px;color:#334155">'+equation+'</p><p style="margin:0;font-size:12px;color:#334155">Seuil de décision : '+fmt(threshold)+' %. Verdict : '+escapeHtml(decision)+'.</p></div>'
-            + '<div><strong style="font-size:12px;color:#23415f">2. Dynamique des équipes · '+signed(dynamic)+' points</strong><p style="margin:5px 0;font-size:12px;color:#334155">'+dynamicExplanation+' '+declineExplanation+'</p></div>'
+            + '<div><strong style="font-size:12px;color:#23415f">2. Dynamique des équipes · '+signed(dynamic)+' points</strong><p style="margin:5px 0;font-size:12px;line-height:1.6;color:#334155">'+dynamicExplanation+'</p>'+(declineExplanation?'<p style="margin:6px 0 0;font-size:12px;line-height:1.5;color:#334155">'+escapeHtml(declineExplanation)+'</p>':'')+'</div>'
             + '<div><strong style="font-size:12px;color:#23415f">3. Repos et fatigue · '+signed(fatigue)+' points</strong><div style="overflow-x:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:11px;text-align:left"><thead><tr><th>Équipe</th><th>Catégorie</th><th>Repos</th><th>Matchs / 7 j</th><th>Matchs / 14 j</th><th>Impact</th></tr></thead><tbody>'+fatigueDetails+'</tbody></table></div></div>'
             + '<div><strong style="font-size:12px;color:#23415f">4. Météo et température · '+signed(weather)+' points</strong><div style="margin-top:6px">'+weatherDetails+'</div></div>'
             + '<p style="margin:0;padding-top:8px;border-top:1px solid #e2e8f0;font-size:11px;color:#64748b">'+sourceNote+' Les facteurs indisponibles sont indiqués comme tels et ne sont pas interprétés comme des signaux favorables.</p>'
@@ -1492,7 +1493,7 @@
             const mainTone = formTone==="positive"?"positive":formTone==="negative"?"negative":(formTone==="warning"||formTone==="info")?"warning":"neutral";
             const mainDelta = before.points.value==null||latest.points.value==null||Math.abs(before.points.value)<0.001 ? "—" : ((latest.points.value-before.points.value)/Math.abs(before.points.value)*100);
             const mainDeltaText = mainDelta==="—"?"—":(mainDelta>0?"+":"")+Math.round(mainDelta)+" %";
-            const quickStatus = diagnosticsAvailable ? "Attaque "+offenseDiagnostic+" · Défense "+defenseDiagnostic : "Diagnostics V3 indisponibles";
+            const quickStatus = diagnosticsAvailable ? "Attaque "+escapeHtml(offenseDiagnostic)+"<br>Défense "+escapeHtml(defenseDiagnostic) : "Diagnostics V3 indisponibles";
             const quickMetrics = [
               ["Points",before.points,latest.points,false],
               ["xG",before.xg,latest.xg,false],
