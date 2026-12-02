@@ -992,7 +992,7 @@
             const count = Number(frequency?.matches || 0);
             const hits = Number(frequency?.count || 0);
             const pct = Number.isFinite(Number(frequency?.percentage)) ? Number(frequency.percentage) : null;
-            return {name:team.name,over:hits,scoredAtLeastOne:hits,validCount:count,requestedCount:count,pct};
+            return {name:team.name,over:hits,scoredAtLeastOne:hits,validCount:count,requestedCount:count,pct,status:frequency?.status||"unavailable"};
           });
           const cards = teamStats.map((team,index) =>
             '<section class="over15-team-card">'
@@ -1007,7 +1007,7 @@
             const v1Teams = teamStats.map((team,index) => ({
               ...team,
               sideLabel: index===0 ? "Équipe domicile" : "Équipe extérieure",
-              accepted: team.pct!==null && team.pct>=70
+              accepted: team.status==="yes"
             }));
             const teamCards = v1Teams.map(team =>
               '<section class="over15-v1-team '+(team.accepted?'is-yes':'is-no')+'">'
@@ -1016,9 +1016,7 @@
                 +'<small>'+(team.pct===null?'Critère indisponible':team.accepted?'Seuil atteint':'Seuil non atteint')+'</small>'
               +'</section>'
             ).join("");
-            const v1Enough = v1Teams.every(team=>team.validCount>=2 && team.pct!==null);
-            const v1Passed = v1Enough && v1Teams.every(team=>team.pct>=70);
-            const v1Label = v1Enough ? (v1Passed ? 'OUI' : 'NON') : 'INDISPONIBLE';
+            const v1Label = precomputedMarket?.status==="yes" ? "OUI" : precomputedMarket?.status==="no" ? "NON" : "INDISPONIBLE";
             return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Fréquence +1,5 ≥ 70 % par équipe</span></header></section>';
           })();
           
@@ -1177,9 +1175,7 @@
                 +'<small>'+(team.pct===null?'Critère indisponible':team.accepted?'Seuil atteint':'Seuil non atteint')+'</small>'
               +'</section>'
             ).join("");
-            const enoughV1 = v1Teams.every(team=>team.validCount>=2 && team.pct!==null);
-            const passedV1 = enoughV1 && v1Teams.every(team=>team.pct>=70);
-            const labelV1 = enoughV1 ? (passedV1?'OUI':'NON') : 'INDISPONIBLE';
+            const labelV1 = precomputedMarket?.status==="yes" ? "OUI" : precomputedMarket?.status==="no" ? "NON" : "INDISPONIBLE";
             return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(labelV1==='OUI'?'#15803d':labelV1==='NON'?'#b91c1c':'#64748b')+'">'+labelV1+'</span></strong><span>Équipe marque ≥ 70 %</span></header></section>';
           })();
           
