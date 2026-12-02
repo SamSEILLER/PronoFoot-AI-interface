@@ -1407,7 +1407,7 @@
               return direction === "positive" ? "favorable" : "défavorable";
             };
             const offenseDiagnostic = sharedSignal(goalDelta,xgDelta,0.25,0.2);
-            const defenseDiagnostic = sharedSignal(concededDelta,xgaDelta,0.15,0.15,true);
+            const defenseDiagnostic = sharedSignal(concededDelta,xgaDelta,0.15,0.15);
             const enoughMatches = previousFive.length >= 3 && latestFive.length >= 3 && latest.points.count >= 3 && before.points.count >= 3;
             const resultsBetter = resultDelta !== null && resultDelta >= 0.45 && (goalDelta === null || goalDelta >= 0.25) && (concededDelta === null || concededDelta <= 0.15);
             const resultsWorse = resultDelta !== null && resultDelta <= -0.45 && (goalDelta === null || goalDelta <= -0.25 || concededDelta >= 0.25);
@@ -1509,7 +1509,7 @@
             }).join("");
             if (hasPreviousPeriod) quickSummaries.push('<article class="match-form-quick-team"><div class="match-form-quick-team-identity"><strong>'+escapeHtml(team.name)+'</strong><span class="match-form-quick-status is-'+mainTone+'">'+quickStatus+'</span></div><div class="match-form-quick-metrics">'+quickMetricHtml+'</div></article>');
             const trendHeader = hasPreviousPeriod
-              ? '<div class="match-form-hero"><div><h5>Attaque '+escapeHtml(offenseDiagnostic)+' · Défense '+escapeHtml(defenseDiagnostic)+'</h5><p>'+escapeHtml(formExplanation)+'</p></div><div class="match-form-main-delta"><strong>'+(mainDeltaText==="—"?"→":mainDeltaText.startsWith("-")?"↘":"↗")+' '+mainDeltaText+'</strong><small>(pts/match)</small></div></div>'
+              ? '<div class="match-form-hero"><div><h5>Attaque '+escapeHtml(offenseDiagnostic)+' · Défense (potentiel buts) '+escapeHtml(defenseDiagnostic)+'</h5><p>'+escapeHtml(formExplanation)+'</p></div><div class="match-form-main-delta"><strong>'+(mainDeltaText==="—"?"→":mainDeltaText.startsWith("-")?"↘":"↗")+' '+mainDeltaText+'</strong><small>(pts/match)</small></div></div>'
               : '';
             const trendTableHead = hasPreviousPeriod
               ? '<tr><th>Indicateur</th><th>Période précédente<br>('+previousFive.length+' matchs)</th><th>'+latestFive.length+' derniers matchs</th><th>Écart</th></tr>'
