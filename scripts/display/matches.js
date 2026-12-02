@@ -340,6 +340,65 @@
           .map((team) => [String(team.team_id), team]));
         matchAnalyticsIndex.set(String(competition.id), { matchesById, teams, generatedAt: matchAnalytics.generated_at_utc });
       });
+
+      const normalizePlayerNameForMatch = value => String(value || "")
+        .normalize("NFD").replace(/[\\u0300-\\u036f]/g,"")
+        .toLocaleLowerCase("fr").replace(/[^a-z0-9]+/g," ").trim();
+      const getUnavailableGoalScorers = targetMatch => {
+        const matchId = String(targetMatch?.match_id || targetMatch?.provider_match_id || targetMatch?.id || "");
+        const availability = (chatgptAvailabilityRecords || []).find(item => String(item.match_id || "") === matchId);
+        if (!availability) return { points:0, unavailable:[], scorers:[], coverage:"unavailable" };
+        const analytics = matchAnalyticsIndex.get(String(targetMatch?.competition_slug || ""));
+        if (!analytics) return { points:0, unavailable:[], scorers:[], coverage:"unavailable" };
+        const kickoff = Date.parse(targetMatch.kickoff_utc || "");
+        const sides = [
+          { side:"home", teamId:String(targetMatch.home_team_id || ""), name:targetMatch.home_team || "Domicile" },
+          { side:"away", teamId:String(targetMatch.away_team_id || ""), name:targetMatch.away_team || "Extérieur" }
+        ];
+        const facts = [
+          ...(Array.isArray(availability.previous_observations) ? availability.previous_observations.flatMap(previous =>
+            (Array.isArray(previous?.facts) ? previous.facts : []).map(fact => ({
+              ...fact, fact_checked_at_utc:fact.fact_checked_at_utc || previous.checked_at_utc
+            }))) : []),
+          ...(Array.isArray(availability.facts) ? availability.facts : [])
+        ];
+        const latestFacts = new Map();
+        facts.forEach(fact => {
+          if (!fact?.player_name || !fact?.team_side) return;
+          const key = fact.team_side+"|"+normalizePlayerNameForMatch(fact.player_name);
+          const previous = latestFacts.get(key);
+          if (!previous || Date.parse(fact.fact_checked_at_utc || availability.checked_at_utc || 0)
+            >= Date.parse(previous.fact_checked_at_utc || availability.checked_at_utc || 0)) latestFacts.set(key,fact);
+        });
+        const unavailable = [];
+        const scorers = [];
+        let anyGoalData = false;
+        sides.forEach(team => {
+          if (!team.teamId) return;
+          const teamAnalytics = analytics.teams.get(team.teamId);
+          const ids = Array.isArray(teamAnalytics?.recent_match_ids) ? teamAnalytics.recent_match_ids : [];
+          const previousMatches = ids.map(id => analytics.matchesById.get(String(id))).filter(item =>
+            item && Number.isFinite(kickoff) && Date.parse(item.kickoff_utc || "") < kickoff
+          ).sort((a,b) => Date.parse(b.kickoff_utc || 0)-Date.parse(a.kickoff_utc || 0)).slice(0,10);
+          const teamScorers = new Map();
+          previousMatches.forEach(previous => {
+            if (previous.shots_status !== "available" || !Array.isArray(previous.shots?.periods)) return;
+            anyGoalData = true;
+            previous.shots.periods.flatMap(period => Array.isArray(period?.shots) ? period.shots : []).forEach(shot => {
+              if (String(shot?.event_type || "").toLowerCase() !== "goal"
+                || String(shot?.team_id || "") !== team.teamId || !shot?.player?.name) return;
+              const key = normalizePlayerNameForMatch(shot.player.name);
+              if (key) teamScorers.set(key,{name:shot.player.name,id:shot.player.id || null,team:team.name});
+            });
+          });
+          teamScorers.forEach((player,key) => {
+            scorers.push(player);
+            const fact = latestFacts.get(team.side+"|"+key);
+            if (fact?.status === "unavailable") unavailable.push({...player,side:team.side,details:fact.details || ""});
+          });
+        });
+        return { points:-5*unavailable.length, unavailable, scorers, coverage:anyGoalData ? "available" : "unavailable" };
+      };
       const now = NOW;
       const upcoming = matchRecords
         .filter((match) => match && match.match_category === "future" && match.status !== "cancelled")
@@ -1138,16 +1197,19 @@
             panel.appendChild(section);
             return;
           }
-          const yes = Number(market.probability_yes), no = Number(market.probability_no);
-          const decision = String(market.prediction || "INDISPONIBLE");
-          const color = decision === "OUI" ? "#15803d" : "#b91c1c";
           const breakdown = engine.context_adjustments?.[marketKey] || {};
+          const scorerAbsence = getUnavailableGoalScorers(selectedDetailMatch);
+          const scorerPenalty = scorerAbsence.points;
+          const yes = Math.max(1,Math.min(99,Number(market.probability_yes)+scorerPenalty));
+          const no = Math.round((100-yes)*100)/100;
+          const threshold = Number(market.threshold || engine.threshold || 70);
+          const decision = yes >= threshold ? "OUI" : "NON";
+          const color = decision === "OUI" ? "#15803d" : "#b91c1c";
           const dynamic = Number(breakdown.dynamic_adjustment || 0);
           const fatigue = Number(breakdown.fatigue_adjustment || 0);
           const weather = Number(breakdown.weather_adjustment || 0);
           const total = Number(breakdown.total_adjustment || 0);
           const base = Number.isFinite(Number(breakdown.base_probability_yes)) ? Number(breakdown.base_probability_yes) : null;
-          const threshold = Number(market.threshold || engine.threshold || 70);
           const fmt = value => Number(value).toFixed(2).replace(".", ",");
           const signed = value => (value > 0 ? "+" : "") + fmt(value);
           const homeName = escapeHtml(selectedDetailMatch.home_team || "Équipe domicile");
@@ -1189,18 +1251,23 @@
               : '';
           const equation = base === null
             ? 'Probabilité de départ non disponible.'
-            : fmt(base)+' % '+signed(total)+' points = '+fmt(yes)+' % (écart éventuel lié aux arrondis).';
+            : fmt(base)+' % '+signed(total)+' points '+signed(scorerPenalty)+' points (absences de buteurs) = '+fmt(yes)+' % (écart éventuel lié aux arrondis).';
+          const scorerExplanation = scorerAbsence.unavailable.length
+            ? 'Buteurs indisponibles identifiés : '+scorerAbsence.unavailable.map(player=>escapeHtml(player.name)+' ('+escapeHtml(player.team)+')').join(', ')+'. Pénalité appliquée : '+signed(scorerPenalty)+' points sur ce marché.'
+            : scorerAbsence.coverage==="unavailable"
+              ? 'Croisement buteurs/absences indisponible : aucune pénalité appliquée.'
+              : 'Aucun buteur connu des 10 derniers matchs n’est signalé indisponible : aucune pénalité.';
           const sourceNote = engine.calibration_status === "not_calibrated"
             ? 'Modèle exploratoire non calibré : ces probabilités ne constituent pas des fréquences garanties.'
             : 'Probabilités et ajustements pré-calculés par le moteur Python.';
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(decision)+'</span></strong><span>Poisson · '+escapeHtml(marketLabel)+' · Repos · Tendance · Météo</span></header>'
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(decision)+'</span></strong><span>Poisson · '+escapeHtml(marketLabel)+' · Repos · Tendance · Météo · Absences buteurs</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Ajustement total : <b>'+signed(total)+' points</b></span><span>Dynamique '+signed(dynamic)+' · Repos/fatigue '+signed(fatigue)+' · Météo/température '+signed(weather)+' · Seuil '+fmt(threshold)+' %</span></footer>'
+            + '<footer class="over15-v2-design-foot"><span>Ajustement total : <b>'+signed(total+scorerPenalty)+' points</b></span><span>Dynamique '+signed(dynamic)+' · Repos/fatigue '+signed(fatigue)+' · Météo '+signed(weather)+' · Absences buteurs '+signed(scorerPenalty)+' · Seuil '+fmt(threshold)+' %</span></footer>'
             + '<details class="v3-explanation" style="margin:10px 12px 12px;padding:10px 12px;border:1px solid #dce6f1;border-radius:9px;background:#f8fafc">'
             + '<summary style="cursor:pointer;font-weight:750;color:#23415f">Comprendre la décision V3</summary>'
             + '<div style="display:grid;gap:12px;margin-top:12px">'
-            + '<div><strong style="font-size:12px;color:#23415f">1. Probabilité de départ et résultat</strong><p style="margin:5px 0;font-size:12px;color:#334155">'+equation+'</p><p style="margin:0;font-size:12px;color:#334155">Seuil de décision : '+fmt(threshold)+' %. Verdict : '+escapeHtml(decision)+'.</p></div>'
+            + '<div><strong style="font-size:12px;color:#23415f">1. Probabilité de départ et résultat</strong><p style="margin:5px 0;font-size:12px;color:#334155">'+equation+'</p><p style="margin:6px 0;font-size:12px;color:#9a3412">'+scorerExplanation+'</p><p style="margin:0;font-size:12px;color:#334155">Seuil de décision : '+fmt(threshold)+' %. Verdict : '+escapeHtml(decision)+'.</p></div>'
             + '<div><strong style="font-size:12px;color:#23415f">2. Dynamique des équipes · '+signed(dynamic)+' points</strong><p style="margin:5px 0;font-size:12px;line-height:1.6;color:#334155">'+dynamicExplanation+'</p>'+(declineExplanation?'<p style="margin:6px 0 0;font-size:12px;line-height:1.5;color:#334155">'+escapeHtml(declineExplanation)+'</p>':'')+'</div>'
             + '<div><strong style="font-size:12px;color:#23415f">3. Repos et fatigue · '+signed(fatigue)+' points</strong><div style="overflow-x:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:11px;text-align:left"><thead><tr><th>Équipe</th><th>Fatigue</th><th>Repos</th><th>Matchs / 7 j</th><th>Impact</th></tr></thead><tbody>'+fatigueDetails+'</tbody></table></div></div>'
             + '<div><strong style="font-size:12px;color:#23415f">4. Météo et température · '+signed(weather)+' points</strong><div style="margin-top:6px">'+weatherDetails+'</div></div>'
