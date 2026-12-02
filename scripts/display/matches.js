@@ -1160,8 +1160,8 @@
             : '<tr><td colspan="3">Diagnostics des équipes non disponibles</td></tr>';
           const fatigueNames = [homeName, awayName];
           const fatigueDetails = fatigueRows.length
-            ? fatigueRows.map((item, index) => '<tr><td>'+fatigueNames[index]+'</td><td>'+escapeHtml(item.category || "Non disponible")+'</td><td>'+(Number.isFinite(Number(item.rest_days)) ? escapeHtml(String(item.rest_days))+" j" : "—")+'</td><td>'+(Number.isFinite(Number(item.matches_7d)) ? escapeHtml(String(item.matches_7d)) : "—")+'</td><td>'+(Number.isFinite(Number(item.matches_14d)) ? escapeHtml(String(item.matches_14d)) : "—")+'</td><td>'+(Number.isFinite(Number(item.points)) ? signed(Number(item.points))+" pts" : "—")+'</td></tr>').join("")
-            : '<tr><td colspan="6">Données de repos/fatigue non disponibles</td></tr>';
+            ? fatigueRows.map((item, index) => '<tr><td>'+fatigueNames[index]+'</td><td>'+escapeHtml(item.category || "Non disponible")+'</td><td>'+(Number.isFinite(Number(item.rest_days)) ? escapeHtml(String(item.rest_days))+" j" : "—")+'</td><td>'+(Number.isFinite(Number(item.matches_7d)) ? escapeHtml(String(item.matches_7d)) : "—")+'</td><td>'+(Number.isFinite(Number(item.points)) ? signed(Number(item.points))+" pts" : "—")+'</td></tr>').join("")
+            : '<tr><td colspan="5">Données de repos/fatigue non disponibles</td></tr>';
           const weatherData = breakdown.weather || {};
           const forecast = weatherData.forecast_hour || {};
           const weatherMetric = (label, value, suffix) => value === null || value === undefined || value === "" ? "" : '<span><b>'+label+'</b> '+escapeHtml(String(value))+suffix+'</span>';
@@ -1202,7 +1202,7 @@
             + '<div style="display:grid;gap:12px;margin-top:12px">'
             + '<div><strong style="font-size:12px;color:#23415f">1. Probabilité de départ et résultat</strong><p style="margin:5px 0;font-size:12px;color:#334155">'+equation+'</p><p style="margin:0;font-size:12px;color:#334155">Seuil de décision : '+fmt(threshold)+' %. Verdict : '+escapeHtml(decision)+'.</p></div>'
             + '<div><strong style="font-size:12px;color:#23415f">2. Dynamique des équipes · '+signed(dynamic)+' points</strong><p style="margin:5px 0;font-size:12px;line-height:1.6;color:#334155">'+dynamicExplanation+'</p>'+(declineExplanation?'<p style="margin:6px 0 0;font-size:12px;line-height:1.5;color:#334155">'+escapeHtml(declineExplanation)+'</p>':'')+'</div>'
-            + '<div><strong style="font-size:12px;color:#23415f">3. Repos et fatigue · '+signed(fatigue)+' points</strong><div style="overflow-x:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:11px;text-align:left"><thead><tr><th>Équipe</th><th>Catégorie</th><th>Repos</th><th>Matchs / 7 j</th><th>Matchs / 14 j</th><th>Impact</th></tr></thead><tbody>'+fatigueDetails+'</tbody></table></div></div>'
+            + '<div><strong style="font-size:12px;color:#23415f">3. Repos et fatigue · '+signed(fatigue)+' points</strong><div style="overflow-x:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:11px;text-align:left"><thead><tr><th>Équipe</th><th>Catégorie</th><th>Repos</th><th>Matchs / 7 j</th><th>Impact</th></tr></thead><tbody>'+fatigueDetails+'</tbody></table></div></div>'
             + '<div><strong style="font-size:12px;color:#23415f">4. Météo et température · '+signed(weather)+' points</strong><div style="margin-top:6px">'+weatherDetails+'</div></div>'
             + '<p style="margin:0;padding-top:8px;border-top:1px solid #e2e8f0;font-size:11px;color:#64748b">'+sourceNote+' Les facteurs indisponibles sont indiqués comme tels et ne sont pas interprétés comme des signaux favorables.</p>'
             + '</div></details>';
