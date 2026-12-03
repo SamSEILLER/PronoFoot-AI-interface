@@ -1218,9 +1218,9 @@
           card.innerHTML =
             '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+color+'">'+status+'</span></strong><span>'+marketLabel+' · fréquence historique</span></header>'
             + (enough
-              ? '<div class="over15-v2-design-probs" style="grid-template-columns:1fr"><div class="yes"><strong>FRÉQUENCE COMBINÉE</strong><b>'+fmt(combined)+'</b><small class="over15-historical-samples">Domicile : '+fmt(homePct)+' ('+homeHits+'/'+homeMatches+')<br>Extérieur : '+fmt(awayPct)+' ('+awayHits+'/'+awayMatches+')</small></div></div>'
-              : '<p class="match-detail-empty">Fréquence combinée indisponible : échantillon insuffisant ou données manquantes.</p>')
-            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b> · '+homeMatches+'/'+awayMatches+' matchs équipe</span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>';
+              ? '<div class="over15-v2-design-probs fixed-team-columns"><div class="team-home"><strong>'+escapeHtml(selectedDetailMatch.home_team || "Équipe domicile")+'</strong><b>'+fmt(homePct)+'</b><small class="over15-historical-samples">'+homeHits+' / '+homeMatches+' matchs à domicile</small></div><div class="team-away"><strong>'+escapeHtml(selectedDetailMatch.away_team || "Équipe extérieure")+'</strong><b>'+fmt(awayPct)+'</b><small class="over15-historical-samples">'+awayHits+' / '+awayMatches+' matchs à l’extérieur</small></div></div>'
+              : '<p class="match-detail-empty">Fréquences historiques par équipe indisponibles : échantillon insuffisant ou données manquantes.</p>')
+            + '<footer class="over15-v2-design-foot fixed-team-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b></span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>';
           target.appendChild(card);
         };
         const renderO15V2Poisson = (target, index, matchId) => {
