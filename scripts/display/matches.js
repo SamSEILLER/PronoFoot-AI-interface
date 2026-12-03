@@ -330,7 +330,9 @@
       const o25V1Index = new Map(Object.entries(o25V1Data?.matches && typeof o25V1Data.matches === "object" ? o25V1Data.matches : {}));
       const getO25InterfaceThreshold = () => {
         try {
-          const stored = Number(window.localStorage.getItem("pronofoot-o25-v1-threshold"));
+          const raw = window.localStorage.getItem("pronofoot-o25-v1-threshold");
+          if (raw === null || raw === "") return 75;
+          const stored = Number(raw);
           return Number.isFinite(stored) && stored >= 0 && stored <= 100 ? stored : 75;
         } catch { return 75; }
       };
@@ -1177,9 +1179,9 @@
           const frequency = record?.historical_frequency || {};
           const home = frequency.home_team_home || {};
           const away = frequency.away_team_away || {};
-          const homePct = Number.isFinite(Number(home.frequency_pct)) ? Number(home.frequency_pct) : null;
-          const awayPct = Number.isFinite(Number(away.frequency_pct)) ? Number(away.frequency_pct) : null;
-          const combined = Number.isFinite(Number(frequency.combined_mean_pct)) ? Number(frequency.combined_mean_pct) : null;
+          const homePct = typeof home.frequency_pct === "number" && Number.isFinite(home.frequency_pct) ? home.frequency_pct : null;
+          const awayPct = typeof away.frequency_pct === "number" && Number.isFinite(away.frequency_pct) ? away.frequency_pct : null;
+          const combined = typeof frequency.combined_mean_pct === "number" && Number.isFinite(frequency.combined_mean_pct) ? frequency.combined_mean_pct : null;
           const minimum = Number(record?.minimum_matches_per_side || 5);
           const enough = Number(home.matches_count || 0) >= minimum && Number(away.matches_count || 0) >= minimum
             && homePct !== null && awayPct !== null && combined !== null;
