@@ -1221,10 +1221,9 @@
             '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+color+'">'+status+'</span></strong><span>'+marketLabel+' · fréquence historique</span></header>'
             + (validCombined === null
               ? '<p class="match-detail-empty">Fréquence combinée indisponible : échantillon insuffisant ou données manquantes.</p>'
-              : '<div class="over15-v2-design-probs"><div class="yes"><strong>FRÉQUENCE OUI</strong><b>'+fmt(validCombined)+'</b></div><div class="no"><strong>FRÉQUENCE NON*</strong><b>'+fmt(complement)+'</b></div></div>'
+              : '<div class="over15-v2-design-probs"><div class="yes"><strong>FRÉQUENCE OUI</strong><b>'+fmt(validCombined)+'</b><small class="over15-historical-samples">Domicile : '+fmt(homePct)+' ('+homeHits+'/'+homeMatches+')<br>Extérieur : '+fmt(awayPct)+' ('+awayHits+'/'+awayMatches+')</small></div><div class="no"><strong>FRÉQUENCE NON</strong><b>'+fmt(complement)+'</b><small class="over15-historical-samples">Domicile : '+fmt(homePct)+' ('+homeHits+'/'+homeMatches+')<br>Extérieur : '+fmt(awayPct)+' ('+awayHits+'/'+awayMatches+')</small></div></div>'
                 + '<div class="over15-v2-design-bar" role="img" aria-label="Fréquence historique '+fmt(validCombined)+'"><span class="yes" style="width:'+Math.max(0,Math.min(100,validCombined))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,complement))+'%"></span></div>')
-            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b> · '+homeMatches+'/'+awayMatches+' matchs équipe</span><span>Domicile : '+fmt(homePct)+' ('+homeHits+'/'+homeMatches+') · Extérieur : '+fmt(awayPct)+' ('+awayHits+'/'+awayMatches+')</span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>'
-            + '<div class="over15-historical-note">* Complément arithmétique de la fréquence combinée, pas une probabilité prédictive indépendante.</div>';
+            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b> · '+homeMatches+'/'+awayMatches+' matchs équipe</span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>';
           target.appendChild(card);
         };
         const renderO15V2Poisson = (target, index, matchId) => {
@@ -1262,8 +1261,8 @@
           target.appendChild(section);
         };
         const selectedPredictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
-        renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
         renderFixedHistoricalEngine(pronostics, o15V1Index, selectedPredictionKey, "O15 V1", "+1,5 buts", 80, "over_1_5_count");
+        renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
         renderFixedHistoricalEngine(pronostics, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 75, "over_2_5_count");
         renderFixedHistoricalEngine(pronostics, bttsV1Index, selectedPredictionKey, "BTTS V1", "BTTS Oui", 70, "btts_yes_count");
         const renderOverUnderV2 = (panel, marketKey, label) => {
