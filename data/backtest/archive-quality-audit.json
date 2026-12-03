@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "archives": {
     "v1": {
       "engine": "v1",
@@ -7,7 +7,10 @@
       "exists": true,
       "readable": true,
       "schema_version": 2,
-      "generated_at_utc": "2026-12-03T08:46:34.262025Z",
+      "generated_at_utc": "2026-12-03T08:56:18.678919Z",
+      "engine_metadata": {
+        "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité."
+      },
       "records": 226,
       "unique_match_ids": 226,
       "missing_match_ids": 0,
@@ -54,6 +57,9 @@
       "readable": true,
       "schema_version": 1,
       "generated_at_utc": "2026-12-03T08:16:07.359753Z",
+      "engine_metadata": {
+        "description": "Moteur V1.1 indépendant : fréquences V1 conservées; seuils par marché de 85 % (+1,5), 75 % (+2,5) et 65 % (BTTS), appliqués aux deux équipes; minimum 2 matchs valides par équipe. Aucun calcul de probabilité."
+      },
       "records": 378,
       "unique_match_ids": 378,
       "missing_match_ids": 0,
@@ -100,7 +106,14 @@
       "exists": true,
       "readable": true,
       "schema_version": 4,
-      "generated_at_utc": "2026-12-03T08:46:34.387978Z",
+      "generated_at_utc": "2026-12-03T08:56:18.837946Z",
+      "engine_metadata": {
+        "engine": "V2",
+        "model": "independent_poisson_total_goals_btts_v1",
+        "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
+        "threshold": 70,
+        "calibration_status": "not_calibrated"
+      },
       "records": 32,
       "unique_match_ids": 32,
       "missing_match_ids": 0,
@@ -146,7 +159,16 @@
       "exists": true,
       "readable": true,
       "schema_version": 3,
-      "generated_at_utc": "2026-12-03T08:46:34.497696Z",
+      "generated_at_utc": "2026-12-03T08:56:18.967959Z",
+      "engine_metadata": {
+        "engine": "V3",
+        "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
+        "description": "Archive V3 : import V2 strictement ponctuel pour constituer l’historique initial, puis sélection autonome des matchs J-1 depuis goal-predictions.json, probabilités Poisson propres depuis les lambdas, ajustements contextuels et évaluations V3. Les lignes importées sont explicitement marquées comme base V2 non contextualisée; aucun nouvel import V2 après le bootstrap.",
+        "threshold": 70,
+        "calibration_status": "not_calibrated",
+        "initial_history_bootstrap_completed": true,
+        "initial_history_bootstrap_source": "prediction-history-v2-poisson.json"
+      },
       "records": 27,
       "unique_match_ids": 27,
       "missing_match_ids": 0,
@@ -181,15 +203,15 @@
       },
       "snapshot_lag_hours": {
         "count": 26,
-        "mean": 18.25,
+        "mean": 18.17,
         "min": 1.33,
-        "max": 35.47
+        "max": 35.31
       },
       "source_provenance": {
         "v3_live_base_plus_context_recalculated": 27
       }
     }
   },
-  "generated_at_utc": "2026-12-03T08:46:35.513917+00:00",
+  "generated_at_utc": "2026-12-03T08:56:20.143337+00:00",
   "read_only": true
 }
