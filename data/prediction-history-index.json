@@ -15,11 +15,11 @@
     },
     {
       "id": "v1-1",
-      "label": "Moteur V1.1 — Fréquences historiques · seuil 85 %",
+      "label": "Moteur V1.1 — Seuils par marché · 85 / 75 / 65 %",
       "archive": "prediction-engine-v1-1.json",
-      "engine_model": "historical_team_goal_frequency_v1_1_threshold_85",
+      "engine_model": "historical_team_goal_frequency_v1_1_market_thresholds",
       "status": "experimental",
-      "description": "Variante indépendante du V1 : conserve exactement les fréquences historiques V1 et applique un seuil de décision de 85 % aux deux équipes pour +1,5 buts, +2,5 buts et BTTS. Minimum 2 matchs valides par équipe. Les fréquences sont descriptives, pas des probabilités calibrées. Le seuil 85 % a été exploré sur le marché +1,5 ; son extension aux marchés +2,5 et BTTS reste expérimentale."
+      "description": "Variante indépendante du V1 : conserve exactement les fréquences historiques V1 et applique un seuil aux deux équipes selon le marché : 85 % pour +1,5 buts, 75 % pour +2,5 buts et 65 % pour BTTS. Minimum 2 matchs valides par équipe. Fréquences descriptives, pas des probabilités calibrées. Seuils expérimentaux issus du backtest historique disponible."
     },
     {
       "id": "poisson-v2",
