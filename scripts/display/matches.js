@@ -1209,14 +1209,22 @@
               : selected ? "Règle hybride validée" : "Règle hybride non satisfaite";
           const color = status === "OUI" ? "#15803d" : status === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => value === null ? "—" : value.toFixed(2).replace(".", ",") + " %";
+          const validCombined = enough ? combined : null;
+          const complement = validCombined === null ? null : Math.max(0, 100 - validCombined);
           const card = document.createElement("section");
-          card.className = "over15-v1-panel fixed-historical-engine-panel";
+          card.className = "over15-v2-design fixed-historical-engine-panel";
+          const homeMatches = Number(home.matches_count || 0);
+          const awayMatches = Number(away.matches_count || 0);
+          const homeHits = Number(home[countField] || 0);
+          const awayHits = Number(away[countField] || 0);
           card.innerHTML =
-            '<header><strong style="color:#111827">'+engineLabel+' · <span style="color:'+color+'">'+status+'</span></strong><span>'+marketLabel+' · seuil fixe '+fixedThreshold+' %</span></header>'
-            +'<div class="over15-team-grid">'
-            +'<section class="over15-team-card"><div class="over15-team-heading"><strong>'+escapeHtml(selectedDetailMatch.home_team || "Domicile")+'</strong><span>'+fmt(homePct)+'</span></div><div class="over15-progress"><span style="width:'+(homePct===null?0:homePct)+'%"></span></div><p>'+(Number(home[countField]||0))+' / '+(Number(home.matches_count||0))+' matchs à domicile avec '+marketLabel+'</p></section>'
-            +'<section class="over15-team-card"><div class="over15-team-heading"><strong>'+escapeHtml(selectedDetailMatch.away_team || "Extérieur")+'</strong><span>'+fmt(awayPct)+'</span></div><div class="over15-progress"><span style="width:'+(awayPct===null?0:awayPct)+'%"></span></div><p>'+(Number(away[countField]||0))+' / '+(Number(away.matches_count||0))+' matchs à l’extérieur avec '+marketLabel+'</p></section>'
-            +'</div><div class="o25-v1-summary"><strong>'+fmt(combined)+'</strong><span>Fréquence historique combinée · moyenne simple<br>'+escapeHtml(selectionRule)+'<br>Minimum '+minimum+' matchs par équipe · même compétition et saison</span></div>';
+            '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+color+'">'+status+'</span></strong><span>'+marketLabel+' · fréquence historique</span></header>'
+            + (validCombined === null
+              ? '<p class="match-detail-empty">Fréquence combinée indisponible : échantillon insuffisant ou données manquantes.</p>'
+              : '<div class="over15-v2-design-probs"><div class="yes"><strong>FRÉQUENCE OUI</strong><b>'+fmt(validCombined)+'</b></div><div class="no"><strong>FRÉQUENCE NON*</strong><b>'+fmt(complement)+'</b></div></div>'
+                + '<div class="over15-v2-design-bar" role="img" aria-label="Fréquence historique '+fmt(validCombined)+'"><span class="yes" style="width:'+Math.max(0,Math.min(100,validCombined))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,complement))+'%"></span></div>')
+            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b> · '+homeMatches+'/'+awayMatches+' matchs équipe</span><span>Domicile : '+fmt(homePct)+' ('+homeHits+'/'+homeMatches+') · Extérieur : '+fmt(awayPct)+' ('+awayHits+'/'+awayMatches+')</span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>'
+            + '<div class="over15-historical-note">* Complément arithmétique de la fréquence combinée, pas une probabilité prédictive indépendante.</div>';
           target.appendChild(card);
         };
         const renderO15V2Poisson = (target, index, matchId) => {
