@@ -326,7 +326,7 @@ try{
  const engineNames={v1:"V1",v1_1:"V1.1",v2:"V2 Poisson",v3:"V3 Poisson"};
  const marketNames={over_1_5:"+1,5 buts",over_2_5:"+2,5 buts",btts:"BTTS"};
  try{
-  const response=await fetch("./data/backtest-report.json",{cache:"no-store"});
+  const response=await fetch("./data/backtest/backtest-report.json",{cache:"no-store"});
   if(!response.ok)throw new Error("Rapport non publié (HTTP "+response.status+").");
   const report=await response.json();
   if(!report.matched_metrics_by_market)throw new Error("Le rapport ne contient pas les comparaisons appariées.");
