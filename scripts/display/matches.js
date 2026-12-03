@@ -1220,8 +1220,9 @@
             + (enough
               ? '<div class="over15-v2-design-probs fixed-team-columns"><div class="team-home"><strong>'+escapeHtml(selectedDetailMatch.home_team || "Équipe domicile")+'</strong><b>'+fmt(homePct)+'</b><span class="fixed-team-progress" role="img" aria-label="Progression '+fmt(homePct)+'"><i style="width:'+Math.max(0,Math.min(100,homePct))+'%"></i></span><small class="over15-historical-samples">'+homeHits+' / '+homeMatches+' matchs à domicile</small></div><div class="team-away"><strong>'+escapeHtml(selectedDetailMatch.away_team || "Équipe extérieure")+'</strong><b>'+fmt(awayPct)+'</b><span class="fixed-team-progress" role="img" aria-label="Progression '+fmt(awayPct)+'"><i style="width:'+Math.max(0,Math.min(100,awayPct))+'%"></i></span><small class="over15-historical-samples">'+awayHits+' / '+awayMatches+' matchs à l’extérieur</small></div></div>'
               : '<p class="match-detail-empty">Fréquences historiques par équipe indisponibles : échantillon insuffisant ou données manquantes.</p>')
-            + '<footer class="over15-v2-design-foot fixed-team-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b></span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>'
-            + (Array.isArray(infoText) && infoText.length ? '<ul class="o15-v1-rules-note">'+infoText.map(item => '<li>'+escapeHtml(item)+'</li>').join('')+'</ul>' : '');
+            + (Array.isArray(infoText) && infoText.length
+              ? '<details class="o15-v1-rules-accordion"><summary>Critères de sélection <span aria-hidden="true">⌄</span></summary><ul class="o15-v1-rules-note">'+infoText.map(item => '<li>'+escapeHtml(item)+'</li>').join('')+'</ul></details>'
+              : '<footer class="over15-v2-design-foot fixed-team-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b></span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>');
           target.appendChild(card);
         };
         const renderO15V2Poisson = (target, index, matchId) => {
