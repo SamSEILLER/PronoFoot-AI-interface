@@ -1217,11 +1217,15 @@
           const awayMatches = Number(away.matches_count || 0);
           const homeHits = Number(home[countField] || 0);
           const awayHits = Number(away[countField] || 0);
+          const homeNoHits = Math.max(0, homeMatches - homeHits);
+          const awayNoHits = Math.max(0, awayMatches - awayHits);
+          const homeNoPct = homeMatches > 0 ? homeNoHits / homeMatches * 100 : null;
+          const awayNoPct = awayMatches > 0 ? awayNoHits / awayMatches * 100 : null;
           card.innerHTML =
             '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+color+'">'+status+'</span></strong><span>'+marketLabel+' · fréquence historique</span></header>'
             + (validCombined === null
               ? '<p class="match-detail-empty">Fréquence combinée indisponible : échantillon insuffisant ou données manquantes.</p>'
-              : '<div class="over15-v2-design-probs"><div class="yes"><strong>FRÉQUENCE OUI</strong><b>'+fmt(validCombined)+'</b><small class="over15-historical-samples">Domicile : '+fmt(homePct)+' ('+homeHits+'/'+homeMatches+')<br>Extérieur : '+fmt(awayPct)+' ('+awayHits+'/'+awayMatches+')</small></div><div class="no"><strong>FRÉQUENCE NON</strong><b>'+fmt(complement)+'</b><small class="over15-historical-samples">Domicile : '+fmt(homePct)+' ('+homeHits+'/'+homeMatches+')<br>Extérieur : '+fmt(awayPct)+' ('+awayHits+'/'+awayMatches+')</small></div></div>'
+              : '<div class="over15-v2-design-probs"><div class="yes"><strong>FRÉQUENCE OUI</strong><b>'+fmt(validCombined)+'</b><small class="over15-historical-samples">Domicile : '+fmt(homePct)+' ('+homeHits+'/'+homeMatches+')<br>Extérieur : '+fmt(awayPct)+' ('+awayHits+'/'+awayMatches+')</small></div><div class="no"><strong>FRÉQUENCE NON</strong><b>'+fmt(complement)+'</b><small class="over15-historical-samples">Domicile : '+fmt(homeNoPct)+' ('+homeNoHits+'/'+homeMatches+')<br>Extérieur : '+fmt(awayNoPct)+' ('+awayNoHits+'/'+awayMatches+')</small></div></div>'
                 + '<div class="over15-v2-design-bar" role="img" aria-label="Fréquence historique '+fmt(validCombined)+'"><span class="yes" style="width:'+Math.max(0,Math.min(100,validCombined))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,complement))+'%"></span></div>')
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b> · '+homeMatches+'/'+awayMatches+' matchs équipe</span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>';
           target.appendChild(card);
