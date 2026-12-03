@@ -1181,7 +1181,7 @@
           experimentOver25.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique du +2,5 buts</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+renderV1_1Panel("over_2_5","+2,5 buts")+'</div></section>';
         };
         renderOver25Experiment();
-        const renderFixedHistoricalEngine = (target, index, matchId, engineLabel, marketLabel, threshold, countField) => {
+        const renderFixedHistoricalEngine = (target, index, matchId, engineLabel, marketLabel, threshold, countField, infoText = "") => {
           if (!target) return;
           const record = index.get(matchId);
           const frequency = record?.historical_frequency || {};
@@ -1220,7 +1220,8 @@
             + (enough
               ? '<div class="over15-v2-design-probs fixed-team-columns"><div class="team-home"><strong>'+escapeHtml(selectedDetailMatch.home_team || "Équipe domicile")+'</strong><b>'+fmt(homePct)+'</b><span class="fixed-team-progress" role="img" aria-label="Progression '+fmt(homePct)+'"><i style="width:'+Math.max(0,Math.min(100,homePct))+'%"></i></span><small class="over15-historical-samples">'+homeHits+' / '+homeMatches+' matchs à domicile</small></div><div class="team-away"><strong>'+escapeHtml(selectedDetailMatch.away_team || "Équipe extérieure")+'</strong><b>'+fmt(awayPct)+'</b><span class="fixed-team-progress" role="img" aria-label="Progression '+fmt(awayPct)+'"><i style="width:'+Math.max(0,Math.min(100,awayPct))+'%"></i></span><small class="over15-historical-samples">'+awayHits+' / '+awayMatches+' matchs à l’extérieur</small></div></div>'
               : '<p class="match-detail-empty">Fréquences historiques par équipe indisponibles : échantillon insuffisant ou données manquantes.</p>')
-            + '<footer class="over15-v2-design-foot fixed-team-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b></span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>';
+            + '<footer class="over15-v2-design-foot fixed-team-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b></span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>'
+            + (infoText ? '<p class="o15-v1-rules-note">'+infoText+'</p>' : '');
           target.appendChild(card);
         };
         const renderO15V2Poisson = (target, index, matchId) => {
@@ -1258,7 +1259,7 @@
           target.appendChild(section);
         };
         const selectedPredictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
-        renderFixedHistoricalEngine(pronostics, o15V1Index, selectedPredictionKey, "O15 V1", "+1,5 buts", 80, "over_1_5_count");
+        renderFixedHistoricalEngine(pronostics, o15V1Index, selectedPredictionKey, "O15 V1", "+1,5 buts", 80, "over_1_5_count", "Règles de sélection : seuil normal de 80 % sur les deux équipes. Exception : une équipe au-dessus de 90 % et l’autre à 60 % minimum. Minimum : 2 matchs par équipe. Historique de la même compétition et de la même saison, avant le coup d’envoi. Il s’agit d’une fréquence historique, pas d’une probabilité prédictive.");
         renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
         renderFixedHistoricalEngine(pronostics, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 75, "over_2_5_count");
         renderFixedHistoricalEngine(pronostics, bttsV1Index, selectedPredictionKey, "BTTS V1", "BTTS Oui", 70, "btts_yes_count");
