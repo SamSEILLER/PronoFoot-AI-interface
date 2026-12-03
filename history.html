@@ -96,6 +96,27 @@ th .sort-header[data-sort="match"]{justify-content:flex-start;}
 .engine-toggle{display:grid!important;grid-template-columns:minmax(0,1fr) 32px!important;align-items:center;width:100%;gap:10px}
 .engine-select{width:100%;min-width:0}
 .engine-chevron{margin:0!important;justify-self:end}
+
+/* Backtest comparatif des moteurs — données calculées côté Python */
+.backtest-lab{margin:0 0 24px;padding:18px;background:#fff;border:1px solid #b9d1e9;border-radius:12px;box-shadow:var(--shadow)}
+.backtest-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.backtest-head h2{margin:0;font-size:21px;letter-spacing:-.4px}
+.backtest-head p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+.backtest-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.backtest-chip{padding:6px 10px;border-radius:7px;background:#edf5ff;color:#214f80;font-size:11px;font-weight:750}
+.backtest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.backtest-market{padding:12px;border:1px solid #d5e2ef;border-radius:9px;background:#f8fbff;min-width:0}
+.backtest-market h3{margin:0 0 7px;font-size:15px}
+.backtest-market p{margin:4px 0;color:var(--muted);font-size:11px}
+.backtest-table-wrap{overflow-x:auto;margin-top:12px}
+.backtest-table{width:100%;border-collapse:collapse;min-width:680px;font-size:12px}
+.backtest-table th,.backtest-table td{padding:9px 10px;text-align:left;border-bottom:1px solid #e6edf5;white-space:nowrap}
+.backtest-table th{background:#f1f6fc;color:#284969;font-size:11px}
+.backtest-table td strong{font-variant-numeric:tabular-nums}
+.backtest-note{margin-top:12px;padding:10px 12px;border-left:3px solid #d49b28;background:#fff9e9;color:#77520d;font-size:11px;line-height:1.5}
+.backtest-status{color:var(--muted);font-size:12px;padding:10px 0}
+.backtest-status.error{color:#b42318}
+@media(max-width:700px){.backtest-grid{grid-template-columns:1fr}.backtest-lab{padding:13px}.backtest-head h2{font-size:18px}}
 </style>
 </head>
 <body>
@@ -105,6 +126,18 @@ th .sort-header[data-sort="match"]{justify-content:flex-start;}
   <h1>Archives des pronostics</h1>
   <p>Retrouvez les analyses conservées par version du moteur et leur réussite sur les matchs passés.</p>
 </header>
+<section class="backtest-lab" aria-labelledby="backtest-lab-title">
+ <div class="backtest-head">
+  <div><h2 id="backtest-lab-title">Laboratoire de comparaison des moteurs</h2>
+   <p>Évaluation historique sur des matchs strictement communs, recalculée depuis les archives vérifiées.</p></div>
+  <span class="backtest-chip" id="backtest-generated">Rapport en chargement…</span>
+ </div>
+ <div class="backtest-meta" id="backtest-summary"></div>
+ <div class="backtest-grid" id="backtest-markets"><div class="backtest-status">Chargement du rapport de backtest…</div></div>
+ <div class="backtest-table-wrap" id="backtest-comparison"></div>
+ <div class="backtest-note">Attention : les tailles d’échantillon sont encore limitées et différentes selon les moteurs. V1/V1.1 ne produisent pas de probabilités calibrées ; Brier et Log Loss ne concernent que V2/V3. Ces indicateurs ne constituent pas une preuve de value ni une recommandation de pari.</div>
+ <div class="backtest-status" id="backtest-error" role="status" hidden></div>
+</section>
 <section class="kpi-grid" aria-label="Synthèse des archives">
   <article class="kpi kpi-summary" aria-label="Volumes des matchs">
     <div class="summary-cell total"><div class="summary-label"><span class="summary-icon">▤</span>Total des matchs</div><div class="summary-value" id="kpi-archived">—</div></div>
@@ -280,6 +313,50 @@ try{
  const active=loaded.find(v=>v.id===catalog.active_version)||loaded[0];
  if(active){selectedEngineId=active.id;const activeArticle=[...list.querySelectorAll(".engine-accordion")].find(a=>a.dataset.engineId===String(active.id));activeArticle?.querySelector(".engine-toggle")?.classList.add("selected");updateKpis(active.records);renderMatches(active.records,document.getElementById("global-match-list"));updateEngineNote(active.id);}
 }catch(e){list.innerHTML='<div class="empty">Impossible de charger les archives.</div>';error.hidden=false;error.textContent=e.message||"Une erreur est survenue.";}
+})();
+</script>
+
+<script>
+(async function loadBacktestLab(){
+ const status=document.getElementById("backtest-error");
+ const marketsNode=document.getElementById("backtest-markets");
+ const comparisonNode=document.getElementById("backtest-comparison");
+ const fmtPct=value=>Number.isFinite(value)?(value*100).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %":"—";
+ const fmt=value=>Number.isFinite(value)?value.toLocaleString("fr-FR",{maximumFractionDigits:4}):"—";
+ const engineNames={v1:"V1",v1_1:"V1.1",v2:"V2 Poisson",v3:"V3 Poisson"};
+ const marketNames={over_1_5:"+1,5 buts",over_2_5:"+2,5 buts",btts:"BTTS"};
+ try{
+  const response=await fetch("./data/backtest-report.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("Rapport non publié (HTTP "+response.status+").");
+  const report=await response.json();
+  if(!report.matched_metrics_by_market)throw new Error("Le rapport ne contient pas les comparaisons appariées.");
+  document.getElementById("backtest-generated").textContent="Mis à jour : "+new Date(report.generated_at_utc).toLocaleString("fr-FR");
+  const common=Number(report.common_match_count_all_engines)||0;
+  document.getElementById("backtest-summary").innerHTML=
+   '<span class="backtest-chip">'+common+' matchs communs aux 4 moteurs</span>'+
+   '<span class="backtest-chip">4 moteurs comparés</span>'+
+   '<span class="backtest-chip">3 marchés analysés</span>'+
+   '<span class="backtest-chip">Archives en lecture seule</span>';
+  marketsNode.innerHTML=Object.entries(report.matched_metrics_by_market).map(([key,data])=>
+   '<article class="backtest-market"><h3>'+marketNames[key]+'</h3>'+
+   '<p>Résultats communs disponibles : <strong>'+data.common_outcome_match_count+'</strong></p>'+
+   '<p>Pronostics comparables : <strong>'+data.common_verdict_match_count+'</strong></p>'+
+   '<p>Probabilités V2/V3 communes : <strong>'+data.common_probability_match_count_v2_v3+'</strong></p></article>'
+  ).join("");
+  const rows=[];
+  for(const [market,data] of Object.entries(report.matched_metrics_by_market)){
+   for(const [engine,m] of Object.entries(data.metrics_by_engine_on_common_verdict_sample||{})){
+    rows.push('<tr><td>'+marketNames[market]+'</td><td><strong>'+engineNames[engine]+'</strong></td><td>'+m.eligible_predictions+'</td><td>'+fmtPct(m.accuracy)+'</td><td>'+fmtPct(m.precision)+'</td><td>'+fmtPct(m.recall)+'</td><td>—</td></tr>');
+   }
+   for(const [engine,m] of Object.entries(data.probability_metrics_v2_v3_on_common_probability_sample||{})){
+    rows.push('<tr><td>'+marketNames[market]+'</td><td><strong>'+engineNames[engine]+'</strong></td><td>'+m.eligible_match_outcomes+'</td><td>'+fmtPct(m.accuracy)+'</td><td>—</td><td>—</td><td>'+fmt(m.brier_score)+' / '+fmt(m.log_loss)+'</td></tr>');
+   }
+  }
+  comparisonNode.innerHTML='<table class="backtest-table"><thead><tr><th>Marché</th><th>Moteur</th><th>Échantillon</th><th>Réussite</th><th>Précision</th><th>Rappel</th><th>Brier / Log Loss</th></tr></thead><tbody>'+rows.join("")+'</tbody></table>';
+ }catch(error){
+  marketsNode.innerHTML='<div class="backtest-status">Les résultats comparatifs seront affichés après la première publication du backtest.</div>';
+  status.hidden=false;status.className="backtest-status error";status.textContent=error.message||"Erreur de chargement du backtest.";
+ }
 })();
 </script>
 <script src="./scripts/display/sidebar.js" defer></script>
