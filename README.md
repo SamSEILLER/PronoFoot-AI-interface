@@ -19,6 +19,7 @@ Les fichiers JSON sont publiés dans `data/` par le moteur V2 ou synchronisés d
 - `recent-form.json`, `head-to-head.json` — forme et confrontations historiques.
 - `odds_latest.json` — dernier relevé des cotes Unibet ; peut légitimement contenir zéro événement.
 - `site-status.json` — fraîcheur, couverture et état des collectes.
+- `prediction-engine-v1-1.json` — variante indépendante du V1, avec seuil de décision de 85 % sur les trois marchés, affichée dans `index.html` et `history.html`.
 - `compositions.json` — instantanés PitchAPI, listes de titulaires/remplaçants lorsqu'elles sont fournies et statuts explicites des données indisponibles.
 
 ## Fiche match
