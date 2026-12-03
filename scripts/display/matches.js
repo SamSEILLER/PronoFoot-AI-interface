@@ -1269,8 +1269,8 @@
             && Number.isFinite(Number(candidateMarket.probability_no))
             ? candidateMarket
             : null;
-          const lambdaHome = Number(engine?.lambda_home);
-          const lambdaAway = Number(engine?.lambda_away);
+          const lambdaHome = engine?.lambda_home == null ? NaN : Number(engine.lambda_home);
+          const lambdaAway = engine?.lambda_away == null ? NaN : Number(engine.lambda_away);
           const lambdaFooter = Number.isFinite(lambdaHome) && Number.isFinite(lambdaAway)
             ? "λ domicile : "+lambdaHome.toFixed(2)+" · λ extérieur : "+lambdaAway.toFixed(2)+" · Poisson indépendant · non calibré"
             : "λ domicile : indisponible · λ extérieur : indisponible · Poisson indépendant · non calibré";
