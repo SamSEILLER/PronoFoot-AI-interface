@@ -8,6 +8,7 @@
   const STANDINGS_URL = "./data/standings.json";
   const GOAL_PREDICTIONS_URL = "./data/goal-predictions.json";
   const OVER_UNDER_V2_URL = "./data/over-under-v2-predictions.json";
+  const O25_V1_URL = "./data/o25-v1-predictions.json";
 
   // Codes d'affichage uniques des 12 compétitions suivies.
   // Les identifiants PitchAPI et les slugs de données restent inchangés.
@@ -302,6 +303,9 @@
     fetch(OVER_UNDER_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Pronostics V2 Over/Under indisponibles.", error); return null; }),
+    fetch(O25_V1_URL + "?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("Données O25 V1 indisponibles.", error); return null; }),
     fetch("./data/prediction-engine-results.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Résultats pré-calculés V1/V2/V3 indisponibles.", error); return null; }),
@@ -316,13 +320,20 @@
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
   ])
-    .then(([matches, standings, goalPredictions, overUnderV2, unifiedResults, v1_1Results, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
+    .then(([matches, standings, goalPredictions, overUnderV2, o25V1Data, unifiedResults, v1_1Results, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
       const standingsIndex = buildStandingsIndex(standings);
       const goalPredictionsIndex = buildGoalPredictionsIndex(goalPredictions);
       const overUnderV2Index = buildOverUnderV2Index(overUnderV2);
+      const o25V1Index = new Map(Object.entries(o25V1Data?.matches && typeof o25V1Data.matches === "object" ? o25V1Data.matches : {}));
+      const getO25InterfaceThreshold = () => {
+        try {
+          const stored = Number(window.localStorage.getItem("pronofoot-o25-v1-threshold"));
+          return Number.isFinite(stored) && stored >= 0 && stored <= 100 ? stored : 75;
+        } catch { return 75; }
+      };
       const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
         .map(record => [String(record.match_id || ""), record]));
       const v1_1EngineResultsIndex = new Map((Array.isArray(v1_1Results?.matches) ? v1_1Results.matches : [])
@@ -1159,6 +1170,45 @@
           experimentOver25.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique du +2,5 buts</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+renderV1_1Panel("over_2_5","+2,5 buts")+'</div></section>';
         };
         renderOver25Experiment();
+        const renderO25V1InterfacePanel = () => {
+          if (!experimentOver25) return;
+          const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
+          const record = o25V1Index.get(predictionKey);
+          const frequency = record?.historical_frequency || {};
+          const home = frequency.home_team_home || {};
+          const away = frequency.away_team_away || {};
+          const homePct = Number.isFinite(Number(home.frequency_pct)) ? Number(home.frequency_pct) : null;
+          const awayPct = Number.isFinite(Number(away.frequency_pct)) ? Number(away.frequency_pct) : null;
+          const combined = Number.isFinite(Number(frequency.combined_mean_pct)) ? Number(frequency.combined_mean_pct) : null;
+          const minimum = Number(record?.minimum_matches_per_side || 5);
+          const enough = Number(home.matches_count || 0) >= minimum && Number(away.matches_count || 0) >= minimum
+            && homePct !== null && awayPct !== null && combined !== null;
+          const threshold = getO25InterfaceThreshold();
+          const initialStatus = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT" : combined >= threshold ? "CANDIDAT" : "SOUS SEUIL";
+          const card = document.createElement("section");
+          card.className = "o25-v1-interface-panel";
+          const fmt = value => value === null ? "—" : value.toFixed(2).replace(".", ",") + " %";
+          card.innerHTML =
+            '<header><strong>O25 V1 · <b data-o25-v1-status>'+initialStatus+'</b></strong><span>Fréquence historique · sans Poisson</span></header>'
+            +'<div class="o25-v1-threshold"><label for="o25V1Threshold">Seuil O25 indépendant</label><output id="o25V1ThresholdValue">'+threshold+' %</output>'
+            +'<input id="o25V1Threshold" type="range" min="0" max="100" step="1" value="'+threshold+'" aria-label="Seuil de sélection O25 V1">'
+            +'<small>Réglage propre à O25, mémorisé sur cet appareil. Il filtre les candidats affichés sans modifier le seuil O15 ni le calcul publié.</small></div>'
+            +'<div class="over15-team-grid">'
+            +'<section class="over15-team-card"><div class="over15-team-heading"><strong>'+escapeHtml(selectedDetailMatch.home_team || "Domicile")+'</strong><span>'+fmt(homePct)+'</span></div><div class="over15-progress"><span style="width:'+(homePct===null?0:homePct)+'%"></span></div><p>'+(Number(home.over_2_5_count||0))+' / '+(Number(home.matches_count||0))+' matchs à domicile avec au moins 3 buts</p></section>'
+            +'<section class="over15-team-card"><div class="over15-team-heading"><strong>'+escapeHtml(selectedDetailMatch.away_team || "Extérieur")+'</strong><span>'+fmt(awayPct)+'</span></div><div class="over15-progress"><span style="width:'+(awayPct===null?0:awayPct)+'%"></span></div><p>'+(Number(away.over_2_5_count||0))+' / '+(Number(away.matches_count||0))+' matchs à l’extérieur avec au moins 3 buts</p></section>'
+            +'</div><div class="o25-v1-summary"><strong>'+fmt(combined)+'</strong><span>Fréquence combinée (moyenne simple)<br>Minimum '+minimum+' matchs par équipe</span></div>';
+          experimentOver25.appendChild(card);
+          const slider = card.querySelector("#o25V1Threshold");
+          const output = card.querySelector("#o25V1ThresholdValue");
+          const statusNode = card.querySelector("[data-o25-v1-status]");
+          slider?.addEventListener("input", () => {
+            const value = Math.max(0, Math.min(100, Number(slider.value)));
+            output.textContent = value + " %";
+            try { window.localStorage.setItem("pronofoot-o25-v1-threshold", String(value)); } catch {}
+            statusNode.textContent = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT" : combined >= value ? "CANDIDAT" : "SOUS SEUIL";
+          });
+        };
+        renderO25V1InterfacePanel();
         const renderOverUnderV2 = (panel, marketKey, label) => {
           if (!panel) return;
           const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
