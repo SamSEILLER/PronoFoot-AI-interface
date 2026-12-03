@@ -1183,7 +1183,20 @@
           const minimum = Number(record?.minimum_matches_per_side || 5);
           const enough = Number(home.matches_count || 0) >= minimum && Number(away.matches_count || 0) >= minimum && homePct !== null && awayPct !== null && combined !== null;
           const fixedThreshold = Number(record?.selection_threshold_pct ?? threshold);
-          const status = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT" : combined >= fixedThreshold ? "OUI" : "NON";
+          const hybridSelected = homePct !== null && awayPct !== null && (
+            (homePct >= fixedThreshold && awayPct >= fixedThreshold)
+            || (homePct > 90 && awayPct >= 60)
+            || (awayPct > 90 && homePct >= 60)
+          );
+          const selected = record?.selection_status
+            ? record.selection_status === "candidate"
+            : hybridSelected;
+          const status = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT" : selected ? "OUI" : "NON";
+          const selectionRule = record?.selection_rule === "one_side_over_90_other_at_least_60"
+            ? "Exception : un côté > 90 % et l’autre ≥ 60 %"
+            : record?.selection_rule === "both_sides_at_threshold"
+              ? "Règle normale : les deux côtés atteignent le seuil"
+              : selected ? "Règle hybride validée" : "Règle hybride non satisfaite";
           const color = status === "OUI" ? "#15803d" : status === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => value === null ? "—" : value.toFixed(2).replace(".", ",") + " %";
           const card = document.createElement("section");
@@ -1193,7 +1206,7 @@
             +'<div class="over15-team-grid">'
             +'<section class="over15-team-card"><div class="over15-team-heading"><strong>'+escapeHtml(selectedDetailMatch.home_team || "Domicile")+'</strong><span>'+fmt(homePct)+'</span></div><div class="over15-progress"><span style="width:'+(homePct===null?0:homePct)+'%"></span></div><p>'+(Number(home[countField]||0))+' / '+(Number(home.matches_count||0))+' matchs à domicile avec '+marketLabel+'</p></section>'
             +'<section class="over15-team-card"><div class="over15-team-heading"><strong>'+escapeHtml(selectedDetailMatch.away_team || "Extérieur")+'</strong><span>'+fmt(awayPct)+'</span></div><div class="over15-progress"><span style="width:'+(awayPct===null?0:awayPct)+'%"></span></div><p>'+(Number(away[countField]||0))+' / '+(Number(away.matches_count||0))+' matchs à l’extérieur avec '+marketLabel+'</p></section>'
-            +'</div><div class="o25-v1-summary"><strong>'+fmt(combined)+'</strong><span>Fréquence historique combinée · moyenne simple<br>Minimum '+minimum+' matchs par équipe · même compétition et saison</span></div>';
+            +'</div><div class="o25-v1-summary"><strong>'+fmt(combined)+'</strong><span>Fréquence historique combinée · moyenne simple<br>'+escapeHtml(selectionRule)+'<br>Minimum '+minimum+' matchs par équipe · même compétition et saison</span></div>';
           target.appendChild(card);
         };
         const selectedPredictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
