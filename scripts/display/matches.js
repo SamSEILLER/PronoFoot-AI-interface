@@ -346,22 +346,7 @@
         const status = market?.status || "unavailable";
         const verdict = status === "yes" ? "OUI" : status === "no" ? "NON" : "INDISPONIBLE";
         const color = status === "yes" ? "#15803d" : status === "no" ? "#b91c1c" : "#64748b";
-        const sides = [
-          { label: "Équipe domicile", frequency: market?.home_frequency },
-          { label: "Équipe extérieure", frequency: market?.away_frequency }
-        ];
-        const cards = sides.map(side => {
-          const f = side.frequency;
-          const pct = f?.percentage !== null && f?.percentage !== undefined && Number.isFinite(Number(f.percentage)) ? Number(f.percentage) : null;
-          const enough = Number(f?.matches || 0) >= 2 && pct !== null;
-          const accepted = enough && pct >= 85;
-          return '<section class="over15-v1-team '+(accepted?'is-yes':'is-no')+'">'
-            +'<div class="over15-v1-team-label">'+side.label+'</div>'
-            +'<div class="over15-v1-team-result"><strong>'+(pct===null?'—':pct+' %')+'</strong><span class="over15-v1-chip">'+(enough?(accepted?'OUI':'NON'):'INDISPONIBLE')+'</span></div>'
-            +'<small>'+(enough?String(f.matches)+' matchs analysés':'Échantillon insuffisant')+'</small>'
-            +'</section>';
-        }).join("");
-        return '<section class="over15-v1-panel over15-v1-1-panel"><header><strong style="color:#111827">Moteur V1.1 · <span style="color:'+color+'">'+verdict+'</span></strong><span>Fréquence '+marketLabel+' ≥ 85 % par équipe</span></header><div class="over15-v1-body"><div class="over15-v1-team-grid">'+cards+'</div><p style="margin:8px 2px 0;color:#64748b;font-size:10px">Variante indépendante du V1 · seuil 85 % · fréquences V1 inchangées</p></div></section>';
+        return '<section class="over15-v1-panel over15-v1-1-panel"><header><strong style="color:#111827">Moteur V1.1 · <span style="color:'+color+'">'+verdict+'</span></strong><span>'+marketLabel+' · seuil 85 %</span></header></section>';
       };
       const matchAnalyticsIndex = new Map();
       (Array.isArray(matchAnalytics?.competitions) ? matchAnalytics.competitions : []).forEach((competition) => {
