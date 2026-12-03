@@ -233,10 +233,11 @@ try{
   if(!article)return;
   try{
    // Source unique calculée par Python : aucune probabilité ni verdict n'est recalculé ici.
-   const res=await fetch("./data/prediction-engine-results.json",{cache:"no-store"});
+   const sourceUrl=v.id==="v1-1"?"./data/prediction-engine-v1-1.json":"./data/prediction-engine-results.json";
+   const res=await fetch(sourceUrl,{cache:"no-store"});
    if(!res.ok)throw new Error("Source unifiée indisponible (HTTP "+res.status+").");
    const unified=await res.json();
-   const engineKey=v.id==="v1"?"v1":v.id==="poisson-v2"?"v2":v.id==="poisson-v3"?"v3":null;
+   const engineKey=v.id==="v1"?"v1":v.id==="v1-1"?"v1_1":v.id==="poisson-v2"?"v2":v.id==="poisson-v3"?"v3":null;
    if(!engineKey)throw new Error("Moteur non reconnu : "+v.id);
    let records=(Array.isArray(unified.matches)?unified.matches:[])
      // Une ligne n'appartient à l'archive d'un moteur que si ce moteur a réellement
@@ -250,7 +251,7 @@ try{
        const engine=item.engines[engineKey],raw=engine.prediction||{},prediction={};
        for(const key of ["over_1_5","over_2_5","btts"]){
          const market=raw[key];if(!market)continue;
-         if(engineKey==="v1"){
+         if(engineKey==="v1"||engineKey==="v1_1"){
            prediction[key]=market;
          }else{
            const choice=market.prediction;
