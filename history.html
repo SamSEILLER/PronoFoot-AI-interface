@@ -393,7 +393,7 @@ try{
    const entries=(data.entries||[]).slice().reverse();
    versionsNode.innerHTML=entries.length?entries.map((entry,index)=>{
     const date=entry.recorded_at_utc?new Date(entry.recorded_at_utc).toLocaleString("fr-FR"):"Date inconnue";
-    const models=Object.entries(entry.engine_versions||{}).map(([id,v])=>engineNames[id]+": "+(v.engine_metadata?.model||"modèle non précisé")+" (schéma "+(v.archive_schema_version??"—")+")").join("<br>");
+    const models=Object.entries(entry.engine_versions||{}).map(([id,v])=>engineNames[id]+": "+(v.engine_metadata?.model||v.engine_metadata?.name||(id==="v1"?"Fréquences historiques":"modèle non précisé"))+" (schéma "+(v.archive_schema_version??"—")+")").join("<br>");
     return '<article class="backtest-version"><strong>Version '+(entries.length-index)+' · '+esc(date)+'</strong><div>'+models+'</div><div style="margin-top:6px">Matchs communs : '+(entry.common_match_count_all_engines??0)+'</div><div>Commit : <code>'+esc(String(entry.engine_repository_commit||"").slice(0,8))+'</code></div></article>';
    }).join(""):'<div class="backtest-status">Aucun changement de version enregistré pour le moment.</div>';
   }catch(error){versionsNode.innerHTML='<div class="backtest-status">'+esc(error.message)+'</div>';}
