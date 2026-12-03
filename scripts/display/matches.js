@@ -1275,11 +1275,12 @@
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
-        renderFixedHistoricalEngine(pronostics, bttsV1Index, selectedPredictionKey, "BTTS V1", "BTTS Oui", 70, "btts_yes_count", [
-          "Seuil normal de 70 % sur les deux équipes.",
-          "Exception : une équipe au-dessus de 90 % et l’autre à 60 % minimum.",
-          "Minimum : 2 matchs par équipe.",
-          "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
+        renderFixedHistoricalEngine(pronostics, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 70, "team_scored_count", [
+          "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
+          "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
+          "Le but de l’adversaire n’est pas nécessaire.",
+          "Seuil normal de 70 % sur les deux équipes ; exception : une équipe au-dessus de 90 % et l’autre à 60 % minimum.",
+          "Minimum : 2 matchs par équipe. Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         const renderOverUnderV2 = (panel, marketKey, label) => {
