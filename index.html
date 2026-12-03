@@ -2961,6 +2961,23 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
 .match-detail-accordion-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;color:#d9f2ff}
 .match-detail-accordion-icon svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
+
+<style>
+.o25-v1-interface-panel{margin-top:12px;border:1px solid #cbdcf0;border-radius:10px;overflow:hidden;background:#f7fbff}
+.o25-v1-interface-panel header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#eaf3fc;color:#173f68}
+.o25-v1-interface-panel header strong{font-size:14px;font-weight:850}
+.o25-v1-interface-panel header span{font-size:10px;font-weight:800;color:#49627f;background:#fff;border-radius:99px;padding:5px 8px}
+.o25-v1-threshold{display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:center;padding:12px;border-bottom:1px solid #dce7f3;background:#fff}
+.o25-v1-threshold label{font-size:12px;font-weight:800;color:#173f68}
+.o25-v1-threshold output{font-size:15px;font-weight:900;color:#087747}
+.o25-v1-threshold input{grid-column:1/-1;width:100%;accent-color:#079b70}
+.o25-v1-threshold small{grid-column:1/-1;font-size:10px;line-height:1.45;color:#64748b}
+.o25-v1-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#f8fbff}
+.o25-v1-summary strong{font-size:17px;color:#173f68}
+.o25-v1-summary span{font-size:11px;color:#52627a;text-align:right}
+@media(max-width:560px){.o25-v1-interface-panel header{align-items:flex-start;flex-direction:column;gap:5px}.o25-v1-summary{align-items:flex-start;flex-direction:column}}
+</style>
+
 </head>
 <body>
 <div id="sidebarMount"></div>
@@ -3036,7 +3053,7 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
 
 <script src="./scripts/display/sidebar.js" defer></script>
 <script src="./assets/chartjs-loader.js" defer></script>
-<script src="./scripts/display/matches.js?v=20261203-v1-1-threshold-85" defer></script>
+<script src="./scripts/display/matches.js?v=20261203-o25-v1-threshold-75" defer></script>
 
 <style>
 /* Accordéons de la fiche match : en-têtes bleus et chevrons centrés */
