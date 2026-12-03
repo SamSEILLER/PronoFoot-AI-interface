@@ -1209,24 +1209,17 @@
               : selected ? "Règle hybride validée" : "Règle hybride non satisfaite";
           const color = status === "OUI" ? "#15803d" : status === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => value === null ? "—" : value.toFixed(2).replace(".", ",") + " %";
-          const validCombined = enough ? combined : null;
-          const complement = validCombined === null ? null : Math.max(0, 100 - validCombined);
           const card = document.createElement("section");
           card.className = "over15-v2-design fixed-historical-engine-panel";
           const homeMatches = Number(home.matches_count || 0);
           const awayMatches = Number(away.matches_count || 0);
           const homeHits = Number(home[countField] || 0);
           const awayHits = Number(away[countField] || 0);
-          const homeNoHits = Math.max(0, homeMatches - homeHits);
-          const awayNoHits = Math.max(0, awayMatches - awayHits);
-          const homeNoPct = homeMatches > 0 ? homeNoHits / homeMatches * 100 : null;
-          const awayNoPct = awayMatches > 0 ? awayNoHits / awayMatches * 100 : null;
           card.innerHTML =
             '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+color+'">'+status+'</span></strong><span>'+marketLabel+' · fréquence historique</span></header>'
-            + (validCombined === null
-              ? '<p class="match-detail-empty">Fréquence combinée indisponible : échantillon insuffisant ou données manquantes.</p>'
-              : '<div class="over15-v2-design-probs"><div class="yes"><strong>FRÉQUENCE OUI</strong><b>'+fmt(validCombined)+'</b><small class="over15-historical-samples">Domicile : '+fmt(homePct)+' ('+homeHits+'/'+homeMatches+')<br>Extérieur : '+fmt(awayPct)+' ('+awayHits+'/'+awayMatches+')</small></div><div class="no"><strong>FRÉQUENCE NON</strong><b>'+fmt(complement)+'</b><small class="over15-historical-samples">Domicile : '+fmt(homeNoPct)+' ('+homeNoHits+'/'+homeMatches+')<br>Extérieur : '+fmt(awayNoPct)+' ('+awayNoHits+'/'+awayMatches+')</small></div></div>'
-                + '<div class="over15-v2-design-bar" role="img" aria-label="Fréquence historique '+fmt(validCombined)+'"><span class="yes" style="width:'+Math.max(0,Math.min(100,validCombined))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,complement))+'%"></span></div>')
+            + (enough
+              ? '<div class="over15-v2-design-probs" style="grid-template-columns:1fr"><div class="yes"><strong>FRÉQUENCE COMBINÉE</strong><b>'+fmt(combined)+'</b><small class="over15-historical-samples">Domicile : '+fmt(homePct)+' ('+homeHits+'/'+homeMatches+')<br>Extérieur : '+fmt(awayPct)+' ('+awayHits+'/'+awayMatches+')</small></div></div>'
+              : '<p class="match-detail-empty">Fréquence combinée indisponible : échantillon insuffisant ou données manquantes.</p>')
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b> · '+homeMatches+'/'+awayMatches+' matchs équipe</span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>';
           target.appendChild(card);
         };
