@@ -1268,8 +1268,20 @@
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
-        renderFixedHistoricalEngine(pronostics, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 75, "over_2_5_count");
-        renderFixedHistoricalEngine(pronostics, bttsV1Index, selectedPredictionKey, "BTTS V1", "BTTS Oui", 70, "btts_yes_count");
+        renderFixedHistoricalEngine(pronostics, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 75, "over_2_5_count", [
+          "Seuil normal de 75 % sur les deux équipes.",
+          "Exception : une équipe au-dessus de 90 % et l’autre à 60 % minimum.",
+          "Minimum : 2 matchs par équipe.",
+          "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
+          "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
+        ]);
+        renderFixedHistoricalEngine(pronostics, bttsV1Index, selectedPredictionKey, "BTTS V1", "BTTS Oui", 70, "btts_yes_count", [
+          "Seuil normal de 70 % sur les deux équipes.",
+          "Exception : une équipe au-dessus de 90 % et l’autre à 60 % minimum.",
+          "Minimum : 2 matchs par équipe.",
+          "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
+          "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
+        ]);
         const renderOverUnderV2 = (panel, marketKey, label) => {
           if (!panel) return;
           const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
