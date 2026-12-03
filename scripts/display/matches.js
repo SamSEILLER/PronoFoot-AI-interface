@@ -305,6 +305,9 @@
     fetch("./data/prediction-engine-results.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Résultats pré-calculés V1/V2/V3 indisponibles.", error); return null; }),
+    fetch("./data/prediction-engine-v1-1.json?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("Résultats indépendants V1.1 indisponibles.", error); return null; }),
     fetch("./data/team-diagnostics.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Diagnostics équipes indépendants indisponibles.", error); return null; }),
@@ -313,7 +316,7 @@
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
   ])
-    .then(([matches, standings, goalPredictions, overUnderV2, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
+    .then(([matches, standings, goalPredictions, overUnderV2, unifiedResults, v1_1Results, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -321,6 +324,8 @@
       const goalPredictionsIndex = buildGoalPredictionsIndex(goalPredictions);
       const overUnderV2Index = buildOverUnderV2Index(overUnderV2);
       const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
+        .map(record => [String(record.match_id || ""), record]));
+      const v1_1EngineResultsIndex = new Map((Array.isArray(v1_1Results?.matches) ? v1_1Results.matches : [])
         .map(record => [String(record.match_id || ""), record]));
       const teamDiagnosticsIndex = new Map(Object.entries(
         teamDiagnosticsPayload?.matches && typeof teamDiagnosticsPayload.matches === "object"
@@ -331,6 +336,32 @@
       const getPrecomputedV1Market = (marketKey) => {
         const matchId = String(selectedDetailMatch?.match_id || selectedDetailMatch?.provider_match_id || selectedDetailMatch?.id || "");
         return engineResultsIndex.get(matchId)?.engines?.v1?.prediction?.[marketKey] || null;
+      };
+      const getPrecomputedV1_1Market = (marketKey) => {
+        const matchId = String(selectedDetailMatch?.match_id || selectedDetailMatch?.provider_match_id || selectedDetailMatch?.id || "");
+        return v1_1EngineResultsIndex.get(matchId)?.engines?.v1_1?.prediction?.[marketKey] || null;
+      };
+      const renderV1_1Panel = (marketKey, marketLabel) => {
+        const market = getPrecomputedV1_1Market(marketKey);
+        const status = market?.status || "unavailable";
+        const verdict = status === "yes" ? "OUI" : status === "no" ? "NON" : "INDISPONIBLE";
+        const color = status === "yes" ? "#15803d" : status === "no" ? "#b91c1c" : "#64748b";
+        const sides = [
+          { label: "Équipe domicile", frequency: market?.home_frequency },
+          { label: "Équipe extérieure", frequency: market?.away_frequency }
+        ];
+        const cards = sides.map(side => {
+          const f = side.frequency;
+          const pct = Number.isFinite(Number(f?.percentage)) ? Number(f.percentage) : null;
+          const enough = Number(f?.matches || 0) >= 2 && pct !== null;
+          const accepted = enough && pct >= 85;
+          return '<section class="over15-v1-team '+(accepted?'is-yes':'is-no')+'">'
+            +'<div class="over15-v1-team-label">'+side.label+'</div>'
+            +'<div class="over15-v1-team-result"><strong>'+(pct===null?'—':pct+' %')+'</strong><span class="over15-v1-chip">'+(enough?(accepted?'OUI':'NON'):'INDISPONIBLE')+'</span></div>'
+            +'<small>'+(enough?String(f.matches)+' matchs analysés':'Échantillon insuffisant')+'</small>'
+            +'</section>';
+        }).join("");
+        return '<section class="over15-v1-panel over15-v1-1-panel"><header><strong style="color:#111827">Moteur V1.1 · <span style="color:'+color+'">'+verdict+'</span></strong><span>Fréquence '+marketLabel+' ≥ 85 % par équipe</span></header><div class="over15-v1-body"><div class="over15-v1-team-grid">'+cards+'</div><p style="margin:8px 2px 0;color:#64748b;font-size:10px">Variante indépendante du V1 · seuil 85 % · fréquences V1 inchangées</p></div></section>';
       };
       const matchAnalyticsIndex = new Map();
       (Array.isArray(matchAnalytics?.competitions) ? matchAnalytics.competitions : []).forEach((competition) => {
@@ -1092,7 +1123,7 @@
               ? "Part des matchs terminés avec au moins 2 buts parmi les "+sampleCounts[0]+" derniers matchs disponibles, dans la même compétition et la même saison."
               : "Aucun match terminé avec un score exploitable n’est disponible dans la même compétition et la même saison.")
             : "Part des matchs terminés avec au moins 2 buts parmi les derniers matchs disponibles, dans la même compétition et la même saison ("+teamStats.map(team=>team.validCount+" pour "+team.name).join(", ")+").";
-          experiment.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique du +1,5 buts</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+'</div></section>';
+          experiment.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique du +1,5 buts</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+renderV1_1Panel("over_1_5","+1,5 buts")+'</div></section>';
         };
         renderOver15Experiment();
         const renderOver25Experiment = () => {
@@ -1140,7 +1171,7 @@
               ? "Part des matchs terminés avec au moins 3 buts parmi les "+sampleCounts[0]+" derniers matchs disponibles, dans la même compétition et la même saison."
               : "Aucun match terminé avec un score exploitable n’est disponible dans la même compétition et la même saison.")
             : "Part des matchs terminés avec au moins 3 buts parmi les derniers matchs disponibles, dans la même compétition et la même saison ("+teamStats.map(team=>team.validCount+" pour "+team.name).join(", ")+").";
-          experimentOver25.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique du +2,5 buts</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+'</div></section>';
+          experimentOver25.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique du +2,5 buts</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+renderV1_1Panel("over_2_5","+2,5 buts")+'</div></section>';
         };
         renderOver25Experiment();
         const renderOverUnderV2 = (panel, marketKey, label) => {
@@ -1340,7 +1371,7 @@
               + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
               + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+(market.threshold || engine.threshold || 70)+' %</b></span><span>'+lambdaText+' · non calibré</span></footer></section>';
           })();
-          experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+poissonV2Html+'</div><div class="over15-v3-btts-container"></div></section>';
+          experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+renderV1_1Panel("btts","BTTS")+poissonV2Html+'</div><div class="over15-v3-btts-container"></div></section>';
         };
         renderBttsExperiment();
         const renderRecentTeamStats = () => {
