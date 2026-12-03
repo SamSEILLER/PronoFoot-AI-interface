@@ -336,6 +336,33 @@
           return Number.isFinite(stored) && stored >= 0 && stored <= 100 ? stored : 75;
         } catch { return 75; }
       };
+      const renderO25GlobalThresholdControl = () => {
+        const container = document.createElement("section");
+        container.className = "o25-v1-global-control";
+        container.setAttribute("aria-label", "Réglage du seuil O25 V1");
+        const initialThreshold = getO25InterfaceThreshold();
+        const countCandidates = threshold => [...o25V1Index.values()].filter(record =>
+          record?.selection_status !== "insufficient_history"
+          && typeof record?.historical_frequency?.combined_mean_pct === "number"
+          && Number(record.historical_frequency.combined_mean_pct) >= threshold
+        ).length;
+        container.innerHTML =
+          '<div class="o25-v1-global-heading"><div><strong>Réglage du moteur O25 V1</strong><small>Over 2,5 buts · seuil indépendant d’O15</small></div><span class="o25-v1-global-count"><b data-o25-global-count>'+countCandidates(initialThreshold)+'</b> candidats</span></div>'
+          +'<div class="o25-v1-global-slider"><label for="o25V1GlobalThreshold">Seuil de fréquence historique</label><output id="o25V1GlobalThresholdValue">'+initialThreshold+' %</output><input id="o25V1GlobalThreshold" type="range" min="0" max="100" step="1" value="'+initialThreshold+'"></div>'
+          +'<p>Ce réglage est mémorisé sur cet appareil. Il met à jour le classement O25 V1 sans modifier le seuil O15 ni les données historiques publiées.</p>';
+        list.parentElement.insertBefore(container, list);
+        const slider = container.querySelector("#o25V1GlobalThreshold");
+        const output = container.querySelector("#o25V1GlobalThresholdValue");
+        const count = container.querySelector("[data-o25-global-count]");
+        slider?.addEventListener("input", () => {
+          const value = Math.max(0, Math.min(100, Number(slider.value)));
+          output.textContent = value + " %";
+          count.textContent = String(countCandidates(value));
+          try { window.localStorage.setItem("pronofoot-o25-v1-threshold", String(value)); } catch {}
+          document.dispatchEvent(new CustomEvent("pronofoot:o25-threshold-change", { detail: { threshold: value } }));
+        });
+      };
+      renderO25GlobalThresholdControl();
       const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
         .map(record => [String(record.match_id || ""), record]));
       const v1_1EngineResultsIndex = new Map((Array.isArray(v1_1Results?.matches) ? v1_1Results.matches : [])
@@ -1203,11 +1230,27 @@
           const slider = card.querySelector("#o25V1Threshold");
           const output = card.querySelector("#o25V1ThresholdValue");
           const statusNode = card.querySelector("[data-o25-v1-status]");
+          const refreshStatus = value => {
+            output.textContent = value + " %";
+            statusNode.textContent = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT" : combined >= value ? "CANDIDAT" : "SOUS SEUIL";
+          };
           slider?.addEventListener("input", () => {
             const value = Math.max(0, Math.min(100, Number(slider.value)));
-            output.textContent = value + " %";
             try { window.localStorage.setItem("pronofoot-o25-v1-threshold", String(value)); } catch {}
-            statusNode.textContent = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT" : combined >= value ? "CANDIDAT" : "SOUS SEUIL";
+            refreshStatus(value);
+            const globalSlider = document.getElementById("o25V1GlobalThreshold");
+            if (globalSlider) globalSlider.value = String(value);
+            const globalOutput = document.getElementById("o25V1GlobalThresholdValue");
+            if (globalOutput) globalOutput.textContent = value + " %";
+            const globalCount = document.querySelector("[data-o25-global-count]");
+            if (globalCount) globalCount.textContent = String([...o25V1Index.values()].filter(item =>
+              item?.selection_status !== "insufficient_history"
+              && typeof item?.historical_frequency?.combined_mean_pct === "number"
+              && item.historical_frequency.combined_mean_pct >= value
+            ).length);
+          });
+          document.addEventListener("pronofoot:o25-threshold-change", event => {
+            refreshStatus(Number(event.detail?.threshold ?? getO25InterfaceThreshold()));
           });
         };
         renderO25V1InterfacePanel();
