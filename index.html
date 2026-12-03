@@ -3064,7 +3064,7 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
 
 <script src="./scripts/display/sidebar.js" defer></script>
 <script src="./assets/chartjs-loader.js" defer></script>
-<script src="./scripts/display/matches.js?v=20261203-v1-visual-only" defer></script>
+<script src="./scripts/display/matches.js?v=20261203-v1-two-team-columns" defer></script>
 
 <style>
 /* Accordéons de la fiche match : en-têtes bleus et chevrons centrés */
@@ -3683,6 +3683,24 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
 
 /* Verdict OUI/NON : aucune pastille, uniquement texte coloré */
 .over15-v1-panel header strong span,.over15-v2-design-head strong span{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;display:inline!important;white-space:normal!important}
+
+
+/* Moteurs historiques V1 : deux colonnes indépendantes domicile / extérieur */
+.fixed-historical-engine-panel .fixed-team-columns{grid-template-columns:repeat(2,minmax(0,1fr));}
+.fixed-historical-engine-panel .fixed-team-columns>div{min-width:0;padding:10px 7px;text-align:center;}
+.fixed-historical-engine-panel .fixed-team-columns .team-home{background:#eaf8ef;border-color:#bde9ce;color:#086b32;}
+.fixed-historical-engine-panel .fixed-team-columns .team-away{background:#fff1e5;border-color:#f5d6b1;color:#9f2828;}
+.fixed-historical-engine-panel .fixed-team-columns>div strong{font-size:12px;line-height:1.3;overflow-wrap:anywhere;}
+.fixed-historical-engine-panel .fixed-team-columns>div b{font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums;}
+.fixed-historical-engine-panel .fixed-team-columns .over15-historical-samples{color:#52677f;font-size:10px;line-height:1.35;}
+.fixed-historical-engine-panel .fixed-team-foot{grid-template-columns:1fr;gap:4px;}
+@media(max-width:560px){
+ .fixed-historical-engine-panel .fixed-team-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px 10px 0;}
+ .fixed-historical-engine-panel .fixed-team-columns>div{padding:8px 5px;min-height:64px;}
+ .fixed-historical-engine-panel .fixed-team-columns>div strong{font-size:10px;}
+ .fixed-historical-engine-panel .fixed-team-columns>div b{font-size:18px;}
+ .fixed-historical-engine-panel .fixed-team-columns .over15-historical-samples{font-size:9px;}
+}
 
 /* Structure commune V1/V2 dans les trois expérimentations */
 .over15-engine-container{display:flex;flex-direction:column;gap:6px!important}
