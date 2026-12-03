@@ -352,7 +352,7 @@
         ];
         const cards = sides.map(side => {
           const f = side.frequency;
-          const pct = Number.isFinite(Number(f?.percentage)) ? Number(f.percentage) : null;
+          const pct = f?.percentage !== null && f?.percentage !== undefined && Number.isFinite(Number(f.percentage)) ? Number(f.percentage) : null;
           const enough = Number(f?.matches || 0) >= 2 && pct !== null;
           const accepted = enough && pct >= 85;
           return '<section class="over15-v1-team '+(accepted?'is-yes':'is-no')+'">'
