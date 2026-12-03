@@ -346,7 +346,7 @@
         const status = market?.status || "unavailable";
         const verdict = status === "yes" ? "OUI" : status === "no" ? "NON" : "INDISPONIBLE";
         const color = status === "yes" ? "#15803d" : status === "no" ? "#b91c1c" : "#64748b";
-        return '<section class="over15-v1-panel over15-v1-1-panel"><header><strong style="color:#111827">Moteur V1.1 · <span style="color:'+color+'">'+verdict+'</span></strong><span>'+marketLabel+' · seuil 85 %</span></header></section>';
+        return '<section class="over15-v1-panel over15-v1-1-panel"><header><strong style="color:#111827">Moteur V1.1 · <span style="color:'+color+'">'+verdict+'</span></strong><span>'+marketLabel+' · seuil '+(Number(market?.threshold)||85)+' %</span></header></section>';
       };
       const matchAnalyticsIndex = new Map();
       (Array.isArray(matchAnalytics?.competitions) ? matchAnalytics.competitions : []).forEach((competition) => {
