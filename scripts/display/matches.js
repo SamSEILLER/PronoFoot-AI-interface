@@ -1354,7 +1354,6 @@
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
-        renderO25V2Poisson(pronostics, o25V2Index, selectedPredictionKey);
         renderFixedHistoricalEngine(pronostics, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 75, "over_2_5_count", [
           "Seuil normal de 75 % sur les deux équipes.",
           "Exception : une équipe au-dessus de 90 % et l’autre à 60 % minimum.",
@@ -1363,6 +1362,7 @@
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
+        renderO25V2Poisson(pronostics, o25V2Index, selectedPredictionKey);
         renderFixedHistoricalEngine(pronostics, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 70, "team_scored_count", [
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
