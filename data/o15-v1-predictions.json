@@ -3,7 +3,7 @@
   "engine": "O15 V1",
   "model": "historical_same_competition_season_venue_frequency_v1",
   "market": "over_1_5",
-  "generated_at_utc": "2026-12-03T19:39:45.614135Z",
+  "generated_at_utc": "2026-12-04T02:01:13.680411Z",
   "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
   "selection_parameters": {
     "minimum_frequency_pct": 80.0,
@@ -14,39 +14,6 @@
   },
   "metric_type": "historical_frequency_not_prediction_probability",
   "matches": {
-    "m_1sGD9w": {
-      "match_id": "m_1sGD9w",
-      "competition_slug": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-03T20:00:00Z",
-      "home_team": "Tottenham Hotspur",
-      "away_team": "Fulham",
-      "market": "over_1_5",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "over_1_5_count": 5,
-          "matches_count": 6,
-          "frequency_pct": 83.33
-        },
-        "away_team_away": {
-          "venue": "away",
-          "over_1_5_count": 3,
-          "matches_count": 6,
-          "frequency_pct": 50.0
-        },
-        "combined_mean_pct": 66.66
-      },
-      "selection_threshold_pct": 80.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_reason": "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >90 % / >=60 % ne sont pas réunies.",
-      "selection_rule": "threshold_and_exception_not_met",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-03T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
-    },
     "m_2nz4Kg": {
       "match_id": "m_2nz4Kg",
       "competition_slug": "gb-premier-league",
@@ -295,11 +262,11 @@
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 3,
-          "matches_count": 6,
-          "frequency_pct": 50.0
+          "over_1_5_count": 4,
+          "matches_count": 7,
+          "frequency_pct": 57.14
         },
-        "combined_mean_pct": 66.66
+        "combined_mean_pct": 70.23
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -355,9 +322,9 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 5,
-          "matches_count": 6,
-          "frequency_pct": 83.33
+          "over_1_5_count": 6,
+          "matches_count": 7,
+          "frequency_pct": 85.71
         },
         "away_team_away": {
           "venue": "away",
@@ -365,7 +332,7 @@
           "matches_count": 7,
           "frequency_pct": 57.14
         },
-        "combined_mean_pct": 70.23
+        "combined_mean_pct": 71.42
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6847,17 +6814,17 @@
     }
   },
   "quality": {
-    "fixtures_received": 207,
-    "fixtures_evaluated": 207,
+    "fixtures_received": 206,
+    "fixtures_evaluated": 206,
     "selection_candidates": 87,
-    "below_threshold": 115,
+    "below_threshold": 114,
     "insufficient_history": 5,
     "invalid_fixtures": 0
   },
   "history_quality": {
     "files_read": 12,
-    "records_scanned": 9633,
-    "finished_valid_matches": 9629,
+    "records_scanned": 9634,
+    "finished_valid_matches": 9630,
     "invalid_or_unfinished": 4,
     "duplicates": 0,
     "files_missing": 0
