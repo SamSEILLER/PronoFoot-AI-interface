@@ -1426,7 +1426,7 @@
             const yes = Number(record.probability_yes), no = Number(record.probability_no);
             const decision = record.selection || "NON";
             const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
-            const teamRow = (name, data) => '<tr><td>'+escapeHtml(name)+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+(data.matches_7d == null ? "—" : data.matches_7d)+'</td><td>'+(data.matches_14d == null ? "—" : data.matches_14d)+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
+            const teamRow = (name, data) => '<tr><td>'+escapeHtml(name)+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
             section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>Repos et fatigue · +1,5 buts</span></header>'
               + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
               + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
@@ -1436,7 +1436,7 @@
               + '<div class="over15-poisson-substitution">'+fmt(record.base_probability_yes)+' % '+(Number(record.fatigue_adjustment_points)>=0?"+":"−")+' '+fmt(Math.abs(Number(record.fatigue_adjustment_points)))+' pt = '+fmt(yes)+' %</div>'
               + '<div class="over15-poisson-result">Probabilité calculée : <b>'+fmt(yes)+' %</b></div>'
               + '<div class="over15-poisson-title">REPOS ET CHARGE PAR ÉQUIPE</div>'
-              + '<div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Fatigue</th><th>Repos</th><th>7 j</th><th>14 j</th><th>Ajust.</th></tr></thead><tbody>'+teamRow(record.home_team,home)+teamRow(record.away_team,away)+'</tbody></table></div>'
+              + '<div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Fatigue</th><th>Repos</th><th>Ajust.</th></tr></thead><tbody>'+teamRow(record.home_team,home)+teamRow(record.away_team,away)+'</tbody></table></div>'
               + '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
               + '<li>Base : probabilité O15 V2 inchangée.</li>'
               + '<li>Repos ≤ 24 h : fatigue très élevée, −4 points par équipe.</li><li>Repos > 24 h à 48 h : fatigue élevée, −3 points.</li>'
