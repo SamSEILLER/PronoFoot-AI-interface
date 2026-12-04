@@ -1438,9 +1438,10 @@
               + '<div class="over15-poisson-title">REPOS ET CHARGE PAR ÉQUIPE</div>'
               + '<div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Fatigue</th><th>Repos</th><th>7 j</th><th>14 j</th><th>Ajust.</th></tr></thead><tbody>'+teamRow(record.home_team,home)+teamRow(record.away_team,away)+'</tbody></table></div>'
               + '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
-              + '<li>Base : probabilité O15 V2 inchangée.</li><li>Fatigue élevée : repos ≤ 2 jours, ou 3+ matchs sur 7 jours, ou 4+ sur 14 jours : −1,50 point par équipe.</li>'
-              + '<li>Fatigue réduite : repos ≤ 4 jours, ou 2+ matchs sur 7 jours, ou 3+ sur 14 jours, sans critère élevé : −0,75 point.</li>'
-              + '<li>Fatigue normale ou données indisponibles : 0 point.</li><li>Ajustement cumulé limité entre −3 et 0 points. Seuil de sélection : 70 %.</li>'
+              + '<li>Base : probabilité O15 V2 inchangée.</li>'
+              + '<li>Repos ≤ 24 h : fatigue très élevée, −4 points par équipe.</li><li>Repos > 24 h à 48 h : fatigue élevée, −3 points.</li>'
+              + '<li>Repos > 48 h à 72 h : fatigue modérée, −2 points.</li><li>Repos > 72 h à 96 h : fatigue faible, −1 point.</li>'
+              + '<li>Repos > 96 h : fatigue très faible, 0 point.</li><li>Les pénalités des deux équipes s’additionnent (jusqu’à −8 points). Données indisponibles : 0 point et signalement.</li><li>Seuil de sélection : 70 %.</li>'
               + '<li>Historique partiel : 5 matchs récents maximum par compétition ; la charge réelle peut être sous-estimée.</li><li>Modèle exploratoire non calibré.</li></ul></div></details>';
           }
           pronostics.appendChild(section);
