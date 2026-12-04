@@ -10,7 +10,7 @@
   const OVER_UNDER_V2_URL = "./data/over-under-v2-predictions.json";
   const O15_V1_URL = "./data/o15-v1-predictions.json";
   const O15_V2_URL = "./data/o15-v2-predictions.json";
-  const O15_V3_URL = "./data/o15-v3-predictions.json";
+  const O15_V3_URL = "./data/o15-v2-1-predictions.json";
   const O25_V2_URL = "./data/o25-v2-predictions.json";
   const O25_V1_URL = "./data/o25-v1-predictions.json";
   const BTTS_V1_URL = "./data/btts-v1-predictions.json";
@@ -314,7 +314,7 @@
       .catch((error) => { console.warn("Données O15 V2 Poisson indisponibles.", error); return null; }),
     fetch(O15_V3_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Données O15 V3 repos/fatigue indisponibles.", error); return null; }),
+      .catch((error) => { console.warn("Données O15 V2.1 repos/fatigue indisponibles.", error); return null; }),
     fetch(O25_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O25 V2 Poisson indisponibles.", error); return null; }),
@@ -344,7 +344,7 @@
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
   ])
-    .then(([matches, standings, goalPredictions, overUnderV2, o15V2Data, o15V3Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, v1_1Results, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
+    .then(([matches, standings, goalPredictions, overUnderV2, o15V2Data, o15V21Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, v1_1Results, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -352,7 +352,7 @@
       const goalPredictionsIndex = buildGoalPredictionsIndex(goalPredictions);
       const overUnderV2Index = buildOverUnderV2Index(overUnderV2);
       const o15V2Index = new Map(Object.entries(o15V2Data?.matches && typeof o15V2Data.matches === "object" ? o15V2Data.matches : {}));
-      const o15V3Index = new Map(Object.entries(o15V3Data?.matches && typeof o15V3Data.matches === "object" ? o15V3Data.matches : {}));
+      const o15V21Index = new Map(Object.entries(o15V21Data?.matches && typeof o15V21Data.matches === "object" ? o15V21Data.matches : {}));
       const o25V2Index = new Map(Object.entries(o25V2Data?.matches && typeof o25V2Data.matches === "object" ? o25V2Data.matches : {}));
       const o15V1Index = new Map(Object.entries(o15V1Data?.matches && typeof o15V1Data.matches === "object" ? o15V1Data.matches : {}));
       const o25V1Index = new Map(Object.entries(o25V1Data?.matches && typeof o25V1Data.matches === "object" ? o25V1Data.matches : {}));
@@ -1416,23 +1416,23 @@
         ]);
         renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
         (() => {
-          const record = o15V3Index.get(selectedPredictionKey);
+          const record = o15V21Index.get(selectedPredictionKey);
           const section = document.createElement("section");
           section.className = "over15-v2-design";
           if (!record || record.status !== "available") {
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V3 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Repos et fatigue · +1,5 buts</span></header><p class="match-detail-empty">Données O15 V3 indisponibles pour ce match.</p>';
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2.1 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Repos et fatigue · +1,5 buts</span></header><p class="match-detail-empty">Données O15 V2.1 indisponibles pour ce match.</p>';
           } else {
             const fmt = n => Number(n).toFixed(2).replace(".", ",");
             const yes = Number(record.probability_yes), no = Number(record.probability_no);
             const decision = record.selection || "NON";
             const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
             const teamRow = (name, data) => '<tr><td>'+escapeHtml(name)+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+(data.matches_7d == null ? "—" : data.matches_7d)+'</td><td>'+(data.matches_14d == null ? "—" : data.matches_14d)+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V3 · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>Repos et fatigue · +1,5 buts</span></header>'
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>Repos et fatigue · +1,5 buts</span></header>'
               + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
               + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
               + '<footer class="over15-v2-design-foot"><span>Base O15 V2 : <b>'+fmt(record.base_probability_yes)+' %</b> · Ajustement fatigue : <b>'+fmt(record.fatigue_adjustment_points)+' pt</b></span><span>Seuil : '+fmt(record.threshold_pct)+' % · non calibré</span></footer>'
               + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation">'
-              + '<div class="over15-poisson-title">FORMULE O15 V3</div><div class="over15-poisson-formula">P(O15 V3) = P(O15 V2) + ajustement repos/fatigue</div>'
+              + '<div class="over15-poisson-title">FORMULE O15 V2.1</div><div class="over15-poisson-formula">P(O15 V2.1) = P(O15 V2) + ajustement repos/fatigue</div>'
               + '<div class="over15-poisson-substitution">'+fmt(record.base_probability_yes)+' % '+(Number(record.fatigue_adjustment_points)>=0?"+":"−")+' '+fmt(Math.abs(Number(record.fatigue_adjustment_points)))+' pt = '+fmt(yes)+' %</div>'
               + '<div class="over15-poisson-result">Probabilité calculée : <b>'+fmt(yes)+' %</b></div>'
               + '<div class="over15-poisson-title">REPOS ET CHARGE PAR ÉQUIPE</div>'
