@@ -1264,6 +1264,7 @@
           "Seuil normal de 80 % sur les deux équipes.",
           "Exception : une équipe au-dessus de 90 % et l’autre à 60 % minimum.",
           "Minimum : 2 matchs par équipe.",
+          "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
@@ -1280,7 +1281,9 @@
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
           "Le but de l’adversaire n’est pas nécessaire.",
           "Seuil normal de 70 % sur les deux équipes ; exception : une équipe au-dessus de 90 % et l’autre à 60 % minimum.",
-          "Minimum : 2 matchs par équipe. Historique de la même compétition et de la même saison, avant le coup d’envoi.",
+          "Minimum : 2 matchs par équipe.",
+          "Maximum : 10 matchs par équipe (les 10 plus récents).",
+          "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         const renderOverUnderV2 = (panel, marketKey, label) => {
