@@ -3,11 +3,12 @@
   "engine": "O15 V1",
   "model": "historical_same_competition_season_venue_frequency_v1",
   "market": "over_1_5",
-  "generated_at_utc": "2026-12-04T02:01:13.680411Z",
+  "generated_at_utc": "2026-12-04T06:26:40.554173Z",
   "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
   "selection_parameters": {
     "minimum_frequency_pct": 80.0,
     "minimum_matches_per_team": 2,
+    "maximum_matches_per_team": 10,
     "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
     "standard_rule": "both_side_frequencies_gte_threshold",
     "exception_rule": "one_side_strictly_gt_90_and_other_side_gte_60"
@@ -27,12 +28,14 @@
           "venue": "home",
           "over_1_5_count": 7,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 91.66
@@ -45,7 +48,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T12:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2fT1u0": {
       "match_id": "m_2fT1u0",
@@ -60,12 +63,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 60.72
@@ -78,7 +83,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T15:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_11rrz2": {
       "match_id": "m_11rrz2",
@@ -93,12 +98,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 75.0
@@ -111,7 +118,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T15:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0e2RrY": {
       "match_id": "m_0e2RrY",
@@ -126,12 +133,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "combined_mean_pct": 76.19
@@ -144,7 +153,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T15:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0SwdA8": {
       "match_id": "m_0SwdA8",
@@ -159,12 +168,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "combined_mean_pct": 78.57
@@ -177,7 +188,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T15:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1gWkas": {
       "match_id": "m_1gWkas",
@@ -192,12 +203,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 33.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "combined_mean_pct": 52.38
@@ -210,7 +223,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T17:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2TtX4E": {
       "match_id": "m_2TtX4E",
@@ -225,12 +238,14 @@
           "venue": "home",
           "over_1_5_count": 7,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 91.66
@@ -243,7 +258,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_189cAI": {
       "match_id": "m_189cAI",
@@ -258,12 +273,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 57.14
         },
         "combined_mean_pct": 70.23
@@ -276,7 +293,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T14:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0AmV5k": {
       "match_id": "m_0AmV5k",
@@ -291,12 +308,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "combined_mean_pct": 78.57
@@ -309,7 +328,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T14:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_48334Y": {
       "match_id": "m_48334Y",
@@ -324,12 +343,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 57.14
         },
         "combined_mean_pct": 71.42
@@ -342,7 +363,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T16:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4XztkO": {
       "match_id": "m_4XztkO",
@@ -357,12 +378,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
@@ -375,7 +398,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T15:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3jkanD": {
       "match_id": "m_3jkanD",
@@ -390,12 +413,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 91.66
@@ -408,7 +433,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T15:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2VR7KU": {
       "match_id": "m_2VR7KU",
@@ -423,12 +448,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "combined_mean_pct": 71.43
@@ -441,7 +468,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T15:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0chCVz": {
       "match_id": "m_0chCVz",
@@ -456,12 +483,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 77.38
@@ -474,7 +503,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T17:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1f2vOY": {
       "match_id": "m_1f2vOY",
@@ -489,12 +518,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
@@ -507,7 +538,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T14:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3WqHta": {
       "match_id": "m_3WqHta",
@@ -522,12 +553,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "combined_mean_pct": 77.38
@@ -540,7 +573,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T14:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0KIY6O": {
       "match_id": "m_0KIY6O",
@@ -555,12 +588,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 75.0
@@ -573,7 +608,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T14:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3IC4zT": {
       "match_id": "m_3IC4zT",
@@ -588,12 +623,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 69.05
@@ -606,7 +643,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T16:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_19lbOW": {
       "match_id": "m_19lbOW",
@@ -621,12 +658,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -639,7 +678,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T19:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1AVQBI": {
       "match_id": "m_1AVQBI",
@@ -654,12 +693,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 76.19
@@ -672,7 +713,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-14T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3UYsVM": {
       "match_id": "m_3UYsVM",
@@ -687,12 +728,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "combined_mean_pct": 80.0
@@ -705,7 +748,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-04T19:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1rTgKX": {
       "match_id": "m_1rTgKX",
@@ -720,12 +763,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 75.0
@@ -738,7 +783,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T14:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1zayCA": {
       "match_id": "m_1zayCA",
@@ -753,12 +798,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "combined_mean_pct": 90.0
@@ -771,7 +818,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T14:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2edqUA": {
       "match_id": "m_2edqUA",
@@ -786,12 +833,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "combined_mean_pct": 90.0
@@ -804,7 +853,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T14:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1mnJ79": {
       "match_id": "m_1mnJ79",
@@ -819,12 +868,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -837,7 +888,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T14:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0v6q2m": {
       "match_id": "m_0v6q2m",
@@ -852,12 +903,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "combined_mean_pct": 90.0
@@ -870,7 +923,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T14:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2VD3se": {
       "match_id": "m_2VD3se",
@@ -885,12 +938,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "combined_mean_pct": 70.0
@@ -903,7 +958,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T17:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4eAZc9": {
       "match_id": "m_4eAZc9",
@@ -918,12 +973,14 @@
           "venue": "home",
           "over_1_5_count": 1,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 20.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 40.0
         },
         "combined_mean_pct": 30.0
@@ -936,7 +993,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T14:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2R6XdR": {
       "match_id": "m_2R6XdR",
@@ -951,12 +1008,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 73.34
@@ -969,7 +1028,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T16:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_20Jxs2": {
       "match_id": "m_20Jxs2",
@@ -984,12 +1043,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 71.66
@@ -1002,7 +1063,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-11T19:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1JOwlv": {
       "match_id": "m_1JOwlv",
@@ -1017,12 +1078,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 66.67
@@ -1035,7 +1098,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T14:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0CBLpo": {
       "match_id": "m_0CBLpo",
@@ -1050,12 +1113,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 80.0
@@ -1068,7 +1133,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T14:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_39cjIA": {
       "match_id": "m_39cjIA",
@@ -1083,12 +1148,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
@@ -1101,7 +1168,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T14:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_11hdwS": {
       "match_id": "m_11hdwS",
@@ -1116,12 +1183,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
@@ -1134,7 +1203,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T14:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1EwoK6": {
       "match_id": "m_1EwoK6",
@@ -1149,12 +1218,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 71.66
@@ -1167,7 +1238,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T17:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4dn4R5": {
       "match_id": "m_4dn4R5",
@@ -1182,12 +1253,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "combined_mean_pct": 71.66
@@ -1200,7 +1273,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T14:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1MO504": {
       "match_id": "m_1MO504",
@@ -1215,12 +1288,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 83.34
@@ -1233,7 +1308,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T16:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1CKhEo": {
       "match_id": "m_1CKhEo",
@@ -1248,12 +1323,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -1266,7 +1343,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T18:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3lOups": {
       "match_id": "m_3lOups",
@@ -1281,12 +1358,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "combined_mean_pct": 71.43
@@ -1299,7 +1378,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-04T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3vr3oj": {
       "match_id": "m_3vr3oj",
@@ -1314,12 +1393,14 @@
           "venue": "home",
           "over_1_5_count": 7,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "combined_mean_pct": 85.72
@@ -1332,7 +1413,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T13:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_28uqzt": {
       "match_id": "m_28uqzt",
@@ -1347,12 +1428,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 57.14
         },
         "combined_mean_pct": 70.23
@@ -1365,7 +1448,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T15:15:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1Phfld": {
       "match_id": "m_1Phfld",
@@ -1380,12 +1463,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "combined_mean_pct": 76.19
@@ -1398,7 +1483,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T17:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0ntmar": {
       "match_id": "m_0ntmar",
@@ -1413,12 +1498,14 @@
           "venue": "home",
           "over_1_5_count": 8,
           "matches_count": 8,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 75.0
@@ -1431,7 +1518,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4Vrs6K": {
       "match_id": "m_4Vrs6K",
@@ -1446,12 +1533,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 57.14
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "combined_mean_pct": 71.42
@@ -1464,7 +1553,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T13:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_01uOvF": {
       "match_id": "m_01uOvF",
@@ -1479,12 +1568,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 8,
+          "sample_limit": 10,
           "frequency_pct": 87.5
         },
         "combined_mean_pct": 79.47
@@ -1497,7 +1588,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T15:15:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0qKSVy": {
       "match_id": "m_0qKSVy",
@@ -1512,12 +1603,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 33.33
         },
         "combined_mean_pct": 52.38
@@ -1530,7 +1623,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T17:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2Q1o5z": {
       "match_id": "m_2Q1o5z",
@@ -1545,12 +1638,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "combined_mean_pct": 77.38
@@ -1563,7 +1658,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4ZGP6b": {
       "match_id": "m_4ZGP6b",
@@ -1578,12 +1673,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "combined_mean_pct": 71.43
@@ -1596,7 +1693,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-07T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_19qggZ": {
       "match_id": "m_19qggZ",
@@ -1611,12 +1708,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 83.33
@@ -1629,7 +1728,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-09T19:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2431vy": {
       "match_id": "m_2431vy",
@@ -1644,12 +1743,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "combined_mean_pct": 78.57
@@ -1662,7 +1763,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-11T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4DCoM4": {
       "match_id": "m_4DCoM4",
@@ -1677,12 +1778,14 @@
           "venue": "home",
           "over_1_5_count": 7,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "combined_mean_pct": 85.72
@@ -1695,7 +1798,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T13:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_03ixj1": {
       "match_id": "m_03ixj1",
@@ -1710,12 +1813,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "combined_mean_pct": 69.05
@@ -1728,7 +1833,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T15:15:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4JNDaw": {
       "match_id": "m_4JNDaw",
@@ -1743,12 +1848,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 92.85
@@ -1761,7 +1868,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T17:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4NxA4l": {
       "match_id": "m_4NxA4l",
@@ -1776,12 +1883,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 42.86
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "combined_mean_pct": 64.28
@@ -1794,7 +1903,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_00Ws6m": {
       "match_id": "m_00Ws6m",
@@ -1809,12 +1918,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 33.33
         },
         "combined_mean_pct": 58.33
@@ -1827,7 +1938,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T13:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3XVYnj": {
       "match_id": "m_3XVYnj",
@@ -1842,12 +1953,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 84.52
@@ -1860,7 +1973,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T15:15:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0XSCpa": {
       "match_id": "m_0XSCpa",
@@ -1875,12 +1988,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 8,
+          "sample_limit": 10,
           "frequency_pct": 75.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 57.14
         },
         "combined_mean_pct": 66.07
@@ -1893,7 +2008,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T17:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0ZUVTx": {
       "match_id": "m_0ZUVTx",
@@ -1908,12 +2023,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 92.85
@@ -1926,7 +2043,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0c0TBD": {
       "match_id": "m_0c0TBD",
@@ -1941,12 +2058,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 57.14
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 53.57
@@ -1959,7 +2078,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-14T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3cZRHv": {
       "match_id": "m_3cZRHv",
@@ -1974,12 +2093,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 83.33
@@ -1992,7 +2113,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-04T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2BX2E8": {
       "match_id": "m_2BX2E8",
@@ -2007,12 +2128,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
@@ -2025,7 +2148,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T14:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_46PtPd": {
       "match_id": "m_46PtPd",
@@ -2040,12 +2163,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 84.52
@@ -2058,7 +2183,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T17:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3C2i4b": {
       "match_id": "m_3C2i4b",
@@ -2073,12 +2198,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "combined_mean_pct": 76.19
@@ -2091,7 +2218,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1KsliJ": {
       "match_id": "m_1KsliJ",
@@ -2106,12 +2233,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 84.52
@@ -2124,7 +2253,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T11:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4akXHp": {
       "match_id": "m_4akXHp",
@@ -2139,12 +2268,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 83.33
@@ -2157,7 +2288,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T14:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3h0vxe": {
       "match_id": "m_3h0vxe",
@@ -2172,12 +2303,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 91.66
@@ -2190,7 +2323,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T17:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_10ii0c": {
       "match_id": "m_10ii0c",
@@ -2205,12 +2338,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -2223,7 +2358,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_301fHR": {
       "match_id": "m_301fHR",
@@ -2238,12 +2373,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 85.72
@@ -2256,7 +2393,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-07T17:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3gFHXh": {
       "match_id": "m_3gFHXh",
@@ -2271,12 +2408,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "combined_mean_pct": 85.72
@@ -2289,7 +2428,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-07T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4P6LBN": {
       "match_id": "m_4P6LBN",
@@ -2304,12 +2443,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 77.38
@@ -2322,7 +2463,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-11T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_24Iqg9": {
       "match_id": "m_24Iqg9",
@@ -2337,12 +2478,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 33.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 50.0
@@ -2355,7 +2498,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T14:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0Q8rfJ": {
       "match_id": "m_0Q8rfJ",
@@ -2370,12 +2513,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -2388,7 +2533,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T17:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2QD1uW": {
       "match_id": "m_2QD1uW",
@@ -2403,12 +2548,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 57.14
         },
         "combined_mean_pct": 61.91
@@ -2421,7 +2568,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3EPg1d": {
       "match_id": "m_3EPg1d",
@@ -2436,12 +2583,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 83.33
@@ -2454,7 +2603,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T11:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2dl7KK": {
       "match_id": "m_2dl7KK",
@@ -2469,12 +2618,14 @@
           "venue": "home",
           "over_1_5_count": 7,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 91.66
@@ -2487,7 +2638,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T14:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_49hnCr": {
       "match_id": "m_49hnCr",
@@ -2502,12 +2653,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "combined_mean_pct": 78.57
@@ -2520,7 +2673,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T17:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_07uFXC": {
       "match_id": "m_07uFXC",
@@ -2535,12 +2688,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "combined_mean_pct": 76.19
@@ -2553,7 +2708,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_32GhsV": {
       "match_id": "m_32GhsV",
@@ -2568,12 +2723,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 84.52
@@ -2586,7 +2743,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-14T17:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3cM3xk": {
       "match_id": "m_3cM3xk",
@@ -2601,12 +2758,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -2619,7 +2778,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-14T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3MY6tQ": {
       "match_id": "m_3MY6tQ",
@@ -2634,12 +2793,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "combined_mean_pct": 76.19
@@ -2652,7 +2813,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-04T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3v8yI3": {
       "match_id": "m_3v8yI3",
@@ -2667,12 +2828,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 75.0
@@ -2685,7 +2848,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T16:15:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2axaMF": {
       "match_id": "m_2axaMF",
@@ -2700,12 +2863,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 65.0
@@ -2718,7 +2883,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0mOmWm": {
       "match_id": "m_0mOmWm",
@@ -2733,12 +2898,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "combined_mean_pct": 81.66
@@ -2751,7 +2918,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4BiPXT": {
       "match_id": "m_4BiPXT",
@@ -2766,12 +2933,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
@@ -2784,7 +2953,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0ddwIc": {
       "match_id": "m_0ddwIc",
@@ -2799,12 +2968,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "combined_mean_pct": 90.0
@@ -2817,7 +2988,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4W2YYV": {
       "match_id": "m_4W2YYV",
@@ -2832,12 +3003,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 75.0
@@ -2850,7 +3023,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T14:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4bGNFs": {
       "match_id": "m_4bGNFs",
@@ -2865,12 +3038,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 83.33
@@ -2883,7 +3058,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T16:15:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2QI0Cp": {
       "match_id": "m_2QI0Cp",
@@ -2898,12 +3073,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "combined_mean_pct": 90.0
@@ -2916,7 +3093,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2CxXPa": {
       "match_id": "m_2CxXPa",
@@ -2931,12 +3108,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 83.34
@@ -2949,7 +3128,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-11T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3IWMkY": {
       "match_id": "m_3IWMkY",
@@ -2964,12 +3143,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 33.33
         },
         "combined_mean_pct": 56.66
@@ -2982,7 +3163,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T16:15:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0haaqY": {
       "match_id": "m_0haaqY",
@@ -2997,12 +3178,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 66.67
@@ -3015,7 +3198,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1FFcXp": {
       "match_id": "m_1FFcXp",
@@ -3030,12 +3213,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 85.72
@@ -3048,7 +3233,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0b7SX2": {
       "match_id": "m_0b7SX2",
@@ -3063,12 +3248,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 92.85
@@ -3081,7 +3268,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_146ffC": {
       "match_id": "m_146ffC",
@@ -3096,12 +3283,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 84.52
@@ -3114,7 +3303,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4aNtHe": {
       "match_id": "m_4aNtHe",
@@ -3129,12 +3318,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 75.0
@@ -3147,7 +3338,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T14:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_46NjNS": {
       "match_id": "m_46NjNS",
@@ -3162,12 +3353,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "combined_mean_pct": 77.38
@@ -3180,7 +3373,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T16:15:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2idWzA": {
       "match_id": "m_2idWzA",
@@ -3195,12 +3388,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 91.66
@@ -3213,7 +3408,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3ecKCo": {
       "match_id": "m_3ecKCo",
@@ -3228,12 +3423,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 4,
+          "sample_limit": 10,
           "frequency_pct": 75.0
         },
         "combined_mean_pct": 87.5
@@ -3246,7 +3443,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-04T19:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2UcC9P": {
       "match_id": "m_2UcC9P",
@@ -3261,12 +3458,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 57.14
         },
         "combined_mean_pct": 61.91
@@ -3279,7 +3478,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-04T19:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1Xtweb": {
       "match_id": "m_1Xtweb",
@@ -3294,12 +3493,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 83.34
@@ -3312,7 +3513,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-04T19:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0obzfT": {
       "match_id": "m_0obzfT",
@@ -3327,12 +3528,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "combined_mean_pct": 71.66
@@ -3345,7 +3548,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-04T19:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_34hh0Q": {
       "match_id": "m_34hh0Q",
@@ -3360,12 +3563,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 58.34
@@ -3378,7 +3583,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-04T19:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2ud5Qy": {
       "match_id": "m_2ud5Qy",
@@ -3393,12 +3598,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 75.0
@@ -3411,7 +3618,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T13:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_47wVrO": {
       "match_id": "m_47wVrO",
@@ -3426,12 +3633,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 63.34
@@ -3444,7 +3653,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-04T19:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1BR8hU": {
       "match_id": "m_1BR8hU",
@@ -3459,12 +3668,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "combined_mean_pct": 71.66
@@ -3477,7 +3688,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2mA8Yh": {
       "match_id": "m_2mA8Yh",
@@ -3492,12 +3703,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "combined_mean_pct": 70.0
@@ -3510,7 +3723,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-07T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1tEkgm": {
       "match_id": "m_1tEkgm",
@@ -3525,12 +3738,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 28.57
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 64.28
@@ -3543,7 +3758,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-11T19:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_16YLt9": {
       "match_id": "m_16YLt9",
@@ -3558,12 +3773,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 66.66
@@ -3576,7 +3793,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-11T19:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0g2zVt": {
       "match_id": "m_0g2zVt",
@@ -3591,12 +3808,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 71.43
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 77.38
@@ -3609,7 +3828,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-11T19:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4TXf2K": {
       "match_id": "m_4TXf2K",
@@ -3624,12 +3843,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 84.52
@@ -3642,7 +3863,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-11T19:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1uSuJY": {
       "match_id": "m_1uSuJY",
@@ -3657,12 +3878,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 85.71
         },
         "combined_mean_pct": 92.85
@@ -3675,7 +3898,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-11T19:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1yK53R": {
       "match_id": "m_1yK53R",
@@ -3690,12 +3913,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 73.34
@@ -3708,7 +3933,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T13:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4c77qn": {
       "match_id": "m_4c77qn",
@@ -3723,12 +3948,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 58.34
@@ -3741,7 +3968,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T13:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1UfA0f": {
       "match_id": "m_1UfA0f",
@@ -3756,12 +3983,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "combined_mean_pct": 90.0
@@ -3774,7 +4003,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T19:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0ZTtrP": {
       "match_id": "m_0ZTtrP",
@@ -3789,12 +4018,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 7,
+          "sample_limit": 10,
           "frequency_pct": 57.14
         },
         "combined_mean_pct": 58.57
@@ -3807,7 +4038,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-14T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0gX3Nz": {
       "match_id": "m_0gX3Nz",
@@ -3822,12 +4053,14 @@
           "venue": "home",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 83.34
@@ -3840,7 +4073,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-11T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1QPjLB": {
       "match_id": "m_1QPjLB",
@@ -3855,12 +4088,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 75.0
@@ -3873,7 +4108,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T15:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2Hy6xo": {
       "match_id": "m_2Hy6xo",
@@ -3888,12 +4123,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 83.33
@@ -3906,7 +4143,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T17:15:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4IDAhu": {
       "match_id": "m_4IDAhu",
@@ -3921,12 +4158,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
@@ -3939,7 +4178,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1CvADY": {
       "match_id": "m_1CvADY",
@@ -3954,12 +4193,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 66.67
@@ -3972,7 +4213,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T19:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3pDLQw": {
       "match_id": "m_3pDLQw",
@@ -3987,12 +4228,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 50.0
@@ -4005,7 +4248,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T12:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0XQ3wo": {
       "match_id": "m_0XQ3wo",
@@ -4020,12 +4263,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 83.33
@@ -4038,7 +4283,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T15:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1tQuZj": {
       "match_id": "m_1tQuZj",
@@ -4053,12 +4298,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 75.0
@@ -4071,7 +4318,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T17:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2Dag49": {
       "match_id": "m_2Dag49",
@@ -4086,12 +4333,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 83.34
@@ -4104,7 +4353,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T18:15:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0utdKA": {
       "match_id": "m_0utdKA",
@@ -4119,12 +4368,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
@@ -4137,7 +4388,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-04T20:15:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_16IrFC": {
       "match_id": "m_16IrFC",
@@ -4152,12 +4403,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 83.34
@@ -4170,7 +4423,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T15:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_11MHyk": {
       "match_id": "m_11MHyk",
@@ -4185,12 +4438,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 75.0
@@ -4203,7 +4458,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T18:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0H8Vo7": {
       "match_id": "m_0H8Vo7",
@@ -4218,12 +4473,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 40.0
         },
         "combined_mean_pct": 50.0
@@ -4236,7 +4493,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T20:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0qEDO8": {
       "match_id": "m_0qEDO8",
@@ -4251,12 +4508,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "combined_mean_pct": 81.66
@@ -4269,7 +4528,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T15:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_07oHYb": {
       "match_id": "m_07oHYb",
@@ -4284,12 +4543,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "combined_mean_pct": 80.0
@@ -4302,7 +4563,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T15:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3Xlox7": {
       "match_id": "m_3Xlox7",
@@ -4317,12 +4578,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 4,
+          "sample_limit": 10,
           "frequency_pct": 75.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "combined_mean_pct": 67.5
@@ -4335,7 +4598,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T18:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3Zac6y": {
       "match_id": "m_3Zac6y",
@@ -4350,12 +4613,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "combined_mean_pct": 60.0
@@ -4368,7 +4633,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T20:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_11d9nm": {
       "match_id": "m_11d9nm",
@@ -4383,12 +4648,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 66.67
@@ -4401,7 +4668,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-07T20:15:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_12nr90": {
       "match_id": "m_12nr90",
@@ -4416,12 +4683,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 40.0
         },
         "combined_mean_pct": 61.66
@@ -4434,7 +4703,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-11T20:15:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1PC8y8": {
       "match_id": "m_1PC8y8",
@@ -4449,12 +4718,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 4,
+          "sample_limit": 10,
           "frequency_pct": 75.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 70.84
@@ -4467,7 +4738,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T15:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2sQVJM": {
       "match_id": "m_2sQVJM",
@@ -4482,12 +4753,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 60.0
         },
         "combined_mean_pct": 80.0
@@ -4500,7 +4773,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T18:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2nHCfr": {
       "match_id": "m_2nHCfr",
@@ -4515,12 +4788,14 @@
           "venue": "home",
           "over_1_5_count": 3,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 75.0
@@ -4533,7 +4808,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T20:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0szjse": {
       "match_id": "m_0szjse",
@@ -4548,12 +4823,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 81.66
@@ -4566,7 +4843,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T15:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3hFxWc": {
       "match_id": "m_3hFxWc",
@@ -4581,12 +4858,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "combined_mean_pct": 66.67
@@ -4599,7 +4878,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T15:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3mvPl9": {
       "match_id": "m_3mvPl9",
@@ -4614,12 +4893,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 66.67
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "combined_mean_pct": 73.34
@@ -4632,7 +4913,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T18:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1oC23w": {
       "match_id": "m_1oC23w",
@@ -4647,12 +4928,14 @@
           "venue": "home",
           "over_1_5_count": 5,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 83.33
         },
         "combined_mean_pct": 91.66
@@ -4665,7 +4948,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T20:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3aTcYX": {
       "match_id": "m_3aTcYX",
@@ -4680,12 +4963,14 @@
           "venue": "home",
           "over_1_5_count": 4,
           "matches_count": 5,
+          "sample_limit": 10,
           "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 6,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 65.0
@@ -4698,7 +4983,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-14T20:15:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3DX8k2": {
       "match_id": "m_3DX8k2",
@@ -4711,17 +4996,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 13,
-          "matches_count": 18,
-          "frequency_pct": 72.22
+          "over_1_5_count": 7,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 70.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 17,
-          "matches_count": 19,
-          "frequency_pct": 89.47
+          "over_1_5_count": 9,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 90.0
         },
-        "combined_mean_pct": 80.84
+        "combined_mean_pct": 80.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -4731,7 +5018,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T17:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2BgRDV": {
       "match_id": "m_2BgRDV",
@@ -4744,14 +5031,16 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 13,
-          "matches_count": 18,
-          "frequency_pct": 72.22
+          "over_1_5_count": 7,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 70.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 0,
           "matches_count": 0,
+          "sample_limit": 10,
           "frequency_pct": null
         },
         "combined_mean_pct": null
@@ -4764,7 +5053,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T20:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_26ndY9": {
       "match_id": "m_26ndY9",
@@ -4779,12 +5068,14 @@
           "venue": "home",
           "over_1_5_count": 0,
           "matches_count": 0,
+          "sample_limit": 10,
           "frequency_pct": null
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 18,
-          "matches_count": 18,
+          "over_1_5_count": 10,
+          "matches_count": 10,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": null
@@ -4797,7 +5088,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T00:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4K7s6d": {
       "match_id": "m_4K7s6d",
@@ -4810,14 +5101,16 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 15,
-          "matches_count": 18,
-          "frequency_pct": 83.33
+          "over_1_5_count": 9,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 90.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 0,
           "matches_count": 0,
+          "sample_limit": 10,
           "frequency_pct": null
         },
         "combined_mean_pct": null
@@ -4830,7 +5123,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T23:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3I05Uh": {
       "match_id": "m_3I05Uh",
@@ -4845,12 +5138,14 @@
           "venue": "home",
           "over_1_5_count": 0,
           "matches_count": 0,
+          "sample_limit": 10,
           "frequency_pct": null
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 0,
           "matches_count": 0,
+          "sample_limit": 10,
           "frequency_pct": null
         },
         "combined_mean_pct": null
@@ -4863,7 +5158,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-11T21:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2G9EBt": {
       "match_id": "m_2G9EBt",
@@ -4878,12 +5173,14 @@
           "venue": "home",
           "over_1_5_count": 0,
           "matches_count": 0,
+          "sample_limit": 10,
           "frequency_pct": null
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 0,
           "matches_count": 0,
+          "sample_limit": 10,
           "frequency_pct": null
         },
         "combined_mean_pct": null
@@ -4896,7 +5193,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-11T21:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4D9brA": {
       "match_id": "m_4D9brA",
@@ -4911,12 +5208,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 75.0
@@ -4929,7 +5228,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-08T17:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2F47L8": {
       "match_id": "m_2F47L8",
@@ -4944,12 +5243,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -4962,7 +5263,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-08T17:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1yQRSa": {
       "match_id": "m_1yQRSa",
@@ -4977,12 +5278,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -4995,7 +5298,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-08T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0xLpIb": {
       "match_id": "m_0xLpIb",
@@ -5010,12 +5313,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 75.0
@@ -5028,7 +5333,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-08T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1JLpYl": {
       "match_id": "m_1JLpYl",
@@ -5043,12 +5348,14 @@
           "venue": "home",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 75.0
@@ -5061,7 +5368,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-08T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3uWxjs": {
       "match_id": "m_3uWxjs",
@@ -5076,12 +5383,14 @@
           "venue": "home",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 75.0
@@ -5094,7 +5403,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-08T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_19yVWq": {
       "match_id": "m_19yVWq",
@@ -5109,12 +5418,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -5127,7 +5438,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-08T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3mWpj0": {
       "match_id": "m_3mWpj0",
@@ -5142,12 +5453,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -5160,7 +5473,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-08T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0OcGiW": {
       "match_id": "m_0OcGiW",
@@ -5175,12 +5488,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -5193,7 +5508,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-08T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1bwCon": {
       "match_id": "m_1bwCon",
@@ -5208,12 +5523,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 75.0
@@ -5226,7 +5543,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-09T17:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2Hvwlr": {
       "match_id": "m_2Hvwlr",
@@ -5241,12 +5558,14 @@
           "venue": "home",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 75.0
@@ -5259,7 +5578,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-09T17:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1NrXcr": {
       "match_id": "m_1NrXcr",
@@ -5274,12 +5593,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 75.0
@@ -5292,7 +5613,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-09T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2fFtXy": {
       "match_id": "m_2fFtXy",
@@ -5307,12 +5628,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -5325,7 +5648,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-09T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2ATpSk": {
       "match_id": "m_2ATpSk",
@@ -5340,12 +5663,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -5358,7 +5683,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-09T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3tud4E": {
       "match_id": "m_3tud4E",
@@ -5373,12 +5698,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -5391,7 +5718,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-09T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_20P8vs": {
       "match_id": "m_20P8vs",
@@ -5406,12 +5733,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 75.0
@@ -5424,7 +5753,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-09T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3iox8a": {
       "match_id": "m_3iox8a",
@@ -5439,12 +5768,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -5457,7 +5788,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-09T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2zlOGw": {
       "match_id": "m_2zlOGw",
@@ -5472,12 +5803,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 75.0
@@ -5490,7 +5823,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-09T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_090OP5": {
       "match_id": "m_090OP5",
@@ -5505,12 +5838,14 @@
           "venue": "home",
           "over_1_5_count": 0,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 0.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 25.0
@@ -5523,7 +5858,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T17:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3airsW": {
       "match_id": "m_3airsW",
@@ -5538,12 +5873,14 @@
           "venue": "home",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 50.0
@@ -5556,7 +5893,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T17:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_05fkqQ": {
       "match_id": "m_05fkqQ",
@@ -5571,12 +5908,14 @@
           "venue": "home",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 75.0
@@ -5589,7 +5928,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T17:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_44Kcmh": {
       "match_id": "m_44Kcmh",
@@ -5604,12 +5943,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 0,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 0.0
         },
         "combined_mean_pct": 50.0
@@ -5622,7 +5963,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T17:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1aMAzH": {
       "match_id": "m_1aMAzH",
@@ -5637,12 +5978,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -5655,7 +5998,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T17:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1VBF8p": {
       "match_id": "m_1VBF8p",
@@ -5670,12 +6013,14 @@
           "venue": "home",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 75.0
@@ -5688,7 +6033,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T17:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_007YHc": {
       "match_id": "m_007YHc",
@@ -5703,12 +6048,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -5721,7 +6068,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T17:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2CPCaL": {
       "match_id": "m_2CPCaL",
@@ -5736,12 +6083,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -5754,7 +6103,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T17:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1JnZiH": {
       "match_id": "m_1JnZiH",
@@ -5769,12 +6118,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -5787,7 +6138,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T17:45:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0jpLtD": {
       "match_id": "m_0jpLtD",
@@ -5802,12 +6153,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -5820,7 +6173,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3x2xlm": {
       "match_id": "m_3x2xlm",
@@ -5835,12 +6188,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -5853,7 +6208,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0rmU60": {
       "match_id": "m_0rmU60",
@@ -5868,12 +6223,14 @@
           "venue": "home",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 75.0
@@ -5886,7 +6243,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_06YKvN": {
       "match_id": "m_06YKvN",
@@ -5901,12 +6258,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 75.0
@@ -5919,7 +6278,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1qfnTG": {
       "match_id": "m_1qfnTG",
@@ -5934,12 +6293,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -5952,7 +6313,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2Iu7iy": {
       "match_id": "m_2Iu7iy",
@@ -5967,12 +6328,14 @@
           "venue": "home",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 75.0
@@ -5985,7 +6348,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0k3fTw": {
       "match_id": "m_0k3fTw",
@@ -6000,12 +6363,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "combined_mean_pct": 100.0
@@ -6018,7 +6383,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1eQCIZ": {
       "match_id": "m_1eQCIZ",
@@ -6033,12 +6398,14 @@
           "venue": "home",
           "over_1_5_count": 2,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 75.0
@@ -6051,7 +6418,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1r7fIV": {
       "match_id": "m_1r7fIV",
@@ -6066,12 +6433,14 @@
           "venue": "home",
           "over_1_5_count": 0,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 0.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
+          "sample_limit": 10,
           "frequency_pct": 50.0
         },
         "combined_mean_pct": 25.0
@@ -6084,7 +6453,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-10T20:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0C1WnG": {
       "match_id": "m_0C1WnG",
@@ -6097,27 +6466,29 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 16,
-          "matches_count": 19,
-          "frequency_pct": 84.21
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 14,
-          "matches_count": 18,
-          "frequency_pct": 77.78
+          "over_1_5_count": 9,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 90.0
         },
-        "combined_mean_pct": 81.0
+        "combined_mean_pct": 85.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_reason": "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >90 % / >=60 % ne sont pas réunies.",
-      "selection_rule": "threshold_and_exception_not_met",
+      "selection_status": "candidate",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
+      "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-04T09:30:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2gV6la": {
       "match_id": "m_2gV6la",
@@ -6130,17 +6501,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 15,
-          "matches_count": 18,
-          "frequency_pct": 83.33
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 16,
-          "matches_count": 17,
-          "frequency_pct": 94.12
+          "over_1_5_count": 10,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 88.72
+        "combined_mean_pct": 90.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6150,7 +6523,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T04:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3h5Ibi": {
       "match_id": "m_3h5Ibi",
@@ -6163,27 +6536,29 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 14,
-          "matches_count": 19,
-          "frequency_pct": 73.68
+          "over_1_5_count": 9,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 90.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 15,
-          "matches_count": 18,
-          "frequency_pct": 83.33
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
-        "combined_mean_pct": 78.5
+        "combined_mean_pct": 85.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_reason": "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >90 % / >=60 % ne sont pas réunies.",
-      "selection_rule": "threshold_and_exception_not_met",
+      "selection_status": "candidate",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
+      "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T05:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3yYyZR": {
       "match_id": "m_3yYyZR",
@@ -6196,17 +6571,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 15,
-          "matches_count": 17,
-          "frequency_pct": 88.24
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 16,
-          "matches_count": 19,
-          "frequency_pct": 84.21
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
-        "combined_mean_pct": 86.22
+        "combined_mean_pct": 80.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6216,7 +6593,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T05:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0FT9Fw": {
       "match_id": "m_0FT9Fw",
@@ -6229,27 +6606,29 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 14,
-          "matches_count": 17,
-          "frequency_pct": 82.35
+          "over_1_5_count": 9,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 90.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 14,
-          "matches_count": 18,
-          "frequency_pct": 77.78
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
-        "combined_mean_pct": 80.06
+        "combined_mean_pct": 85.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_reason": "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >90 % / >=60 % ne sont pas réunies.",
-      "selection_rule": "threshold_and_exception_not_met",
+      "selection_status": "candidate",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
+      "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T06:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3nsDVX": {
       "match_id": "m_3nsDVX",
@@ -6262,17 +6641,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 13,
-          "matches_count": 18,
-          "frequency_pct": 72.22
+          "over_1_5_count": 7,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 70.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 16,
-          "matches_count": 18,
-          "frequency_pct": 88.89
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
-        "combined_mean_pct": 80.56
+        "combined_mean_pct": 75.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6282,7 +6663,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-05T06:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1lGkQv": {
       "match_id": "m_1lGkQv",
@@ -6295,17 +6676,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 16,
-          "matches_count": 17,
-          "frequency_pct": 94.12
+          "over_1_5_count": 10,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 12,
-          "matches_count": 17,
-          "frequency_pct": 70.59
+          "over_1_5_count": 6,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 60.0
         },
-        "combined_mean_pct": 82.36
+        "combined_mean_pct": 80.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6315,7 +6698,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T05:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0dXZ2C": {
       "match_id": "m_0dXZ2C",
@@ -6328,17 +6711,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 11,
-          "matches_count": 17,
-          "frequency_pct": 64.71
+          "over_1_5_count": 6,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 14,
-          "matches_count": 19,
-          "frequency_pct": 73.68
+          "over_1_5_count": 7,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 70.0
         },
-        "combined_mean_pct": 69.19
+        "combined_mean_pct": 65.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6348,7 +6733,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T06:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0fpGt1": {
       "match_id": "m_0fpGt1",
@@ -6361,17 +6746,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 13,
-          "matches_count": 19,
-          "frequency_pct": 68.42
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 13,
-          "matches_count": 18,
-          "frequency_pct": 72.22
+          "over_1_5_count": 7,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 70.0
         },
-        "combined_mean_pct": 70.32
+        "combined_mean_pct": 75.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6381,7 +6768,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T07:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1URpdi": {
       "match_id": "m_1URpdi",
@@ -6394,27 +6781,29 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 13,
-          "matches_count": 19,
-          "frequency_pct": 68.42
+          "over_1_5_count": 7,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 70.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 18,
-          "matches_count": 19,
-          "frequency_pct": 94.74
+          "over_1_5_count": 9,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 90.0
         },
-        "combined_mean_pct": 81.58
+        "combined_mean_pct": 80.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
-      "selection_status": "candidate",
-      "selection_reason": "Exception : une fréquence dépasse 90 % et l'autre reste au moins à 60 %.",
-      "selection_rule": "one_side_over_90_other_at_least_60",
+      "selection_status": "below_threshold",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >90 % / >=60 % ne sont pas réunies.",
+      "selection_rule": "threshold_and_exception_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-06T07:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3ZzWDU": {
       "match_id": "m_3ZzWDU",
@@ -6427,17 +6816,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 13,
-          "matches_count": 18,
-          "frequency_pct": 72.22
+          "over_1_5_count": 7,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 70.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 13,
-          "matches_count": 17,
-          "frequency_pct": 76.47
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
-        "combined_mean_pct": 74.34
+        "combined_mean_pct": 75.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6447,7 +6838,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T05:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2x0o1E": {
       "match_id": "m_2x0o1E",
@@ -6460,17 +6851,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 13,
-          "matches_count": 19,
-          "frequency_pct": 68.42
+          "over_1_5_count": 5,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 12,
-          "matches_count": 17,
-          "frequency_pct": 70.59
+          "over_1_5_count": 6,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 60.0
         },
-        "combined_mean_pct": 69.5
+        "combined_mean_pct": 55.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6480,7 +6873,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T05:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2frjoX": {
       "match_id": "m_2frjoX",
@@ -6493,17 +6886,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 11,
-          "matches_count": 17,
-          "frequency_pct": 64.71
+          "over_1_5_count": 6,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 11,
-          "matches_count": 18,
-          "frequency_pct": 61.11
+          "over_1_5_count": 5,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 62.91
+        "combined_mean_pct": 55.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6513,7 +6908,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-12T07:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_05jw64": {
       "match_id": "m_05jw64",
@@ -6526,17 +6921,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 16,
-          "matches_count": 18,
-          "frequency_pct": 88.89
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 11,
-          "matches_count": 19,
-          "frequency_pct": 57.89
+          "over_1_5_count": 5,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 73.39
+        "combined_mean_pct": 65.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6546,7 +6943,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T04:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1NxpaI": {
       "match_id": "m_1NxpaI",
@@ -6559,17 +6956,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 13,
-          "matches_count": 18,
-          "frequency_pct": 72.22
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 12,
-          "matches_count": 17,
-          "frequency_pct": 70.59
+          "over_1_5_count": 6,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 60.0
         },
-        "combined_mean_pct": 71.41
+        "combined_mean_pct": 70.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6579,7 +6978,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T05:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2RTJah": {
       "match_id": "m_2RTJah",
@@ -6592,17 +6991,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 16,
-          "matches_count": 18,
-          "frequency_pct": 88.89
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 17,
-          "matches_count": 19,
-          "frequency_pct": 89.47
+          "over_1_5_count": 9,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 90.0
         },
-        "combined_mean_pct": 89.18
+        "combined_mean_pct": 85.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6612,7 +7013,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T05:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_4Iw2VM": {
       "match_id": "m_4Iw2VM",
@@ -6625,17 +7026,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 16,
-          "matches_count": 17,
-          "frequency_pct": 94.12
+          "over_1_5_count": 10,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 16,
-          "matches_count": 17,
-          "frequency_pct": 94.12
+          "over_1_5_count": 10,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 94.12
+        "combined_mean_pct": 100.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6645,7 +7048,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T05:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3fsXhq": {
       "match_id": "m_3fsXhq",
@@ -6658,27 +7061,29 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 15,
-          "matches_count": 19,
-          "frequency_pct": 78.95
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 15,
-          "matches_count": 18,
-          "frequency_pct": 83.33
+          "over_1_5_count": 9,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 90.0
         },
-        "combined_mean_pct": 81.14
+        "combined_mean_pct": 85.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_reason": "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >90 % / >=60 % ne sont pas réunies.",
-      "selection_rule": "threshold_and_exception_not_met",
+      "selection_status": "candidate",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
+      "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T06:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_0UdLxq": {
       "match_id": "m_0UdLxq",
@@ -6691,17 +7096,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 15,
-          "matches_count": 18,
-          "frequency_pct": 83.33
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 16,
-          "matches_count": 18,
-          "frequency_pct": 88.89
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
-        "combined_mean_pct": 86.11
+        "combined_mean_pct": 80.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6711,7 +7118,7 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T06:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_47osBk": {
       "match_id": "m_47osBk",
@@ -6724,27 +7131,29 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 15,
-          "matches_count": 17,
-          "frequency_pct": 88.24
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 14,
-          "matches_count": 18,
-          "frequency_pct": 77.78
+          "over_1_5_count": 9,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 90.0
         },
-        "combined_mean_pct": 83.01
+        "combined_mean_pct": 85.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_reason": "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >90 % / >=60 % ne sont pas réunies.",
-      "selection_rule": "threshold_and_exception_not_met",
+      "selection_status": "candidate",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
+      "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T06:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_3mxNA4": {
       "match_id": "m_3mxNA4",
@@ -6757,27 +7166,29 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 14,
-          "matches_count": 19,
-          "frequency_pct": 73.68
+          "over_1_5_count": 9,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 90.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 13,
-          "matches_count": 17,
-          "frequency_pct": 76.47
+          "over_1_5_count": 8,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 80.0
         },
-        "combined_mean_pct": 75.08
+        "combined_mean_pct": 85.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_reason": "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >90 % / >=60 % ne sont pas réunies.",
-      "selection_rule": "threshold_and_exception_not_met",
+      "selection_status": "candidate",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
+      "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-16T10:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_102dLw": {
       "match_id": "m_102dLw",
@@ -6790,17 +7201,19 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "over_1_5_count": 11,
-          "matches_count": 17,
-          "frequency_pct": 64.71
+          "over_1_5_count": 6,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
-          "over_1_5_count": 12,
-          "matches_count": 17,
-          "frequency_pct": 70.59
+          "over_1_5_count": 6,
+          "matches_count": 10,
+          "sample_limit": 10,
+          "frequency_pct": 60.0
         },
-        "combined_mean_pct": 67.65
+        "combined_mean_pct": 60.0
       },
       "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
@@ -6810,14 +7223,14 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-16T10:00:00Z",
-      "history_scope": "same_competition_same_season_strictly_before_kickoff"
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     }
   },
   "quality": {
     "fixtures_received": 206,
     "fixtures_evaluated": 206,
-    "selection_candidates": 87,
-    "below_threshold": 114,
+    "selection_candidates": 92,
+    "below_threshold": 109,
     "insufficient_history": 5,
     "invalid_fixtures": 0
   },
