@@ -13,6 +13,7 @@
   const O25_V2_URL = "./data/o25-v2-predictions.json";
   const O25_V1_URL = "./data/o25-v1-predictions.json";
   const BTTS_V1_URL = "./data/btts-v1-predictions.json";
+  const BTTS_V2_URL = "./data/btts-v2-predictions.json";
 
   // Codes d'affichage uniques des 12 compétitions suivies.
   // Les identifiants PitchAPI et les slugs de données restent inchangés.
@@ -322,6 +323,9 @@
     fetch(BTTS_V1_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données BTTS V1 indisponibles.", error); return null; }),
+    fetch(BTTS_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("Données BTTS V2 indisponibles.", error); return null; }),
     fetch("./data/prediction-engine-results.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Résultats pré-calculés V1/V2/V3 indisponibles.", error); return null; }),
@@ -336,7 +340,7 @@
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
   ])
-    .then(([matches, standings, goalPredictions, overUnderV2, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, unifiedResults, v1_1Results, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
+    .then(([matches, standings, goalPredictions, overUnderV2, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, v1_1Results, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -348,6 +352,7 @@
       const o15V1Index = new Map(Object.entries(o15V1Data?.matches && typeof o15V1Data.matches === "object" ? o15V1Data.matches : {}));
       const o25V1Index = new Map(Object.entries(o25V1Data?.matches && typeof o25V1Data.matches === "object" ? o25V1Data.matches : {}));
       const bttsV1Index = new Map(Object.entries(bttsV1Data?.matches && typeof bttsV1Data.matches === "object" ? bttsV1Data.matches : {}));
+      const bttsV2Index = new Map(Object.entries(bttsV2Data?.matches && typeof bttsV2Data.matches === "object" ? bttsV2Data.matches : {}));
       const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
         .map(record => [String(record.match_id || ""), record]));
       const v1_1EngineResultsIndex = new Map((Array.isArray(v1_1Results?.matches) ? v1_1Results.matches : [])
@@ -1344,6 +1349,40 @@
             + '</ul></div>';
           target.appendChild(section);
         };
+        const renderBttsV2Poisson = (target, index, matchId) => {
+          if (!target) return;
+          const record = index.get(matchId);
+          const expected = record?.expected_goals || {};
+          const samples = expected.samples || {};
+          const yes = Number(record?.probability_yes), no = Number(record?.probability_no);
+          const available = record?.status === "available" && Number.isFinite(yes) && Number.isFinite(no);
+          const section = document.createElement("section");
+          section.className = "over15-v2-design";
+          if (!available) {
+            const reason = record?.reason || expected.reason || "prediction_unavailable";
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · les deux équipes marquent</span></header>'
+              + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(String(reason).replaceAll("_", " ")) + '.</p>'
+              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>70 %</b></span><span>Modèle indépendant · non calibré</span></footer>';
+            target.appendChild(section); return;
+          }
+          const decision = record.selection || "NON";
+          const color = decision === "OUI" ? "#15803d" : "#b91c1c";
+          const fmt = value => Number(value).toFixed(2).replace(".", ",");
+          const lh = Number(expected.lambda_home), la = Number(expected.lambda_away);
+          const threshold = Number(record.threshold_pct ?? 70);
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · les deux équipes marquent</span></header>'
+            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
+            + '<div class="over15-v2-design-bar" role="img" aria-label="BTTS OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
+            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/' + Number(samples.away_venue || 0) + ' matchs équipe</span><span>λ dom. : ' + fmt(lh) + ' · λ ext. : ' + fmt(la) + ' · non calibré</span></footer>'
+            + '<div class="over15-poisson-explanation"><div class="over15-poisson-title">FORMULE BTTS V2</div>'
+            + '<div class="over15-poisson-formula">P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)</div>'
+            + '<div class="over15-poisson-caption">P(BTTS) = (1 − e<sup>−' + fmt(lh) + '</sup>) × (1 − e<sup>−' + fmt(la) + '</sup>) = ' + fmt(yes) + ' %</div>'
+            + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
+            + '<li>Même compétition et saison ; matchs antérieurs au coup d’envoi.</li><li>Domicile : matchs à domicile ; extérieur : matchs à l’extérieur.</li>'
+            + '<li>Minimum 2 matchs par équipe ; maximum 10 plus récents.</li><li>Moyennes compétition sans minimum de 5 matchs ; lissage avec a priori de 5.</li><li>Seuil de sélection : 70 % ; modèle non calibré.</li></ul></div>';
+          target.appendChild(section);
+        };
+
         const selectedPredictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
         renderFixedHistoricalEngine(pronostics, o15V1Index, selectedPredictionKey, "O15 V1", "+1,5 buts", 80, "over_1_5_count", [
           "Seuil normal de 80 % sur les deux équipes.",
@@ -1363,6 +1402,7 @@
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         renderO25V2Poisson(pronostics, o25V2Index, selectedPredictionKey);
+        renderBttsV2Poisson(pronostics, bttsV2Index, selectedPredictionKey);
         renderFixedHistoricalEngine(pronostics, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 70, "team_scored_count", [
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
