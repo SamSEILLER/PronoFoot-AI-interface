@@ -10,6 +10,7 @@
   const OVER_UNDER_V2_URL = "./data/over-under-v2-predictions.json";
   const O15_V1_URL = "./data/o15-v1-predictions.json";
   const O15_V2_URL = "./data/o15-v2-predictions.json";
+  const O25_V2_URL = "./data/o25-v2-predictions.json";
   const O25_V1_URL = "./data/o25-v1-predictions.json";
   const BTTS_V1_URL = "./data/btts-v1-predictions.json";
 
@@ -309,6 +310,9 @@
     fetch(O15_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O15 V2 Poisson indisponibles.", error); return null; }),
+    fetch(O25_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("Données O25 V2 Poisson indisponibles.", error); return null; }),
     fetch(O15_V1_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O15 V1 indisponibles.", error); return null; }),
@@ -332,7 +336,7 @@
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
   ])
-    .then(([matches, standings, goalPredictions, overUnderV2, o15V2Data, o15V1Data, o25V1Data, bttsV1Data, unifiedResults, v1_1Results, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
+    .then(([matches, standings, goalPredictions, overUnderV2, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, unifiedResults, v1_1Results, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -340,6 +344,7 @@
       const goalPredictionsIndex = buildGoalPredictionsIndex(goalPredictions);
       const overUnderV2Index = buildOverUnderV2Index(overUnderV2);
       const o15V2Index = new Map(Object.entries(o15V2Data?.matches && typeof o15V2Data.matches === "object" ? o15V2Data.matches : {}));
+      const o25V2Index = new Map(Object.entries(o25V2Data?.matches && typeof o25V2Data.matches === "object" ? o25V2Data.matches : {}));
       const o15V1Index = new Map(Object.entries(o15V1Data?.matches && typeof o15V1Data.matches === "object" ? o15V1Data.matches : {}));
       const o25V1Index = new Map(Object.entries(o25V1Data?.matches && typeof o25V1Data.matches === "object" ? o25V1Data.matches : {}));
       const bttsV1Index = new Map(Object.entries(bttsV1Data?.matches && typeof bttsV1Data.matches === "object" ? bttsV1Data.matches : {}));
@@ -1282,6 +1287,63 @@
             + '</ul></div>';
           target.appendChild(section);
         };
+        const renderO25V2Poisson = (target, index, matchId) => {
+          if (!target) return;
+          const record = index.get(matchId);
+          const section = document.createElement("section");
+          section.className = "over15-v2-design";
+          const expected = record?.expected_goals || {};
+          const samples = expected.samples || {};
+          const available = record?.status === "available"
+            && Number.isFinite(Number(record.probability_yes))
+            && Number.isFinite(Number(record.probability_no));
+          if (!available) {
+            const reason = record?.reason || expected.reason || "prediction_unavailable";
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · +2,5 buts</span></header>'
+              + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(reason.replaceAll("_", " ")) + '.</p>'
+              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + Number(record?.threshold_pct ?? o25V2Data?.selection?.minimum_probability_pct ?? 65) + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
+            target.appendChild(section);
+            return;
+          }
+          const yes = Number(record.probability_yes);
+          const no = Number(record.probability_no);
+          const decision = record.selection || "NON";
+          const isYes = decision === "OUI";
+          const color = isYes ? "#15803d" : "#b91c1c";
+          const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
+          const lambdaHome = Number(expected.lambda_home);
+          const lambdaAway = Number(expected.lambda_away);
+          const threshold = Number(record.threshold_pct ?? o25V2Data?.selection?.minimum_probability_pct ?? 65);
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · +2,5 buts</span></header>'
+            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
+            + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
+            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/' + Number(samples.away_venue || 0) + ' matchs équipe</span>'
+            + '<span>λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>'
+            + '<div class="over15-poisson-explanation">'
+            + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — O25 V2</div>'
+            + '<div class="over15-poisson-formula">P(T ≥ 3) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)</div>'
+            + '<div class="over15-poisson-caption">λtotal = λ domicile + λ extérieur = ' + fmt(lambdaHome) + ' + ' + fmt(lambdaAway) + ' = ' + fmt(lambdaHome + lambdaAway) + '</div>'
+            + '<div class="over15-poisson-substitution">P(T ≥ 3) = 1 − e<sup>−' + fmt(lambdaHome + lambdaAway) + '</sup> × (1 + ' + fmt(lambdaHome + lambdaAway) + ' + (' + fmt(lambdaHome + lambdaAway) + '² / 2))</div>'
+            + '<div class="over15-poisson-result">Probabilité calculée : <b>' + fmt(yes) + ' %</b></div>'
+            + '<div class="over15-poisson-title" style="margin-top:10px">CALCUL DES BUTS ATTENDUS (λ)</div>'
+            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
+            + '<li>λ domicile = moyenne de buts à domicile de la compétition × force offensive lissée du recevant × faiblesse défensive lissée du visiteur.</li>'
+            + '<li>λ extérieur = moyenne de buts à l’extérieur de la compétition × force offensive lissée du visiteur × faiblesse défensive lissée du recevant.</li>'
+            + '<li>Les taux offensifs et défensifs sont lissés vers la moyenne correspondante de la compétition avec un a priori de 5 matchs.</li>'
+            + '</ul>'
+            + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
+            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
+            + '<li>Historique de la même compétition et de la même saison, strictement avant le coup d’envoi.</li>'
+            + '<li>Recevant : statistiques à domicile ; visiteur : statistiques à l’extérieur. Aucun repli sur les statistiques générales.</li>'
+            + '<li>Minimum 2 matchs à domicile pour le recevant et 2 matchs à l’extérieur pour le visiteur.</li>'
+            + '<li>Maximum 10 matchs par équipe : les 10 plus récents dans le contexte domicile/extérieur correspondant.</li>'
+            + '<li>Moyennes de compétition calculées sur tous les matchs admissibles disponibles ; aucun minimum de 5 matchs imposé.</li>'
+            + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
+            + '<li>Seuil de sélection : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil, sinon NON.</li>'
+            + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
+            + '</ul></div>';
+          target.appendChild(section);
+        };
         const selectedPredictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
         renderFixedHistoricalEngine(pronostics, o15V1Index, selectedPredictionKey, "O15 V1", "+1,5 buts", 80, "over_1_5_count", [
           "Seuil normal de 80 % sur les deux équipes.",
@@ -1292,6 +1354,7 @@
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
+        renderO25V2Poisson(pronostics, o25V2Index, selectedPredictionKey);
         renderFixedHistoricalEngine(pronostics, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 75, "over_2_5_count", [
           "Seuil normal de 75 % sur les deux équipes.",
           "Exception : une équipe au-dessus de 90 % et l’autre à 60 % minimum.",
