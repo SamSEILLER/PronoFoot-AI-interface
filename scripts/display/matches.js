@@ -1367,19 +1367,36 @@
           }
           const decision = record.selection || "NON";
           const color = decision === "OUI" ? "#15803d" : "#b91c1c";
-          const fmt = value => Number(value).toFixed(2).replace(".", ",");
+          const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lh = Number(expected.lambda_home), la = Number(expected.lambda_away);
           const threshold = Number(record.threshold_pct ?? 70);
           section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · les deux équipes marquent</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="BTTS OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/' + Number(samples.away_venue || 0) + ' matchs équipe</span><span>λ dom. : ' + fmt(lh) + ' · λ ext. : ' + fmt(la) + ' · non calibré</span></footer>'
-            + '<div class="over15-poisson-explanation"><div class="over15-poisson-title">FORMULE BTTS V2</div>'
+            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/' + Number(samples.away_venue || 0) + ' matchs équipe</span><span>λ dom. : ' + fmt(lh) + ' · λ ext. : ' + fmt(la) + ' · Poisson indépendant · non calibré</span></footer>'
+            + '<div class="over15-poisson-explanation">'
+            + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — BTTS V2</div>'
             + '<div class="over15-poisson-formula">P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)</div>'
-            + '<div class="over15-poisson-caption">P(BTTS) = (1 − e<sup>−' + fmt(lh) + '</sup>) × (1 − e<sup>−' + fmt(la) + '</sup>) = ' + fmt(yes) + ' %</div>'
-            + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
-            + '<li>Même compétition et saison ; matchs antérieurs au coup d’envoi.</li><li>Domicile : matchs à domicile ; extérieur : matchs à l’extérieur.</li>'
-            + '<li>Minimum 2 matchs par équipe ; maximum 10 plus récents.</li><li>Moyennes compétition sans minimum de 5 matchs ; lissage avec a priori de 5.</li><li>Seuil de sélection : 70 % ; modèle non calibré.</li></ul></div>';
+            + '<div class="over15-poisson-caption">λ domicile = ' + fmt(lh) + ' · λ extérieur = ' + fmt(la) + '</div>'
+            + '<div class="over15-poisson-substitution">P(BTTS) = (1 − e<sup>−' + fmt(lh) + '</sup>) × (1 − e<sup>−' + fmt(la) + '</sup>)</div>'
+            + '<div class="over15-poisson-result">Probabilité calculée : <b>' + fmt(yes) + ' %</b></div>'
+            + '<div class="over15-poisson-title" style="margin-top:10px">CALCUL DES BUTS ATTENDUS (λ)</div>'
+            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
+            + '<li>λ domicile = moyenne de buts à domicile de la compétition × force offensive lissée du recevant × faiblesse défensive lissée du visiteur.</li>'
+            + '<li>λ extérieur = moyenne de buts à l’extérieur de la compétition × force offensive lissée du visiteur × faiblesse défensive lissée du recevant.</li>'
+            + '<li>Les taux offensifs et défensifs sont lissés vers la moyenne correspondante de la compétition avec un a priori de 5 matchs.</li>'
+            + '</ul>'
+            + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
+            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
+            + '<li>Historique de la même compétition et de la même saison, strictement avant le coup d’envoi.</li>'
+            + '<li>Recevant : statistiques à domicile ; visiteur : statistiques à l’extérieur. Aucun repli sur les statistiques générales.</li>'
+            + '<li>Minimum 2 matchs à domicile pour le recevant et 2 matchs à l’extérieur pour le visiteur.</li>'
+            + '<li>Maximum 10 matchs par équipe : les 10 plus récents dans le contexte domicile/extérieur correspondant.</li>'
+            + '<li>Moyennes de compétition calculées sur tous les matchs admissibles disponibles ; aucun minimum de 5 matchs imposé.</li>'
+            + '<li>BTTS = les deux équipes marquent au moins un but ; calcul par Poisson indépendant.</li>'
+            + '<li>Seuil de sélection : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil, sinon NON.</li>'
+            + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
+            + '</ul></div>';
           target.appendChild(section);
         };
 
