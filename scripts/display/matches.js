@@ -1256,7 +1256,29 @@
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/' + Number(samples.away_venue || 0) + ' matchs équipe</span>'
-            + '<span>λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>';
+            + '<span>λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>'
+            + '<div class="over15-poisson-explanation">'
+            + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — O15 V2</div>'
+            + '<div class="over15-poisson-formula">P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)</div>'
+            + '<div class="over15-poisson-caption">λtotal = λ domicile + λ extérieur = ' + fmt(lambdaHome) + ' + ' + fmt(lambdaAway) + ' = ' + fmt(lambdaHome + lambdaAway) + '</div>'
+            + '<div class="over15-poisson-substitution">P(T ≥ 2) = 1 − e<sup>−' + fmt(lambdaHome + lambdaAway) + '</sup> × (1 + ' + fmt(lambdaHome + lambdaAway) + ')</div>'
+            + '<div class="over15-poisson-result">Probabilité calculée : <b>' + fmt(yes) + ' %</b></div>'
+            + '<div class="over15-poisson-title" style="margin-top:10px">CALCUL DES BUTS ATTENDUS (λ)</div>'
+            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
+            + '<li>λ domicile = moyenne de buts à domicile de la compétition × force offensive lissée du recevant × faiblesse défensive lissée du visiteur.</li>'
+            + '<li>λ extérieur = moyenne de buts à l’extérieur de la compétition × force offensive lissée du visiteur × faiblesse défensive lissée du recevant.</li>'
+            + '<li>Les taux offensifs et défensifs sont lissés vers la moyenne correspondante de la compétition avec un a priori de 5 matchs.</li>'
+            + '</ul>'
+            + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
+            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
+            + '<li>Historique de la même compétition et de la même saison, strictement avant le coup d’envoi.</li>'
+            + '<li>Recevant : statistiques à domicile ; visiteur : statistiques à l’extérieur. Aucun repli sur les statistiques générales.</li>'
+            + '<li>Minimum 2 matchs à domicile pour le recevant et 2 matchs à l’extérieur pour le visiteur.</li>'
+            + '<li>Minimum 5 matchs terminés pour établir les moyennes de la compétition.</li>'
+            + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
+            + '<li>Seuil de sélection : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil, sinon NON.</li>'
+            + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
+            + '</ul></div>';
           target.appendChild(section);
         };
         const selectedPredictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
