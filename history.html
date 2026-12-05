@@ -7,330 +7,101 @@
 <link rel="icon" type="image/svg+xml" href="./assets/football-ai-circuit.svg">
 <title>Archives des pronostics — PronoFoot AI</title>
 <style>
-:root{color-scheme:light;--ink:#0b2040;--muted:#58708f;--green:#16a765;--blue:#245f9d;--line:#d9e5f2;--soft:#f3f8fd;--shadow:0 5px 18px #193b5b0b}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#f2f8ff 0,#f7faff 55%,#eef5fb 100%);color:var(--ink);font:14px Inter,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh}
-main{width:min(1600px,100%);margin:auto;padding:26px 24px 42px}
-.hero{margin:5px 0 22px}.eyebrow{display:flex;align-items:center;gap:10px;color:#155cb0;font-size:12px;font-weight:850;letter-spacing:.9px;text-transform:uppercase}.eyebrow:before{content:"";width:6px;height:23px;border-radius:5px;background:#29c65b}.hero h1{font-size:clamp(27px,3vw,38px);letter-spacing:-1.2px;margin:9px 0 5px}.hero p{margin:0;color:#385675;font-size:16px;line-height:1.45}
-.kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px;align-items:stretch}.kpi-summary{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);width:min(760px,100%);height:118px;min-height:118px;margin:0 auto;padding:8px 10px;background:linear-gradient(180deg,#fff 0%,#f4f9ff 100%);border:1.5px solid #b7d4f5;border-radius:16px;box-shadow:0 5px 16px #2b75b512;overflow:hidden}.summary-cell{display:grid;grid-template-rows:auto 1fr;align-content:center;justify-items:center;gap:7px;min-width:0;padding:7px 8px;border-right:1px solid #d1e3f8}.summary-cell:last-child{border-right:0}.summary-label{display:flex;align-items:center;justify-content:center;gap:7px;color:#102c53;font-size:14px;font-weight:800;line-height:1.1;white-space:nowrap}.summary-icon{font-size:19px;color:#1688e8;line-height:1}.summary-value{align-self:start;text-align:center;font-size:38px;line-height:1;font-weight:900;letter-spacing:-1px;color:#0b2040}.summary-cell.evaluated .summary-icon,.summary-cell.evaluated .summary-value{color:#16a34a}.summary-cell.upcoming .summary-icon,.summary-cell.upcoming .summary-value{color:#1688e8}.kpi-performance{display:flex;flex-direction:column;justify-content:space-between;padding:15px 17px 13px}.kpi-performance:before{content:"";position:absolute;left:-9px;top:12px;bottom:12px;width:1px;background:#c9d9eb}.kpi-performance.over15{background:linear-gradient(145deg,#fbfffc,#eafaf0);border-color:#8bd6a7}.kpi-performance.over25{background:linear-gradient(145deg,#fbfdff,#edf6ff);border-color:#91c5fa}.kpi-performance.btts{background:linear-gradient(145deg,#fdfbff,#f4edff);border-color:#c4a4f5}.kpi-performance.over25 .kpi-icon{color:#1688e8}.kpi-performance.btts .kpi-icon{color:#7735ce}.kpi-performance{min-height:140px}.kpi-performance .kpi-value{display:block;margin-top:5px;font-size:inherit}.kpi-result-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;min-width:0}.kpi-main-rate{display:block;min-width:0;white-space:nowrap;font-size:31px;line-height:1.1;font-weight:950;letter-spacing:-.8px}.kpi-performance.over25 .kpi-main-rate{color:#1688e8}.kpi-performance.btts .kpi-main-rate{color:#7135c8}.kpi-performance.over15 .kpi-main-rate{color:#15964f}.kpi-performance.over25 .kpi-value{color:#1688e8}.kpi-performance.btts .kpi-value{color:#7135c8}.kpi-ring{--progress:0;position:relative;display:grid;place-items:center;flex:0 0 68px;width:68px;height:68px;border-radius:50%;background:conic-gradient(var(--ring-color) calc(var(--progress)*1%),#dce6ef 0);color:#0b2040}.kpi-ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}.kpi-ring span{position:relative;font-size:13px;font-weight:900;color:#10294b}.kpi-performance.over15{--ring-color:#16a34a}.kpi-performance.over25{--ring-color:#1688e8}.kpi-performance.btts{--ring-color:#7735ce}.kpi-label{font-size:12px;gap:7px}.kpi-icon{font-size:18px}.kpi-value{font-size:32px}.kpi-performance .kpi-value{font-size:30px}.kpi-distribution{display:flex;align-items:center;gap:12px;flex-wrap:nowrap;margin-top:8px;font-size:11px;font-weight:850;color:#314d6b;white-space:nowrap}.kpi-distribution .yes{color:#148b49}.kpi-distribution .no{color:#b64b50}.kpi-distribution strong{font-size:12px}.kpi-distribution small{font-size:9px;font-weight:650;color:#58708f}.kpi-ring{flex-basis:54px;width:54px;height:54px}.kpi-ring:before{inset:7px}.kpi-ring span{font-size:10px}
-.section-heading{display:flex;align-items:center;gap:12px;margin:0 0 15px;font-size:23px;letter-spacing:-.5px}.section-heading:before{content:"";width:7px;height:29px;border-radius:5px;background:#28c75b}
-.engine-list{display:grid;gap:13px}.engine-accordion{overflow:hidden;background:#fff;border:1px solid #9dbce0;border-radius:12px;box-shadow:var(--shadow)}.engine-toggle{width:100%;min-height:70px;display:flex;align-items:center;gap:10px;padding:0 8px;border:0;background:linear-gradient(100deg,#f7faff,#eaf2fb);color:var(--ink)}.engine-select{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:14px 12px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}.engine-select:focus-visible,.engine-chevron:focus-visible{outline:2px solid #73b8ff;outline-offset:2px}.engine-select .engine-toggle-title{min-width:0}.engine-toggle.selected{background:linear-gradient(100deg,#183b5d,#214b73)!important;color:#fff!important}.engine-toggle.selected .engine-chip{background:#ffffff1b}.engine-toggle.selected .status-pill.archived{background:#ffffff22;color:#fff}.engine-toggle.selected .engine-select{color:#fff}.engine-chip{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:9px;background:#ffffff1b;font-size:21px}.engine-toggle.archived:not(.selected) .engine-chip{background:#e2ebf6}.engine-toggle-title{font-size:20px;font-weight:850}.engine-toggle-status{margin-left:8px}.status-pill{display:inline-flex;padding:5px 10px;border-radius:8px;background:#19a94d;color:#fff;font-size:12px;font-weight:800}.status-pill.archived{background:#e9eef5;color:#52677f}.engine-chevron{display:grid;place-items:center;align-self:center;margin:0 4px 0 0;flex:0 0 32px;width:32px;height:32px;border:1px solid #ffffff55;border-radius:8px;background:#ffffff15;color:inherit;font-size:22px;font-weight:700}.engine-toggle.archived:not(.selected) .engine-chevron{border-color:#b9cde3;background:#fff;color:#245f9d}.engine-toggle[aria-expanded=true] .engine-chevron{background:#fff;color:#204f7c}.engine-panel{padding:16px 18px 18px;border-top:1px solid var(--line)}.engine-panel[hidden]{display:none}
-.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}.market-card{display:flex;align-items:center;gap:13px;min-height:67px;padding:12px 15px;border:1px solid #a9d8d7;border-radius:10px;background:linear-gradient(110deg,#effaf8,#e8f6f5)}.market-icon{font-size:23px;color:#159a63}.market-card strong{display:block;font-size:17px}.market-card span{display:block;margin-top:2px;color:#315578;font-size:12px}
-.engine-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.info-card{padding:14px 16px;border:1px solid #c3d7ec;border-radius:11px;background:linear-gradient(145deg,#fff,#f7fbff)}.info-title{display:flex;align-items:center;gap:10px;margin:0 0 11px;font-size:17px}.info-title span{font-size:21px;color:#176f69}.level-list{display:grid;gap:5px}.level-row{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:6px 10px;border-radius:7px;font-size:12px}.level-number{display:grid;place-items:center;width:29px;height:25px;border-radius:6px;color:white;font-size:14px;font-weight:900}.level-row strong{font-size:13px}.level-row small{font-size:11px;font-weight:700;white-space:nowrap}.l1{background:#e2f8e9;color:#145b35}.l1 .level-number{background:#159a4a}.l2{background:#eaf5ff;color:#205b91}.l2 .level-number{background:#3296dc}.l3{background:#fff5d8;color:#765313}.l3 .level-number{background:#e6ae18;color:#382800}.l4{background:#ffeded;color:#923d45}.l4 .level-number{background:#e45359}.keep-list{display:grid;gap:12px;padding:4px 0}.keep-line{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4}.keep-check{color:#1dbb62;font-size:18px;font-weight:900;line-height:1}
-
-.performance h3{margin:0 0 10px;font-size:15px}
-.global-match-section{margin-top:28px;padding:13px;border:1px solid #d3e1ef;border-radius:10px;background:#fff}.match-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:11px}.match-head h3{display:flex;align-items:center;gap:10px;margin:0;font-size:18px}.match-tools{display:flex;gap:10px;align-items:center}.search-input,.market-filter{height:38px;padding:0 12px;border:1px solid #a9c4e2;border-radius:8px;background:#fff;color:var(--ink);font:inherit}.search-input{width:min(340px,35vw)}.market-filter{min-width:180px}.table-wrap{overflow-x:auto}table{width:100%;min-width:820px;border-collapse:collapse}th,td{padding:11px 13px;border-bottom:1px solid #e8eef5;text-align:left;white-space:nowrap}th{background:#eaf2fb;color:#183b60;font-size:11px;font-weight:850}td{font-size:12px}.teams{font-weight:850;color:#102b4c}.match-meta{display:block;margin-top:3px;color:#647d98;font-size:10px}.tier{display:inline-flex;padding:5px 8px;border-radius:20px;background:#f0f4f8;color:#52677f;font-size:10px;font-weight:800}.tier.t1{background:#e2f8e9;color:#145b35}.tier.t2{background:#eaf5ff;color:#205b91}.tier.t3{background:#fff5d8;color:#765313}.tier.t4{background:#ffeded;color:#923d45}.score{font-weight:850}.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px}.pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;color:var(--muted);font-size:11px}.pagination-controls{display:flex;gap:7px}.pagination button{padding:7px 11px;border:1px solid #cbd9e8;border-radius:7px;background:#fff;color:#183b60;font:inherit;cursor:pointer}.pagination button:disabled{opacity:.4;cursor:not-allowed}.load-error{padding:15px;border:1px solid #e8c0c3;border-radius:9px;background:#fff4f4;color:#963d45}
-@media(max-width:1050px){main{padding:22px 16px}.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi-summary{grid-column:1/-1;width:min(760px,100%);height:142px;min-height:142px}.summary-cell{padding:9px 14px}.summary-label{font-size:13px}.summary-icon{font-size:20px}.summary-value{font-size:39px}.kpi-performance{grid-column:span 1}.kpi-performance:before{display:none}.match-head{align-items:flex-start;flex-direction:column}.match-tools{width:100%}.search-input{width:100%;flex:1}}
-@media(max-width:700px){main{padding:17px 12px 30px}.hero p{font-size:14px}.kpi-grid{grid-template-columns:1fr;gap:10px}.kpi{min-height:100px;padding:12px}.kpi-summary{grid-column:1/-1;width:100%;height:104px;min-height:104px;padding:6px 4px;border-radius:13px}.summary-cell{padding:7px 3px;gap:7px}.summary-label{font-size:10px;gap:4px;white-space:nowrap}.summary-icon{font-size:14px}.summary-value{font-size:29px;letter-spacing:-.5px}.kpi-performance{grid-column:1/-1}.kpi-label{font-size:11px;gap:6px}.kpi-icon{font-size:16px}.kpi-value{font-size:25px;gap:6px}.kpi-performance .kpi-main-rate{font-size:23px}.kpi-result-row{grid-template-columns:minmax(0,1fr) auto;gap:5px}.kpi-detail{font-size:10px;padding:3px 6px}.kpi-ring{display:none}.kpi-distribution{gap:7px;margin-top:7px;font-size:10px}.kpi-distribution strong{font-size:10px}.kpi-distribution small{font-size:8px}.kpi-performance.btts{grid-column:1/-1}.section-heading{font-size:20px}.engine-toggle{padding:12px;gap:9px}.engine-chip{flex-basis:35px;width:35px;height:35px}.engine-toggle-title{font-size:15px}.status-pill{font-size:10px;padding:4px 7px}.engine-panel{padding:12px}.market-grid{grid-template-columns:1fr;gap:8px}.market-card{min-height:58px}.engine-info-grid{grid-template-columns:1fr}.performance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.global-match-section{padding:10px}.match-tools{flex-direction:column;align-items:stretch}.search-input,.market-filter{width:100%}.pagination{align-items:flex-start;flex-direction:column}}
-@media(max-width:390px){.engine-toggle-status{display:none}.level-row{grid-template-columns:30px 1fr auto;gap:6px;padding:6px}.level-row small{font-size:10px}}
-
-/* Nouvelle présentation des six résultats OUI/NON */
-.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:30px}
-.kpi-summary{grid-column:1/-1;width:min(900px,100%);height:118px;min-height:118px}
-.kpi-performance{position:relative;min-height:158px;padding:17px 19px 15px;border:1px solid transparent;border-radius:16px;box-shadow:0 5px 16px #244b6d10;gap:15px}
-.kpi-performance:before{display:none}
-.kpi-performance.over15.outcome-yes,.kpi-performance.over25.outcome-yes{background:linear-gradient(145deg,#fbfffc,#eafaf0);border-color:#b9e8c9;--ring-color:#16a34a}
-.kpi-performance.over15.outcome-no,.kpi-performance.over25.outcome-no{background:linear-gradient(145deg,#fffdfd,#fff0f1);border-color:#f2c5cb;--ring-color:#dc3545}
-.kpi-performance.btts.outcome-yes{background:linear-gradient(145deg,#fbfdff,#edf6ff);border-color:#b9d9fa;--ring-color:#1688e8}
-.kpi-performance.btts.outcome-no{background:linear-gradient(145deg,#fdfbff,#f4edff);border-color:#d8c5f5;--ring-color:#7735ce}
-.kpi-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.kpi-label{display:flex;align-items:center;gap:9px;color:#10294b;font-size:16px;font-weight:850}
-.kpi-icon{font-size:20px}
-.outcome-badge{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:5px 12px;border-radius:999px;background:#16a34a;color:#fff;font-size:13px;font-weight:900;letter-spacing:.2px}
-.outcome-no .outcome-badge{background:#dc3545}
-.kpi-result-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:13px}
-.kpi-main-rate{display:block;min-width:0;white-space:nowrap;font-size:36px;line-height:1.05;font-weight:950;letter-spacing:-1px;color:#15964f}
-.outcome-no .kpi-main-rate{color:#dc3545}
-.btts.outcome-yes .kpi-main-rate{color:#1688e8}
-.btts.outcome-no .kpi-main-rate{color:#7135c8}
-.kpi-detail{white-space:nowrap;color:#10294b;font-size:17px;font-weight:750;font-variant-numeric:tabular-nums}
-.kpi-ring{flex:0 0 68px;width:68px;height:68px;background:conic-gradient(var(--ring-color) calc(var(--progress,0)*1%),#dce6ef 0)}
-.kpi-ring:before{inset:8px}.kpi-ring span{font-size:12px}
-@media(max-width:1050px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-summary{grid-column:1/-1;width:min(900px,100%)}.kpi-performance{grid-column:span 1}}
-@media(max-width:700px){.kpi-grid{grid-template-columns:1fr;gap:10px}.kpi-summary{grid-column:1/-1;width:100%;height:104px;min-height:104px}.kpi-performance{grid-column:1/-1;min-height:116px;padding:13px 15px;gap:10px}.kpi-label{font-size:14px}.kpi-main-rate{font-size:29px}.kpi-detail{font-size:14px}.kpi-ring{flex-basis:56px;width:56px;height:56px}.kpi-ring:before{inset:7px}.kpi-ring span{font-size:10px}}
-
-/* Variante compacte : six cartes sur une ligne en grand écran */
-.kpi-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:25px}
-.kpi-summary{grid-column:1/-1;width:min(900px,100%);height:100px;min-height:100px;margin-bottom:2px}
-.kpi-performance{grid-column:span 1;min-width:0;min-height:126px;padding:12px 13px;border-radius:14px;gap:10px}
-.kpi-card-head{gap:6px;align-items:center}
-.kpi-label{gap:6px;font-size:13px;white-space:nowrap}
-.kpi-icon{font-size:16px}
-.outcome-badge{min-width:46px;padding:4px 8px;font-size:11px}
-.kpi-result-row{grid-template-columns:minmax(0,1fr) auto;gap:5px 7px;align-items:center}
-.kpi-main-rate{font-size:27px;letter-spacing:-.8px}
-.kpi-detail{grid-column:1;font-size:13px;grid-row:2}
-.kpi-ring{grid-column:2;grid-row:1/3;flex-basis:58px;width:58px;height:58px}
-.kpi-ring:before{inset:7px}.kpi-ring span{font-size:10px}
-@media(max-width:1399px){.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi-summary{grid-column:1/-1}.kpi-performance{grid-column:span 1;min-height:136px;padding:14px}.kpi-label{font-size:14px}.kpi-main-rate{font-size:31px}.kpi-detail{font-size:14px}.kpi-ring{flex-basis:62px;width:62px;height:62px}}
-@media(max-width:700px){.kpi-grid{grid-template-columns:1fr;gap:10px}.kpi-summary{grid-column:1/-1;width:100%;height:104px;min-height:104px}.kpi-performance{grid-column:1/-1;min-height:112px;padding:13px 15px;gap:9px}.kpi-label{font-size:14px}.kpi-main-rate{font-size:29px}.kpi-detail{font-size:14px}.kpi-ring{flex-basis:56px;width:56px;height:56px}}
-
-.search-filter{height:38px;min-width:155px;padding:0 10px;border:1px solid #a9c4e2;border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:12px}
-@media(max-width:1050px){.match-tools{flex-wrap:wrap}.search-filter{flex:1 1 150px}}
-@media(max-width:700px){.search-filter{width:100%;flex:1 1 auto}}
-
-/* En-tête de tableau moderne : tri intégré, sans boutons natifs */
-th{background:linear-gradient(180deg,#f5f9ff,#eaf2fb);color:#284969;font-size:11px;font-weight:800;text-align:center;padding:10px 12px;border-bottom:1px solid #d7e5f3;}
-th:first-child{text-align:left;border-top-left-radius:8px;}
-th:last-child{border-top-right-radius:8px;}
-.sort-header{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:5px 2px;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;letter-spacing:.15px;cursor:pointer;transition:background .15s ease,color .15s ease;}
-.sort-header:hover{background:#dceafb;color:#155b98;}
-.sort-header:focus-visible{outline:2px solid #4b9be3;outline-offset:2px;}
-th .sort-header[data-sort="match"]{justify-content:flex-start;}
-
-/* Titres de tri plus lisibles et largeur/position stable au clic */
-.sort-header{font-size:13px;font-weight:900;min-height:30px;white-space:nowrap;}
-.sort-header:active{transform:none;}
-.sort-header:hover{background:#dceafb;color:#155b98;}
-.sort-header:focus,.sort-header:focus-visible{outline:none;box-shadow:none;}
-
-/* Largeurs fixes des colonnes dans la liste d'archives */
-.match-table table{table-layout:fixed;}
-.match-table th:nth-child(1),.match-table td:nth-child(1){width:34%;}
-.match-table th:nth-child(2),.match-table td:nth-child(2){width:13%;}
-.match-table th:nth-child(3),.match-table td:nth-child(3),.match-table th:nth-child(4),.match-table td:nth-child(4),.match-table th:nth-child(5),.match-table td:nth-child(5){width:11%;}
-.match-table th:nth-child(6),.match-table td:nth-child(6){width:20%;}
-.match-table td:nth-child(1){white-space:normal;overflow-wrap:anywhere;}
-.match-table td:nth-child(2),.match-table td:nth-child(3),.match-table td:nth-child(4),.match-table td:nth-child(5),.match-table td:nth-child(6){text-align:center;}
-
-/* Align the accordion + control to the same right edge on every engine row */
-.engine-toggle{display:grid!important;grid-template-columns:minmax(0,1fr) 32px!important;align-items:center;width:100%;gap:10px}
-.engine-select{width:100%;min-width:0}
-.engine-chevron{margin:0!important;justify-self:end}
-
-/* Backtest comparatif des moteurs — données calculées côté Python */
-.backtest-lab{margin:0 0 24px;padding:18px;background:#fff;border:1px solid #b9d1e9;border-radius:12px;box-shadow:var(--shadow)}
-.backtest-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
-.backtest-head h2{margin:0;font-size:21px;letter-spacing:-.4px}
-.backtest-head p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
-.backtest-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
-.backtest-chip{padding:6px 10px;border-radius:7px;background:#edf5ff;color:#214f80;font-size:11px;font-weight:750}
-.backtest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
-.backtest-market{padding:12px;border:1px solid #d5e2ef;border-radius:9px;background:#f8fbff;min-width:0}
-.backtest-market h3{margin:0 0 7px;font-size:15px}
-.backtest-market p{margin:4px 0;color:var(--muted);font-size:11px}
-.backtest-table-wrap{overflow-x:auto;margin-top:12px}
-.backtest-table{width:100%;border-collapse:collapse;min-width:680px;font-size:12px}
-.backtest-table th,.backtest-table td{padding:9px 10px;text-align:left;border-bottom:1px solid #e6edf5;white-space:nowrap}
-.backtest-table th{background:#f1f6fc;color:#284969;font-size:11px}
-.backtest-table td strong{font-variant-numeric:tabular-nums}
-.backtest-note{margin-top:12px;padding:10px 12px;border-left:3px solid #d49b28;background:#fff9e9;color:#77520d;font-size:11px;line-height:1.5}
-.backtest-status{color:var(--muted);font-size:12px;padding:10px 0}
-.backtest-status.error{color:#b42318}
-@media(max-width:700px){.backtest-grid{grid-template-columns:1fr}.backtest-lab{padding:13px}.backtest-head h2{font-size:18px}}
-
-.backtest-extra{margin-top:16px;padding-top:14px;border-top:1px solid #e4ebf3}
-.backtest-extra h3{margin:0 0 8px;font-size:15px}
-.backtest-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
-.backtest-controls label{font-size:12px;color:var(--muted);font-weight:700}
-.backtest-controls select{padding:7px 10px;border:1px solid #cbd8e6;border-radius:7px;background:#fff;color:#20364c;font:inherit;font-size:12px}
-.backtest-subnote{font-size:11px;color:var(--muted);margin:7px 0}
-.backtest-version-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:8px}
-.backtest-version{border:1px solid #d5e2ef;border-radius:8px;padding:10px;background:#f8fbff;font-size:11px;overflow-wrap:anywhere}
-.backtest-version strong{display:block;font-size:12px;margin-bottom:5px}
-
-/* Refondation du tableau de bord historique */
-.history-intro{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 18px}
-.history-intro .intro-chip{padding:9px 12px;border:1px solid #c9dced;border-radius:9px;background:#fff;color:#284969;font-size:12px;font-weight:750}
-.history-market-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.history-market-nav button{border:1px solid #c7d9eb;border-radius:9px;padding:10px 18px;background:#fff;color:#21496d;font-weight:850;cursor:pointer}
-.history-market-nav button[aria-pressed=true]{background:#183b5d;color:#fff;border-color:#183b5d}
-.history-focus{padding:16px;background:#fff;border:1px solid #b9d1e9;border-radius:12px;box-shadow:var(--shadow);margin-bottom:18px}
-.history-focus h2{margin:0 0 5px;font-size:21px}
-.history-focus p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
-.history-focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.history-focus-card{padding:13px;border:1px solid #d5e2ef;border-radius:9px;background:#f8fbff;min-width:0}
-.history-focus-card strong{display:block;font-size:13px;margin-bottom:6px}
-.history-focus-card .big{font-size:25px;font-weight:900;color:#183b5d}
-.history-focus-card small{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:4px}
-.history-warning{margin-top:12px;padding:11px 13px;border-left:3px solid #d49b28;background:#fff9e9;color:#77520d;font-size:12px;line-height:1.5}
-.history-effect-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.history-effect{padding:12px;border:1px dashed #b8cce0;border-radius:9px;background:#fbfdff}
-.history-effect strong{display:block;margin-bottom:5px}
-.history-effect p{font-size:11px;color:var(--muted);line-height:1.45;margin:0}
-@media(max-width:700px){.history-focus-grid,.history-effect-grid{grid-template-columns:1fr}}
+:root{color-scheme:light;--ink:#142b45;--muted:#60758b;--line:#dce5ee;--soft:#f5f8fb;--blue:#245f9d}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fa;color:var(--ink);font:15px Inter,"Segoe UI",Roboto,Arial,sans-serif}
+main{width:min(1050px,100%);margin:auto;padding:28px 20px 48px}
+header{margin-bottom:24px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--blue)}
+h1{font-size:32px;margin:8px 0}
+header p,.section-note{color:var(--muted);line-height:1.55;margin:0}
+section{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;margin:18px 0}
+h2{font-size:20px;margin:0 0 7px}
+.market-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+.market-tabs button{border:1px solid var(--line);border-radius:8px;padding:10px 15px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.market-tabs button[aria-pressed=true]{background:#214d75;color:#fff;border-color:#214d75}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #e8edf2}
+th{font-size:12px;color:#526a80;background:var(--soft)}
+td{font-size:14px}
+td:nth-child(n+2),th:nth-child(n+2){text-align:center}
+.rate{font-weight:800}
+.empty{padding:18px;color:var(--muted);text-align:center}
+.notice{margin-top:14px;padding:12px 14px;border-radius:8px;background:#fff8e8;color:#775b20;font-size:13px;line-height:1.5}
+.updated{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:600px){main{padding:20px 12px 32px}section{padding:15px}h1{font-size:27px}}
 </style>
 </head>
 <body>
 <main>
-<header class="hero">
-  <div class="eyebrow">Football Prediction Lab</div>
-  <h1>Archives des pronostics</h1>
-  <p>Retrouvez les analyses conservées par version du moteur et leur réussite sur les matchs passés.</p>
+<header>
+ <div class="eyebrow">Football Prediction Lab</div>
+ <h1>Archives des pronostics</h1>
+ <p>Consultez simplement les résultats historiques des moteurs, marché par marché.</p>
 </header>
-<section class="history-focus" aria-labelledby="history-focus-title">
- <h2 id="history-focus-title">Évolution et impact des critères</h2>
- <p>Comparez les performances par marché, suivez les versions et mesurez l'effet des critères ajoutés. Les comparaisons ne sont considérées fiables que sur des matchs identiques, archivés avant le coup d'envoi et évalués avec un score final connu.</p>
- <div class="history-intro">
-  <span class="intro-chip">3 marchés : O15 · O25 · BTTS</span>
-  <span class="intro-chip">Comparaison sur matchs communs</span>
-  <span class="intro-chip">Historique conservé en lecture seule</span>
- </div>
- <nav class="history-market-nav" aria-label="Choisir le marché">
-  <button type="button" data-history-market="over_1_5" aria-pressed="true">Plus de 1,5 but</button>
-  <button type="button" data-history-market="over_2_5" aria-pressed="false">Plus de 2,5 buts</button>
-  <button type="button" data-history-market="btts" aria-pressed="false">BTTS</button>
+<section aria-labelledby="results-title">
+ <h2 id="results-title">Résultats par marché</h2>
+ <p class="section-note">Choisissez un marché pour voir les résultats des moteurs archivés.</p>
+ <nav class="market-tabs" aria-label="Choisir le marché">
+  <button type="button" data-market="over_1_5" aria-pressed="true">Plus de 1,5 but</button>
+  <button type="button" data-market="over_2_5" aria-pressed="false">Plus de 2,5 buts</button>
+  <button type="button" data-market="btts" aria-pressed="false">BTTS</button>
  </nav>
- <div class="history-focus-grid" id="history-market-summary">
-  <article class="history-focus-card"><strong>Versions disponibles</strong><div class="big">—</div><small>Chargement des archives</small></article>
-  <article class="history-focus-card"><strong>Matchs évalués</strong><div class="big">—</div><small>Échantillon vérifié</small></article>
-  <article class="history-focus-card"><strong>Meilleure réussite observée</strong><div class="big">—</div><small>Ne vaut pas preuve de supériorité statistique</small></article>
- </div>
- <div class="history-effect-grid">
-  <article class="history-effect"><strong>Effet des seuils — V1 / V1.1</strong><p id="history-v11-effect">En attente d'une comparaison appariée spécifique aux moteurs spécialisés.</p></article>
-  <article class="history-effect"><strong>Effet repos/fatigue — V2 / V2.1</strong><p id="history-v21-effect">Les snapshots historiques V2.1 doivent être constitués avant de pouvoir mesurer l'effet réel du critère.</p></article>
- </div>
- <div class="history-warning">Important : une différence de taux de réussite n'est interprétable que si les versions sont évaluées sur le même ensemble de matchs. Les moteurs V1/V1.1 produisent des sélections, pas des probabilités calibrées. Les résultats actuellement disponibles ne suffisent pas encore à conclure sur l'effet des neuf moteurs spécialisés.</div>
+ <div class="table-wrap" id="results"><div class="empty">Chargement des archives…</div></div>
+ <div class="notice">Attention : les résultats sont calculés sur les matchs évaluables de chaque moteur. Les échantillons peuvent être différents ; les taux ne doivent donc pas être interprétés comme une comparaison directe lorsque les matchs ne sont pas identiques.</div>
+ <div class="updated" id="updated"></div>
 </section>
-<section class="backtest-lab" aria-labelledby="backtest-lab-title">
- <div class="backtest-head">
-  <div><h2 id="backtest-lab-title">Laboratoire de comparaison des moteurs</h2>
-   <p>Évaluation historique sur des matchs strictement communs, recalculée depuis les archives vérifiées.</p></div>
-  <span class="backtest-chip" id="backtest-generated">Rapport en chargement…</span>
- </div>
- <div class="backtest-meta" id="backtest-summary"></div>
- <div class="backtest-grid" id="backtest-markets"><div class="backtest-status">Chargement du rapport de backtest…</div></div>
- <div class="backtest-table-wrap" id="backtest-comparison"></div>
- <div class="backtest-extra">
-  <h3>Performances par compétition et dans le temps</h3>
-  <div class="backtest-controls"><label for="backtest-dimension">Découpage</label>
-   <select id="backtest-dimension"><option value="by_competition">Compétition</option><option value="by_season">Saison</option><option value="by_month">Mois du match</option></select>
-  </div>
-  <div class="backtest-subnote">Les taux par segment sont descriptifs. La colonne « communs » indique l'échantillon strictement apparié entre les quatre moteurs.</div>
-  <div class="backtest-table-wrap" id="backtest-segments"></div>
- </div>
- <div class="backtest-extra">
-  <h3>Fiabilité par niveau de confiance — V2 / V3</h3>
-  <div class="backtest-subnote">Bandes calculées à partir des probabilités numériques archivées. L'écart correspond à la probabilité moyenne moins la fréquence réellement observée. Ces moteurs ne sont pas encore calibrés.</div>
-  <div class="backtest-table-wrap" id="backtest-confidence"></div>
- </div>
- <div class="backtest-extra">
-  <h3>Historique des versions moteur</h3>
-  <div class="backtest-subnote">Un instantané est ajouté lorsque le commit moteur, les métadonnées des archives ou les métriques changent. Cela permet de suivre les évolutions, sans attribuer automatiquement une amélioration au seul changement de code.</div>
-  <div id="backtest-versions" class="backtest-version-list"><div class="backtest-status">Historique en attente de publication.</div></div>
- </div>
- <div class="backtest-note">Attention : les tailles d’échantillon sont encore limitées et différentes selon les moteurs. V1/V1.1 ne produisent pas de probabilités calibrées ; Brier et Log Loss ne concernent que V2/V3. Ces indicateurs ne constituent pas une preuve de value ni une recommandation de pari.</div>
- <div class="backtest-status" id="backtest-error" role="status" hidden></div>
+<section aria-labelledby="comparison-title">
+ <h2 id="comparison-title">Comparaison sur les mêmes matchs</h2>
+ <p class="section-note">Cette comparaison utilise uniquement les matchs présents dans les archives des quatre moteurs historiques.</p>
+ <div class="table-wrap" id="paired-results"><div class="empty">Chargement de la comparaison…</div></div>
+ <div class="notice">Les moteurs spécialisés O15, O25 et BTTS V1/V2/V2.1 ne sont pas encore évalués dans ce tableau. Ils seront ajoutés lorsque leurs propres archives pré-match auront suffisamment de résultats.</div>
 </section>
+</main>
 <script>
-(async function loadBacktestLab(){
- const status=document.getElementById("backtest-error");
- const marketsNode=document.getElementById("backtest-markets");
- const comparisonNode=document.getElementById("backtest-comparison");
- const segmentNode=document.getElementById("backtest-segments");
- const confidenceNode=document.getElementById("backtest-confidence");
- const versionsNode=document.getElementById("backtest-versions");
- const dimensionSelect=document.getElementById("backtest-dimension");
- const fmtPct=value=>Number.isFinite(value)?(value*100).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %":"—";
- const fmt=value=>Number.isFinite(value)?value.toLocaleString("fr-FR",{maximumFractionDigits:4}):"—";
- const esc=value=>String(value??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const engineNames={v1:"V1",v1_1:"V1.1",v2:"V2 Poisson",v3:"V3 Poisson"};
- const marketNames={over_1_5:"+1,5 buts",over_2_5:"+2,5 buts",btts:"BTTS"};
- let report;
- function renderSegments(){
-  const dimension=dimensionSelect.value;
-  const segments=report.segmented_metrics?.[dimension]||{};
-  const paired=report.segmented_metrics?.["paired_"+dimension]||{};
+(async function(){
+ const names={v1:"V1",v1_1:"V1.1",v2:"V2 Poisson",v3:"V3 Poisson"};
+ const markets={over_1_5:"+1,5 but",over_2_5:"+2,5 buts",btts:"BTTS"};
+ const buttons=[...document.querySelectorAll("[data-market]")];
+ const results=document.getElementById("results");
+ const paired=document.getElementById("paired-results");
+ let report=null,selected="over_1_5";
+ const pct=x=>Number.isFinite(x)?(x*100).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %":"—";
+ function render(){
   const rows=[];
-  for(const [segment,engines] of Object.entries(segments)){
-   for(const [engine,markets] of Object.entries(engines)){
-    for(const [market,m] of Object.entries(markets)){
-     const pair=paired[segment]?.[market];
-     rows.push('<tr><td>'+esc(segment)+'</td><td><strong>'+engineNames[engine]+'</strong></td><td>'+marketNames[market]+'</td><td>'+m.eligible_predictions+'</td><td>'+fmtPct(m.accuracy)+'</td><td>'+(pair?.common_match_count??"—")+'</td></tr>');
-    }
-   }
+  for(const id of ["v1","v1_1","v2","v3"]){
+   const m=report.metrics_by_engine_market?.[id+":"+selected+":all"];
+   if(!m)continue;
+   rows.push("<tr><td><strong>"+names[id]+"</strong></td><td>"+m.eligible_predictions+"</td><td class=\"rate\">"+pct(m.accuracy)+"</td></tr>");
   }
-  segmentNode.innerHTML=rows.length?'<table class="backtest-table"><thead><tr><th>Segment</th><th>Moteur</th><th>Marché</th><th>Matchs évalués</th><th>Réussite</th><th>Matchs communs aux 4</th></tr></thead><tbody>'+rows.join("")+'</tbody></table>':'<div class="backtest-status">Aucun segment avec un échantillon évalué.</div>';
- }
- function renderConfidence(){
-  const rows=[];
-  for(const [engine,markets] of Object.entries(report.confidence_reliability_by_band||{})){
-   for(const [market,bands] of Object.entries(markets)){
-    for(const [band,m] of Object.entries(bands)){
-     rows.push('<tr><td><strong>'+engineNames[engine]+'</strong></td><td>'+marketNames[market]+'</td><td>'+band+' %</td><td>'+m.sample_count+'</td><td>'+fmt(m.mean_predicted_probability_pct)+' %</td><td>'+fmt(m.observed_yes_rate_pct)+' %</td><td>'+fmt(m.calibration_gap_percentage_points)+' pts</td><td>'+fmt(m.brier_score)+' / '+fmt(m.log_loss)+'</td></tr>');
-    }
-   }
+  results.innerHTML=rows.length?'<table><thead><tr><th>Moteur</th><th>Matchs évalués</th><th>Réussite</th></tr></thead><tbody>'+rows.join("")+'</tbody></table>':'<div class="empty">Aucun résultat disponible pour ce marché.</div>';
+  const market=report.matched_metrics_by_market?.[selected];
+  const commonRows=[];
+  for(const id of ["v1","v1_1","v2","v3"]){
+   const m=market?.metrics_by_engine_on_common_verdict_sample?.[id];
+   if(!m)continue;
+   commonRows.push("<tr><td><strong>"+names[id]+"</strong></td><td>"+m.eligible_predictions+"</td><td class=\"rate\">"+pct(m.accuracy)+"</td></tr>");
   }
-  confidenceNode.innerHTML=rows.length?'<table class="backtest-table"><thead><tr><th>Moteur</th><th>Marché</th><th>Confiance</th><th>n</th><th>Probabilité moyenne</th><th>Fréquence observée</th><th>Écart</th><th>Brier / Log Loss</th></tr></thead><tbody>'+rows.join("")+'</tbody></table>':'<div class="backtest-status">Pas encore assez de probabilités historiques valides pour construire les bandes de confiance.</div>';
+  paired.innerHTML=commonRows.length?'<p class="section-note" style="margin:12px 0">Marché : <strong>'+markets[selected]+'</strong> · '+(market.common_verdict_match_count||0)+' matchs communs</p><table><thead><tr><th>Moteur</th><th>Matchs communs</th><th>Réussite</th></tr></thead><tbody>'+commonRows.join("")+'</tbody></table>':'<div class="empty">Pas encore de comparaison commune disponible.</div>';
  }
- async function renderVersions(){
-  try{
-   const response=await fetch("./data/backtest/backtest-version-history.json",{cache:"no-store"});
-   if(!response.ok)throw new Error("Historique des versions pas encore publié.");
-   const data=await response.json();
-   const entries=(data.entries||[]).slice().reverse();
-   versionsNode.innerHTML=entries.length?entries.map((entry,index)=>{
-    const date=entry.recorded_at_utc?new Date(entry.recorded_at_utc).toLocaleString("fr-FR"):"Date inconnue";
-    const models=Object.entries(entry.engine_versions||{}).map(([id,v])=>engineNames[id]+": "+(v.engine_metadata?.model||v.engine_metadata?.name||(id==="v1"?"Fréquences historiques":"modèle non précisé"))+" (schéma "+(v.archive_schema_version??"—")+")").join("<br>");
-    return '<article class="backtest-version"><strong>Version '+(entries.length-index)+' · '+esc(date)+'</strong><div>'+models+'</div><div style="margin-top:6px">Matchs communs : '+(entry.common_match_count_all_engines??0)+'</div><div>Commit : <code>'+esc(String(entry.engine_repository_commit||"").slice(0,8))+'</code></div></article>';
-   }).join(""):'<div class="backtest-status">Aucun changement de version enregistré pour le moment.</div>';
-  }catch(error){versionsNode.innerHTML='<div class="backtest-status">'+esc(error.message)+'</div>';}
- }
+ buttons.forEach(button=>button.addEventListener("click",()=>{
+  selected=button.dataset.market;
+  buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+  if(report)render();
+ }));
  try{
   const response=await fetch("./data/backtest/backtest-report.json",{cache:"no-store"});
-  if(!response.ok)throw new Error("Rapport non publié (HTTP "+response.status+").");
+  if(!response.ok)throw new Error("Le rapport des archives est momentanément indisponible.");
   report=await response.json();
-  if(!report.matched_metrics_by_market)throw new Error("Le rapport ne contient pas les comparaisons appariées.");
-  document.getElementById("backtest-generated").textContent="Mis à jour : "+new Date(report.generated_at_utc).toLocaleString("fr-FR");
-  const common=Number(report.common_match_count_all_engines)||0;
-  document.getElementById("backtest-summary").innerHTML=
-   '<span class="backtest-chip">'+common+' matchs communs aux 4 moteurs</span>'+
-   '<span class="backtest-chip">4 moteurs comparés</span>'+
-   '<span class="backtest-chip">3 marchés analysés</span>'+
-   '<span class="backtest-chip">Archives en lecture seule</span>';
-  marketsNode.innerHTML=Object.entries(report.matched_metrics_by_market).map(([key,data])=>
-   '<article class="backtest-market"><h3>'+marketNames[key]+'</h3>'+
-   '<p>Résultats communs disponibles : <strong>'+data.common_outcome_match_count+'</strong></p>'+
-   '<p>Pronostics comparables : <strong>'+data.common_verdict_match_count+'</strong></p>'+
-   '<p>Probabilités V2/V3 communes : <strong>'+data.common_probability_match_count_v2_v3+'</strong></p></article>'
-  ).join("");
-  const rows=[];
-  for(const [market,data] of Object.entries(report.matched_metrics_by_market)){
-   for(const [engine,m] of Object.entries(data.metrics_by_engine_on_common_verdict_sample||{})){
-    rows.push('<tr><td>'+marketNames[market]+'</td><td><strong>'+engineNames[engine]+'</strong></td><td>'+m.eligible_predictions+'</td><td>'+fmtPct(m.accuracy)+'</td><td>'+fmtPct(m.precision)+'</td><td>'+fmtPct(m.recall)+'</td><td>—</td></tr>');
-   }
-   for(const [engine,m] of Object.entries(data.probability_metrics_v2_v3_on_common_probability_sample||{})){
-    rows.push('<tr><td>'+marketNames[market]+'</td><td><strong>'+engineNames[engine]+'</strong></td><td>'+m.eligible_match_outcomes+'</td><td>'+fmtPct(m.accuracy)+'</td><td>—</td><td>—</td><td>'+fmt(m.brier_score)+' / '+fmt(m.log_loss)+'</td></tr>');
-   }
-  }
-  comparisonNode.innerHTML='<table class="backtest-table"><thead><tr><th>Marché</th><th>Moteur</th><th>Échantillon</th><th>Réussite</th><th>Précision</th><th>Rappel</th><th>Brier / Log Loss</th></tr></thead><tbody>'+rows.join("")+'</tbody></table>';
-  dimensionSelect.addEventListener("change",renderSegments);
-  renderSegments();
-  renderConfidence();
-  await renderVersions();
+  render();
+  document.getElementById("updated").textContent="Données mises à jour le "+new Date(report.generated_at_utc).toLocaleString("fr-FR")+".";
  }catch(error){
-  marketsNode.innerHTML='<div class="backtest-status">Les résultats comparatifs seront affichés après la première publication du backtest.</div>';
-  status.hidden=false;status.className="backtest-status error";status.textContent=error.message||"Erreur de chargement du backtest.";
+  results.innerHTML='<div class="empty">'+error.message+'</div>';
+  paired.innerHTML='<div class="empty">Comparaison indisponible.</div>';
  }
 })();
 </script>
 <script src="./scripts/display/sidebar.js" defer></script>
-<script>
-(function(){
- const buttons=[...document.querySelectorAll("[data-history-market]")];
- const summary=document.getElementById("history-market-summary");
- let report=null,selected="over_1_5";
- const names={over_1_5:"+1,5 buts",over_2_5:"+2,5 buts",btts:"BTTS"};
- const labels={v1:"V1",v1_1:"V1.1",v2:"V2 Poisson",v3:"V3 Poisson"};
- const pct=x=>Number.isFinite(x)?(x*100).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %":"—";
- function render(){
-  if(!report)return;
-  const rows=Object.entries(report.metrics_by_engine_market||{}).filter(([key])=>key.split(":")[1]===selected);
-  const versions=rows.filter(([key,m])=>key.endsWith(":all")&&m.eligible_predictions>0);
-  const total=versions.reduce((n,[,m])=>n+m.eligible_predictions,0);
-  const best=versions.slice().sort((a,b)=>(b[1].accuracy||0)-(a[1].accuracy||0))[0];
-  summary.innerHTML='<article class="history-focus-card"><strong>Versions évaluables</strong><div class="big">'+versions.length+'</div><small>Archives historiques disponibles pour '+names[selected]+'</small></article>'+
-   '<article class="history-focus-card"><strong>Prédictions évaluées</strong><div class="big">'+total+'</div><small>Somme des échantillons par version, pas des matchs uniques</small></article>'+
-   '<article class="history-focus-card"><strong>Meilleure réussite observée</strong><div class="big">'+(best?pct(best[1].accuracy):"—")+'</div><small>'+(best?labels[best[0].split(":")[0]]+" · "+best[1].eligible_predictions+" prédictions":"Aucun résultat disponible")+'</small></article>';
-  const v1=report.matched_metrics_by_market?.[selected]?.metrics_by_engine_on_common_verdict_sample||{};
-  const v1base=v1.v1,v11=v1.v1_1;
-  document.getElementById("history-v11-effect").textContent=v1base&&v11
-   ?"Échantillon commun : "+(v1base.eligible_predictions||0)+" matchs. V1 : "+pct(v1base.accuracy)+" ; V1.1 : "+pct(v11.accuracy)+". Différence : "+((v11.accuracy-v1base.accuracy)*100).toLocaleString("fr-FR",{signDisplay:"always",maximumFractionDigits:1})+" points. Comparaison historique générale, pas encore spécifique à la série spécialisée actuelle."
-   :"Comparaison appariée V1/V1.1 indisponible pour ce marché.";
-  document.getElementById("history-v21-effect").textContent="Non mesurable actuellement : les archives permanentes spécialisées V2 et V2.1 ne contiennent pas encore un historique commun suffisant. Les prédictions courantes ne sont pas un backtest.";
- }
- buttons.forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.historyMarket;buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render();}));
- fetch("./data/backtest/backtest-report.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Rapport indisponible");return r.json();}).then(data=>{report=data;render();}).catch(()=>{summary.innerHTML='<div class="backtest-status">Rapport historique indisponible : aucune métrique affichée.</div>';});
-})();
-</script>
 </body>
 </html>
