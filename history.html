@@ -16,7 +16,12 @@ section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 .market-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
 .market-tabs button{border:1px solid var(--line);border-radius:8px;padding:9px 16px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
 .market-tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
-.chart-wrap{position:relative;width:100%;height:300px}.empty{padding:24px;color:var(--muted);text-align:center}
+.donut-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.donut-card{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;background:#fff;min-width:0}
+.donut-card h3{font-size:15px;margin:0 0 8px}.donut-wrap{position:relative;width:100%;height:145px}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.donut-center strong{font-size:20px;color:var(--ink)}.donut-center span{font-size:11px;color:var(--muted)}
+.donut-legend{font-size:12px;color:var(--muted);margin-top:5px}.empty{padding:24px;color:var(--muted);text-align:center}
 .comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .comparison article{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fbfdff}
 .comparison strong{display:block;font-size:14px;margin-bottom:5px}.delta{font-size:20px;font-weight:800}
@@ -24,7 +29,7 @@ section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 .sample{font-size:12px;color:var(--muted);margin-top:5px}
 .notice{margin-top:14px;padding:10px 12px;border-radius:8px;background:#f5f8fb;color:var(--muted);font-size:12px;line-height:1.45}
 .updated{font-size:12px;color:var(--muted);margin-top:12px}
-@media(max-width:600px){main{padding:20px 12px 30px}section{padding:15px}h1{font-size:26px}.chart-wrap{height:260px}.comparison{grid-template-columns:1fr}}
+@media(max-width:760px){.donut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:480px){main{padding:20px 12px 30px}section{padding:15px}h1{font-size:26px}.donut-grid{gap:8px}.donut-wrap{height:125px}.comparison{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -42,7 +47,7 @@ section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
   <button type="button" data-market="over_2_5" aria-pressed="false">O25</button>
   <button type="button" data-market="btts" aria-pressed="false">BTTS</button>
  </nav>
- <div class="chart-wrap" id="comparison"><div class="empty">Chargement des archives…</div></div>
+ <div class="donut-grid" id="comparison"><div class="empty">Chargement des archives…</div></div>
  <div class="comparison" id="deltas"></div>
  <div class="notice" id="sample-note">Comparaison sur les mêmes matchs.</div>
  <div class="updated" id="updated"></div>
@@ -54,18 +59,31 @@ section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
  const names={v1:"V1",v1_1:"V1.1",v2:"V2",v3:"V3"};
  const pairs=[["v1","v1_1","V1 → V1.1"],["v2","v3","V2 → V3"]];
  const buttons=[...document.querySelectorAll("[data-market]")],chartEl=document.getElementById("comparison"),deltasEl=document.getElementById("deltas");
- let report=null,selected="over_1_5",chart=null;
- function fail(message){chartEl.innerHTML='<div class="empty">'+message+'</div>';deltasEl.innerHTML="";}
+ let report=null,selected="over_1_5",charts=[];
+ function fail(message){charts.forEach(c=>c.destroy());charts=[];chartEl.innerHTML='<div class="empty">'+message+'</div>';deltasEl.innerHTML="";}
  function render(){
+  charts.forEach(c=>c.destroy());charts=[];chartEl.innerHTML="";
   const market=report.matched_metrics_by_market?.[selected],metrics=market?.metrics_by_engine_on_common_verdict_sample||{};
-  const labels=[],values=[];
-  for(const id of ["v1","v1_1","v2","v3"]){const m=metrics[id];if(m&&Number.isFinite(Number(m.accuracy))){labels.push(names[id]);values.push(Number(m.accuracy)*100);}}
-  if(chart){chart.destroy();chart=null;}
-  if(!labels.length){fail("Pas assez de résultats communs archivés pour ce marché.");return;}
-  chartEl.innerHTML='<canvas role="img" aria-label="Taux de réussite comparé sur les mêmes matchs"></canvas>';
-  chart=new Chart(chartEl.querySelector("canvas"),{type:"bar",data:{labels,datasets:[{label:"Taux de réussite",data:values,backgroundColor:["#8bb9e8","#4d9ce5","#70bd91","#278b55"],borderRadius:5,maxBarThickness:70}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>" Réussite : "+c.parsed.y.toLocaleString("fr-FR",{maximumFractionDigits:1})+" %"}}},scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+" %"},grid:{color:"#e8edf2"}},x:{grid:{display:false}}}}});
+  let shown=0;
+  for(const id of ["v1","v1_1","v2","v3"]){
+   const m=metrics[id],conf=m?.confusion;if(!m||!conf||!Number.isFinite(Number(m.eligible_predictions)))continue;
+   const ok=Number(conf.tp||0)+Number(conf.tn||0),total=Number(m.eligible_predictions),ko=Math.max(0,total-ok);
+   const card=document.createElement("article");card.className="donut-card";
+   const title=document.createElement("h3");title.textContent=names[id];
+   const wrap=document.createElement("div");wrap.className="donut-wrap";
+   const canvas=document.createElement("canvas");canvas.setAttribute("role","img");canvas.setAttribute("aria-label",names[id]+": "+ok+" matchs corrects sur "+total);
+   const center=document.createElement("div");center.className="donut-center";
+   const number=document.createElement("strong");number.textContent=ok+"/"+total;
+   const label=document.createElement("span");label.textContent="OK / total";
+   center.append(number,label);wrap.append(canvas,center);
+   const legend=document.createElement("div");legend.className="donut-legend";legend.textContent=ok+" OK · "+ko+" KO";
+   card.append(title,wrap,legend);chartEl.append(card);
+   charts.push(new Chart(canvas,{type:"doughnut",data:{labels:["Correct","Incorrect"],datasets:[{data:[ok,ko],backgroundColor:["#219653","#e3eaf1"],borderWidth:0,hoverOffset:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:"76%",plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+": "+c.raw+" matchs"}}}}}));
+   shown++;
+  }
+  if(!shown){fail("Pas assez de résultats communs archivés pour ce marché.");return;}
   const n=market.common_verdict_match_count||0;
-  document.getElementById("sample-note").textContent="Échantillon commun : "+n+" matchs. Les écarts indiquent une variation observée, sans prouver à eux seuls une amélioration statistiquement significative.";
+  document.getElementById("sample-note").textContent="Échantillon commun : "+n+" matchs. OK = pronostic correct ; KO = pronostic incorrect. Les comparaisons portent sur les mêmes rencontres.";
   deltasEl.innerHTML="";
   for(const [oldId,newId,label] of pairs){const x=metrics[oldId],y=metrics[newId];if(!x||!y||!Number.isFinite(Number(x.accuracy))||!Number.isFinite(Number(y.accuracy)))continue;
    const d=(Number(y.accuracy)-Number(x.accuracy))*100,card=document.createElement("article"),title=document.createElement("strong"),value=document.createElement("div"),note=document.createElement("div");
