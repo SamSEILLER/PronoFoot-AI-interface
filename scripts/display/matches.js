@@ -1364,62 +1364,41 @@
           const record = index.get(matchId);
           const section = document.createElement("section");
           section.className = "over15-v2-design";
-          const expected = record?.expected_goals || {};
-          const samples = expected.samples || {};
-          const available = record?.status === "available"
-            && Number.isFinite(Number(record.probability_yes))
-            && Number.isFinite(Number(record.probability_no));
-          if (!available) {
-            const reason = record?.reason || expected.reason || "prediction_unavailable";
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2.1 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · +2,5 buts</span></header>'
-              + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(reason.replaceAll("_", " ")) + '.</p>'
-              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + Number(record?.threshold_pct ?? o25V21Data?.selection?.minimum_probability_pct ?? 65) + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
+          if (!record || record.status !== "available"
+            || !Number.isFinite(Number(record.probability_yes))
+            || !Number.isFinite(Number(record.probability_no))) {
+            const reason = record?.reason || "prediction_unavailable";
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2.1 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Repos et fatigue · +2,5 buts</span></header>'
+              + '<p class="match-detail-empty">Données O25 V2.1 indisponibles pour ce match : ' + escapeHtml(String(reason).replaceAll("_", " ")) + '.</p>';
             target.appendChild(section);
             return;
           }
+          const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const yes = Number(record.probability_yes);
           const no = Number(record.probability_no);
           const decision = record.selection || "NON";
-          const isYes = decision === "OUI";
-          const color = isYes ? "#15803d" : "#b91c1c";
-          const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
-          const lambdaHome = Number(expected.lambda_home);
-          const lambdaAway = Number(expected.lambda_away);
+          const home = record.fatigue?.home || {};
+          const away = record.fatigue?.away || {};
           const threshold = Number(record.threshold_pct ?? o25V21Data?.selection?.minimum_probability_pct ?? 65);
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2.1 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · +2,5 buts</span></header>'
-            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
-            + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Base O25 V2 : <b>' + fmt(record.base_probability_yes) + ' %</b> · Ajustement : <b>' + fmt(record.fatigue_adjustment_points) + ' pt</b></span><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/' + Number(samples.away_venue || 0) + ' matchs équipe</span>'
-            + '<span>λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>'
+          const teamRow = (name, data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+escapeHtml(decision)+'</span></strong><span>Repos et fatigue · +2,5 buts</span></header>'
+            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
+            + '<div class="over15-v2-design-bar" role="img" aria-label="OUI '+fmt(yes)+' %, NON '+fmt(no)+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
+            + '<footer class="over15-v2-design-foot"><span>Base O25 V2 : <b>'+fmt(record.base_probability_yes)+' %</b> · Ajustement fatigue : <b>'+fmt(record.fatigue_adjustment_points)+' pt</b></span><span>Seuil : <b>'+fmt(threshold)+' %</b> · non calibré</span></footer>'
             + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation">'
-            + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — O25 V2.1</div>'
-            + '<div class="over15-poisson-formula">P(T ≥ 3) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)</div>'
-            + '<div class="over15-poisson-caption">λtotal = λ domicile + λ extérieur = ' + fmt(lambdaHome) + ' + ' + fmt(lambdaAway) + ' = ' + fmt(lambdaHome + lambdaAway) + '</div>'
-            + '<div class="over15-poisson-substitution">P(T ≥ 3) = 1 − e<sup>−' + fmt(lambdaHome + lambdaAway) + '</sup> × (1 + ' + fmt(lambdaHome + lambdaAway) + ' + (' + fmt(lambdaHome + lambdaAway) + '² / 2))</div>'
-            + '<div class="over15-poisson-result">Probabilité après ajustement : <b>' + fmt(yes) + ' %</b></div>'
-            + '<div class="over15-poisson-title" style="margin-top:10px">REPOS ET FATIGUE</div>'
-            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
-            + '<li>' + escapeHtml(record.fatigue?.home?.category || "indisponible") + ' — ' + fmt(record.fatigue?.home?.rest_days) + ' j : ' + fmt(record.fatigue?.home?.points || 0) + ' pt (domicile).</li>'
-            + '<li>' + escapeHtml(record.fatigue?.away?.category || "indisponible") + ' — ' + fmt(record.fatigue?.away?.rest_days) + ' j : ' + fmt(record.fatigue?.away?.points || 0) + ' pt (extérieur).</li>'
-            + '<li>Repos calculé toutes compétitions confondues depuis le dernier match connu.</li>'
-            + '<li>Pénalités additionnées, maximum −8 points ; données absentes : 0 point, signalé indisponible.</li></ul>'
-            + '<div class="over15-poisson-title" style="margin-top:10px">CALCUL DES BUTS ATTENDUS (λ)</div>'
-            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
-            + '<li>λ domicile = moyenne de buts à domicile de la compétition × force offensive lissée du recevant × faiblesse défensive lissée du visiteur.</li>'
-            + '<li>λ extérieur = moyenne de buts à l’extérieur de la compétition × force offensive lissée du visiteur × faiblesse défensive lissée du recevant.</li>'
-            + '<li>Les taux offensifs et défensifs sont lissés vers la moyenne correspondante de la compétition avec un a priori de 5 matchs.</li>'
-            + '</ul>'
-            + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
-            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
-            + '<li>Historique de la même compétition et de la même saison, strictement avant le coup d’envoi.</li>'
-            + '<li>Recevant : statistiques à domicile ; visiteur : statistiques à l’extérieur. Aucun repli sur les statistiques générales.</li>'
-            + '<li>Minimum 2 matchs à domicile pour le recevant et 2 matchs à l’extérieur pour le visiteur.</li>'
-            + '<li>Maximum 10 matchs par équipe : les 10 plus récents dans le contexte domicile/extérieur correspondant.</li>'
-            + '<li>Moyennes de compétition calculées sur tous les matchs admissibles disponibles ; aucun minimum de 5 matchs imposé.</li>'
-            + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
-            + '<li>Seuil de sélection : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil, sinon NON.</li>'
-            + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
-            + '</ul></div></details>';
+            + '<div class="over15-poisson-title">FORMULE O25 V2.1</div><div class="over15-poisson-formula">P(O25 V2.1) = P(O25 V2) + ajustement repos/fatigue</div>'
+            + '<div class="over15-poisson-substitution">'+fmt(record.base_probability_yes)+' % '+(Number(record.fatigue_adjustment_points)>=0?"+":"−")+' '+fmt(Math.abs(Number(record.fatigue_adjustment_points)))+' pt = '+fmt(yes)+' %</div>'
+            + '<div class="over15-poisson-result">Probabilité calculée : <b>'+fmt(yes)+' %</b></div>'
+            + '<div class="over15-poisson-title">REPOS ET CHARGE PAR ÉQUIPE</div>'
+            + '<div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Fatigue</th><th>Repos</th><th>Ajust.</th></tr></thead><tbody>'+teamRow(record.home_team,home)+teamRow(record.away_team,away)+'</tbody></table></div>'
+            + '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
+            + '<li>Base : probabilité O25 V2 inchangée, calculée par le modèle de Poisson.</li>'
+            + '<li>Repos ≤ 24 h : fatigue très élevée, −4 points par équipe.</li><li>Repos > 24 h à 48 h : fatigue élevée, −3 points.</li>'
+            + '<li>Repos > 48 h à 72 h : fatigue modérée, −2 points.</li><li>Repos > 72 h à 96 h : fatigue faible, −1 point.</li>'
+            + '<li>Repos > 96 h : fatigue très faible, 0 point.</li><li>Les pénalités des deux équipes s’additionnent (jusqu’à −8 points). Données indisponibles : 0 point et signalement.</li>'
+            + '<li>Seuil de sélection : '+fmt(threshold)+' % ; OUI si la probabilité atteint ou dépasse ce seuil, sinon NON.</li>'
+            + '<li>Historique partiel : 5 matchs récents maximum par compétition ; la charge réelle peut être sous-estimée.</li>'
+            + '<li>Modèle exploratoire non calibré.</li></ul></div></details>';
           target.appendChild(section);
         };
         const renderBttsV2Poisson = (target, index, matchId) => {
