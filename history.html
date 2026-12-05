@@ -52,11 +52,38 @@ section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
  <div class="notice" id="sample-note">Comparaison sur les mêmes matchs.</div>
  <div class="updated" id="updated"></div>
 </section>
+<section aria-labelledby="legacy-title">
+ <h2 id="legacy-title">Anciennes archives — moteurs historiques</h2>
+ <p class="section-note">Données conservées séparément des moteurs spécialisés actuels. Les effectifs diffèrent selon les versions : ces résultats ne constituent pas une comparaison sur un échantillon commun.</p>
+ <div class="comparison" id="legacy-comparison"><div class="empty">Chargement des anciennes archives…</div></div>
+ <div class="notice">Historique issu des archives V1, V1.1, V2 et V3. Les résultats V3 comprennent des données de base V2 importées lors de l'initialisation, puis des prédictions V3 contextualisées. À interpréter avec prudence.</div>
+</section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
 (async function(){
  const names={v1:"V1",v2:"V2",v2_1:"V2.1"};
+ const legacyNames={v1:"V1",v1_1:"V1.1",v2:"V2",v3:"V3"};
+ const legacyEl=document.getElementById("legacy-comparison");
+ async function renderLegacy(){
+  try{
+   const response=await fetch("./data/backtest/backtest-report.json",{cache:"no-store"});
+   if(!response.ok)throw new Error("Anciennes archives indisponibles.");
+   const report=await response.json(), metrics=report.metrics_by_engine_market||{};
+   const marketKey={o15:"over_1_5",o25:"over_2_5",btts:"btts"}[selected];
+   legacyEl.innerHTML="";
+   for(const id of ["v1","v1_1","v2","v3"]){
+    const m=metrics[id+":"+marketKey+":all"];
+    const card=document.createElement("article");card.className="donut-card";
+    const title=document.createElement("strong");title.textContent=legacyNames[id];
+    const value=document.createElement("div");value.className="delta";
+    value.textContent=m&&m.accuracy!=null?(Number(m.accuracy*100).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %"):"—";
+    const count=document.createElement("div");count.className="sample";
+    count.textContent=m?(m.eligible_predictions+" pronostics évalués"):"Donnée indisponible";
+    card.append(title,value,count);legacyEl.append(card);
+   }
+  }catch(error){legacyEl.innerHTML='<div class="empty">'+error.message+'</div>';}
+ }
  const buttons=[...document.querySelectorAll("[data-market]")],chartEl=document.getElementById("comparison"),deltasEl=document.getElementById("deltas");
  let archive=null,selected="o15",charts=[];
  function clear(){charts.forEach(c=>c.destroy());charts=[];chartEl.innerHTML="";deltasEl.innerHTML="";}
@@ -89,8 +116,8 @@ section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
   document.getElementById("sample-note").textContent="Snapshots enregistrés : "+totalSnapshots+" · Pronostics évalués après résultat final : "+totalEvaluated+" · En attente du résultat : "+totalAwaiting+". Chaque moteur est compté sur ses propres snapshots ; les matchs sans prédiction exploitable ne sont pas inclus dans le taux de réussite.";
   document.getElementById("updated").textContent="Archives mises à jour le "+new Date(archive.generated_at_utc).toLocaleString("fr-FR")+".";
  }
- buttons.forEach(button=>button.addEventListener("click",()=>{selected=button.dataset.market;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));if(archive&&window.Chart)render();}));
- try{const response=await fetch("./data/specialized-engine-history.json",{cache:"no-store"});if(!response.ok)throw new Error("Les archives spécialisées sont en cours de constitution.");archive=await response.json();if(!window.Chart)throw new Error("Le graphique n'a pas pu être chargé.");render();}
+ buttons.forEach(button=>button.addEventListener("click",()=>{selected=button.dataset.market;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));if(archive&&window.Chart)render();renderLegacy();}));
+ try{const response=await fetch("./data/specialized-engine-history.json",{cache:"no-store"});if(!response.ok)throw new Error("Les archives spécialisées sont en cours de constitution.");archive=await response.json();if(!window.Chart)throw new Error("Le graphique n'a pas pu être chargé.");render();renderLegacy();}
  catch(error){empty(error.message);}
 })();
 </script>
