@@ -7,30 +7,30 @@
 <link rel="icon" type="image/svg+xml" href="./assets/football-ai-circuit.svg">
 <title>Archives des pronostics — PronoFoot AI</title>
 <style>
-:root{color-scheme:light;--ink:#142b45;--muted:#60758b;--line:#dce5ee;--soft:#f5f8fb;--blue:#245f9d}
+:root{color-scheme:light;--ink:#142b45;--muted:#60758b;--line:#dce5ee;--soft:#f5f8fb;--blue:#245f9d;--navy:#173a5b;--accent:#2f80c9}
 *{box-sizing:border-box}
-body{margin:0;background:#f4f7fa;color:var(--ink);font:15px Inter,"Segoe UI",Roboto,Arial,sans-serif}
+body{margin:0;background:linear-gradient(180deg,#eaf1f8 0,#f5f8fb 320px);color:var(--ink);font:15px Inter,"Segoe UI",Roboto,Arial,sans-serif}
 main{width:min(1050px,100%);margin:auto;padding:28px 20px 48px}
-header{margin-bottom:24px}
+header{margin-bottom:24px;padding:28px 30px;border-radius:18px;background:linear-gradient(120deg,#173a5b,#286b9f);color:#fff;box-shadow:0 12px 30px #173a5b22}.eyebrow,header p{color:#d9eafa}header h1{font-size:34px;letter-spacing:-.7px}
 .eyebrow{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--blue)}
 h1{font-size:32px;margin:8px 0}
 header p,.section-note{color:var(--muted);line-height:1.55;margin:0}
-section{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;margin:18px 0}
+section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:23px;margin:18px 0;box-shadow:0 8px 24px #1b42600a}
 h2{font-size:20px;margin:0 0 7px}
 .market-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
 .market-tabs button{border:1px solid var(--line);border-radius:8px;padding:10px 15px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-.market-tabs button[aria-pressed=true]{background:#214d75;color:#fff;border-color:#214d75}
+.market-tabs button[aria-pressed=true]{background:#214d75;color:#fff;border-color:#214d75;box-shadow:0 4px 12px #214d7530}.market-tabs button{transition:transform .15s,box-shadow .15s}.market-tabs button:hover{transform:translateY(-1px);box-shadow:0 4px 12px #142b4515}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:520px}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #e8edf2}
-th{font-size:12px;color:#526a80;background:var(--soft)}
+th{font-size:12px;color:#526a80;background:#eaf1f8;text-transform:uppercase;letter-spacing:.5px}tbody tr{transition:background .15s}tbody tr:hover{background:#f4f8fc}tbody tr:last-child td{border-bottom:0}
 td{font-size:14px}
 td:nth-child(n+2),th:nth-child(n+2){text-align:center}
-.rate{font-weight:800}
+.rate{font-weight:850;color:#1d5e91;font-variant-numeric:tabular-nums;font-size:15px}
 .empty{padding:18px;color:var(--muted);text-align:center}
-.notice{margin-top:14px;padding:12px 14px;border-radius:8px;background:#fff8e8;color:#775b20;font-size:13px;line-height:1.5}
+.notice{margin-top:14px;padding:13px 15px;border-radius:10px;background:#fff8e8;border-left:3px solid #e4b64d;color:#775b20;font-size:13px;line-height:1.5}
 .updated{font-size:12px;color:var(--muted);margin-top:12px}
-@media(max-width:600px){main{padding:20px 12px 32px}section{padding:15px}h1{font-size:27px}}
+@media(max-width:600px){main{padding:16px 12px 32px}header{padding:22px 18px}header h1{font-size:27px}section{padding:16px}.market-tabs button{flex:1;padding:10px 8px;font-size:13px}}
 </style>
 </head>
 <body>
