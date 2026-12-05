@@ -7,125 +7,75 @@
 <link rel="icon" type="image/svg+xml" href="./assets/football-ai-circuit.svg">
 <title>Archives des pronostics — PronoFoot AI</title>
 <style>
-:root{color-scheme:light;--ink:#142b45;--muted:#60758b;--line:#dce5ee;--soft:#f5f8fb;--blue:#245f9d}
-*{box-sizing:border-box}
-body{margin:0;background:#f4f7fa;color:var(--ink);font:15px Inter,"Segoe UI",Roboto,Arial,sans-serif}
-main{width:min(1050px,100%);margin:auto;padding:28px 20px 48px}
-header{margin-bottom:24px}
-.eyebrow{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--blue)}
-h1{font-size:32px;margin:8px 0}
-header p,.section-note{color:var(--muted);line-height:1.55;margin:0}
-section{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;margin:18px 0}
-h2{font-size:20px;margin:0 0 7px}
-.market-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
-.market-tabs button{border:1px solid var(--line);border-radius:8px;padding:10px 15px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-.market-tabs button[aria-pressed=true]{background:#214d75;color:#fff;border-color:#214d75}
-.table-wrap{overflow-x:auto}
-.chart-wrap{position:relative;width:100%;height:310px;min-height:260px}
-.chart-wrap .empty{padding:30px 18px}
-.empty{padding:18px;color:var(--muted);text-align:center}
-.notice{margin-top:14px;padding:12px 14px;border-radius:8px;background:#fff8e8;color:#775b20;font-size:13px;line-height:1.5}
+:root{color-scheme:light;--ink:#142b45;--muted:#60758b;--line:#dce5ee;--blue:#1769c2;--green:#168447;--red:#c43d3d}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font:15px Inter,"Segoe UI",Roboto,Arial,sans-serif}
+main{width:min(980px,100%);margin:auto;padding:28px 20px 48px}header{margin-bottom:22px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue)}
+h1{font-size:30px;margin:7px 0}header p,.section-note{color:var(--muted);line-height:1.5;margin:0}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}h2{font-size:19px;margin:0 0 5px}
+.market-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
+.market-tabs button{border:1px solid var(--line);border-radius:8px;padding:9px 16px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.market-tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chart-wrap{position:relative;width:100%;height:300px}.empty{padding:24px;color:var(--muted);text-align:center}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.comparison article{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fbfdff}
+.comparison strong{display:block;font-size:14px;margin-bottom:5px}.delta{font-size:20px;font-weight:800}
+.delta.positive{color:var(--green)}.delta.negative{color:var(--red)}
+.sample{font-size:12px;color:var(--muted);margin-top:5px}
+.notice{margin-top:14px;padding:10px 12px;border-radius:8px;background:#f5f8fb;color:var(--muted);font-size:12px;line-height:1.45}
 .updated{font-size:12px;color:var(--muted);margin-top:12px}
-@media(max-width:600px){main{padding:20px 12px 32px}section{padding:15px}h1{font-size:27px}.chart-wrap{height:270px}}
+@media(max-width:600px){main{padding:20px 12px 30px}section{padding:15px}h1{font-size:26px}.chart-wrap{height:260px}.comparison{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
 <header>
- <div class="eyebrow">Football Prediction Lab</div>
+ <div class="eyebrow">FOOTBALL PREDICTION LAB</div>
  <h1>Archives des pronostics</h1>
  <p>Consultez simplement les résultats historiques des moteurs, marché par marché.</p>
 </header>
 <section aria-labelledby="results-title">
- <h2 id="results-title">Résultats par marché</h2>
- <p class="section-note">Choisissez un marché pour voir les résultats des moteurs archivés.</p>
+ <h2 id="results-title">Comparer les moteurs</h2>
+ <p class="section-note">Choisissez un marché. Les versions sont comparées sur les mêmes matchs.</p>
  <nav class="market-tabs" aria-label="Choisir le marché">
-  <button type="button" data-market="over_1_5" aria-pressed="true">Plus de 1,5 but</button>
-  <button type="button" data-market="over_2_5" aria-pressed="false">Plus de 2,5 buts</button>
+  <button type="button" data-market="over_1_5" aria-pressed="true">O15</button>
+  <button type="button" data-market="over_2_5" aria-pressed="false">O25</button>
   <button type="button" data-market="btts" aria-pressed="false">BTTS</button>
  </nav>
- <div class="chart-wrap" id="results"><div class="empty">Chargement des archives…</div></div>
- <div class="notice">Attention : les résultats sont calculés sur les matchs évaluables de chaque moteur. Les échantillons peuvent être différents ; les taux ne doivent donc pas être interprétés comme une comparaison directe lorsque les matchs ne sont pas identiques.</div>
+ <div class="chart-wrap" id="comparison"><div class="empty">Chargement des archives…</div></div>
+ <div class="comparison" id="deltas"></div>
+ <div class="notice" id="sample-note">Comparaison sur les mêmes matchs.</div>
  <div class="updated" id="updated"></div>
-</section>
-<section aria-labelledby="comparison-title">
- <h2 id="comparison-title">Comparaison sur les mêmes matchs</h2>
- <p class="section-note">Cette comparaison utilise uniquement les matchs présents dans les archives des quatre moteurs historiques.</p>
- <div class="chart-wrap" id="paired-results"><div class="empty">Chargement de la comparaison…</div></div>
- <div class="notice">Les moteurs spécialisés O15, O25 et BTTS V1/V2/V2.1 ne sont pas encore évalués dans ce tableau. Ils seront ajoutés lorsque leurs propres archives pré-match auront suffisamment de résultats.</div>
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
 (async function(){
- const names={v1:"V1",v1_1:"V1.1",v2:"V2 Poisson",v3:"V3 Poisson"};
- const markets={over_1_5:"+1,5 but",over_2_5:"+2,5 buts",btts:"BTTS"};
- const buttons=[...document.querySelectorAll("[data-market]")];
- const results=document.getElementById("results");
- const paired=document.getElementById("paired-results");
- let report=null,selected="over_1_5",resultsChart=null,pairedChart=null;
- function empty(el,message){el.innerHTML='<div class="empty">'+message+'</div>';}
- function makeChart(el,previous,labels,values,counts,title){
-  if(previous)previous.destroy();
-  el.innerHTML='<canvas aria-label="'+title+'" role="img"></canvas>';
-  const canvas=el.querySelector("canvas");
-  return new Chart(canvas,{
-   type:"bar",
-   data:{labels,datasets:[{label:"Taux de réussite",data:values,backgroundColor:"#4c86b8",borderColor:"#245f9d",borderWidth:1,borderRadius:6,maxBarThickness:64}]},
-   options:{
-    responsive:true,maintainAspectRatio:false,
-    plugins:{
-     legend:{display:false},
-     title:{display:true,text:title,color:"#142b45",font:{size:14,weight:"600"}},
-     tooltip:{callbacks:{label:ctx=>" Réussite : "+ctx.parsed.y.toLocaleString("fr-FR",{maximumFractionDigits:1})+" %",afterLabel:ctx=>" Matchs évalués : "+counts[ctx.dataIndex]}}
-    },
-    scales:{
-     y:{beginAtZero:true,max:100,ticks:{callback:value=>value+" %"},grid:{color:"#e8edf2"}},
-     x:{grid:{display:false}}
-    }
-   }
-  });
- }
+ const names={v1:"V1",v1_1:"V1.1",v2:"V2",v3:"V3"};
+ const pairs=[["v1","v1_1","V1 → V1.1"],["v2","v3","V2 → V3"]];
+ const buttons=[...document.querySelectorAll("[data-market]")],chartEl=document.getElementById("comparison"),deltasEl=document.getElementById("deltas");
+ let report=null,selected="over_1_5",chart=null;
+ function fail(message){chartEl.innerHTML='<div class="empty">'+message+'</div>';deltasEl.innerHTML="";}
  function render(){
-  const labels=[],values=[],counts=[];
-  for(const id of ["v1","v1_1","v2","v3"]){
-   const m=report.metrics_by_engine_market?.[id+":"+selected+":all"];
-   if(!m||!Number.isFinite(Number(m.accuracy)))continue;
-   labels.push(names[id]);values.push(Number(m.accuracy)*100);counts.push(m.eligible_predictions??0);
+  const market=report.matched_metrics_by_market?.[selected],metrics=market?.metrics_by_engine_on_common_verdict_sample||{};
+  const labels=[],values=[];
+  for(const id of ["v1","v1_1","v2","v3"]){const m=metrics[id];if(m&&Number.isFinite(Number(m.accuracy))){labels.push(names[id]);values.push(Number(m.accuracy)*100);}}
+  if(chart){chart.destroy();chart=null;}
+  if(!labels.length){fail("Pas assez de résultats communs archivés pour ce marché.");return;}
+  chartEl.innerHTML='<canvas role="img" aria-label="Taux de réussite comparé sur les mêmes matchs"></canvas>';
+  chart=new Chart(chartEl.querySelector("canvas"),{type:"bar",data:{labels,datasets:[{label:"Taux de réussite",data:values,backgroundColor:["#8bb9e8","#4d9ce5","#70bd91","#278b55"],borderRadius:5,maxBarThickness:70}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>" Réussite : "+c.parsed.y.toLocaleString("fr-FR",{maximumFractionDigits:1})+" %"}}},scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+" %"},grid:{color:"#e8edf2"}},x:{grid:{display:false}}}}});
+  const n=market.common_verdict_match_count||0;
+  document.getElementById("sample-note").textContent="Échantillon commun : "+n+" matchs. Les écarts indiquent une variation observée, sans prouver à eux seuls une amélioration statistiquement significative.";
+  deltasEl.innerHTML="";
+  for(const [oldId,newId,label] of pairs){const x=metrics[oldId],y=metrics[newId];if(!x||!y||!Number.isFinite(Number(x.accuracy))||!Number.isFinite(Number(y.accuracy)))continue;
+   const d=(Number(y.accuracy)-Number(x.accuracy))*100,card=document.createElement("article"),title=document.createElement("strong"),value=document.createElement("div"),note=document.createElement("div");
+   title.textContent=label;value.className="delta "+(d>0?"positive":d<0?"negative":"");value.textContent=(d>0?"+":"")+d.toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" pts";
+   note.className="sample";note.textContent=d>0?"Taux supérieur":d<0?"Taux inférieur":"Taux identique";card.append(title,value,note);deltasEl.append(card);
   }
-  if(resultsChart){resultsChart.destroy();resultsChart=null;}
-  if(labels.length)resultsChart=makeChart(results,null,labels,values,counts,"Taux de réussite — "+markets[selected]);
-  else empty(results,"Aucun résultat disponible pour ce marché.");
-
-  const market=report.matched_metrics_by_market?.[selected];
-  const commonLabels=[],commonValues=[],commonCounts=[];
-  for(const id of ["v1","v1_1","v2","v3"]){
-   const m=market?.metrics_by_engine_on_common_verdict_sample?.[id];
-   if(!m||!Number.isFinite(Number(m.accuracy)))continue;
-   commonLabels.push(names[id]);commonValues.push(Number(m.accuracy)*100);commonCounts.push(m.eligible_predictions??0);
-  }
-  if(pairedChart){pairedChart.destroy();pairedChart=null;}
-  if(commonLabels.length){
-   const commonCount=market.common_verdict_match_count||0;
-   pairedChart=makeChart(paired,null,commonLabels,commonValues,commonCounts,"Même échantillon — "+markets[selected]+" ("+commonCount+" matchs)");
-  }else empty(paired,"Pas encore de comparaison commune disponible.");
  }
- buttons.forEach(button=>button.addEventListener("click",()=>{
-  selected=button.dataset.market;
-  buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
-  if(report&&window.Chart)render();
- }));
- try{
-  const response=await fetch("./data/backtest/backtest-report.json",{cache:"no-store"});
-  if(!response.ok)throw new Error("Le rapport des archives est momentanément indisponible.");
-  report=await response.json();
-  if(!window.Chart)throw new Error("Le module graphique n'a pas pu être chargé.");
-  render();
-  document.getElementById("updated").textContent="Données mises à jour le "+new Date(report.generated_at_utc).toLocaleString("fr-FR")+".";
- }catch(error){
-  empty(results,error.message);
-  empty(paired,"Comparaison indisponible.");
- }
+ buttons.forEach(button=>button.addEventListener("click",()=>{selected=button.dataset.market;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));if(report&&window.Chart)render();}));
+ try{const response=await fetch("./data/backtest/backtest-report.json",{cache:"no-store"});if(!response.ok)throw new Error("Les archives sont momentanément indisponibles.");report=await response.json();if(!window.Chart)throw new Error("Le graphique n'a pas pu être chargé.");render();document.getElementById("updated").textContent="Données mises à jour le "+new Date(report.generated_at_utc).toLocaleString("fr-FR")+".";
+ }catch(error){fail(error.message);}
 })();
 </script>
 <script src="./scripts/display/sidebar.js" defer></script>
