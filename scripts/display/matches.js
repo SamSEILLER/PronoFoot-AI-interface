@@ -16,6 +16,7 @@
   const O25_V1_URL = "./data/o25-v1-predictions.json";
   const BTTS_V1_URL = "./data/btts-v1-predictions.json";
   const BTTS_V2_URL = "./data/btts-v2-predictions.json";
+  const BTTS_V21_URL = "./data/btts-v2-1-predictions.json";
 
   // Codes d'affichage uniques des 12 compétitions suivies.
   // Les identifiants PitchAPI et les slugs de données restent inchangés.
@@ -334,6 +335,9 @@
     fetch(BTTS_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données BTTS V2 indisponibles.", error); return null; }),
+    fetch(BTTS_V21_URL + "?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("Données BTTS V2.1 indisponibles.", error); return null; }),
     fetch("./data/prediction-engine-results.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Résultats pré-calculés V1/V2/V3 indisponibles.", error); return null; }),
@@ -348,7 +352,7 @@
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
   ])
-    .then(([matches, standings, goalPredictions, overUnderV2, o15V2Data, o15V21Data, o25V2Data, o25V21Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, v1_1Results, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
+    .then(([matches, standings, goalPredictions, overUnderV2, o15V2Data, o15V21Data, o25V2Data, o25V21Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, bttsV21Data, unifiedResults, v1_1Results, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -363,6 +367,7 @@
       const o25V1Index = new Map(Object.entries(o25V1Data?.matches && typeof o25V1Data.matches === "object" ? o25V1Data.matches : {}));
       const bttsV1Index = new Map(Object.entries(bttsV1Data?.matches && typeof bttsV1Data.matches === "object" ? bttsV1Data.matches : {}));
       const bttsV2Index = new Map(Object.entries(bttsV2Data?.matches && typeof bttsV2Data.matches === "object" ? bttsV2Data.matches : {}));
+      const bttsV21Index = new Map(Object.entries(bttsV21Data?.matches && typeof bttsV21Data.matches === "object" ? bttsV21Data.matches : {}));
       const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
         .map(record => [String(record.match_id || ""), record]));
       const v1_1EngineResultsIndex = new Map((Array.isArray(v1_1Results?.matches) ? v1_1Results.matches : [])
@@ -1401,6 +1406,46 @@
             + '<li>Modèle exploratoire non calibré.</li></ul></div></details>';
           target.appendChild(section);
         };
+        const renderBttsV21 = (target, index, matchId) => {
+          if (!target) return;
+          const record = index.get(matchId);
+          const section = document.createElement("section");
+          section.className = "over15-v2-design";
+          if (!record || record.status !== "available"
+            || !Number.isFinite(Number(record.probability_yes))
+            || !Number.isFinite(Number(record.probability_no))) {
+            const reason = record?.reason || "prediction_unavailable";
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2.1 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Repos et fatigue · les deux équipes marquent</span></header>'
+              + '<p class="match-detail-empty">Données BTTS V2.1 indisponibles pour ce match : ' + escapeHtml(String(reason).replaceAll("_", " ")) + '.</p>';
+            target.appendChild(section);
+            return;
+          }
+          const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
+          const yes = Number(record.probability_yes), no = Number(record.probability_no);
+          const decision = record.selection || "NON";
+          const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
+          const threshold = Number(record.threshold_pct ?? 70);
+          const teamRow = (name, data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+escapeHtml(decision)+'</span></strong><span>Repos et fatigue · les deux équipes marquent</span></header>'
+            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
+            + '<div class="over15-v2-design-bar" role="img" aria-label="BTTS OUI '+fmt(yes)+' %, NON '+fmt(no)+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
+            + '<footer class="over15-v2-design-foot"><span>Base BTTS V2 : <b>'+fmt(record.base_probability_yes)+' %</b> · Ajustement fatigue : <b>'+fmt(record.fatigue_adjustment_points)+' pt</b></span><span>Seuil : <b>'+fmt(threshold)+' %</b> · non calibré</span></footer>'
+            + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation">'
+            + '<div class="over15-poisson-title">FORMULE BTTS V2.1</div><div class="over15-poisson-formula">P(BTTS V2.1) = P(BTTS V2) + ajustement repos/fatigue</div>'
+            + '<div class="over15-poisson-substitution">'+fmt(record.base_probability_yes)+' % '+(Number(record.fatigue_adjustment_points)>=0?"+":"−")+' '+fmt(Math.abs(Number(record.fatigue_adjustment_points)))+' pt = '+fmt(yes)+' %</div>'
+            + '<div class="over15-poisson-result">Probabilité calculée : <b>'+fmt(yes)+' %</b></div>'
+            + '<div class="over15-poisson-title">REPOS ET CHARGE PAR ÉQUIPE</div>'
+            + '<div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Fatigue</th><th>Repos</th><th>Ajust.</th></tr></thead><tbody>'+teamRow(record.home_team,home)+teamRow(record.away_team,away)+'</tbody></table></div>'
+            + '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
+            + '<li>Base : probabilité BTTS V2 inchangée, issue du modèle de Poisson indépendant.</li>'
+            + '<li>Repos ≤ 24 h : fatigue très élevée, −4 points par équipe.</li><li>Repos > 24 h à 48 h : fatigue élevée, −3 points.</li>'
+            + '<li>Repos > 48 h à 72 h : fatigue modérée, −2 points.</li><li>Repos > 72 h à 96 h : fatigue faible, −1 point.</li>'
+            + '<li>Repos > 96 h : fatigue très faible, 0 point.</li><li>Les pénalités des deux équipes s’additionnent (jusqu’à −8 points). Données indisponibles : 0 point et signalement.</li>'
+            + '<li>Seuil de sélection : '+fmt(threshold)+' % ; OUI si la probabilité atteint ou dépasse ce seuil, sinon NON.</li>'
+            + '<li>Historique partiel : 5 matchs récents maximum par compétition ; la charge réelle peut être sous-estimée.</li>'
+            + '<li>Modèle exploratoire non calibré.</li></ul></div></details>';
+          target.appendChild(section);
+        };
         const renderBttsV2Poisson = (target, index, matchId) => {
           if (!target) return;
           const record = index.get(matchId);
@@ -1514,6 +1559,7 @@
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         renderBttsV2Poisson(pronostics, bttsV2Index, selectedPredictionKey);
+        renderBttsV21(pronostics, bttsV21Index, selectedPredictionKey);
         const renderOverUnderV2 = (panel, marketKey, label) => {
           if (!panel) return;
           const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
