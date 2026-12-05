@@ -21,16 +21,12 @@ h2{font-size:20px;margin:0 0 7px}
 .market-tabs button{border:1px solid var(--line);border-radius:8px;padding:10px 15px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
 .market-tabs button[aria-pressed=true]{background:#214d75;color:#fff;border-color:#214d75}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:520px}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #e8edf2}
-th{font-size:12px;color:#526a80;background:var(--soft)}
-td{font-size:14px}
-td:nth-child(n+2),th:nth-child(n+2){text-align:center}
-.rate{font-weight:800}
+.chart-wrap{position:relative;width:100%;height:310px;min-height:260px}
+.chart-wrap .empty{padding:30px 18px}
 .empty{padding:18px;color:var(--muted);text-align:center}
 .notice{margin-top:14px;padding:12px 14px;border-radius:8px;background:#fff8e8;color:#775b20;font-size:13px;line-height:1.5}
 .updated{font-size:12px;color:var(--muted);margin-top:12px}
-@media(max-width:600px){main{padding:20px 12px 32px}section{padding:15px}h1{font-size:27px}}
+@media(max-width:600px){main{padding:20px 12px 32px}section{padding:15px}h1{font-size:27px}.chart-wrap{height:270px}}
 </style>
 </head>
 <body>
@@ -48,17 +44,18 @@ td:nth-child(n+2),th:nth-child(n+2){text-align:center}
   <button type="button" data-market="over_2_5" aria-pressed="false">Plus de 2,5 buts</button>
   <button type="button" data-market="btts" aria-pressed="false">BTTS</button>
  </nav>
- <div class="table-wrap" id="results"><div class="empty">Chargement des archives…</div></div>
+ <div class="chart-wrap" id="results"><div class="empty">Chargement des archives…</div></div>
  <div class="notice">Attention : les résultats sont calculés sur les matchs évaluables de chaque moteur. Les échantillons peuvent être différents ; les taux ne doivent donc pas être interprétés comme une comparaison directe lorsque les matchs ne sont pas identiques.</div>
  <div class="updated" id="updated"></div>
 </section>
 <section aria-labelledby="comparison-title">
  <h2 id="comparison-title">Comparaison sur les mêmes matchs</h2>
  <p class="section-note">Cette comparaison utilise uniquement les matchs présents dans les archives des quatre moteurs historiques.</p>
- <div class="table-wrap" id="paired-results"><div class="empty">Chargement de la comparaison…</div></div>
+ <div class="chart-wrap" id="paired-results"><div class="empty">Chargement de la comparaison…</div></div>
  <div class="notice">Les moteurs spécialisés O15, O25 et BTTS V1/V2/V2.1 ne sont pas encore évalués dans ce tableau. Ils seront ajoutés lorsque leurs propres archives pré-match auront suffisamment de résultats.</div>
 </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
 (async function(){
  const names={v1:"V1",v1_1:"V1.1",v2:"V2 Poisson",v3:"V3 Poisson"};
@@ -66,39 +63,68 @@ td:nth-child(n+2),th:nth-child(n+2){text-align:center}
  const buttons=[...document.querySelectorAll("[data-market]")];
  const results=document.getElementById("results");
  const paired=document.getElementById("paired-results");
- let report=null,selected="over_1_5";
- const pct=x=>Number.isFinite(x)?(x*100).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %":"—";
+ let report=null,selected="over_1_5",resultsChart=null,pairedChart=null;
+ function empty(el,message){el.innerHTML='<div class="empty">'+message+'</div>';}
+ function makeChart(el,previous,labels,values,counts,title){
+  if(previous)previous.destroy();
+  el.innerHTML='<canvas aria-label="'+title+'" role="img"></canvas>';
+  const canvas=el.querySelector("canvas");
+  return new Chart(canvas,{
+   type:"bar",
+   data:{labels,datasets:[{label:"Taux de réussite",data:values,backgroundColor:"#4c86b8",borderColor:"#245f9d",borderWidth:1,borderRadius:6,maxBarThickness:64}]},
+   options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{
+     legend:{display:false},
+     title:{display:true,text:title,color:"#142b45",font:{size:14,weight:"600"}},
+     tooltip:{callbacks:{label:ctx=>" Réussite : "+ctx.parsed.y.toLocaleString("fr-FR",{maximumFractionDigits:1})+" %",afterLabel:ctx=>" Matchs évalués : "+counts[ctx.dataIndex]}}
+    },
+    scales:{
+     y:{beginAtZero:true,max:100,ticks:{callback:value=>value+" %"},grid:{color:"#e8edf2"}},
+     x:{grid:{display:false}}
+    }
+   }
+  });
+ }
  function render(){
-  const rows=[];
+  const labels=[],values=[],counts=[];
   for(const id of ["v1","v1_1","v2","v3"]){
    const m=report.metrics_by_engine_market?.[id+":"+selected+":all"];
-   if(!m)continue;
-   rows.push("<tr><td><strong>"+names[id]+"</strong></td><td>"+m.eligible_predictions+"</td><td class=\"rate\">"+pct(m.accuracy)+"</td></tr>");
+   if(!m||!Number.isFinite(Number(m.accuracy)))continue;
+   labels.push(names[id]);values.push(Number(m.accuracy)*100);counts.push(m.eligible_predictions??0);
   }
-  results.innerHTML=rows.length?'<table><thead><tr><th>Moteur</th><th>Matchs évalués</th><th>Réussite</th></tr></thead><tbody>'+rows.join("")+'</tbody></table>':'<div class="empty">Aucun résultat disponible pour ce marché.</div>';
+  if(resultsChart){resultsChart.destroy();resultsChart=null;}
+  if(labels.length)resultsChart=makeChart(results,null,labels,values,counts,"Taux de réussite — "+markets[selected]);
+  else empty(results,"Aucun résultat disponible pour ce marché.");
+
   const market=report.matched_metrics_by_market?.[selected];
-  const commonRows=[];
+  const commonLabels=[],commonValues=[],commonCounts=[];
   for(const id of ["v1","v1_1","v2","v3"]){
    const m=market?.metrics_by_engine_on_common_verdict_sample?.[id];
-   if(!m)continue;
-   commonRows.push("<tr><td><strong>"+names[id]+"</strong></td><td>"+m.eligible_predictions+"</td><td class=\"rate\">"+pct(m.accuracy)+"</td></tr>");
+   if(!m||!Number.isFinite(Number(m.accuracy)))continue;
+   commonLabels.push(names[id]);commonValues.push(Number(m.accuracy)*100);commonCounts.push(m.eligible_predictions??0);
   }
-  paired.innerHTML=commonRows.length?'<p class="section-note" style="margin:12px 0">Marché : <strong>'+markets[selected]+'</strong> · '+(market.common_verdict_match_count||0)+' matchs communs</p><table><thead><tr><th>Moteur</th><th>Matchs communs</th><th>Réussite</th></tr></thead><tbody>'+commonRows.join("")+'</tbody></table>':'<div class="empty">Pas encore de comparaison commune disponible.</div>';
+  if(pairedChart){pairedChart.destroy();pairedChart=null;}
+  if(commonLabels.length){
+   const commonCount=market.common_verdict_match_count||0;
+   pairedChart=makeChart(paired,null,commonLabels,commonValues,commonCounts,"Même échantillon — "+markets[selected]+" ("+commonCount+" matchs)");
+  }else empty(paired,"Pas encore de comparaison commune disponible.");
  }
  buttons.forEach(button=>button.addEventListener("click",()=>{
   selected=button.dataset.market;
   buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
-  if(report)render();
+  if(report&&window.Chart)render();
  }));
  try{
   const response=await fetch("./data/backtest/backtest-report.json",{cache:"no-store"});
   if(!response.ok)throw new Error("Le rapport des archives est momentanément indisponible.");
   report=await response.json();
+  if(!window.Chart)throw new Error("Le module graphique n'a pas pu être chargé.");
   render();
   document.getElementById("updated").textContent="Données mises à jour le "+new Date(report.generated_at_utc).toLocaleString("fr-FR")+".";
  }catch(error){
-  results.innerHTML='<div class="empty">'+error.message+'</div>';
-  paired.innerHTML='<div class="empty">Comparaison indisponible.</div>';
+  empty(results,error.message);
+  empty(paired,"Comparaison indisponible.");
  }
 })();
 </script>
