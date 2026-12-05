@@ -127,6 +127,27 @@ th .sort-header[data-sort="match"]{justify-content:flex-start;}
 .backtest-version-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:8px}
 .backtest-version{border:1px solid #d5e2ef;border-radius:8px;padding:10px;background:#f8fbff;font-size:11px;overflow-wrap:anywhere}
 .backtest-version strong{display:block;font-size:12px;margin-bottom:5px}
+
+/* Refondation du tableau de bord historique */
+.history-intro{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 18px}
+.history-intro .intro-chip{padding:9px 12px;border:1px solid #c9dced;border-radius:9px;background:#fff;color:#284969;font-size:12px;font-weight:750}
+.history-market-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.history-market-nav button{border:1px solid #c7d9eb;border-radius:9px;padding:10px 18px;background:#fff;color:#21496d;font-weight:850;cursor:pointer}
+.history-market-nav button[aria-pressed=true]{background:#183b5d;color:#fff;border-color:#183b5d}
+.history-focus{padding:16px;background:#fff;border:1px solid #b9d1e9;border-radius:12px;box-shadow:var(--shadow);margin-bottom:18px}
+.history-focus h2{margin:0 0 5px;font-size:21px}
+.history-focus p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.history-focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.history-focus-card{padding:13px;border:1px solid #d5e2ef;border-radius:9px;background:#f8fbff;min-width:0}
+.history-focus-card strong{display:block;font-size:13px;margin-bottom:6px}
+.history-focus-card .big{font-size:25px;font-weight:900;color:#183b5d}
+.history-focus-card small{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:4px}
+.history-warning{margin-top:12px;padding:11px 13px;border-left:3px solid #d49b28;background:#fff9e9;color:#77520d;font-size:12px;line-height:1.5}
+.history-effect-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.history-effect{padding:12px;border:1px dashed #b8cce0;border-radius:9px;background:#fbfdff}
+.history-effect strong{display:block;margin-bottom:5px}
+.history-effect p{font-size:11px;color:var(--muted);line-height:1.45;margin:0}
+@media(max-width:700px){.history-focus-grid,.history-effect-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -136,6 +157,30 @@ th .sort-header[data-sort="match"]{justify-content:flex-start;}
   <h1>Archives des pronostics</h1>
   <p>Retrouvez les analyses conservées par version du moteur et leur réussite sur les matchs passés.</p>
 </header>
+<section class="history-focus" aria-labelledby="history-focus-title">
+ <h2 id="history-focus-title">Évolution et impact des critères</h2>
+ <p>Comparez les performances par marché, suivez les versions et mesurez l'effet des critères ajoutés. Les comparaisons ne sont considérées fiables que sur des matchs identiques, archivés avant le coup d'envoi et évalués avec un score final connu.</p>
+ <div class="history-intro">
+  <span class="intro-chip">3 marchés : O15 · O25 · BTTS</span>
+  <span class="intro-chip">Comparaison sur matchs communs</span>
+  <span class="intro-chip">Historique conservé en lecture seule</span>
+ </div>
+ <nav class="history-market-nav" aria-label="Choisir le marché">
+  <button type="button" data-history-market="over_1_5" aria-pressed="true">Plus de 1,5 but</button>
+  <button type="button" data-history-market="over_2_5" aria-pressed="false">Plus de 2,5 buts</button>
+  <button type="button" data-history-market="btts" aria-pressed="false">BTTS</button>
+ </nav>
+ <div class="history-focus-grid" id="history-market-summary">
+  <article class="history-focus-card"><strong>Versions disponibles</strong><div class="big">—</div><small>Chargement des archives</small></article>
+  <article class="history-focus-card"><strong>Matchs évalués</strong><div class="big">—</div><small>Échantillon vérifié</small></article>
+  <article class="history-focus-card"><strong>Meilleure réussite observée</strong><div class="big">—</div><small>Ne vaut pas preuve de supériorité statistique</small></article>
+ </div>
+ <div class="history-effect-grid">
+  <article class="history-effect"><strong>Effet des seuils — V1 / V1.1</strong><p id="history-v11-effect">En attente d'une comparaison appariée spécifique aux moteurs spécialisés.</p></article>
+  <article class="history-effect"><strong>Effet repos/fatigue — V2 / V2.1</strong><p id="history-v21-effect">Les snapshots historiques V2.1 doivent être constitués avant de pouvoir mesurer l'effet réel du critère.</p></article>
+ </div>
+ <div class="history-warning">Important : une différence de taux de réussite n'est interprétable que si les versions sont évaluées sur le même ensemble de matchs. Les moteurs V1/V1.1 produisent des sélections, pas des probabilités calibrées. Les résultats actuellement disponibles ne suffisent pas encore à conclure sur l'effet des neuf moteurs spécialisés.</div>
+</section>
 <section class="backtest-lab" aria-labelledby="backtest-lab-title">
  <div class="backtest-head">
   <div><h2 id="backtest-lab-title">Laboratoire de comparaison des moteurs</h2>
@@ -437,5 +482,33 @@ try{
 })();
 </script>
 <script src="./scripts/display/sidebar.js" defer></script>
+<script>
+(function(){
+ const buttons=[...document.querySelectorAll("[data-history-market]")];
+ const summary=document.getElementById("history-market-summary");
+ let report=null,selected="over_1_5";
+ const names={over_1_5:"+1,5 buts",over_2_5:"+2,5 buts",btts:"BTTS"};
+ const labels={v1:"V1",v1_1:"V1.1",v2:"V2 Poisson",v3:"V3 Poisson"};
+ const pct=x=>Number.isFinite(x)?(x*100).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %":"—";
+ function render(){
+  if(!report)return;
+  const rows=Object.entries(report.metrics_by_engine_market||{}).filter(([key])=>key.split(":")[1]===selected);
+  const versions=rows.filter(([key,m])=>key.endsWith(":all")&&m.eligible_predictions>0);
+  const total=versions.reduce((n,[,m])=>n+m.eligible_predictions,0);
+  const best=versions.slice().sort((a,b)=>(b[1].accuracy||0)-(a[1].accuracy||0))[0];
+  summary.innerHTML='<article class="history-focus-card"><strong>Versions évaluables</strong><div class="big">'+versions.length+'</div><small>Archives historiques disponibles pour '+names[selected]+'</small></article>'+
+   '<article class="history-focus-card"><strong>Prédictions évaluées</strong><div class="big">'+total+'</div><small>Somme des échantillons par version, pas des matchs uniques</small></article>'+
+   '<article class="history-focus-card"><strong>Meilleure réussite observée</strong><div class="big">'+(best?pct(best[1].accuracy):"—")+'</div><small>'+(best?labels[best[0].split(":")[0]]+" · "+best[1].eligible_predictions+" prédictions":"Aucun résultat disponible")+'</small></article>';
+  const v1=report.matched_metrics_by_market?.[selected]?.metrics_by_engine_on_common_verdict_sample||{};
+  const v1base=v1.v1,v11=v1.v1_1;
+  document.getElementById("history-v11-effect").textContent=v1base&&v11
+   ?"Échantillon commun : "+(v1base.eligible_predictions||0)+" matchs. V1 : "+pct(v1base.accuracy)+" ; V1.1 : "+pct(v11.accuracy)+". Différence : "+((v11.accuracy-v1base.accuracy)*100).toLocaleString("fr-FR",{signDisplay:"always",maximumFractionDigits:1})+" points. Comparaison historique générale, pas encore spécifique à la série spécialisée actuelle."
+   :"Comparaison appariée V1/V1.1 indisponible pour ce marché.";
+  document.getElementById("history-v21-effect").textContent="Non mesurable actuellement : les archives permanentes spécialisées V2 et V2.1 ne contiennent pas encore un historique commun suffisant. Les prédictions courantes ne sont pas un backtest.";
+ }
+ buttons.forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.historyMarket;buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render();}));
+ fetch("./data/backtest/backtest-report.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Rapport indisponible");return r.json();}).then(data=>{report=data;render();}).catch(()=>{summary.innerHTML='<div class="backtest-status">Rapport historique indisponible : aucune métrique affichée.</div>';});
+})();
+</script>
 </body>
 </html>
