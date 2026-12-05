@@ -16,7 +16,7 @@ section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 .market-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
 .market-tabs button{border:1px solid var(--line);border-radius:8px;padding:9px 16px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
 .market-tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
-.donut-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.donut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 .donut-card{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;background:#fff;min-width:0}
 .donut-card h3{font-size:15px;margin:0 0 8px}.donut-wrap{position:relative;width:100%;height:145px}
 .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
@@ -56,44 +56,42 @@ section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <script>
 (async function(){
- const names={v1:"V1",v1_1:"V1.1",v2:"V2",v3:"V3"};
- const pairs=[["v1","v1_1","V1 → V1.1"],["v2","v3","V2 → V3"]];
+ const names={v1:"V1",v2:"V2",v2_1:"V2.1"};
  const buttons=[...document.querySelectorAll("[data-market]")],chartEl=document.getElementById("comparison"),deltasEl=document.getElementById("deltas");
- let report=null,selected="over_1_5",charts=[];
- function fail(message){charts.forEach(c=>c.destroy());charts=[];chartEl.innerHTML='<div class="empty">'+message+'</div>';deltasEl.innerHTML="";}
+ let archive=null,selected="o15",charts=[];
+ function clear(){charts.forEach(c=>c.destroy());charts=[];chartEl.innerHTML="";deltasEl.innerHTML="";}
+ function empty(message){clear();chartEl.innerHTML='<div class="empty">'+message+'</div>';}
  function render(){
-  charts.forEach(c=>c.destroy());charts=[];chartEl.innerHTML="";
-  const market=report.matched_metrics_by_market?.[selected],metrics=market?.metrics_by_engine_on_common_verdict_sample||{};
-  let shown=0;
-  for(const id of ["v1","v1_1","v2","v3"]){
-   const m=metrics[id],conf=m?.confusion;if(!m||!conf||!Number.isFinite(Number(m.eligible_predictions)))continue;
-   const ok=Number(conf.tp||0)+Number(conf.tn||0),total=Number(m.eligible_predictions),ko=Math.max(0,total-ok);
+  clear();
+  const metrics=archive.summary?.[selected]||{};
+  let shown=0,totalSnapshots=0,totalEvaluated=0,totalAwaiting=0;
+  for(const id of ["v1","v2","v2_1"]){
+   const m=metrics[id];if(!m)continue;
+   const ok=Number(m.correct||0),evaluated=Number(m.evaluated||0),ko=Math.max(0,evaluated-ok);
+   totalSnapshots+=Number(m.snapshots||0);totalEvaluated+=evaluated;totalAwaiting+=Number(m.awaiting_result||0);
    const card=document.createElement("article");card.className="donut-card";
    const title=document.createElement("h3");title.textContent=names[id];
    const wrap=document.createElement("div");wrap.className="donut-wrap";
-   const canvas=document.createElement("canvas");canvas.setAttribute("role","img");canvas.setAttribute("aria-label",names[id]+": "+ok+" matchs corrects sur "+total);
+   const canvas=document.createElement("canvas");canvas.setAttribute("role","img");canvas.setAttribute("aria-label",names[id]+": "+ok+" pronostics corrects sur "+evaluated+" évalués");
    const center=document.createElement("div");center.className="donut-center";
-   const number=document.createElement("strong");number.textContent=ok+"/"+total;
-   const label=document.createElement("span");label.textContent="OK / total";
+   const number=document.createElement("strong");number.textContent=evaluated?ok+"/"+evaluated:"—";
+   const label=document.createElement("span");label.textContent=evaluated?"OK / évalués":"En attente";
    center.append(number,label);wrap.append(canvas,center);
-   const legend=document.createElement("div");legend.className="donut-legend";legend.textContent=ok+" OK · "+ko+" KO";
-   card.append(title,wrap,legend);chartEl.append(card);
-   charts.push(new Chart(canvas,{type:"doughnut",data:{labels:["Correct","Incorrect"],datasets:[{data:[ok,ko],backgroundColor:["#219653","#e3eaf1"],borderWidth:0,hoverOffset:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:"76%",plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.label+": "+c.raw+" matchs"}}}}}));
+   const accuracy=document.createElement("div");accuracy.className="donut-legend";
+   accuracy.textContent=evaluated?(Number(m.accuracy_pct).toLocaleString("fr-FR",{maximumFractionDigits:1})+" % de réussite"):"Aucun résultat évalué";
+   const count=document.createElement("div");count.className="sample";
+   count.textContent=(m.snapshots||0)+" snapshots · "+(m.awaiting_result||0)+" en attente";
+   card.append(title,wrap,accuracy,count);chartEl.append(card);
+   charts.push(new Chart(canvas,{type:"doughnut",data:{labels:["Correct","Incorrect"],datasets:[{data:evaluated?[ok,ko]:[0,1],backgroundColor:["#219653","#e3eaf1"],borderWidth:0,hoverOffset:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:"76%",plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>x.label+": "+x.raw}}}}}));
    shown++;
   }
-  if(!shown){fail("Pas assez de résultats communs archivés pour ce marché.");return;}
-  const n=market.common_verdict_match_count||0;
-  document.getElementById("sample-note").textContent="Échantillon commun : "+n+" matchs. OK = pronostic correct ; KO = pronostic incorrect. Les comparaisons portent sur les mêmes rencontres.";
-  deltasEl.innerHTML="";
-  for(const [oldId,newId,label] of pairs){const x=metrics[oldId],y=metrics[newId];if(!x||!y||!Number.isFinite(Number(x.accuracy))||!Number.isFinite(Number(y.accuracy)))continue;
-   const d=(Number(y.accuracy)-Number(x.accuracy))*100,card=document.createElement("article"),title=document.createElement("strong"),value=document.createElement("div"),note=document.createElement("div");
-   title.textContent=label;value.className="delta "+(d>0?"positive":d<0?"negative":"");value.textContent=(d>0?"+":"")+d.toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" pts";
-   note.className="sample";note.textContent=d>0?"Taux supérieur":d<0?"Taux inférieur":"Taux identique";card.append(title,value,note);deltasEl.append(card);
-  }
+  if(!shown){empty("Aucune archive spécialisée disponible pour ce marché.");return;}
+  document.getElementById("sample-note").textContent="Snapshots enregistrés : "+totalSnapshots+" · Pronostics évalués après résultat final : "+totalEvaluated+" · En attente du résultat : "+totalAwaiting+". Chaque moteur est compté sur ses propres snapshots ; les matchs sans prédiction exploitable ne sont pas inclus dans le taux de réussite.";
+  document.getElementById("updated").textContent="Archives mises à jour le "+new Date(archive.generated_at_utc).toLocaleString("fr-FR")+".";
  }
- buttons.forEach(button=>button.addEventListener("click",()=>{selected=button.dataset.market;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));if(report&&window.Chart)render();}));
- try{const response=await fetch("./data/backtest/backtest-report.json",{cache:"no-store"});if(!response.ok)throw new Error("Les archives sont momentanément indisponibles.");report=await response.json();if(!window.Chart)throw new Error("Le graphique n'a pas pu être chargé.");render();document.getElementById("updated").textContent="Données mises à jour le "+new Date(report.generated_at_utc).toLocaleString("fr-FR")+".";
- }catch(error){fail(error.message);}
+ buttons.forEach(button=>button.addEventListener("click",()=>{selected=button.dataset.market;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));if(archive&&window.Chart)render();}));
+ try{const response=await fetch("./data/specialized-engine-history.json",{cache:"no-store"});if(!response.ok)throw new Error("Les archives spécialisées sont en cours de constitution.");archive=await response.json();if(!window.Chart)throw new Error("Le graphique n'a pas pu être chargé.");render();}
+ catch(error){empty(error.message);}
 })();
 </script>
 <script src="./scripts/display/sidebar.js" defer></script>
