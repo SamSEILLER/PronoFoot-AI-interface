@@ -284,7 +284,8 @@ tbody td.match{text-align:left;font-weight:750;color:#172e4b;min-width:270px}
  try{
   const response=await fetch("./data/specialized-engine-history.json",{cache:"no-store"});
   if(!response.ok)throw new Error("Impossible de charger les archives.");
-  const archive=await response.json(),groups=new Map();\n  renderDashboard(archive);
+  const archive=await response.json(),groups=new Map();
+  renderDashboard(archive);
   for(const record of archive.records||[]){
    if(!record.match_id||!record.kickoff_utc)continue;
    if(!groups.has(record.match_id))groups.set(record.match_id,{id:record.match_id,kickoff:record.kickoff_utc,home:record.home_team||"Équipe domicile",away:record.away_team||"Équipe extérieure",season:record.season||"Non renseignée",records:[],byKey:{}});
