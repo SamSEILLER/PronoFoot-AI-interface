@@ -218,28 +218,34 @@ tbody tr:hover td{background:#e7f1fc}
  const fmtInt=n=>Number(n||0).toLocaleString("fr-FR");
  const fmtPct=n=>n===null||n===undefined?"—":Number(n).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
  function renderDashboard(archive){
-  const summary=archive.summary||{};
-  const records=archive.records||[];
+  const records=Array.isArray(archive.records)?archive.records:[];
+  // Recalculer les indicateurs depuis les prédictions évaluées, sans dépendre
+  // d'un résumé JSON potentiellement ancien ou incohérent.
+  const rowsByEngine=ENGINE_ORDER.map(id=>({id,cells:MARKET_ORDER.map(market=>{
+   const subset=records.filter(r=>r.market===market&&r.engine===id);
+   const evaluated=subset.filter(r=>typeof r.correct==="boolean");
+   const correct=evaluated.filter(r=>r.correct===true).length;
+   return {evaluated:evaluated.length,correct,snapshots:subset.length,rate:evaluated.length?100*correct/evaluated.length:null};
+  })}));
   const unique=new Set(records.map(r=>r.match_id).filter(Boolean)).size;
   $("kpi-total").textContent=fmtInt(unique);
-  const rowsByEngine=ENGINE_ORDER.map(id=>({id,cells:MARKET_ORDER.map(market=>{
-   const m=summary[market]?.[id]||{},evaluated=Number(m.evaluated||0),correct=Number(m.correct||0),snapshots=Number(m.snapshots||0);
-   return {evaluated,correct,snapshots,rate:evaluated?100*correct/evaluated:null};
-  })}));
   const winners=MARKET_ORDER.map((market,index)=>{
    const eligible=rowsByEngine.map(row=>({id:row.id,...row.cells[index]})).filter(x=>x.evaluated>0);
    eligible.sort((a,b)=>b.rate-a.rate||b.evaluated-a.evaluated);
    return eligible[0]||null;
   });
   for(let i=0;i<MARKET_ORDER.length;i++){
-   const market=MARKET_ORDER[i],marketMatches=new Set(records.filter(r=>r.market===market).map(r=>r.match_id).filter(Boolean)).size;
-   const cells=rowsByEngine.map(row=>row.cells[i]),evaluated=cells.reduce((n,x)=>n+x.evaluated,0),correct=cells.reduce((n,x)=>n+x.correct,0);
+   const market=MARKET_ORDER[i];
+   const marketMatches=new Set(records.filter(r=>r.market===market&&r.match_id).map(r=>r.match_id)).size;
+   const cells=rowsByEngine.map(row=>row.cells[i]);
+   const evaluated=cells.reduce((n,x)=>n+x.evaluated,0);
+   const correct=cells.reduce((n,x)=>n+x.correct,0);
    const rate=evaluated?100*correct/evaluated:null;
    $("kpi-"+market+"-count").textContent=fmtInt(marketMatches)+" matchs";
    const rateEl=$("kpi-"+market);
    rateEl.textContent=rate===null?"En attente":fmtPct(rate);
    rateEl.classList.toggle("waiting",rate===null);
-   rateEl.title="Taux moyen pondéré sur les pronostics évalués des trois moteurs";
+   rateEl.title="Taux moyen pondéré recalculé depuis les résultats individuels des trois moteurs";
   }
   $("performance-body").innerHTML=rowsByEngine.map(row=>{
    let tr="<tr><td>"+ENGINE_NAMES[row.id]+"</td>";
@@ -302,9 +308,9 @@ tbody tr:hover td{background:#e7f1fc}
   });
  }
  function resultLabel(match){
-  const finished=match.records.some(r=>r.actual!==null&&r.actual!==undefined);
-  if(!finished)return '<span class="result pending">—</span>';
-  return '<span class="result unavailable">Évaluation enregistrée</span>';
+  const actualRecord=match.records.find(r=>r.actual&&Number.isInteger(r.actual.home_score)&&Number.isInteger(r.actual.away_score));
+  if(!actualRecord)return '<span class="result pending">—</span>';
+  return '<span class="result" title="Score final vérifié dans l’archive"> '+actualRecord.actual.home_score+' – '+actualRecord.actual.away_score+'</span>';
  }
  function render(){
   renderHead();
@@ -353,7 +359,13 @@ tbody tr:hover td{background:#e7f1fc}
    if(!groups.has(record.match_id))groups.set(record.match_id,{id:record.match_id,kickoff:record.kickoff_utc,home:record.home_team||"Équipe domicile",away:record.away_team||"Équipe extérieure",season:record.season||"Non renseignée",records:[],byKey:{}});
    const match=groups.get(record.match_id);match.records.push(record);match.byKey[record.market+":"+record.engine]=record;
   }
-  state.matches=[...groups.values()].sort((a,b)=>new Date(b.kickoff)-new Date(a.kickoff));
+  const now=new Date();
+  const endOfToday=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+  // Conserver tous les matchs historiques et J-1/J0, masquer uniquement
+  // les journées futures à partir de J+1 (date locale du navigateur).
+  state.matches=[...groups.values()]
+   .filter(match=>Number.isFinite(new Date(match.kickoff).getTime())&&new Date(match.kickoff)<endOfToday)
+   .sort((a,b)=>new Date(b.kickoff)-new Date(a.kickoff));
   const seasons=[...new Set(state.matches.map(m=>String(m.season)))].sort((a,b)=>b.localeCompare(a,"fr",{numeric:true}));
   for(const season of seasons){const option=document.createElement("option");option.value=season;option.textContent=season;$("season-filter").append(option);}
   render();
