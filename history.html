@@ -64,28 +64,50 @@ tbody td.match{text-align:left;font-weight:750;color:#172e4b;min-width:270px}
 .empty{padding:34px 18px;text-align:center;color:#637890;background:#fff}
 @media(max-width:900px){main{padding:20px 12px 28px}.page-heading{margin-left:4px}.filters{gap:9px}.filter-divider{display:none}.filters .season{margin-left:0}.table-footer{flex-wrap:wrap}.pager{order:3;width:100%}}
 @media(max-width:560px){.page-heading{gap:12px}.heading-icon{width:44px;height:44px}h1{font-size:23px}.page-heading p{font-size:14px}.filter-group{flex-wrap:wrap}.filters select{min-width:145px}.table-footer{justify-content:center}#display-count{width:100%;text-align:center}.page-size{margin:0 auto}}
-.overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
-.kpi{display:flex;align-items:center;gap:14px;min-height:92px;padding:15px 17px;background:#fff;border:1px solid #d5e5f7;border-radius:11px;box-shadow:0 2px 8px #183d6410}
-.kpi-icon{width:46px;height:46px;display:grid;place-items:center;flex:none;border-radius:10px;background:#e8f2ff;color:#07549b;font-size:25px;font-weight:800}
-.kpi-label{font-size:13px;color:#526b86;font-weight:700}
-.kpi-value{font-size:27px;font-weight:850;line-height:1.2;color:#102b4b}
-.kpi-detail{font-size:12px;color:#6b7f95;margin-top:3px}
-.performance{background:#fff;border:1px solid #d5e5f7;border-radius:12px;padding:16px;margin:0 0 16px;box-shadow:0 2px 8px #183d6410}
-.performance h2{font-size:21px;margin:0 0 13px;color:#102b4b}
-.performance-table{width:100%;min-width:760px;border-collapse:separate;border-spacing:0;font-size:14px}
-.performance-table th{background:#084987;color:#fff;padding:10px 12px;text-align:center}
-.performance-table th:first-child{border-radius:8px 0 0 0;text-align:left}
-.performance-table th:last-child{border-radius:0 8px 0 0}
-.performance-table td{padding:10px 12px;text-align:center;border-bottom:1px solid #e6eef7}
-.performance-table td:first-child{text-align:left;font-weight:800}
+/* Tableau de bord — reproduction de la maquette validée */
+.page-heading{position:relative;overflow:hidden;min-height:84px;display:flex;align-items:center;gap:24px;margin:0 0 18px;padding:12px 30px;border-radius:12px;color:#fff;background:radial-gradient(ellipse at 75% 15%,#4c91c5 0,transparent 23%),radial-gradient(ellipse at 55% 0%,#1d6096 0,transparent 36%),linear-gradient(100deg,#061a35 0%,#092e58 48%,#075087 100%);box-shadow:0 2px 8px #183d6420}
+.page-heading:after{content:"";position:absolute;inset:auto 0 0;height:7px;background:linear-gradient(90deg,#0d682b,#2fcb52 52%,#0a6a2b)}
+.page-heading:before{content:"⚽";position:absolute;right:8%;top:-19px;font-size:88px;opacity:.92;filter:drop-shadow(0 3px 4px #00162d80)}
+.heading-icon{width:56px;height:56px;z-index:1;color:#fff}
+.heading-copy{z-index:1}.heading-copy .eyebrow{display:none}
+h1{font-size:30px;line-height:1.1;margin:0 0 6px;color:#fff;font-weight:850;letter-spacing:-.4px}
+.page-heading p{margin:0;color:#f1f7ff;font-size:16px}
+.overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:0 0 17px}
+.kpi{position:relative;display:flex;align-items:center;gap:15px;min-height:86px;padding:12px 16px;background:linear-gradient(110deg,#e7f2ff,#fff 78%);border:1px solid #d5e5f7;border-radius:11px;box-shadow:0 2px 5px #183d640c}
+.kpi:first-child{background:#dfedfc;border-color:#d6e7fa}
+.kpi-icon{width:62px;height:62px;display:grid;place-items:center;flex:none;border-radius:9px;background:#edf5ff;color:#07549b;font-size:33px;font-weight:800}
+.kpi:first-child .kpi-icon{background:transparent;font-size:40px}
+.kpi-copy{min-width:0;flex:1}
+.kpi-label{font-size:16px;color:#101f36;font-weight:800;white-space:nowrap}
+.kpi-value{font-size:30px;font-weight:900;line-height:1.05;color:#101f36;margin-top:3px}
+.kpi-detail{font-size:17px;color:#101f36;margin-top:7px;white-space:nowrap}
+.kpi-rate{display:inline-flex;align-items:center;justify-content:center;min-width:104px;padding:5px 12px;border-radius:20px;background:#0ba34b;color:#fff;font-size:17px;font-weight:900;white-space:nowrap}
+.kpi-rate.waiting{background:#e8eef5;color:#687b90}
+.performance{background:linear-gradient(180deg,#f8fbff,#edf5fd);border:1px solid #d5e5f7;border-radius:12px;padding:14px 18px 12px;margin:0 0 17px;box-shadow:0 2px 7px #183d6410}
+.performance h2{font-size:23px;margin:0 0 14px;color:#071d3c;font-weight:900;letter-spacing:-.3px}
+.performance-table{width:100%;min-width:980px;border-collapse:separate;border-spacing:0 0;font-size:16px}
+.performance-table th{background:linear-gradient(180deg,#07528f,#06447e);color:#fff;padding:9px 10px;text-align:center;border-right:1px solid #ffffff30;font-size:16px}
+.performance-table thead tr:first-child th:first-child{border-radius:11px 0 0 0}
+.performance-table thead tr:first-child th:last-child{border-radius:0 11px 0 0}
+.performance-table thead tr:first-child th:not(:first-child){font-size:22px}
+.performance-table thead tr:nth-child(2) th{background:linear-gradient(180deg,#1876b7,#0b5b9c);font-size:15px;padding:7px 8px}
+.performance-table thead tr:nth-child(2) th:last-child{border-radius:0}
+.performance-table td{padding:9px 10px;text-align:center;border-bottom:1px solid #e0eaf4;background:#fff;font-size:16px;color:#111d31}
+.performance-table td:first-child{text-align:center;font-weight:900;font-size:18px;background:#edf4fc}
 .performance-table tr:last-child td{border-bottom:0}
-.performance-table .best{background:#e5f8e9;color:#08702b;font-weight:850}
+.performance-table .best{background:#d9f9e3!important;color:#08702b!important;font-weight:900}
 .performance-table .waiting{color:#718196;font-weight:650}
-.performance-note{font-size:12px;color:#60758d;margin:10px 2px 0;line-height:1.5}
-.best-engines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:13px}
-.best-market{border:1px solid #dce8f5;border-radius:9px;background:#f6faff;padding:10px;text-align:center;font-size:13px}
-.best-market strong{display:block;color:#102b4b;margin-bottom:3px}
-.best-market span{color:#718196;font-weight:700}
+.best-engines{display:grid;grid-template-columns:1.35fr repeat(3,minmax(0,1fr));align-items:center;gap:12px;margin-top:13px;padding:10px 12px;background:#eaf3fc;border-radius:10px}
+.best-title{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:900;color:#0b2142;white-space:nowrap}
+.best-title .trophy{font-size:29px}
+.best-market{border:1px solid #a6e6b5;border-radius:14px;background:linear-gradient(180deg,#e7ffe9,#d9f8d9);padding:8px 10px;text-align:center;font-size:17px;font-weight:900;color:#092b18;white-space:nowrap}
+.best-market strong{display:none}
+.best-market span{color:inherit;font-weight:900}
+.best-market.waiting{background:#f0f4f8;border-color:#dce5ee;color:#687b90}
+.performance-note{font-size:11px;color:#60758d;margin:8px 2px 0;line-height:1.35}
+@media(max-width:1100px){.overview{gap:9px}.kpi{padding:10px;gap:9px}.kpi-icon{width:48px;height:48px;font-size:27px}.kpi-label{font-size:14px}.kpi-rate{min-width:82px;font-size:14px}.best-engines{grid-template-columns:1fr 1fr}.best-title{grid-column:1/-1}}
+@media(max-width:700px){.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.page-heading{padding:12px 16px;gap:12px}.page-heading:before{right:1%;font-size:64px}.heading-icon{width:44px;height:44px}h1{font-size:23px}.page-heading p{font-size:13px}.kpi{min-height:78px}.kpi-detail{font-size:14px}.kpi-value{font-size:25px}.best-engines{grid-template-columns:1fr}.best-title{grid-column:auto}.best-market{white-space:normal}}
+@media(max-width:420px){.kpi{align-items:flex-start;flex-direction:column}.kpi-icon{width:38px;height:38px}.kpi-copy{width:100%}.kpi-label{white-space:normal}.kpi-rate{margin-top:5px}}
 @media(max-width:900px){.overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.overview{gap:8px}.kpi{padding:11px;gap:9px;min-height:78px}.kpi-icon{width:36px;height:36px;font-size:20px}.kpi-value{font-size:23px}.kpi-label{font-size:12px}.performance{padding:11px}.performance h2{font-size:18px}.best-engines{grid-template-columns:1fr}}
 </style>
@@ -101,26 +123,27 @@ tbody td.match{text-align:left;font-weight:750;color:#172e4b;min-width:270px}
  </div>
 </header>
 <section class="overview" aria-label="Synthèse des archives">
- <article class="kpi"><div class="kpi-icon">▤</div><div><div class="kpi-label">Matchs archivés</div><div class="kpi-value" id="kpi-total">—</div><div class="kpi-detail">Matchs avec snapshots enregistrés</div></div></article>
- <article class="kpi"><div class="kpi-icon">◎</div><div><div class="kpi-label">O15 · Plus de 1,5 but</div><div class="kpi-value" id="kpi-o15">—</div><div class="kpi-detail" id="kpi-o15-detail">Évaluations en attente</div></div></article>
- <article class="kpi"><div class="kpi-icon">◎</div><div><div class="kpi-label">O25 · Plus de 2,5 buts</div><div class="kpi-value" id="kpi-o25">—</div><div class="kpi-detail" id="kpi-o25-detail">Évaluations en attente</div></div></article>
- <article class="kpi"><div class="kpi-icon">◎</div><div><div class="kpi-label">BTTS · Les deux équipes marquent</div><div class="kpi-value" id="kpi-btts">—</div><div class="kpi-detail" id="kpi-btts-detail">Évaluations en attente</div></div></article>
+ <article class="kpi"><div class="kpi-icon">▱</div><div class="kpi-copy"><div class="kpi-label">Matchs archivés</div><div class="kpi-value" id="kpi-total">—</div></div></article>
+ <article class="kpi"><div class="kpi-icon">◎</div><div class="kpi-copy"><div class="kpi-label">O15 <small>(plus de 1,5 but)</small></div><div class="kpi-detail" id="kpi-o15-count">— matchs</div></div><span class="kpi-rate waiting" id="kpi-o15">En attente</span></article>
+ <article class="kpi"><div class="kpi-icon">◎</div><div class="kpi-copy"><div class="kpi-label">O25 <small>(plus de 2,5 buts)</small></div><div class="kpi-detail" id="kpi-o25-count">— matchs</div></div><span class="kpi-rate waiting" id="kpi-o25">En attente</span></article>
+ <article class="kpi"><div class="kpi-icon">◎</div><div class="kpi-copy"><div class="kpi-label">BTTS <small>(les deux équipes marquent)</small></div><div class="kpi-detail" id="kpi-btts-count">— matchs</div></div><span class="kpi-rate waiting" id="kpi-btts">En attente</span></article>
 </section>
 <section class="performance" aria-labelledby="performance-title">
  <h2 id="performance-title">▥ Performance des moteurs par marché</h2>
  <div style="overflow-x:auto">
  <table class="performance-table">
-  <thead><tr><th>Moteur</th><th colspan="3">O15</th><th colspan="3">O25</th><th colspan="3">BTTS</th></tr>
-  <tr><th></th><th>Matchs évalués</th><th>Réussite</th><th>Détail OK / total</th><th>Matchs évalués</th><th>Réussite</th><th>Détail OK / total</th><th>Matchs évalués</th><th>Réussite</th><th>Détail OK / total</th></tr></thead>
+  <thead><tr><th rowspan="2">Moteur</th><th colspan="3">O15</th><th colspan="3">O25</th><th colspan="3">BTTS</th></tr>
+  <tr><th>Matchs</th><th>Réussite</th><th>Détail</th><th>Matchs</th><th>Réussite</th><th>Détail</th><th>Matchs</th><th>Réussite</th><th>Détail</th></tr></thead>
   <tbody id="performance-body"><tr><td colspan="10" class="waiting">Chargement des performances…</td></tr></tbody>
  </table>
  </div>
  <div class="best-engines" id="best-engines">
-  <div class="best-market"><strong>Meilleur moteur · O15</strong><span>En attente de résultats</span></div>
-  <div class="best-market"><strong>Meilleur moteur · O25</strong><span>En attente de résultats</span></div>
-  <div class="best-market"><strong>Meilleur moteur · BTTS</strong><span>En attente de résultats</span></div>
+  <div class="best-title"><span class="trophy">🏆</span> Meilleur moteur par marché</div>
+  <div class="best-market waiting"><strong>O15</strong><span>En attente de résultats</span></div>
+  <div class="best-market waiting"><strong>O25</strong><span>En attente de résultats</span></div>
+  <div class="best-market waiting"><strong>BTTS</strong><span>En attente de résultats</span></div>
  </div>
- <p class="performance-note">Le taux de réussite est calculé uniquement sur les pronostics disposant d'un résultat final. Les matchs non terminés ou sans résultat intégré ne sont pas inclus. Aucun meilleur moteur n'est désigné tant qu'il n'existe pas de résultats évalués.</p>
+ <p class="performance-note">Réussite calculée uniquement sur les pronostics disposant d’un résultat final. Les matchs en attente ne sont pas inclus.</p>
 </section>
 <section aria-label="Filtres et liste des matchs">
  <div class="filters">
@@ -155,42 +178,41 @@ tbody td.match{text-align:left;font-weight:750;color:#172e4b;min-width:270px}
  const fmtPct=n=>n===null||n===undefined?"—":Number(n).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
  function renderDashboard(archive){
   const summary=archive.summary||{};
-  const unique=new Set((archive.records||[]).map(r=>r.match_id).filter(Boolean)).size;
+  const records=archive.records||[];
+  const unique=new Set(records.map(r=>r.match_id).filter(Boolean)).size;
   $("kpi-total").textContent=fmtInt(unique);
-  for(const market of MARKET_ORDER){
-   const rows=summary[market]||{},evaluated=ENGINE_ORDER.reduce((n,id)=>n+Number(rows[id]?.evaluated||0),0);
-   const snapshots=ENGINE_ORDER.reduce((n,id)=>n+Number(rows[id]?.snapshots||0),0);
-   const marketMatches=new Set((archive.records||[]).filter(r=>r.market===market).map(r=>r.match_id).filter(Boolean)).size;
-   $("kpi-"+market).textContent=fmtInt(marketMatches)+" matchs";
-   $("kpi-"+market+"-detail").textContent=fmtInt(evaluated)+" pronostics évalués sur "+fmtInt(snapshots);
-  }
-  const bodyRows=ENGINE_ORDER.map(id=>{
-   const cells=MARKET_ORDER.map(market=>{
-    const m=summary[market]?.[id]||{},evaluated=Number(m.evaluated||0),correct=Number(m.correct||0),snapshots=Number(m.snapshots||0);
-    const rate=evaluated?100*correct/evaluated:null;
-    return {evaluated,correct,snapshots,rate};
-   });
-   return {id,cells};
-  });
+  const rowsByEngine=ENGINE_ORDER.map(id=>({id,cells:MARKET_ORDER.map(market=>{
+   const m=summary[market]?.[id]||{},evaluated=Number(m.evaluated||0),correct=Number(m.correct||0),snapshots=Number(m.snapshots||0);
+   return {evaluated,correct,snapshots,rate:evaluated?100*correct/evaluated:null};
+  })}));
   const winners=MARKET_ORDER.map((market,index)=>{
-   const eligible=bodyRows.map(row=>({id:row.id,...row.cells[index]})).filter(x=>x.evaluated>0);
-   if(!eligible.length)return null;
+   const eligible=rowsByEngine.map(row=>({id:row.id,...row.cells[index]})).filter(x=>x.evaluated>0);
    eligible.sort((a,b)=>b.rate-a.rate||b.evaluated-a.evaluated);
-   return eligible[0];
+   return eligible[0]||null;
   });
-  const html=bodyRows.map(row=>{
+  for(let i=0;i<MARKET_ORDER.length;i++){
+   const market=MARKET_ORDER[i],marketMatches=new Set(records.filter(r=>r.market===market).map(r=>r.match_id).filter(Boolean)).size;
+   const cells=rowsByEngine.map(row=>row.cells[i]),evaluated=cells.reduce((n,x)=>n+x.evaluated,0),correct=cells.reduce((n,x)=>n+x.correct,0);
+   const rate=evaluated?100*correct/evaluated:null;
+   $("kpi-"+market+"-count").textContent=fmtInt(marketMatches)+" matchs";
+   const rateEl=$("kpi-"+market);
+   rateEl.textContent=rate===null?"En attente":fmtPct(rate);
+   rateEl.classList.toggle("waiting",rate===null);
+   rateEl.title="Taux moyen pondéré sur les pronostics évalués des trois moteurs";
+  }
+  $("performance-body").innerHTML=rowsByEngine.map(row=>{
    let tr="<tr><td>"+ENGINE_NAMES[row.id]+"</td>";
-   row.cells.forEach(cell=>{
-    tr+='<td class="'+(cell.evaluated?"":"waiting")+'">'+(cell.evaluated?fmtInt(cell.evaluated):"—")+"</td>";
-    tr+='<td class="'+(cell.evaluated?"":"waiting")+'">'+(cell.evaluated?fmtPct(cell.rate):"En attente")+"</td>";
-    tr+='<td class="'+(cell.evaluated?"":"waiting")+'">'+fmtInt(cell.correct)+" / "+fmtInt(cell.evaluated)+"</td>";
+   row.cells.forEach((cell,index)=>{
+    const best=winners[index]?.id===row.id;
+    tr+='<td class="'+(best?"best":"")+'">'+(cell.evaluated?fmtInt(cell.evaluated):"—")+"</td>";
+    tr+='<td class="'+(best?"best":cell.evaluated?"":"waiting")+'">'+(cell.evaluated?fmtPct(cell.rate):"En attente")+"</td>";
+    tr+='<td class="'+(best?"best":"")+'">'+fmtInt(cell.correct)+" / "+fmtInt(cell.evaluated)+"</td>";
    });
    return tr+"</tr>";
   }).join("");
-  $("performance-body").innerHTML=html;
-  $("best-engines").innerHTML=MARKET_ORDER.map((market,i)=>{
+  $("best-engines").innerHTML='<div class="best-title"><span class="trophy">🏆</span> Meilleur moteur par marché</div>'+MARKET_ORDER.map((market,i)=>{
    const winner=winners[i];
-   return '<div class="best-market"><strong>Meilleur moteur · '+market.toUpperCase()+'</strong><span>'+(winner?ENGINE_NAMES[winner.id]+" · "+fmtPct(winner.rate)+" ("+winner.correct+"/"+winner.evaluated+")":"En attente de résultats évalués")+"</span></div>";
+   return '<div class="best-market '+(winner?"":"waiting")+'"><strong>'+market.toUpperCase()+'</strong><span>'+(winner?market.toUpperCase()+" : "+ENGINE_NAMES[winner.id]+" ("+fmtPct(winner.rate)+")":"En attente de résultats")+'</span></div>';
   }).join("");
  }
 
