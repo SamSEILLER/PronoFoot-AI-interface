@@ -21,7 +21,7 @@ h1{font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight:800;letter-spaci
 .filter-label{font-size:14px;font-weight:800;white-space:nowrap}
 .filter-divider{height:30px;width:1px;background:#8fa9c4;margin:0 2px}
 .segmented{display:flex;align-items:center;gap:7px}
-.segmented button,.filters select{height:40px;border:1px solid #d3e1f0;background:#fff;color:#102b4b;border-radius:10px;padding:0 15px;font:700 14px inherit;cursor:pointer;box-shadow:0 1px 2px #153d6410}
+.segmented button,.filters select{height:40px;border:1px solid #d3e1f0;background:#fff;color:#102b4b;border-radius:10px;padding:0 15px;font:700 14px Arial,sans-serif;cursor:pointer;box-shadow:0 1px 2px #153d6410}
 .segmented button.active{background:#0868f5;border-color:#0868f5;color:#fff;box-shadow:0 2px 5px #0868f530}
 .filters select{font-weight:500;min-width:170px;padding:0 34px 0 12px}
 .filters .season{margin-left:auto}
@@ -59,7 +59,7 @@ tbody td.match{text-align:left;font-weight:750;color:#172e4b;min-width:270px}
 .pager button{height:40px;min-width:40px;border:1px solid #d7e3f0;border-radius:9px;background:#fff;color:#173451;font-weight:750;font-size:15px;cursor:pointer;box-shadow:0 1px 2px #153d6410}
 .pager button.active{background:#0868f5;border-color:#0868f5;color:#fff}
 .pager button:disabled{opacity:.35;cursor:not-allowed}
-.page-size{height:40px;border:1px solid #d7e3f0;border-radius:9px;background:#fff;padding:0 12px;color:#173451;font:14px inherit;min-width:180px}
+.page-size{height:40px;border:1px solid #d7e3f0;border-radius:9px;background:#fff;padding:0 12px;color:#173451;font:14px Arial,sans-serif;min-width:180px}
 #display-count{font-size:14px;white-space:nowrap}
 .empty{padding:34px 18px;text-align:center;color:#637890;background:#fff}
 @media(max-width:900px){main{padding:20px 12px 28px}.page-heading{margin-left:4px}.filters{gap:9px}.filter-divider{display:none}.filters .season{margin-left:0}.table-footer{flex-wrap:wrap}.pager{order:3;width:100%}}
@@ -150,7 +150,7 @@ tbody td.match{text-align:left;font-weight:750;color:#172e4b;min-width:270px}
  function resultLabel(match){
   const finished=match.records.some(r=>r.actual!==null&&r.actual!==undefined);
   if(!finished)return '<span class="result pending">—</span>';
-  return '<span class="result unavailable">Résultat enregistré</span>';
+  return '<span class="result unavailable">Évaluation enregistrée</span>';
  }
  function render(){
   renderHead();
