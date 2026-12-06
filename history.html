@@ -3,124 +3,206 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#243744">
+<meta name="theme-color" content="#eef5fc">
 <link rel="icon" type="image/svg+xml" href="./assets/football-ai-circuit.svg">
 <title>Archives des pronostics — PronoFoot AI</title>
 <style>
-:root{color-scheme:light;--ink:#142b45;--muted:#60758b;--line:#dce5ee;--blue:#1769c2;--green:#168447;--red:#c43d3d;--amber:#9a6700}
+:root{color-scheme:light;--navy:#073d78;--navy2:#0a4b91;--ink:#102b4b;--muted:#60758d;--blue:#0868f5;--line:#d7e5f4;--green:#16803c;--red:#d52222;--surface:#fff;--pale:#f1f7fe}
 *{box-sizing:border-box}
-body{margin:0;background:#f4f7fa;color:var(--ink);font:15px Inter,"Segoe UI",Roboto,Arial,sans-serif}
-main{width:min(1120px,100%);margin:auto;padding:28px 20px 48px}
-header{margin-bottom:22px}
-.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue)}
-h1{font-size:30px;margin:7px 0}
-header p,.muted{color:var(--muted);line-height:1.5;margin:0}
-#match-list{display:block;margin-top:18px;border-top:1px solid var(--line)}
-.match-card{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 8px}
-.match-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
-.match-date{font-size:12px;color:var(--muted);margin-bottom:5px}
-.teams{font-size:17px;font-weight:750;line-height:1.35}
-.teams span{color:var(--muted);font-weight:500;padding:0 5px}
-.status{white-space:nowrap;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700;background:#edf2f7;color:#526579}
-.status.pending{background:#fff4d6;color:#805b00}.status.finished{background:#e8f5ed;color:#176b3b}
-.markets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.market{border:0;border-left:1px solid var(--line);border-radius:0;padding:2px 10px; background:transparent;min-width:0}.market:first-child{border-left:0;padding-left:0}
-.market-title{font-size:13px;font-weight:800;margin-bottom:8px}
-.engine-list{display:grid;gap:5px}
-.engine{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
-.engine-name{color:var(--muted);font-weight:700;min-width:34px}
-.pick{font-weight:800;white-space:nowrap}
-.pick.yes{color:var(--green)}.pick.no{color:var(--red)}.pick.na{color:#7a8795;font-weight:600}
-.pick small{font-size:11px;font-weight:600;color:var(--muted);margin-left:3px}
-.empty{padding:30px 18px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted)}
-.pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px}
-.pagination button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
-.pagination button:disabled{opacity:.4;cursor:not-allowed}
-#page-info{font-size:13px;color:var(--muted);min-width:105px;text-align:center}
-.footnote{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5}
-@media(max-width:760px){.markets{grid-template-columns:1fr;gap:7px}.market{border-left:0;border-top:1px solid var(--line);padding:8px 0 2px}.market:first-child{border-top:0;padding-top:2px}.match-card{padding:13px 4px}.match-top{margin-bottom:9px}}
-@media(max-width:480px){main{padding:20px 12px 30px}h1{font-size:26px}.teams{font-size:15px}.match-top{gap:8px}.status{font-size:11px;padding:5px 8px}}
+body{margin:0;background:#f2f7fd;color:var(--ink);font:15px Inter,"Segoe UI",Roboto,Arial,sans-serif}
+main{width:min(1720px,100%);margin:0 auto;padding:24px 18px 34px}
+.page-heading{display:flex;align-items:center;gap:22px;margin:0 0 16px 18px}
+.heading-icon{width:58px;height:58px;flex:none;color:#082c54}
+.heading-copy .eyebrow{font-size:12px;letter-spacing:1.25px;font-weight:850;color:#0870da;text-transform:uppercase}
+h1{font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight:800;letter-spacing:-.5px}
+.page-heading p{margin:0;color:#526b86;font-size:16px}
+.filters{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;background:#edf5ff;border:1px solid #d5e6f9;border-radius:11px;padding:10px 14px;margin:0 0 22px}
+.filter-group{display:flex;align-items:center;gap:8px;min-height:44px}
+.filter-label{font-size:14px;font-weight:800;white-space:nowrap}
+.filter-divider{height:30px;width:1px;background:#8fa9c4;margin:0 2px}
+.segmented{display:flex;align-items:center;gap:7px}
+.segmented button,.filters select{height:40px;border:1px solid #d3e1f0;background:#fff;color:#102b4b;border-radius:10px;padding:0 15px;font:700 14px inherit;cursor:pointer;box-shadow:0 1px 2px #153d6410}
+.segmented button.active{background:#0868f5;border-color:#0868f5;color:#fff;box-shadow:0 2px 5px #0868f530}
+.filters select{font-weight:500;min-width:170px;padding:0 34px 0 12px}
+.filters .season{margin-left:auto}
+.table-shell{overflow-x:auto;background:#fff;border:1px solid #d5e5f7;border-radius:11px;box-shadow:0 2px 8px #183d6410}
+table{width:100%;min-width:1450px;border-collapse:separate;border-spacing:0;font-size:14px}
+thead th{background:linear-gradient(180deg,#084987,#063d78);color:#fff;font-weight:800;text-align:center;padding:11px 9px;border-right:1px solid #ffffff36;white-space:nowrap}
+thead tr:first-child th:first-child{border-top-left-radius:10px}
+thead tr:first-child th:last-child{border-top-right-radius:10px}
+thead .group-head{font-size:14px;padding-top:12px;padding-bottom:7px}
+thead .sub-head{font-size:13px;padding-top:6px;padding-bottom:10px}
+thead th[rowspan="2"]{vertical-align:middle}
+thead th:first-child,tbody td:first-child{text-align:left;padding-left:18px}
+thead .match-col{text-align:left;padding-left:16px;min-width:270px}
+tbody td{height:42px;padding:6px 8px;text-align:center;border-bottom:1px solid #e6eef7;white-space:nowrap;background:#fff}
+tbody tr:nth-child(even) td{background:#f4f8fd}
+tbody tr:hover td{background:#eaf3ff}
+tbody tr:last-child td{border-bottom:0}
+tbody td.date{font-variant-numeric:tabular-nums;color:#344c68;min-width:120px}
+tbody td.match{text-align:left;font-weight:750;color:#172e4b;min-width:270px}
+.team-separator{color:#8193a8;font-weight:500;padding:0 6px}
+.group-start{border-left:1px solid #dce8f5}
+.prediction{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:50px;padding:4px 8px;border-radius:18px;font-size:12px;font-weight:850}
+.prediction.yes{background:#e2f8e6;color:#08702b}
+.prediction.no{background:#ffebeb;color:#d31818}
+.prediction.na{background:#eef2f6;color:#748296;font-weight:650}
+.probability{font-weight:750;color:#172d49;font-variant-numeric:tabular-nums}
+.status-pill{display:inline-block;padding:5px 11px;border-radius:18px;font-size:12px;font-weight:800}
+.status-pill.finished{background:#1eaf60;color:white}
+.status-pill.pending{background:#fff0c8;color:#805600}
+.status-pill.scheduled{background:#e8eff7;color:#52677e}
+.result{font-weight:850;font-size:15px;letter-spacing:.5px}
+.result.pending{color:#9a6a00}.result.unavailable{color:#8796a7}
+.table-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px 12px 0;color:#415a77}
+.pager{display:flex;align-items:center;justify-content:center;gap:7px}
+.pager button{height:40px;min-width:40px;border:1px solid #d7e3f0;border-radius:9px;background:#fff;color:#173451;font-weight:750;font-size:15px;cursor:pointer;box-shadow:0 1px 2px #153d6410}
+.pager button.active{background:#0868f5;border-color:#0868f5;color:#fff}
+.pager button:disabled{opacity:.35;cursor:not-allowed}
+.page-size{height:40px;border:1px solid #d7e3f0;border-radius:9px;background:#fff;padding:0 12px;color:#173451;font:14px inherit;min-width:180px}
+#display-count{font-size:14px;white-space:nowrap}
+.empty{padding:34px 18px;text-align:center;color:#637890;background:#fff}
+@media(max-width:900px){main{padding:20px 12px 28px}.page-heading{margin-left:4px}.filters{gap:9px}.filter-divider{display:none}.filters .season{margin-left:0}.table-footer{flex-wrap:wrap}.pager{order:3;width:100%}}
+@media(max-width:560px){.page-heading{gap:12px}.heading-icon{width:44px;height:44px}h1{font-size:23px}.page-heading p{font-size:14px}.filter-group{flex-wrap:wrap}.filters select{min-width:145px}.table-footer{justify-content:center}#display-count{width:100%;text-align:center}.page-size{margin:0 auto}}
 </style>
 </head>
 <body>
 <main>
-<header>
- <div class="eyebrow">FOOTBALL PREDICTION LAB</div>
- <h1>Archives des pronostics</h1>
- <p>Consultez simplement les résultats historiques des moteurs, marché par marché.</p>
+<header class="page-heading">
+ <svg class="heading-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><ellipse cx="32" cy="12" rx="23" ry="8" stroke="currentColor" stroke-width="3"/><path d="M9 12v40c0 4.4 10.3 8 23 8s23-3.6 23-8V12M9 32c0 4.4 10.3 8 23 8s23-3.6 23-8M9 52c0 4.4 10.3 8 23 8s23-3.6 23-8" stroke="currentColor" stroke-width="3"/></svg>
+ <div class="heading-copy">
+  <div class="eyebrow">FOOTBALL PREDICTION LAB</div>
+  <h1>Archives des pronostics</h1>
+  <p>Consultez simplement les résultats historiques des moteurs, marché par marché.</p>
+ </div>
 </header>
-<section aria-label="Liste des matchs">
- <div id="list-summary" class="muted">Chargement des matchs archivés…</div>
- <div id="match-list" aria-live="polite"></div>
- <nav class="pagination" aria-label="Pagination des matchs">
-  <button id="prev" type="button" disabled>Précédent</button>
-  <span id="page-info">Page 1</span>
-  <button id="next" type="button" disabled>Suivant</button>
- </nav>
- <p class="footnote">Les pourcentages affichés correspondent aux probabilités enregistrées avant le coup d’envoi pour V2 et V2.1. V1 applique un filtre de fréquences historiques et ne produit pas de probabilité : son pourcentage n’est donc pas disponible. « Joué · résultat en attente » signifie que le coup d’envoi est passé mais que le résultat final n’est pas encore intégré à l’archive.</p>
+<section aria-label="Filtres et liste des matchs">
+ <div class="filters">
+  <div class="filter-group"><span class="filter-label">Marché :</span><div class="segmented" id="market-filter"><button class="active" data-value="all">Tous</button><button data-value="o15">O15</button><button data-value="o25">O25</button><button data-value="btts">BTTS</button></div></div>
+  <span class="filter-divider"></span>
+  <div class="filter-group"><span class="filter-label">Moteur :</span><div class="segmented" id="engine-filter"><button class="active" data-value="all">Tous</button><button data-value="v1">V1</button><button data-value="v2">V2</button><button data-value="v2_1">V2.1</button></div></div>
+  <span class="filter-divider"></span>
+  <div class="filter-group"><label class="filter-label" for="status-filter">Statut :</label><select id="status-filter"><option value="all">Tous les matchs</option><option value="scheduled">À jouer</option><option value="pending">Joué · résultat en attente</option><option value="finished">Terminés</option></select></div>
+  <div class="filter-group season"><label class="filter-label" for="season-filter">Saison :</label><select id="season-filter"><option value="all">Toutes les saisons</option></select></div>
+ </div>
+ <div class="table-shell">
+  <table aria-label="Historique des pronostics par match">
+   <thead id="table-head"></thead>
+   <tbody id="table-body"><tr><td colspan="14" class="empty">Chargement des archives…</td></tr></tbody>
+  </table>
+ </div>
+ <footer class="table-footer">
+  <div id="display-count">Chargement…</div>
+  <nav class="pager" id="pagination" aria-label="Pagination"></nav>
+  <select class="page-size" id="page-size" aria-label="Nombre de matchs par page"><option value="10">10 matchs par page</option><option value="20" selected>20 matchs par page</option></select>
+ </footer>
 </section>
 </main>
 <script>
 (async function(){
- const PAGE_SIZE=20, markets=[["o15","O15"],["o25","O25"],["btts","BTTS"]], engines=[["v1","V1"],["v2","V2"],["v2_1","V2.1"]];
- const list=document.getElementById("match-list"),summary=document.getElementById("list-summary"),prev=document.getElementById("prev"),next=document.getElementById("next"),pageInfo=document.getElementById("page-info");
- let matches=[],page=0;
- const fmtDate=value=>new Intl.DateTimeFormat("fr-FR",{dateStyle:"medium",timeStyle:"short"}).format(new Date(value));
- const make=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
- function predictionCell(record){
-  if(!record)return make("span","pick na","—");
-  if(record.forecast!=="yes"&&record.forecast!=="no")return make("span","pick na","Indisponible");
-  const isYes=record.forecast==="yes",el=make("span","pick "+(isYes?"yes":"no"),isYes?"OUI":"NON");
-  const pct=Number.isFinite(record.probability_yes)?(isYes?record.probability_yes:100-record.probability_yes):null;
-  const detail=pct===null?"% —":pct.toLocaleString("fr-FR",{maximumFractionDigits:2})+" %";
-  el.append(make("small","",detail));return el;
+ const MARKET_NAMES={o15:"O15 (plus de 1,5 but)",o25:"O25 (plus de 2,5 buts)",btts:"BTTS (les deux équipes marquent)"};
+ const ENGINE_NAMES={v1:"V1",v2:"V2",v2_1:"V2.1"};
+ const state={market:"all",engine:"all",status:"all",season:"all",page:1,pageSize:20,matches:[]};
+ const head=document.getElementById("table-head"),body=document.getElementById("table-body"),pagination=document.getElementById("pagination");
+ const displayCount=document.getElementById("display-count"),pageSize=document.getElementById("page-size");
+ const $=id=>document.getElementById(id);
+ const dateFmt=new Intl.DateTimeFormat("fr-FR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+ const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+ function statusOf(match){
+  const hasResult=match.records.some(r=>r.actual!==null&&r.actual!==undefined);
+  if(hasResult)return "finished";
+  return new Date(match.kickoff).getTime()<=Date.now()?"pending":"scheduled";
  }
- function statusFor(records,kickoff){
-  const actual=records.find(r=>r.actual!==null&&r.actual!==undefined);
-  if(actual)return ["Terminé","finished"];
-  return new Date(kickoff).getTime()<=Date.now()?["Joué · résultat en attente","pending"]:["À jouer",""];
+ function statusLabel(status){return status==="finished"?"Terminé":status==="pending"?"Joué · en attente":"À jouer";}
+ function pctText(record){
+  if(!record||!Number.isFinite(record.probability_yes))return "—";
+  const p=record.forecast==="yes"?record.probability_yes:100-record.probability_yes;
+  return Math.round(p)+" %";
+ }
+ function prediction(record){
+  if(!record||!["yes","no"].includes(record.forecast))return '<span class="prediction na">—</span>';
+  const yes=record.forecast==="yes";
+  const pct=pctText(record);
+  return '<span class="prediction '+(yes?"yes":"no")+'">'+(yes?"Oui":"Non")+'</span> <span class="probability">'+esc(pct)+'</span>';
+ }
+ function selectedColumns(){
+  const markets=state.market==="all"?Object.keys(MARKET_NAMES):[state.market];
+  const engines=state.engine==="all"?Object.keys(ENGINE_NAMES):[state.engine];
+  return {markets,engines};
+ }
+ function renderHead(){
+  const {markets,engines}=selectedColumns();
+  let first='<tr><th rowspan="2">Date ↕</th><th rowspan="2" class="match-col">Match</th>';
+  for(const market of markets)first+='<th class="group-head" colspan="'+engines.length+'">'+MARKET_NAMES[market]+'</th>';
+  first+='<th rowspan="2" class="group-start">Statut</th><th rowspan="2">Résultat</th></tr><tr>';
+  for(const market of markets)for(let i=0;i<engines.length;i++)first+='<th class="sub-head '+(i===0?"group-start":"")+'">'+ENGINE_NAMES[engines[i]]+'</th>';
+  first+='</tr>';head.innerHTML=first;
+ }
+ function filteredMatches(){
+  return state.matches.filter(match=>{
+   if(state.season!=="all"&&String(match.season)!==state.season)return false;
+   if(state.status!=="all"&&statusOf(match)!==state.status)return false;
+   if(state.market!=="all"&&!match.records.some(r=>r.market===state.market))return false;
+   if(state.engine!=="all"&&!match.records.some(r=>(state.market==="all"||r.market===state.market)&&r.engine===state.engine))return false;
+   return true;
+  });
+ }
+ function resultLabel(match){
+  const finished=match.records.some(r=>r.actual!==null&&r.actual!==undefined);
+  if(!finished)return '<span class="result pending">—</span>';
+  return '<span class="result unavailable">Résultat enregistré</span>';
  }
  function render(){
-  list.replaceChildren();
-  const totalPages=Math.max(1,Math.ceil(matches.length/PAGE_SIZE));
-  const start=page*PAGE_SIZE,shown=matches.slice(start,start+PAGE_SIZE);
-  if(!shown.length){list.append(make("div","empty","Aucun match archivé disponible."));}
-  for(const match of shown){
-   const card=make("article","match-card");
-   const top=make("div","match-top"),left=make("div","");
-   left.append(make("div","match-date",fmtDate(match.kickoff)));
-   const teams=make("div","teams");teams.append(document.createTextNode(match.home+" "),make("span","","vs"),document.createTextNode(" "+match.away));left.append(teams);
-   const [status,statusClass]=statusFor(match.records,match.kickoff);top.append(left,make("span","status "+statusClass,status));card.append(top);
-   const grid=make("div","markets");
-   for(const [marketId,marketName] of markets){
-    const box=make("section","market");box.append(make("div","market-title",marketName));
-    const rows=make("div","engine-list");
-    for(const [engineId,engineName] of engines){
-     const record=match.byKey[marketId+":"+engineId];
-     const row=make("div","engine");row.append(make("span","engine-name",engineName),predictionCell(record));rows.append(row);
+  renderHead();
+  const all=filteredMatches(),pages=Math.max(1,Math.ceil(all.length/state.pageSize));
+  state.page=Math.min(state.page,pages);
+  const start=(state.page-1)*state.pageSize,items=all.slice(start,start+state.pageSize);
+  if(!items.length){body.innerHTML='<tr><td colspan="14" class="empty">Aucun match ne correspond aux filtres.</td></tr>';}
+  else{
+   const {markets,engines}=selectedColumns();
+   body.innerHTML=items.map(match=>{
+    let row='<tr><td class="date">'+esc(dateFmt.format(new Date(match.kickoff)))+'</td><td class="match">'+esc(match.home)+'<span class="team-separator">–</span>'+esc(match.away)+'</td>';
+    for(const market of markets)for(let i=0;i<engines.length;i++){
+     const record=match.byKey[market+":"+engines[i]];
+     row+='<td class="'+(i===0?"group-start":"")+'">'+prediction(record)+'</td>';
     }
-    box.append(rows);grid.append(box);
-   }
-   card.append(grid);list.append(card);
+    const status=statusOf(match);
+    row+='<td class="group-start"><span class="status-pill '+status+'">'+statusLabel(status)+'</span></td><td>'+resultLabel(match)+'</td></tr>';
+    return row;
+   }).join("");
   }
-  summary.textContent=matches.length+" matchs archivés · "+PAGE_SIZE+" maximum par page";
-  pageInfo.textContent="Page "+(page+1)+" / "+totalPages;
-  prev.disabled=page===0;next.disabled=page>=totalPages-1;
+  displayCount.textContent=all.length?"Affichage de "+(start+1)+" à "+Math.min(start+state.pageSize,all.length)+" sur "+all.length+" matchs":"0 match";
+  renderPagination(pages);
  }
- prev.addEventListener("click",()=>{if(page>0){page--;render();window.scrollTo({top:0,behavior:"smooth"});}});
- next.addEventListener("click",()=>{if((page+1)*PAGE_SIZE<matches.length){page++;render();window.scrollTo({top:0,behavior:"smooth"});}});
+ function renderPagination(pages){
+  pagination.innerHTML="";
+  const add=(label,target,disabled,active=false)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.disabled=disabled;if(active)b.className="active";b.addEventListener("click",()=>{state.page=target;render();});pagination.append(b);};
+  add("«",1,state.page===1);add("‹",Math.max(1,state.page-1),state.page===1);
+  let nums=[];if(pages<=7){nums=Array.from({length:pages},(_,i)=>i+1);}else{nums=[1,2,3,4,5];if(state.page>5)nums=[1,state.page-1,state.page,state.page+1];if(state.page<pages-3)nums=[1,2,3,4,5];if(!nums.includes(pages))nums.push(pages);}
+  let last=0;for(const n of nums){if(n-last>1){const dots=document.createElement("span");dots.textContent="…";dots.style.padding="0 4px";pagination.append(dots);}add(String(n),n,false,n===state.page);last=n;}
+  add("›",Math.min(pages,state.page+1),state.page===pages);add("»",pages,state.page===pages);
+ }
+ function wireSegments(id,key){
+  $(id).addEventListener("click",event=>{const btn=event.target.closest("button[data-value]");if(!btn)return;state[key]=btn.dataset.value;state.page=1;$(id).querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));render();});
+ }
+ wireSegments("market-filter","market");wireSegments("engine-filter","engine");
+ $("status-filter").addEventListener("change",e=>{state.status=e.target.value;state.page=1;render();});
+ $("season-filter").addEventListener("change",e=>{state.season=e.target.value;state.page=1;render();});
+ pageSize.addEventListener("change",e=>{state.pageSize=Number(e.target.value);state.page=1;render();});
  try{
   const response=await fetch("./data/specialized-engine-history.json",{cache:"no-store"});
-  if(!response.ok)throw new Error("Impossible de charger les archives des pronostics.");
+  if(!response.ok)throw new Error("Impossible de charger les archives.");
   const archive=await response.json(),groups=new Map();
   for(const record of archive.records||[]){
    if(!record.match_id||!record.kickoff_utc)continue;
-   if(!groups.has(record.match_id))groups.set(record.match_id,{id:record.match_id,kickoff:record.kickoff_utc,home:record.home_team||"Équipe domicile",away:record.away_team||"Équipe extérieure",records:[],byKey:{}});
+   if(!groups.has(record.match_id))groups.set(record.match_id,{id:record.match_id,kickoff:record.kickoff_utc,home:record.home_team||"Équipe domicile",away:record.away_team||"Équipe extérieure",season:record.season||"Non renseignée",records:[],byKey:{}});
    const match=groups.get(record.match_id);match.records.push(record);match.byKey[record.market+":"+record.engine]=record;
   }
-  matches=[...groups.values()].sort((a,b)=>new Date(b.kickoff)-new Date(a.kickoff));
+  state.matches=[...groups.values()].sort((a,b)=>new Date(b.kickoff)-new Date(a.kickoff));
+  const seasons=[...new Set(state.matches.map(m=>String(m.season)))].sort((a,b)=>b.localeCompare(a,"fr",{numeric:true}));
+  for(const season of seasons){const option=document.createElement("option");option.value=season;option.textContent=season;$("season-filter").append(option);}
   render();
- }catch(error){summary.textContent="";list.append(make("div","empty",error.message));prev.disabled=true;next.disabled=true;}
+ }catch(error){head.innerHTML="";body.innerHTML='<tr><td colspan="14" class="empty">'+esc(error.message)+'</td></tr>';displayCount.textContent="";}
 })();
 </script>
 <script src="./scripts/display/sidebar.js" defer></script>
