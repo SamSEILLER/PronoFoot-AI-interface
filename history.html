@@ -7,29 +7,15 @@
 <link rel="icon" type="image/svg+xml" href="./assets/football-ai-circuit.svg">
 <title>Archives des pronostics — PronoFoot AI</title>
 <style>
-:root{color-scheme:light;--ink:#142b45;--muted:#60758b;--line:#dce5ee;--blue:#1769c2;--green:#168447;--red:#c43d3d}
-*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font:15px Inter,"Segoe UI",Roboto,Arial,sans-serif}
-main{width:min(980px,100%);margin:auto;padding:28px 20px 48px}header{margin-bottom:22px}
+:root{color-scheme:light;--ink:#142b45;--muted:#60758b;--blue:#1769c2}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fa;color:var(--ink);font:15px Inter,"Segoe UI",Roboto,Arial,sans-serif}
+main{width:min(980px,100%);margin:auto;padding:28px 20px 48px}
+header{margin-bottom:22px}
 .eyebrow{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue)}
-h1{font-size:30px;margin:7px 0}header p,.section-note{color:var(--muted);line-height:1.5;margin:0}
-section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:16px 0}h2{font-size:19px;margin:0 0 5px}
-.market-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
-.market-tabs button{border:1px solid var(--line);border-radius:8px;padding:9px 16px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-.market-tabs button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
-.donut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
-.donut-card{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;background:#fff;min-width:0}
-.donut-card h3{font-size:15px;margin:0 0 8px}.donut-wrap{position:relative;width:100%;height:145px}
-.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.donut-center strong{font-size:20px;color:var(--ink)}.donut-center span{font-size:11px;color:var(--muted)}
-.donut-legend{font-size:12px;color:var(--muted);margin-top:5px}.empty{padding:24px;color:var(--muted);text-align:center}
-.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.comparison article{border:1px solid var(--line);border-radius:9px;padding:12px;background:#fbfdff}
-.comparison strong{display:block;font-size:14px;margin-bottom:5px}.delta{font-size:20px;font-weight:800}
-.delta.positive{color:var(--green)}.delta.negative{color:var(--red)}
-.sample{font-size:12px;color:var(--muted);margin-top:5px}
-.notice{margin-top:14px;padding:10px 12px;border-radius:8px;background:#f5f8fb;color:var(--muted);font-size:12px;line-height:1.45}
-.updated{font-size:12px;color:var(--muted);margin-top:12px}
-@media(max-width:760px){.donut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}\n@media(max-width:480px){main{padding:20px 12px 30px}section{padding:15px}h1{font-size:26px}.donut-grid{gap:8px}.donut-wrap{height:125px}.comparison{grid-template-columns:1fr}}
+h1{font-size:30px;margin:7px 0}
+header p{color:var(--muted);line-height:1.5;margin:0}
+@media(max-width:480px){main{padding:20px 12px 30px}h1{font-size:26px}}
 </style>
 </head>
 <body>
@@ -39,88 +25,7 @@ section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:
  <h1>Archives des pronostics</h1>
  <p>Consultez simplement les résultats historiques des moteurs, marché par marché.</p>
 </header>
-<section aria-labelledby="results-title">
- <h2 id="results-title">Comparer les moteurs</h2>
- <p class="section-note">Choisissez un marché. Les versions sont comparées sur les mêmes matchs.</p>
- <nav class="market-tabs" aria-label="Choisir le marché">
-  <button type="button" data-market="over_1_5" aria-pressed="true">O15</button>
-  <button type="button" data-market="over_2_5" aria-pressed="false">O25</button>
-  <button type="button" data-market="btts" aria-pressed="false">BTTS</button>
- </nav>
- <div class="donut-grid" id="comparison"><div class="empty">Chargement des archives…</div></div>
- <div class="comparison" id="deltas"></div>
- <div class="notice" id="sample-note">Comparaison sur les mêmes matchs.</div>
- <div class="updated" id="updated"></div>
-</section>
-<section aria-labelledby="legacy-title">
- <h2 id="legacy-title">Anciennes archives — moteurs historiques</h2>
- <p class="section-note">Données conservées séparément des moteurs spécialisés actuels. Les effectifs diffèrent selon les versions : ces résultats ne constituent pas une comparaison sur un échantillon commun.</p>
- <div class="comparison" id="legacy-comparison"><div class="empty">Chargement des anciennes archives…</div></div>
- <div class="notice">Historique issu des archives V1, V1.1, V2 et V3. Les résultats V3 comprennent des données de base V2 importées lors de l'initialisation, puis des prédictions V3 contextualisées. À interpréter avec prudence.</div>
-</section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-<script>
-(async function(){
- const names={v1:"V1",v2:"V2",v2_1:"V2.1"};
- const legacyNames={v1:"V1",v1_1:"V1.1",v2:"V2",v3:"V3"};
- const legacyEl=document.getElementById("legacy-comparison");
- async function renderLegacy(){
-  try{
-   const response=await fetch("./data/backtest/backtest-report.json",{cache:"no-store"});
-   if(!response.ok)throw new Error("Anciennes archives indisponibles.");
-   const report=await response.json(), metrics=report.metrics_by_engine_market||{};
-   const marketKey={o15:"over_1_5",o25:"over_2_5",btts:"btts"}[selected];
-   legacyEl.innerHTML="";
-   for(const id of ["v1","v1_1","v2","v3"]){
-    const m=metrics[id+":"+marketKey+":all"];
-    const card=document.createElement("article");card.className="donut-card";
-    const title=document.createElement("strong");title.textContent=legacyNames[id];
-    const value=document.createElement("div");value.className="delta";
-    value.textContent=m&&m.accuracy!=null?(Number(m.accuracy*100).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %"):"—";
-    const count=document.createElement("div");count.className="sample";
-    count.textContent=m?(m.eligible_predictions+" pronostics évalués"):"Donnée indisponible";
-    card.append(title,value,count);legacyEl.append(card);
-   }
-  }catch(error){legacyEl.innerHTML='<div class="empty">'+error.message+'</div>';}
- }
- const buttons=[...document.querySelectorAll("[data-market]")],chartEl=document.getElementById("comparison"),deltasEl=document.getElementById("deltas");
- let archive=null,selected="o15",charts=[];
- function clear(){charts.forEach(c=>c.destroy());charts=[];chartEl.innerHTML="";deltasEl.innerHTML="";}
- function empty(message){clear();chartEl.innerHTML='<div class="empty">'+message+'</div>';}
- function render(){
-  clear();
-  const metrics=archive.summary?.[selected]||{};
-  let shown=0,totalSnapshots=0,totalEvaluated=0,totalAwaiting=0;
-  for(const id of ["v1","v2","v2_1"]){
-   const m=metrics[id];if(!m)continue;
-   const ok=Number(m.correct||0),evaluated=Number(m.evaluated||0),ko=Math.max(0,evaluated-ok);
-   totalSnapshots+=Number(m.snapshots||0);totalEvaluated+=evaluated;totalAwaiting+=Number(m.awaiting_result||0);
-   const card=document.createElement("article");card.className="donut-card";
-   const title=document.createElement("h3");title.textContent=names[id];
-   const wrap=document.createElement("div");wrap.className="donut-wrap";
-   const canvas=document.createElement("canvas");canvas.setAttribute("role","img");canvas.setAttribute("aria-label",names[id]+": "+ok+" pronostics corrects sur "+evaluated+" évalués");
-   const center=document.createElement("div");center.className="donut-center";
-   const number=document.createElement("strong");number.textContent=evaluated?ok+"/"+evaluated:"—";
-   const label=document.createElement("span");label.textContent=evaluated?"OK / évalués":"En attente";
-   center.append(number,label);wrap.append(canvas,center);
-   const accuracy=document.createElement("div");accuracy.className="donut-legend";
-   accuracy.textContent=evaluated?(Number(m.accuracy_pct).toLocaleString("fr-FR",{maximumFractionDigits:1})+" % de réussite"):"Aucun résultat évalué";
-   const count=document.createElement("div");count.className="sample";
-   count.textContent=(m.snapshots||0)+" snapshots · "+(m.awaiting_result||0)+" en attente";
-   card.append(title,wrap,accuracy,count);chartEl.append(card);
-   charts.push(new Chart(canvas,{type:"doughnut",data:{labels:["Correct","Incorrect"],datasets:[{data:evaluated?[ok,ko]:[0,1],backgroundColor:["#219653","#e3eaf1"],borderWidth:0,hoverOffset:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:"76%",plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>x.label+": "+x.raw}}}}}));
-   shown++;
-  }
-  if(!shown){empty("Aucune archive spécialisée disponible pour ce marché.");return;}
-  document.getElementById("sample-note").textContent="Snapshots enregistrés : "+totalSnapshots+" · Pronostics évalués après résultat final : "+totalEvaluated+" · En attente du résultat : "+totalAwaiting+". Chaque moteur est compté sur ses propres snapshots ; les matchs sans prédiction exploitable ne sont pas inclus dans le taux de réussite.";
-  document.getElementById("updated").textContent="Archives mises à jour le "+new Date(archive.generated_at_utc).toLocaleString("fr-FR")+".";
- }
- buttons.forEach(button=>button.addEventListener("click",()=>{selected=button.dataset.market;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));if(archive&&window.Chart)render();renderLegacy();}));
- try{const response=await fetch("./data/specialized-engine-history.json",{cache:"no-store"});if(!response.ok)throw new Error("Les archives spécialisées sont en cours de constitution.");archive=await response.json();if(!window.Chart)throw new Error("Le graphique n'a pas pu être chargé.");render();renderLegacy();}
- catch(error){empty(error.message);}
-})();
-</script>
 <script src="./scripts/display/sidebar.js" defer></script>
 </body>
 </html>
