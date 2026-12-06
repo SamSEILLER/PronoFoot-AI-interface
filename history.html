@@ -7,15 +7,39 @@
 <link rel="icon" type="image/svg+xml" href="./assets/football-ai-circuit.svg">
 <title>Archives des pronostics — PronoFoot AI</title>
 <style>
-:root{color-scheme:light;--ink:#142b45;--muted:#60758b;--blue:#1769c2}
+:root{color-scheme:light;--ink:#142b45;--muted:#60758b;--line:#dce5ee;--blue:#1769c2;--green:#168447;--red:#c43d3d;--amber:#9a6700}
 *{box-sizing:border-box}
 body{margin:0;background:#f4f7fa;color:var(--ink);font:15px Inter,"Segoe UI",Roboto,Arial,sans-serif}
-main{width:min(980px,100%);margin:auto;padding:28px 20px 48px}
+main{width:min(1120px,100%);margin:auto;padding:28px 20px 48px}
 header{margin-bottom:22px}
 .eyebrow{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--blue)}
 h1{font-size:30px;margin:7px 0}
-header p{color:var(--muted);line-height:1.5;margin:0}
-@media(max-width:480px){main{padding:20px 12px 30px}h1{font-size:26px}}
+header p,.muted{color:var(--muted);line-height:1.5;margin:0}
+#match-list{display:grid;gap:12px;margin-top:20px}
+.match-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 1px 2px #142b4508}
+.match-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}
+.match-date{font-size:12px;color:var(--muted);margin-bottom:5px}
+.teams{font-size:17px;font-weight:750;line-height:1.35}
+.teams span{color:var(--muted);font-weight:500;padding:0 5px}
+.status{white-space:nowrap;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700;background:#edf2f7;color:#526579}
+.status.pending{background:#fff4d6;color:#805b00}.status.finished{background:#e8f5ed;color:#176b3b}
+.markets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.market{border:1px solid var(--line);border-radius:9px;padding:10px;background:#fbfdff;min-width:0}
+.market-title{font-size:13px;font-weight:800;margin-bottom:8px}
+.engine-list{display:grid;gap:6px}
+.engine{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.engine-name{color:var(--muted);font-weight:700;min-width:34px}
+.pick{font-weight:800;white-space:nowrap}
+.pick.yes{color:var(--green)}.pick.no{color:var(--red)}.pick.na{color:#7a8795;font-weight:600}
+.pick small{font-size:11px;font-weight:600;color:var(--muted);margin-left:3px}
+.empty{padding:30px 18px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted)}
+.pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:20px}
+.pagination button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}
+.pagination button:disabled{opacity:.4;cursor:not-allowed}
+#page-info{font-size:13px;color:var(--muted);min-width:105px;text-align:center}
+.footnote{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.5}
+@media(max-width:760px){.markets{grid-template-columns:1fr}.match-card{padding:13px}.match-top{margin-bottom:11px}}
+@media(max-width:480px){main{padding:20px 12px 30px}h1{font-size:26px}.teams{font-size:15px}.match-top{gap:8px}.status{font-size:11px;padding:5px 8px}}
 </style>
 </head>
 <body>
@@ -25,7 +49,80 @@ header p{color:var(--muted);line-height:1.5;margin:0}
  <h1>Archives des pronostics</h1>
  <p>Consultez simplement les résultats historiques des moteurs, marché par marché.</p>
 </header>
+<section aria-label="Liste des matchs">
+ <div id="list-summary" class="muted">Chargement des matchs archivés…</div>
+ <div id="match-list" aria-live="polite"></div>
+ <nav class="pagination" aria-label="Pagination des matchs">
+  <button id="prev" type="button" disabled>Précédent</button>
+  <span id="page-info">Page 1</span>
+  <button id="next" type="button" disabled>Suivant</button>
+ </nav>
+ <p class="footnote">Les pourcentages affichés correspondent aux probabilités enregistrées avant le coup d’envoi pour V2 et V2.1. V1 applique un filtre de fréquences historiques et ne produit pas de probabilité : son pourcentage n’est donc pas disponible. « Joué · résultat en attente » signifie que le coup d’envoi est passé mais que le résultat final n’est pas encore intégré à l’archive.</p>
+</section>
 </main>
+<script>
+(async function(){
+ const PAGE_SIZE=20, markets=[["o15","O15"],["o25","O25"],["btts","BTTS"]], engines=[["v1","V1"],["v2","V2"],["v2_1","V2.1"]];
+ const list=document.getElementById("match-list"),summary=document.getElementById("list-summary"),prev=document.getElementById("prev"),next=document.getElementById("next"),pageInfo=document.getElementById("page-info");
+ let matches=[],page=0;
+ const fmtDate=value=>new Intl.DateTimeFormat("fr-FR",{dateStyle:"medium",timeStyle:"short"}).format(new Date(value));
+ const make=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;};
+ function predictionCell(record){
+  if(!record)return make("span","pick na","—");
+  if(record.forecast!=="yes"&&record.forecast!=="no")return make("span","pick na","Indisponible");
+  const isYes=record.forecast==="yes",el=make("span","pick "+(isYes?"yes":"no"),isYes?"OUI":"NON");
+  const pct=Number.isFinite(record.probability_yes)?(isYes?record.probability_yes:100-record.probability_yes):null;
+  const detail=pct===null?"% —":pct.toLocaleString("fr-FR",{maximumFractionDigits:2})+" %";
+  el.append(make("small","",detail));return el;
+ }
+ function statusFor(records,kickoff){
+  const actual=records.find(r=>r.actual!==null&&r.actual!==undefined);
+  if(actual)return ["Terminé","finished"];
+  return new Date(kickoff).getTime()<=Date.now()?["Joué · résultat en attente","pending"]:["À jouer",""];
+ }
+ function render(){
+  list.replaceChildren();
+  const totalPages=Math.max(1,Math.ceil(matches.length/PAGE_SIZE));
+  const start=page*PAGE_SIZE,shown=matches.slice(start,start+PAGE_SIZE);
+  if(!shown.length){list.append(make("div","empty","Aucun match archivé disponible."));}
+  for(const match of shown){
+   const card=make("article","match-card");
+   const top=make("div","match-top"),left=make("div","");
+   left.append(make("div","match-date",fmtDate(match.kickoff)));
+   const teams=make("div","teams");teams.append(document.createTextNode(match.home+" "),make("span","","vs"),document.createTextNode(" "+match.away));left.append(teams);
+   const [status,statusClass]=statusFor(match.records,match.kickoff);top.append(left,make("span","status "+statusClass,status));card.append(top);
+   const grid=make("div","markets");
+   for(const [marketId,marketName] of markets){
+    const box=make("section","market");box.append(make("div","market-title",marketName));
+    const rows=make("div","engine-list");
+    for(const [engineId,engineName] of engines){
+     const record=match.byKey[marketId+":"+engineId];
+     const row=make("div","engine");row.append(make("span","engine-name",engineName),predictionCell(record));rows.append(row);
+    }
+    box.append(rows);grid.append(box);
+   }
+   card.append(grid);list.append(card);
+  }
+  summary.textContent=matches.length+" matchs archivés · "+PAGE_SIZE+" maximum par page";
+  pageInfo.textContent="Page "+(page+1)+" / "+totalPages;
+  prev.disabled=page===0;next.disabled=page>=totalPages-1;
+ }
+ prev.addEventListener("click",()=>{if(page>0){page--;render();window.scrollTo({top:0,behavior:"smooth"});}});
+ next.addEventListener("click",()=>{if((page+1)*PAGE_SIZE<matches.length){page++;render();window.scrollTo({top:0,behavior:"smooth"});}});
+ try{
+  const response=await fetch("./data/specialized-engine-history.json",{cache:"no-store"});
+  if(!response.ok)throw new Error("Impossible de charger les archives des pronostics.");
+  const archive=await response.json(),groups=new Map();
+  for(const record of archive.records||[]){
+   if(!record.match_id||!record.kickoff_utc)continue;
+   if(!groups.has(record.match_id))groups.set(record.match_id,{id:record.match_id,kickoff:record.kickoff_utc,home:record.home_team||"Équipe domicile",away:record.away_team||"Équipe extérieure",records:[],byKey:{}});
+   const match=groups.get(record.match_id);match.records.push(record);match.byKey[record.market+":"+record.engine]=record;
+  }
+  matches=[...groups.values()].sort((a,b)=>new Date(b.kickoff)-new Date(a.kickoff));
+  render();
+ }catch(error){summary.textContent="";list.append(make("div","empty",error.message));prev.disabled=true;next.disabled=true;}
+})();
+</script>
 <script src="./scripts/display/sidebar.js" defer></script>
 </body>
 </html>
