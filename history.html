@@ -160,10 +160,9 @@ tbody td.match{text-align:left;font-weight:750;color:#172e4b;min-width:270px}
   for(const market of MARKET_ORDER){
    const rows=summary[market]||{},evaluated=ENGINE_ORDER.reduce((n,id)=>n+Number(rows[id]?.evaluated||0),0);
    const snapshots=ENGINE_ORDER.reduce((n,id)=>n+Number(rows[id]?.snapshots||0),0);
-   const correct=ENGINE_ORDER.reduce((n,id)=>n+Number(rows[id]?.correct||0),0);
-   const rate=evaluated?100*correct/evaluated:null;
-   $("kpi-"+market).textContent=rate===null?"En attente":fmtPct(rate);
-   $("kpi-"+market+"-detail").textContent=fmtInt(evaluated)+" évalués · "+fmtInt(snapshots)+" snapshots";
+   const marketMatches=new Set((archive.records||[]).filter(r=>r.market===market).map(r=>r.match_id).filter(Boolean)).size;
+   $("kpi-"+market).textContent=fmtInt(marketMatches)+" matchs";
+   $("kpi-"+market+"-detail").textContent=fmtInt(evaluated)+" pronostics évalués sur "+fmtInt(snapshots);
   }
   const bodyRows=ENGINE_ORDER.map(id=>{
    const cells=MARKET_ORDER.map(market=>{
