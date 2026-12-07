@@ -7,7 +7,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 2,
-      "generated_at_utc": "2026-12-07T07:43:53.346496Z",
+      "generated_at_utc": "2026-12-07T07:48:29.366094Z",
       "engine_metadata": {
         "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité."
       },
@@ -17,14 +17,14 @@
       "duplicate_match_ids": [],
       "duplicate_record_count": 0,
       "counters": {
-        "non_historical_or_future_record": 39,
-        "missing_or_invalid_final_score": 39,
-        "evaluation_status_pending": 39,
-        "valid_final_score": 264,
-        "evaluation_status_finished": 264
+        "non_historical_or_future_record": 14,
+        "missing_or_invalid_final_score": 14,
+        "evaluation_status_pending": 14,
+        "valid_final_score": 289,
+        "evaluation_status_finished": 289
       },
-      "historical_records": 264,
-      "eligible_match_records": 264,
+      "historical_records": 289,
+      "eligible_match_records": 289,
       "markets": {
         "over_1_5": {
           "present": 303,
@@ -56,7 +56,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 1,
-      "generated_at_utc": "2026-12-06T08:43:47.844779Z",
+      "generated_at_utc": "2026-12-07T07:47:39.801039Z",
       "engine_metadata": {
         "description": "Moteur V1.1 indépendant : fréquences V1 conservées; seuils par marché de 85 % (+1,5), 75 % (+2,5) et 65 % (BTTS), appliqués aux deux équipes; minimum 2 matchs valides par équipe. Aucun calcul de probabilité.",
         "name": "Fréquences historiques V1.1",
@@ -69,41 +69,41 @@
         "source_engine": "v1",
         "calibration_status": "descriptive_not_probability"
       },
-      "records": 416,
-      "unique_match_ids": 416,
+      "records": 440,
+      "unique_match_ids": 440,
       "missing_match_ids": 0,
       "duplicate_match_ids": [],
       "duplicate_record_count": 0,
       "counters": {
-        "valid_final_score": 222,
-        "evaluation_status_finished": 222,
-        "missing_or_invalid_final_score": 194,
-        "evaluation_status_pending": 194,
-        "non_historical_or_future_record": 192,
-        "missing_snapshot_time_non_historical": 164
+        "valid_final_score": 247,
+        "evaluation_status_finished": 247,
+        "non_historical_or_future_record": 193,
+        "missing_or_invalid_final_score": 193,
+        "evaluation_status_pending": 193,
+        "missing_snapshot_time_non_historical": 179
       },
-      "historical_records": 224,
-      "eligible_match_records": 222,
+      "historical_records": 247,
+      "eligible_match_records": 247,
       "markets": {
         "over_1_5": {
-          "present": 416,
-          "verdict_available": 413,
-          "descriptive_frequency": 416
+          "present": 440,
+          "verdict_available": 439,
+          "descriptive_frequency": 440
         },
         "over_2_5": {
-          "present": 416,
-          "verdict_available": 413,
-          "descriptive_frequency": 416
+          "present": 440,
+          "verdict_available": 439,
+          "descriptive_frequency": 440
         },
         "btts": {
-          "present": 416,
-          "verdict_available": 413,
-          "descriptive_frequency": 416
+          "present": 440,
+          "verdict_available": 439,
+          "descriptive_frequency": 440
         }
       },
       "snapshot_lag_hours": {
-        "count": 252,
-        "mean": 32.44,
+        "count": 261,
+        "mean": 32.55,
         "min": 15.38,
         "max": 60.1
       },
@@ -115,7 +115,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 4,
-      "generated_at_utc": "2026-12-07T07:43:53.478048Z",
+      "generated_at_utc": "2026-12-07T07:48:29.608649Z",
       "engine_metadata": {
         "engine": "V2",
         "model": "independent_poisson_total_goals_btts_v1",
@@ -129,14 +129,14 @@
       "duplicate_match_ids": [],
       "duplicate_record_count": 0,
       "counters": {
-        "non_historical_or_future_record": 39,
-        "missing_or_invalid_final_score": 39,
-        "evaluation_status_pending": 39,
-        "valid_final_score": 70,
-        "evaluation_status_finished": 70
+        "non_historical_or_future_record": 14,
+        "missing_or_invalid_final_score": 14,
+        "evaluation_status_pending": 14,
+        "valid_final_score": 95,
+        "evaluation_status_finished": 95
       },
-      "historical_records": 70,
-      "eligible_match_records": 70,
+      "historical_records": 95,
+      "eligible_match_records": 95,
       "markets": {
         "over_1_5": {
           "present": 109,
@@ -156,7 +156,7 @@
       },
       "snapshot_lag_hours": {
         "count": 109,
-        "mean": 33.63,
+        "mean": 33.62,
         "min": 15.49,
         "max": 42.51
       },
@@ -168,7 +168,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 3,
-      "generated_at_utc": "2026-12-07T07:43:53.590882Z",
+      "generated_at_utc": "2026-12-07T07:48:29.741339Z",
       "engine_metadata": {
         "engine": "V3",
         "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
@@ -184,15 +184,15 @@
       "duplicate_match_ids": [],
       "duplicate_record_count": 0,
       "counters": {
-        "non_historical_or_future_record": 39,
-        "missing_or_invalid_final_score": 39,
-        "evaluation_status_pending": 39,
-        "valid_final_score": 65,
-        "evaluation_status_finished": 65,
+        "non_historical_or_future_record": 14,
+        "missing_or_invalid_final_score": 14,
+        "evaluation_status_pending": 14,
+        "valid_final_score": 90,
+        "evaluation_status_finished": 90,
         "snapshot_not_before_kickoff": 1
       },
-      "historical_records": 65,
-      "eligible_match_records": 64,
+      "historical_records": 90,
+      "eligible_match_records": 89,
       "markets": {
         "over_1_5": {
           "present": 104,
@@ -212,15 +212,15 @@
       },
       "snapshot_lag_hours": {
         "count": 103,
-        "mean": 12.18,
+        "mean": 12.17,
         "min": 0.6,
-        "max": 36.27
+        "max": 36.19
       },
       "source_provenance": {
         "v3_live_base_plus_context_recalculated": 104
       }
     }
   },
-  "generated_at_utc": "2026-12-07T07:43:54.795461+00:00",
+  "generated_at_utc": "2026-12-07T07:48:31.172589+00:00",
   "read_only": true
 }
