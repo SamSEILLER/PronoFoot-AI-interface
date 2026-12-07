@@ -172,7 +172,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
  </div>
 </header>
 <section class="overview" aria-label="Synthèse des archives">
- <article class="kpi"><div class="kpi-icon">▱</div><div class="kpi-copy"><div class="kpi-label">Matchs archivés</div><div class="kpi-value" id="kpi-total">—</div></div></article>
+ <article class="kpi"><div class="kpi-icon">▱</div><div class="kpi-copy"><div class="kpi-label">Matchs archivés</div><div class="kpi-value" id="kpi-total">—</div><div class="kpi-detail" id="kpi-total-detail">— au total · — joués · — en attente</div></div></article>
  <article class="kpi"><div class="kpi-icon">◎</div><div class="kpi-copy"><div class="kpi-label">O15 <small>(plus de 1,5 but)</small></div><div class="kpi-detail" id="kpi-o15-count">— matchs</div></div><span class="kpi-rate waiting" id="kpi-o15">En attente</span></article>
  <article class="kpi"><div class="kpi-icon">◎</div><div class="kpi-copy"><div class="kpi-label">O25 <small>(plus de 2,5 buts)</small></div><div class="kpi-detail" id="kpi-o25-count">— matchs</div></div><span class="kpi-rate waiting" id="kpi-o25">En attente</span></article>
  <article class="kpi"><div class="kpi-icon">◎</div><div class="kpi-copy"><div class="kpi-label">BTTS <small>(les deux équipes marquent)</small></div><div class="kpi-detail" id="kpi-btts-count">— matchs</div></div><span class="kpi-rate waiting" id="kpi-btts">En attente</span></article>
@@ -237,6 +237,10 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   })}));
   const unique=new Set(records.map(r=>r.match_id).filter(Boolean)).size;
   $("kpi-total").textContent=fmtInt(unique);
+  const uniqueMatches=[...new Map(records.filter(r=>r.match_id).map(r=>[r.match_id,r])).values()];
+  const played=uniqueMatches.filter(match=>Date.parse(match.kickoff_utc)<=Date.now()).length;
+  const waiting=unique-played;
+  $("kpi-total-detail").textContent=fmtInt(unique)+" au total · "+fmtInt(played)+" joués · "+fmtInt(waiting)+" en attente";
   const winners=MARKET_ORDER.map((market,index)=>{
    const eligible=rowsByEngine.map(row=>({id:row.id,...row.cells[index]})).filter(x=>x.evaluated>0);
    eligible.sort((a,b)=>b.rate-a.rate||b.evaluated-a.evaluated);
