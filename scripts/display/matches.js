@@ -496,7 +496,7 @@
         return { points:-5*unavailable.length, unavailable, scorers, coverage:anyGoalData ? "available" : "unavailable" };
       };
       const now = NOW;
-      const upcoming = matchRecords
+      let upcoming = matchRecords
         .filter((match) => match && match.match_category === "future" && match.status !== "cancelled")
         .filter((match) => match.home_team && match.away_team)
         .map((match) => ({ match, kickoff: Date.parse(match.kickoff_utc) }))
@@ -544,6 +544,17 @@
         const date = new Date(Date.UTC(year, month - 1, day + days));
         return date.toISOString().slice(0, 10);
       };
+      // Périmètre strict : aujourd'hui (J-0) et demain (J-1) à Paris uniquement.
+      const todayKey = parisDateKey(NOW);
+      const tomorrowKey = shiftDateKey(todayKey, 1);
+      upcoming = upcoming.filter(({ kickoff }) => {
+        const matchDate = parisDateKey(kickoff);
+        return matchDate >= todayKey && matchDate <= tomorrowKey;
+      });
+      // Masquer les filtres qui exposeraient des journées futures au-delà de J-1.
+      dateButtons.forEach((button) => {
+        if (button.dataset.dateFilter !== "today-tomorrow") button.hidden = true;
+      });
       const weekdayFormatter = new Intl.DateTimeFormat("fr-FR", {
         weekday: "long", timeZone: "Europe/Paris"
       });
