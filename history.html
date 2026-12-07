@@ -315,7 +315,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
  }
  function renderHead(){
   const {markets,engines}=selectedColumns();
-  let first='<tr><th rowspan="2">Date ↕</th><th rowspan="2" class="match-col">Match</th>';
+  let first='<tr><th rowspan="2">Date ↓</th><th rowspan="2" class="match-col">Match</th>';
   for(const market of markets)first+='<th class="group-head" colspan="'+engines.length+'">'+MARKET_NAMES[market]+'</th>';
   first+='<th rowspan="2" class="group-start">Statut</th><th rowspan="2">Résultat</th></tr><tr>';
   for(const market of markets)for(let i=0;i<engines.length;i++)first+='<th class="sub-head '+(i===0?"group-start":"")+'">'+ENGINE_NAMES[engines[i]]+'</th>';
@@ -328,6 +328,9 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
    if(state.market!=="all"&&!match.records.some(r=>r.market===state.market))return false;
    if(state.engine!=="all"&&!match.records.some(r=>(state.market==="all"||r.market===state.market)&&r.engine===state.engine))return false;
    return true;
+  }).sort((a,b)=>{
+   const aTime=Date.parse(a.kickoff),bTime=Date.parse(b.kickoff);
+   return (Number.isFinite(bTime)?bTime:0)-(Number.isFinite(aTime)?aTime:0);
   });
  }
  function resultLabel(match){
@@ -380,7 +383,9 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   for(const record of archive.records||[]){
    if(!record.match_id||!record.kickoff_utc)continue;
    if(!groups.has(record.match_id))groups.set(record.match_id,{id:record.match_id,kickoff:record.kickoff_utc,home:record.home_team||"Équipe domicile",away:record.away_team||"Équipe extérieure",season:record.season||"Non renseignée",records:[],byKey:{}});
-   const match=groups.get(record.match_id);match.records.push(record);match.byKey[record.market+":"+record.engine]=record;
+   const match=groups.get(record.match_id);
+   if(Date.parse(record.kickoff_utc)>Date.parse(match.kickoff))match.kickoff=record.kickoff_utc;
+   match.records.push(record);match.byKey[record.market+":"+record.engine]=record;
   }
   const now=new Date();
   const endOfToday=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
