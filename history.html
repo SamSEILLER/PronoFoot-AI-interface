@@ -381,12 +381,14 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   const threshold=Number.isFinite(record.selection_threshold_pct)?fmt(record.selection_threshold_pct):"non renseigné";
   return "Fréquence domicile : "+fmt(home.frequency_pct)+" ("+(home.matches_count??"—")+" matchs) · fréquence extérieur : "+fmt(away.frequency_pct)+" ("+(away.matches_count??"—")+" matchs) · moyenne : "+fmt(frequency.combined_mean_pct)+" · seuil : "+threshold+" · fréquence historique, pas une probabilité";
  }
- function prediction(record){
+ function prediction(record,showPercent){
   if(!record||!["yes","no"].includes(record.forecast))return '<span class="prediction na">—</span>';
   const yes=record.forecast==="yes";
-  const pct=pctText(record);
   const title=percentageTitle(record);
-  return '<span class="prediction '+(yes?"yes":"no")+'">'+(yes?"Oui":"Non")+'</span> <span class="probability"'+(title?' title="'+esc(title)+'"':'')+'>'+esc(probabilityLabel(record)+pct)+'</span>';
+  const verdict='<span class="prediction '+(yes?"yes":"no")+'">'+(yes?"Oui":"Non")+'</span>';
+  if(!showPercent)return verdict;
+  const pct=pctText(record);
+  return verdict+' <span class="probability"'+(title?' title="'+esc(title)+'"':'')+'>'+esc(probabilityLabel(record)+pct)+'</span>';
  }
  function selectedColumns(){
   const markets=state.market==="all"?Object.keys(MARKET_NAMES):[state.market];
@@ -426,11 +428,14 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   if(!items.length){body.innerHTML='<tr><td colspan="14" class="empty">Aucun match ne correspond aux filtres.</td></tr>';}
   else{
    const {markets,engines}=selectedColumns();
+   // Les pourcentages restent masqués en vue globale et apparaissent dès
+   // qu'un filtre Marché ou Moteur est sélectionné.
+   const showPercent=state.market!=="all"||state.engine!=="all";
    body.innerHTML=items.map(match=>{
     let row='<tr><td class="date">'+esc(dateFmt.format(new Date(match.kickoff)))+'</td><td class="match">'+esc(match.home)+'<span class="team-separator">–</span>'+esc(match.away)+'</td>';
     for(const market of markets)for(let i=0;i<engines.length;i++){
      const record=match.byKey[market+":"+engines[i]];
-     row+='<td class="'+(i===0?"group-start":"")+'">'+prediction(record)+'</td>';
+     row+='<td class="'+(i===0?"group-start":"")+'">'+prediction(record,showPercent)+'</td>';
     }
     const status=statusOf(match);
     row+='<td class="group-start"><span class="status-pill '+status+'">'+statusLabel(status)+'</span></td><td>'+resultLabel(match)+'</td></tr>';
