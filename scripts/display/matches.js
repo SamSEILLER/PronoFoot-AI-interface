@@ -409,12 +409,22 @@
             : '<p class="match-detail-empty">Fréquences historiques par équipe indisponibles : minimum 2 matchs valides par équipe ou données manquantes.</p>')
           + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le moteur</summary><ul class="o15-v1-rules-note">'
 
-          + '<li>Seuil normal de 70 % sur les deux équipes.</li>'
-          + '<li>Exception : une équipe au-dessus de 80 % et l’autre à 60 % minimum.</li>'
-          + '<li>Minimum : 2 matchs par équipe.</li>'
-          + '<li>Maximum : 10 matchs par équipe (les 10 plus récents).</li>'
-          + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
-          + '<li>Il s’agit d’une fréquence historique, pas d’une probabilité prédictive.</li>'
+          + (marketKey === "btts"
+            ? '<li>Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.</li>'
+              + '<li>Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.</li>'
+              + '<li>Le but de l’adversaire n’est pas nécessaire.</li>'
+              + '<li>Seuil normal : au moins 70 % pour chacune des deux équipes.</li>'
+              + '<li>Exception : une équipe au-dessus de 80 % et l’autre à 60 % minimum.</li>'
+              + '<li>Minimum : 2 matchs par équipe.</li>'
+              + '<li>Maximum : 10 matchs par équipe (les 10 plus récents).</li>'
+              + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
+              + '<li>Il s’agit d’une fréquence historique, pas d’une probabilité prédictive.</li>'
+            : '<li>Seuil normal de 70 % sur les deux équipes.</li>'
+              + '<li>Exception : une équipe au-dessus de 80 % et l’autre à 60 % minimum.</li>'
+              + '<li>Minimum : 2 matchs par équipe.</li>'
+              + '<li>Maximum : 10 matchs par équipe (les 10 plus récents).</li>'
+              + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
+              + '<li>Il s’agit d’une fréquence historique, pas d’une probabilité prédictive.</li>')
           + '</ul></details>';
         return section.outerHTML;
       };
