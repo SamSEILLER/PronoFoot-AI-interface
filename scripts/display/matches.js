@@ -391,7 +391,30 @@
         const status = market?.status || "unavailable";
         const verdict = status === "yes" ? "OUI" : status === "no" ? "NON" : "INDISPONIBLE";
         const color = status === "yes" ? "#15803d" : status === "no" ? "#b91c1c" : "#64748b";
-        return '<section class="over15-v1-panel over15-v1-1-panel"><header><strong style="color:#111827">'+engineName+' · <span style="color:'+color+'">'+verdict+'</span></strong><span>'+marketLabel+' · seuil '+(Number(market?.threshold)||70)+' %</span></header></section>';
+        const home = market?.home_frequency || {};
+        const away = market?.away_frequency || {};
+        const homeMatches = Number(home.matches || 0);
+        const awayMatches = Number(away.matches || 0);
+        const homePct = Number(home.percentage);
+        const awayPct = Number(away.percentage);
+        const enough = homeMatches >= 2 && awayMatches >= 2
+          && Number.isFinite(homePct) && Number.isFinite(awayPct);
+        const fmt = value => Number(value).toFixed(2).replace(".", ",") + " %";
+        const section = document.createElement("section");
+        section.className = "over15-v2-design fixed-historical-engine-panel over15-v1-1-panel";
+        section.innerHTML =
+          '<header class="over15-v2-design-head"><strong>'+engineName+' · <span style="color:'+color+'">'+verdict+'</span></strong><span>'+marketLabel+' · fréquence historique</span></header>'
+          + (enough
+            ? '<div class="over15-v2-design-probs fixed-team-columns"><div class="team-home"><strong>'+escapeHtml(selectedDetailMatch.home_team || "Équipe domicile")+'</strong><b>'+fmt(homePct)+'</b><span class="fixed-team-progress" role="img" aria-label="Fréquence '+fmt(homePct)+'"><i style="width:'+Math.max(0,Math.min(100,homePct))+'%"></i></span><small class="over15-historical-samples">'+Number(home.count || 0)+' / '+homeMatches+' matchs à domicile</small></div><div class="team-away"><strong>'+escapeHtml(selectedDetailMatch.away_team || "Équipe extérieure")+'</strong><b>'+fmt(awayPct)+'</b><span class="fixed-team-progress" role="img" aria-label="Fréquence '+fmt(awayPct)+'"><i style="width:'+Math.max(0,Math.min(100,awayPct))+'%"></i></span><small class="over15-historical-samples">'+Number(away.count || 0)+' / '+awayMatches+' matchs à l’extérieur</small></div></div>'
+            : '<p class="match-detail-empty">Fréquences historiques par équipe indisponibles : minimum 2 matchs valides par équipe ou données manquantes.</p>')
+          + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le moteur</summary><ul class="o15-v1-rules-note">'
+          + '<li>Fréquences historiques issues du moteur V1, avec des verdicts V1.1 indépendants.</li>'
+          + '<li>Seuil uniforme de 70 % appliqué séparément aux deux équipes.</li>'
+          + '<li>Minimum : 2 matchs valides par équipe.</li>'
+          + '<li>OUI si les deux équipes atteignent le seuil de 70 %, sinon NON.</li>'
+          + '<li>Il s’agit d’une fréquence historique, pas d’une probabilité prédictive.</li>'
+          + '</ul></details>';
+        return section.outerHTML;
       };
       const matchAnalyticsIndex = new Map();
       (Array.isArray(matchAnalytics?.competitions) ? matchAnalytics.competitions : []).forEach((competition) => {
