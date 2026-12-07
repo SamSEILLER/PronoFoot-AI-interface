@@ -497,14 +497,19 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
    }
   }
   const now=new Date();
-  const endOfToday=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
-  // Conserver tous les matchs historiques et J-1/J0, masquer uniquement
-  // les journées futures à partir de J+1 (date locale du navigateur).
+  // Périmètre demandé : archives à partir du 06/12/2026 12:00
+  // (heure de Paris), plus les rencontres futures de J0 et J+1 uniquement.
+  const archiveCutoff=new Date("2026-12-06T11:00:00Z");
+  const endOfDayAfterTomorrow=new Date(now.getFullYear(),now.getMonth(),now.getDate()+2);
   state.matches=[...groups.values()]
-   .filter(match=>Number.isFinite(new Date(match.kickoff).getTime())&&new Date(match.kickoff)<endOfToday)
+   .filter(match=>{
+    const kickoff=new Date(match.kickoff);
+    return Number.isFinite(kickoff.getTime())
+     && kickoff>archiveCutoff
+     && kickoff<endOfDayAfterTomorrow;
+   })
    .sort((a,b)=>new Date(b.kickoff)-new Date(a.kickoff));
-  // Le tableau de bord reprend exactement le périmètre visible dans la liste :
-  // tous les matchs historiques et J-1/J0, y compris les rencontres à venir.
+  // Les KPI et le tableau utilisent exactement ce même périmètre filtré.
   const visibleRecords=state.matches.flatMap(match=>match.records);
   renderDashboard({records:visibleRecords});
   const seasons=[...new Set(state.matches.map(m=>String(m.season)))].sort((a,b)=>b.localeCompare(a,"fr",{numeric:true}));
