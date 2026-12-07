@@ -830,7 +830,8 @@
               const matchCompetition=String(item?.competition_id || "").trim().toLowerCase();
               const otherCompetition=Boolean(targetCompetition && matchCompetition && targetCompetition!==matchCompetition);
               const compLabel=competitionLabel(item?.competition_id);
-              const tooltip=compactHistoryDate(item?.date)+" · "+compLabel+"\n"+name+" "+String(item?.score || "Score indisponible")+" "+String(item?.opponent || "Adversaire inconnu");
+              const orderedScore=item?.home_team && item?.away_team && Number.isFinite(Number(item?.home_score)) && Number.isFinite(Number(item?.away_score)) ? item.home_team+" "+item.home_score+"-"+item.away_score+" "+item.away_team : name+" "+String(item?.score || "Score indisponible")+" "+String(item?.opponent || "Adversaire inconnu");
+              const tooltip=compactHistoryDate(item?.date)+" · "+compLabel+"\n"+orderedScore;
               return '<span class="history-form-item"><span class="history-form-chip '+cls+(otherCompetition?" is-other-competition":"")+'" data-tooltip="'+escapeHtml(tooltip)+'" tabindex="0" aria-label="'+escapeHtml((result||"Résultat inconnu")+" — "+tooltip)+'">'+escapeHtml(result||"—")+'</span>'+(otherCompetition?'<span class="history-form-other-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><path d="M1.8 8h12.4M8 1.5c1.8 1.8 2.5 4 2.5 6.5S9.8 12.7 8 14.5C6.2 12.7 5.5 10.5 5.5 8S6.2 3.3 8 1.5z"/></svg></span>':'')+'</span>';
             }).join("");
             const validDates=results.map(item=>new Date(item?.date)).filter(date=>!Number.isNaN(date.getTime())).sort((a,b)=>a-b);
