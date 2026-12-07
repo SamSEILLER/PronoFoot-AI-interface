@@ -161,6 +161,41 @@ tbody tr:hover td{background:#e7f1fc}
 h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight:800;letter-spacing:-.5px}
 .page-heading p{margin:0;color:#526b86;font-size:16px}
 @media(max-width:700px){.page-heading{padding:0;gap:0;margin:0 0 16px 4px}h1{font-size:23px}.page-heading p{font-size:14px}}
+
+/* Synthèse J-1/J0 — intégration fidèle à la maquette validée */
+.overview{grid-template-columns:1.35fr repeat(3,minmax(0,1fr));gap:16px;margin:0 0 20px;align-items:stretch}
+.kpi{min-width:0;min-height:0;border-radius:20px;box-shadow:0 8px 18px #16487512;padding:18px 20px}
+.kpi-summary{display:flex;align-items:center;gap:18px;background:linear-gradient(145deg,#0872c5 0%,#07549a 56%,#073c78 100%)!important;border:1px solid #0b63aa!important;color:#fff;padding:22px 24px;box-shadow:0 9px 18px #07549a2b}
+.summary-icon{width:88px;align-self:stretch;display:grid;place-items:center;flex:none;border-right:1px solid #ffffff55;font-size:52px;color:#fff}
+.summary-main{flex:1;min-width:0}
+.kpi-summary .kpi-label{color:#fff;font-size:18px;white-space:normal}
+.info-mark{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:5px;border:2px solid #ffffffbd;border-radius:50%;font-size:13px;font-weight:900}
+.summary-total{display:flex;align-items:baseline;gap:10px;margin:7px 0 14px}
+.summary-total strong{font-size:66px;line-height:.95;letter-spacing:-2px;color:#fff;font-weight:900;font-variant-numeric:tabular-nums}
+.summary-total span{font-size:19px;font-weight:800;color:#fff}
+.summary-status{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.summary-status>span{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:8px 10px;border-radius:28px;font-size:16px;white-space:nowrap}
+.summary-status b{font-size:21px}
+.summary-status-played{background:#e2f8e9;color:#08703b}
+.summary-status-waiting{background:#fff0c8;color:#805600}
+.kpi-market{display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:linear-gradient(180deg,#fff 0%,#f8fbff 100%);padding:20px 18px 16px}
+.market-heading{display:flex;align-items:center;gap:14px;min-height:56px}
+.market-icon{width:54px;height:54px;display:grid;place-items:center;flex:none;border:4px solid #176db0;border-radius:50%;color:#176db0;font-size:31px;font-weight:900}
+.kpi-market .kpi-label{font-size:20px;color:#071d3c;white-space:normal;line-height:1.2}
+.kpi-market .kpi-label small{font-size:13px;font-weight:750}
+.market-total{font-size:26px;font-weight:900;color:#19395f;margin-top:5px;font-variant-numeric:tabular-nums}
+.market-status{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:15px;min-height:48px}
+.market-status>span{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 6px;font-size:16px;white-space:nowrap}
+.market-status b{font-size:20px}
+.market-played{background:#e0f7e7;color:#08703b}
+.market-waiting{background:#fff1cc;color:#805600}
+.market-rate{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;background:#edf4fc;color:#344f70;font-size:16px;font-weight:800}
+.market-rate>span{line-height:1.2}
+.market-rate small{display:block;font-size:12px;font-weight:650}
+.market-rate .kpi-rate{min-width:108px;padding:9px 12px;font-size:21px}
+@media(max-width:1250px){.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi-summary{min-height:210px}}
+@media(max-width:700px){.overview{grid-template-columns:1fr;gap:12px}.kpi-summary{padding:18px}.summary-icon{width:62px;font-size:40px}.summary-total strong{font-size:56px}.kpi-market{padding:16px}.market-rate{font-size:14px}.market-rate .kpi-rate{min-width:88px;font-size:18px}}
+@media(max-width:380px){.summary-status>span,.market-status>span{font-size:13px;gap:5px}.summary-status{gap:6px}.market-rate{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -172,10 +207,10 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
  </div>
 </header>
 <section class="overview" aria-label="Synthèse des archives">
- <article class="kpi"><div class="kpi-icon">▱</div><div class="kpi-copy"><div class="kpi-label">Matchs archivés</div><div class="kpi-value" id="kpi-total">—</div><div class="kpi-detail" id="kpi-total-detail">— au total · — joués · — en attente</div></div></article>
- <article class="kpi"><div class="kpi-icon">◎</div><div class="kpi-copy"><div class="kpi-label">O15 <small>(plus de 1,5 but)</small></div><div class="kpi-detail" id="kpi-o15-count">— matchs</div></div><span class="kpi-rate waiting" id="kpi-o15">En attente</span></article>
- <article class="kpi"><div class="kpi-icon">◎</div><div class="kpi-copy"><div class="kpi-label">O25 <small>(plus de 2,5 buts)</small></div><div class="kpi-detail" id="kpi-o25-count">— matchs</div></div><span class="kpi-rate waiting" id="kpi-o25">En attente</span></article>
- <article class="kpi"><div class="kpi-icon">◎</div><div class="kpi-copy"><div class="kpi-label">BTTS <small>(les deux équipes marquent)</small></div><div class="kpi-detail" id="kpi-btts-count">— matchs</div></div><span class="kpi-rate waiting" id="kpi-btts">En attente</span></article>
+ <article class="kpi kpi-summary"><div class="summary-icon" aria-hidden="true">▦</div><div class="summary-main"><div class="kpi-label">Matchs (J-1 et J-0) <span class="info-mark" title="Rencontres de la veille et du jour : matchs joués ou à venir.">i</span></div><div class="summary-total"><strong id="kpi-total">—</strong><span>matchs</span></div><div class="summary-status"><span class="summary-status-played"><b>✓</b><strong id="kpi-total-played">— joués</strong></span><span class="summary-status-waiting"><b>⌛</b><strong id="kpi-total-waiting">— en attente</strong></span></div></div></article>
+ <article class="kpi kpi-market"><div class="market-heading"><span class="market-icon">◎</span><div><div class="kpi-label">O15 <small>(plus de 1,5 but)</small></div><div class="market-total" id="kpi-o15-count">— matchs</div></div></div><div class="market-status"><span class="market-played"><b>✓</b><strong id="kpi-o15-played">— joués</strong></span><span class="market-waiting"><b>⌛</b><strong id="kpi-o15-waiting">— en attente</strong></span></div><div class="market-rate"><span>Taux de réussite <small>(sur matchs joués)</small></span><strong class="kpi-rate waiting" id="kpi-o15">En attente</strong></div></article>
+ <article class="kpi kpi-market"><div class="market-heading"><span class="market-icon">◎</span><div><div class="kpi-label">O25 <small>(plus de 2,5 buts)</small></div><div class="market-total" id="kpi-o25-count">— matchs</div></div></div><div class="market-status"><span class="market-played"><b>✓</b><strong id="kpi-o25-played">— joués</strong></span><span class="market-waiting"><b>⌛</b><strong id="kpi-o25-waiting">— en attente</strong></span></div><div class="market-rate"><span>Taux de réussite <small>(sur matchs joués)</small></span><strong class="kpi-rate waiting" id="kpi-o25">En attente</strong></div></article>
+ <article class="kpi kpi-market"><div class="market-heading"><span class="market-icon">◎</span><div><div class="kpi-label">BTTS <small>(les deux équipes marquent)</small></div><div class="market-total" id="kpi-btts-count">— matchs</div></div></div><div class="market-status"><span class="market-played"><b>✓</b><strong id="kpi-btts-played">— joués</strong></span><span class="market-waiting"><b>⌛</b><strong id="kpi-btts-waiting">— en attente</strong></span></div><div class="market-rate"><span>Taux de réussite <small>(sur matchs joués)</small></span><strong class="kpi-rate waiting" id="kpi-btts">En attente</strong></div></article>
 </section>
 <section class="performance" aria-labelledby="performance-title">
  <h2 id="performance-title">▥ Performance des moteurs par marché</h2>
@@ -235,12 +270,19 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
    const correct=evaluated.filter(r=>r.correct===true).length;
    return {evaluated:evaluated.length,correct,snapshots:subset.length,rate:evaluated.length?100*correct/evaluated.length:null};
   })}));
-  const unique=new Set(records.map(r=>r.match_id).filter(Boolean)).size;
-  $("kpi-total").textContent=fmtInt(unique);
-  const uniqueMatches=[...new Map(records.filter(r=>r.match_id).map(r=>[r.match_id,r])).values()];
-  const played=uniqueMatches.filter(match=>Date.parse(match.kickoff_utc)<=Date.now()).length;
+  const matchesById=new Map();
+  records.filter(r=>r.match_id).forEach(record=>{
+   const current=matchesById.get(record.match_id);
+   if(!current||Date.parse(record.kickoff_utc)>Date.parse(current.kickoff_utc))matchesById.set(record.match_id,record);
+  });
+  const uniqueMatches=[...matchesById.values()];
+  const unique=uniqueMatches.length;
+  const isPlayed=match=>Date.parse(match.kickoff_utc)<=Date.now();
+  const played=uniqueMatches.filter(isPlayed).length;
   const waiting=unique-played;
-  $("kpi-total-detail").textContent=fmtInt(played)+" joués · "+fmtInt(waiting)+" en attente";
+  $("kpi-total").textContent=fmtInt(unique);
+  $("kpi-total-played").textContent=fmtInt(played)+" joués";
+  $("kpi-total-waiting").textContent=fmtInt(waiting)+" en attente";
   const winners=MARKET_ORDER.map((market,index)=>{
    const eligible=rowsByEngine.map(row=>({id:row.id,...row.cells[index]})).filter(x=>x.evaluated>0);
    eligible.sort((a,b)=>b.rate-a.rate||b.evaluated-a.evaluated);
@@ -248,12 +290,22 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   });
   for(let i=0;i<MARKET_ORDER.length;i++){
    const market=MARKET_ORDER[i];
-   const marketMatches=new Set(records.filter(r=>r.market===market&&r.match_id).map(r=>r.match_id)).size;
+   const marketRecords=records.filter(r=>r.market===market&&r.match_id);
+   const marketMatchesById=new Map();
+   marketRecords.forEach(record=>{
+    const current=marketMatchesById.get(record.match_id);
+    if(!current||Date.parse(record.kickoff_utc)>Date.parse(current.kickoff_utc))marketMatchesById.set(record.match_id,record);
+   });
+   const marketMatchList=[...marketMatchesById.values()];
+   const marketPlayed=marketMatchList.filter(isPlayed).length;
+   const marketWaiting=marketMatchList.length-marketPlayed;
    const cells=rowsByEngine.map(row=>row.cells[i]);
    const evaluated=cells.reduce((n,x)=>n+x.evaluated,0);
    const correct=cells.reduce((n,x)=>n+x.correct,0);
    const rate=evaluated?100*correct/evaluated:null;
-   $("kpi-"+market+"-count").textContent=fmtInt(marketMatches)+" matchs";
+   $("kpi-"+market+"-count").textContent=fmtInt(marketMatchList.length)+" matchs";
+   $("kpi-"+market+"-played").textContent=fmtInt(marketPlayed)+" joués";
+   $("kpi-"+market+"-waiting").textContent=fmtInt(marketWaiting)+" en attente";
    const rateEl=$("kpi-"+market);
    rateEl.textContent=rate===null?"En attente":fmtPct(rate);
    rateEl.classList.toggle("waiting",rate===null);
@@ -397,10 +449,10 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   state.matches=[...groups.values()]
    .filter(match=>Number.isFinite(new Date(match.kickoff).getTime())&&new Date(match.kickoff)<endOfToday)
    .sort((a,b)=>new Date(b.kickoff)-new Date(a.kickoff));
-  const archivedRecords=state.matches
-   .filter(match=>Date.parse(match.kickoff)<=Date.now())
-   .flatMap(match=>match.records);
-  renderDashboard({records:archivedRecords});
+  // Le tableau de bord reprend exactement le périmètre visible dans la liste :
+  // tous les matchs historiques et J-1/J0, y compris les rencontres à venir.
+  const visibleRecords=state.matches.flatMap(match=>match.records);
+  renderDashboard({records:visibleRecords});
   const seasons=[...new Set(state.matches.map(m=>String(m.season)))].sort((a,b)=>b.localeCompare(a,"fr",{numeric:true}));
   for(const season of seasons){const option=document.createElement("option");option.value=season;option.textContent=season;$("season-filter").append(option);}
   render();
