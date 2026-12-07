@@ -151,14 +151,22 @@ tbody tr:hover td{background:#e7f1fc}
 .best-market{border-color:#a9dfb8;background:linear-gradient(180deg,#e8f8ec,#dff3e4);color:#0b4a27}
 .best-market.waiting{background:var(--neutral);border-color:#dce5ee;color:#687b90}
 .page-heading:after{background:linear-gradient(90deg,#087a38,#20a957 52%,#087a38)}
+
+/* En-tête d'origine : titre et sous-titre simples, sans habillage ni logo */
+.page-heading{position:static;overflow:visible;min-height:0;display:block;gap:0;margin:0 0 16px 18px;padding:0;border:0;border-radius:0;color:var(--ink);background:transparent;box-shadow:none}
+.page-heading:before,.page-heading:after{display:none;content:none}
+.heading-icon{display:none}
+.heading-copy{position:static;z-index:auto}
+.heading-copy .eyebrow{display:none}
+h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight:800;letter-spacing:-.5px}
+.page-heading p{margin:0;color:#526b86;font-size:16px}
+@media(max-width:700px){.page-heading{padding:0;gap:0;margin:0 0 16px 4px}h1{font-size:23px}.page-heading p{font-size:14px}}
 </style>
 </head>
 <body>
 <main>
 <header class="page-heading">
- <svg class="heading-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true"><ellipse cx="32" cy="12" rx="23" ry="8" stroke="currentColor" stroke-width="3"/><path d="M9 12v40c0 4.4 10.3 8 23 8s23-3.6 23-8V12M9 32c0 4.4 10.3 8 23 8s23-3.6 23-8M9 52c0 4.4 10.3 8 23 8s23-3.6 23-8" stroke="currentColor" stroke-width="3"/></svg>
  <div class="heading-copy">
-  <div class="eyebrow">FOOTBALL PREDICTION LAB</div>
   <h1>Archives des pronostics</h1>
   <p>Consultez simplement les résultats historiques des moteurs, marché par marché.</p>
  </div>
