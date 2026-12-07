@@ -269,7 +269,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
 (async function(){
  const MARKET_NAMES={o15:"O15 (plus de 1,5 but)",o25:"O25 (plus de 2,5 buts)",btts:"BTTS (les deux équipes marquent)"};
  const ENGINE_NAMES={v1:"V1 (Frq.)",v1_1:"V1.1 (Frq. hist.)",v2:"V2 (Conf.)",v2_1:"V2.1 (Conf.)"};
- const state={market:"o15",engine:"v1",status:"all",season:"all",page:1,pageSize:20,matches:[],summary:null};
+ const state={market:["o15"],engine:["v1"],status:"all",season:"all",page:1,pageSize:20,matches:[],summary:null};
  const ENGINE_ORDER=["v1","v1_1","v2","v2_1"];
  const MARKET_ORDER=["o15","o25","btts"];
  const fmtInt=n=>Number(n||0).toLocaleString("fr-FR");
@@ -391,9 +391,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   return verdict+' <span class="probability"'+(title?' title="'+esc(title)+'"':'')+'>'+esc(probabilityLabel(record)+pct)+'</span>';
  }
  function selectedColumns(){
-  const markets=state.market==="all"?Object.keys(MARKET_NAMES):[state.market];
-  const engines=state.engine==="all"?Object.keys(ENGINE_NAMES):[state.engine];
-  return {markets,engines};
+  return {markets:state.market,engines:state.engine};
  }
  function renderHead(){
   const {markets,engines}=selectedColumns();
@@ -407,8 +405,8 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   return state.matches.filter(match=>{
    if(state.season!=="all"&&String(match.season)!==state.season)return false;
    if(state.status!=="all"&&statusOf(match)!==state.status)return false;
-   if(state.market!=="all"&&!match.records.some(r=>r.market===state.market))return false;
-   if(state.engine!=="all"&&!match.records.some(r=>(state.market==="all"||r.market===state.market)&&r.engine===state.engine))return false;
+   if(!match.records.some(r=>state.market.includes(r.market)))return false;
+   if(!match.records.some(r=>state.market.includes(r.market)&&state.engine.includes(r.engine)))return false;
    return true;
   }).sort((a,b)=>{
    const aTime=Date.parse(a.kickoff),bTime=Date.parse(b.kickoff);
@@ -430,7 +428,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
    const {markets,engines}=selectedColumns();
    // Les pourcentages restent masqués en vue globale et apparaissent dès
    // qu'un filtre Marché ou Moteur est sélectionné.
-   const showPercent=state.market!=="all"||state.engine!=="all";
+   const showPercent=true;
    body.innerHTML=items.map(match=>{
     let row='<tr><td class="date">'+esc(dateFmt.format(new Date(match.kickoff)))+'</td><td class="match">'+esc(match.home)+'<span class="team-separator">–</span>'+esc(match.away)+'</td>';
     for(const market of markets)for(let i=0;i<engines.length;i++){
@@ -454,7 +452,24 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   add("›",Math.min(pages,state.page+1),state.page===pages);add("»",pages,state.page===pages);
  }
  function wireSegments(id,key){
-  $(id).addEventListener("click",event=>{const btn=event.target.closest("button[data-value]");if(!btn)return;state[key]=btn.dataset.value;state.page=1;$(id).querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===btn));render();});
+  $(id).addEventListener("click",event=>{
+   const btn=event.target.closest("button[data-value]");
+   if(!btn)return;
+   const value=btn.dataset.value;
+   const selected=[...state[key]];
+   const index=selected.indexOf(value);
+   if(index>=0){
+    if(selected.length===1)return;
+    selected.splice(index,1);
+   }else{
+    if(selected.length>=2)selected.shift();
+    selected.push(value);
+   }
+   state[key]=selected;
+   state.page=1;
+   $(id).querySelectorAll("button[data-value]").forEach(b=>b.classList.toggle("active",selected.includes(b.dataset.value)));
+   render();
+  });
  }
  wireSegments("market-filter","market");wireSegments("engine-filter","engine");
  $("status-filter").addEventListener("change",e=>{state.status=e.target.value;state.page=1;render();});
