@@ -408,7 +408,7 @@
             ? '<div class="over15-v2-design-probs fixed-team-columns"><div class="team-home"><strong>'+escapeHtml(selectedDetailMatch.home_team || "Équipe domicile")+'</strong><b>'+fmt(homePct)+'</b><span class="fixed-team-progress" role="img" aria-label="Fréquence '+fmt(homePct)+'"><i style="width:'+Math.max(0,Math.min(100,homePct))+'%"></i></span><small class="over15-historical-samples">'+Number(home.count || 0)+' / '+homeMatches+' matchs à domicile</small></div><div class="team-away"><strong>'+escapeHtml(selectedDetailMatch.away_team || "Équipe extérieure")+'</strong><b>'+fmt(awayPct)+'</b><span class="fixed-team-progress" role="img" aria-label="Fréquence '+fmt(awayPct)+'"><i style="width:'+Math.max(0,Math.min(100,awayPct))+'%"></i></span><small class="over15-historical-samples">'+Number(away.count || 0)+' / '+awayMatches+' matchs à l’extérieur</small></div></div>'
             : '<p class="match-detail-empty">Fréquences historiques par équipe indisponibles : minimum 2 matchs valides par équipe ou données manquantes.</p>')
           + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le moteur</summary><ul class="o15-v1-rules-note">'
-          + '<li>Fréquences historiques issues du moteur V1, avec des verdicts V1.1 indépendants.</li>'
+
           + '<li>Seuil normal de 70 % sur les deux équipes.</li>'
           + '<li>Exception : une équipe au-dessus de 80 % et l’autre à 60 % minimum.</li>'
           + '<li>Minimum : 2 matchs par équipe.</li>'
