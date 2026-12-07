@@ -283,15 +283,30 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
  }
  function statusLabel(status){return status==="finished"?"Terminé":status==="pending"?"Joué · en attente":"À jouer";}
  function pctText(record){
-  if(!record||!Number.isFinite(record.probability_yes))return "—";
+  if(!record)return "—";
+  // V1 reports venue-specific historical frequencies, never a probability.
+  if(record.engine==="v1"){
+   const combined=record.historical_frequency?.combined_mean_pct;
+   return Number.isFinite(combined)?Math.round(combined)+" %":"—";
+  }
+  if(!Number.isFinite(record.probability_yes))return "—";
   const p=record.forecast==="yes"?record.probability_yes:100-record.probability_yes;
   return Math.round(p)+" %";
+ }
+ function percentageTitle(record){
+  if(record?.engine!=="v1")return "";
+  const frequency=record.historical_frequency||{};
+  const home=frequency.home_team_home||{},away=frequency.away_team_away||{};
+  const fmt=value=>Number.isFinite(value)?Number(value).toLocaleString("fr-FR",{maximumFractionDigits:2})+" %":"indisponible";
+  const threshold=Number.isFinite(record.selection_threshold_pct)?fmt(record.selection_threshold_pct):"non renseigné";
+  return "Fréquence domicile : "+fmt(home.frequency_pct)+" ("+(home.matches_count??"—")+" matchs) · fréquence extérieur : "+fmt(away.frequency_pct)+" ("+(away.matches_count??"—")+" matchs) · moyenne : "+fmt(frequency.combined_mean_pct)+" · seuil : "+threshold+" · fréquence historique, pas une probabilité";
  }
  function prediction(record){
   if(!record||!["yes","no"].includes(record.forecast))return '<span class="prediction na">—</span>';
   const yes=record.forecast==="yes";
   const pct=pctText(record);
-  return '<span class="prediction '+(yes?"yes":"no")+'">'+(yes?"Oui":"Non")+'</span> <span class="probability">'+esc(pct)+'</span>';
+  const title=percentageTitle(record);
+  return '<span class="prediction '+(yes?"yes":"no")+'">'+(yes?"Oui":"Non")+'</span> <span class="probability"'+(title?' title="'+esc(title)+'"':'')+'>'+esc(pct)+'</span>';
  }
  function selectedColumns(){
   const markets=state.market==="all"?Object.keys(MARKET_NAMES):[state.market];
