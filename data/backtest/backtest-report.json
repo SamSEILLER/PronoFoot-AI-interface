@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "report_type": "prediction_archive_audit_and_backtest",
-  "generated_at_utc": "2026-12-07T12:45:14.618193+00:00",
+  "generated_at_utc": "2026-12-07T13:45:08.823390+00:00",
   "read_only": true,
   "archives": {
     "v1": {
@@ -10,7 +10,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 2,
-      "generated_at_utc": "2026-12-07T12:45:13.557449Z",
+      "generated_at_utc": "2026-12-07T13:45:07.185213Z",
       "engine_metadata": {
         "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité."
       },
@@ -59,7 +59,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 1,
-      "generated_at_utc": "2026-12-07T12:43:05.263606Z",
+      "generated_at_utc": "2026-12-07T13:39:47.200655Z",
       "engine_metadata": {
         "description": "Moteur V1.1 indépendant : seuil normal de 70 % sur les deux équipes; exception si une équipe dépasse strictement 80 % et l’autre atteint au moins 60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
         "name": "Fréquences historiques V1.1",
@@ -90,18 +90,18 @@
       "markets": {
         "over_1_5": {
           "present": 440,
-          "verdict_available": 192,
-          "descriptive_frequency": 192
+          "verdict_available": 439,
+          "descriptive_frequency": 439
         },
         "over_2_5": {
           "present": 440,
-          "verdict_available": 192,
-          "descriptive_frequency": 192
+          "verdict_available": 439,
+          "descriptive_frequency": 439
         },
         "btts": {
           "present": 440,
-          "verdict_available": 192,
-          "descriptive_frequency": 192
+          "verdict_available": 439,
+          "descriptive_frequency": 439
         }
       },
       "snapshot_lag_hours": {
@@ -118,7 +118,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 4,
-      "generated_at_utc": "2026-12-07T12:45:13.657555Z",
+      "generated_at_utc": "2026-12-07T13:45:07.337710Z",
       "engine_metadata": {
         "engine": "V2",
         "model": "independent_poisson_total_goals_btts_v1",
@@ -171,7 +171,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 3,
-      "generated_at_utc": "2026-12-07T12:45:13.740593Z",
+      "generated_at_utc": "2026-12-07T13:45:07.463674Z",
       "engine_metadata": {
         "engine": "V3",
         "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
@@ -215,9 +215,9 @@
       },
       "snapshot_lag_hours": {
         "count": 103,
-        "mean": 11.49,
+        "mean": 11.36,
         "min": 0.6,
-        "max": 31.25
+        "max": 30.25
       },
       "source_provenance": {
         "v3_live_base_plus_context_recalculated": 104
@@ -292,58 +292,67 @@
       "log_loss": null
     },
     "v1_1:over_1_5:all": {
-      "eligible_predictions": 0,
+      "eligible_predictions": 247,
       "eligible_match_outcomes": 247,
-      "excluded_predictions": 440,
-      "accuracy": null,
-      "accuracy_wilson_95": null,
+      "excluded_predictions": 193,
+      "accuracy": 0.6802,
+      "accuracy_wilson_95": [
+        0.6196,
+        0.7352
+      ],
       "confusion": {
-        "tp": 0,
-        "tn": 0,
-        "fp": 0,
-        "fn": 0
+        "tp": 158,
+        "tn": 10,
+        "fp": 48,
+        "fn": 31
       },
-      "precision": null,
-      "recall": null,
-      "specificity": null,
+      "precision": 0.767,
+      "recall": 0.836,
+      "specificity": 0.1724,
       "probability_sample": 0,
       "brier_score": null,
       "log_loss": null
     },
     "v1_1:over_2_5:all": {
-      "eligible_predictions": 0,
+      "eligible_predictions": 247,
       "eligible_match_outcomes": 247,
-      "excluded_predictions": 440,
-      "accuracy": null,
-      "accuracy_wilson_95": null,
+      "excluded_predictions": 193,
+      "accuracy": 0.4777,
+      "accuracy_wilson_95": [
+        0.4163,
+        0.5399
+      ],
       "confusion": {
-        "tp": 0,
-        "tn": 0,
-        "fp": 0,
-        "fn": 0
+        "tp": 32,
+        "tn": 86,
+        "fp": 18,
+        "fn": 111
       },
-      "precision": null,
-      "recall": null,
-      "specificity": null,
+      "precision": 0.64,
+      "recall": 0.2238,
+      "specificity": 0.8269,
       "probability_sample": 0,
       "brier_score": null,
       "log_loss": null
     },
     "v1_1:btts:all": {
-      "eligible_predictions": 0,
+      "eligible_predictions": 247,
       "eligible_match_outcomes": 247,
-      "excluded_predictions": 440,
-      "accuracy": null,
-      "accuracy_wilson_95": null,
+      "excluded_predictions": 193,
+      "accuracy": 0.4494,
+      "accuracy_wilson_95": [
+        0.3886,
+        0.5117
+      ],
       "confusion": {
-        "tp": 0,
-        "tn": 0,
-        "fp": 0,
-        "fn": 0
+        "tp": 15,
+        "tn": 96,
+        "fp": 10,
+        "fn": 126
       },
-      "precision": null,
-      "recall": null,
-      "specificity": null,
+      "precision": 0.6,
+      "recall": 0.1064,
+      "specificity": 0.9057,
       "probability_sample": 0,
       "brier_score": null,
       "log_loss": null
@@ -642,9 +651,96 @@
   "matched_metrics_by_market": {
     "over_1_5": {
       "common_outcome_match_count": 89,
-      "common_verdict_match_count": 0,
+      "common_verdict_match_count": 86,
       "common_probability_match_count_v2_v3": 89,
-      "common_verdict_match_ids": [],
+      "common_verdict_match_ids": [
+        "m_01uOvF",
+        "m_07oHYb",
+        "m_0AmV5k",
+        "m_0C1WnG",
+        "m_0FT9Fw",
+        "m_0H8Vo7",
+        "m_0SwdA8",
+        "m_0TZ0Y6",
+        "m_0clzxH",
+        "m_0dXZ2C",
+        "m_0ddwIc",
+        "m_0e2RrY",
+        "m_0fpGt1",
+        "m_0fuQ35",
+        "m_0mOmWm",
+        "m_0ntmar",
+        "m_0obzfT",
+        "m_0qEDO8",
+        "m_0qKSVy",
+        "m_0utdKA",
+        "m_0v6q2m",
+        "m_109S60",
+        "m_10ii0c",
+        "m_11MHyk",
+        "m_11rrz2",
+        "m_16IrFC",
+        "m_189cAI",
+        "m_1BR8hU",
+        "m_1J5cPp",
+        "m_1KsliJ",
+        "m_1Phfld",
+        "m_1URpdi",
+        "m_1Xtweb",
+        "m_1gWkas",
+        "m_1lGkQv",
+        "m_1mNrnL",
+        "m_1mnJ79",
+        "m_1rTgKX",
+        "m_1sGD9w",
+        "m_1zayCA",
+        "m_28uqzt",
+        "m_2BX2E8",
+        "m_2Q1o5z",
+        "m_2QI0Cp",
+        "m_2R6XdR",
+        "m_2TtX4E",
+        "m_2UcC9P",
+        "m_2VD3se",
+        "m_2axaMF",
+        "m_2ca0e2",
+        "m_2edqUA",
+        "m_2fT1u0",
+        "m_2gV6la",
+        "m_2nz4Kg",
+        "m_2q2SV8",
+        "m_2ud5Qy",
+        "m_2z5NAl",
+        "m_32EZEH",
+        "m_34hh0Q",
+        "m_3C2i4b",
+        "m_3DX8k2",
+        "m_3MY6tQ",
+        "m_3UYsVM",
+        "m_3Xlox7",
+        "m_3Zac6y",
+        "m_3cZRHv",
+        "m_3ecKCo",
+        "m_3h0vxe",
+        "m_3h5Ibi",
+        "m_3lOups",
+        "m_3nsDVX",
+        "m_3v8yI3",
+        "m_3vr3oj",
+        "m_3xll0y",
+        "m_3yYyZR",
+        "m_44JFxH",
+        "m_45PBCV",
+        "m_46PtPd",
+        "m_47wVrO",
+        "m_48334Y",
+        "m_4BiPXT",
+        "m_4Vrs6K",
+        "m_4W2YYV",
+        "m_4akXHp",
+        "m_4bGNFs",
+        "m_4eAZc9"
+      ],
       "common_probability_match_ids_v2_v3": [
         "m_01uOvF",
         "m_07oHYb",
@@ -738,80 +834,92 @@
       ],
       "metrics_by_engine_on_common_verdict_sample": {
         "v1": {
-          "eligible_predictions": 0,
-          "eligible_match_outcomes": 0,
+          "eligible_predictions": 86,
+          "eligible_match_outcomes": 86,
           "excluded_predictions": 0,
-          "accuracy": null,
-          "accuracy_wilson_95": null,
+          "accuracy": 0.6977,
+          "accuracy_wilson_95": [
+            0.5939,
+            0.7846
+          ],
           "confusion": {
-            "tp": 0,
-            "tn": 0,
-            "fp": 0,
-            "fn": 0
+            "tp": 54,
+            "tn": 6,
+            "fp": 16,
+            "fn": 10
           },
-          "precision": null,
-          "recall": null,
-          "specificity": null,
+          "precision": 0.7714,
+          "recall": 0.8438,
+          "specificity": 0.2727,
           "probability_sample": 0,
           "brier_score": null,
           "log_loss": null
         },
         "v1_1": {
-          "eligible_predictions": 0,
-          "eligible_match_outcomes": 0,
+          "eligible_predictions": 86,
+          "eligible_match_outcomes": 86,
           "excluded_predictions": 0,
-          "accuracy": null,
-          "accuracy_wilson_95": null,
+          "accuracy": 0.7093,
+          "accuracy_wilson_95": [
+            0.606,
+            0.7947
+          ],
           "confusion": {
-            "tp": 0,
-            "tn": 0,
-            "fp": 0,
-            "fn": 0
+            "tp": 57,
+            "tn": 4,
+            "fp": 18,
+            "fn": 7
           },
-          "precision": null,
-          "recall": null,
-          "specificity": null,
+          "precision": 0.76,
+          "recall": 0.8906,
+          "specificity": 0.1818,
           "probability_sample": 0,
           "brier_score": null,
           "log_loss": null
         },
         "v2": {
-          "eligible_predictions": 0,
-          "eligible_match_outcomes": 0,
+          "eligible_predictions": 86,
+          "eligible_match_outcomes": 86,
           "excluded_predictions": 0,
-          "accuracy": null,
-          "accuracy_wilson_95": null,
+          "accuracy": 0.6047,
+          "accuracy_wilson_95": [
+            0.499,
+            0.7014
+          ],
           "confusion": {
-            "tp": 0,
-            "tn": 0,
-            "fp": 0,
-            "fn": 0
+            "tp": 49,
+            "tn": 3,
+            "fp": 19,
+            "fn": 15
           },
-          "precision": null,
-          "recall": null,
-          "specificity": null,
-          "probability_sample": 0,
-          "brier_score": null,
-          "log_loss": null
+          "precision": 0.7206,
+          "recall": 0.7656,
+          "specificity": 0.1364,
+          "probability_sample": 86,
+          "brier_score": 0.200747,
+          "log_loss": 0.598676
         },
         "v3": {
-          "eligible_predictions": 0,
-          "eligible_match_outcomes": 0,
+          "eligible_predictions": 86,
+          "eligible_match_outcomes": 86,
           "excluded_predictions": 0,
-          "accuracy": null,
-          "accuracy_wilson_95": null,
+          "accuracy": 0.5233,
+          "accuracy_wilson_95": [
+            0.419,
+            0.6255
+          ],
           "confusion": {
-            "tp": 0,
-            "tn": 0,
-            "fp": 0,
-            "fn": 0
+            "tp": 42,
+            "tn": 3,
+            "fp": 19,
+            "fn": 22
           },
-          "precision": null,
-          "recall": null,
-          "specificity": null,
-          "probability_sample": 0,
-          "brier_score": null,
-          "log_loss": null
+          "precision": 0.6885,
+          "recall": 0.6562,
+          "specificity": 0.1364,
+          "probability_sample": 86,
+          "brier_score": 0.210279,
+          "log_loss": 0.626805
         }
       },
       "probability_metrics_v2_v3_on_common_probability_sample": {
@@ -863,9 +971,96 @@
     },
     "over_2_5": {
       "common_outcome_match_count": 89,
-      "common_verdict_match_count": 0,
+      "common_verdict_match_count": 86,
       "common_probability_match_count_v2_v3": 89,
-      "common_verdict_match_ids": [],
+      "common_verdict_match_ids": [
+        "m_01uOvF",
+        "m_07oHYb",
+        "m_0AmV5k",
+        "m_0C1WnG",
+        "m_0FT9Fw",
+        "m_0H8Vo7",
+        "m_0SwdA8",
+        "m_0TZ0Y6",
+        "m_0clzxH",
+        "m_0dXZ2C",
+        "m_0ddwIc",
+        "m_0e2RrY",
+        "m_0fpGt1",
+        "m_0fuQ35",
+        "m_0mOmWm",
+        "m_0ntmar",
+        "m_0obzfT",
+        "m_0qEDO8",
+        "m_0qKSVy",
+        "m_0utdKA",
+        "m_0v6q2m",
+        "m_109S60",
+        "m_10ii0c",
+        "m_11MHyk",
+        "m_11rrz2",
+        "m_16IrFC",
+        "m_189cAI",
+        "m_1BR8hU",
+        "m_1J5cPp",
+        "m_1KsliJ",
+        "m_1Phfld",
+        "m_1URpdi",
+        "m_1Xtweb",
+        "m_1gWkas",
+        "m_1lGkQv",
+        "m_1mNrnL",
+        "m_1mnJ79",
+        "m_1rTgKX",
+        "m_1sGD9w",
+        "m_1zayCA",
+        "m_28uqzt",
+        "m_2BX2E8",
+        "m_2Q1o5z",
+        "m_2QI0Cp",
+        "m_2R6XdR",
+        "m_2TtX4E",
+        "m_2UcC9P",
+        "m_2VD3se",
+        "m_2axaMF",
+        "m_2ca0e2",
+        "m_2edqUA",
+        "m_2fT1u0",
+        "m_2gV6la",
+        "m_2nz4Kg",
+        "m_2q2SV8",
+        "m_2ud5Qy",
+        "m_2z5NAl",
+        "m_32EZEH",
+        "m_34hh0Q",
+        "m_3C2i4b",
+        "m_3DX8k2",
+        "m_3MY6tQ",
+        "m_3UYsVM",
+        "m_3Xlox7",
+        "m_3Zac6y",
+        "m_3cZRHv",
+        "m_3ecKCo",
+        "m_3h0vxe",
+        "m_3h5Ibi",
+        "m_3lOups",
+        "m_3nsDVX",
+        "m_3v8yI3",
+        "m_3vr3oj",
+        "m_3xll0y",
+        "m_3yYyZR",
+        "m_44JFxH",
+        "m_45PBCV",
+        "m_46PtPd",
+        "m_47wVrO",
+        "m_48334Y",
+        "m_4BiPXT",
+        "m_4Vrs6K",
+        "m_4W2YYV",
+        "m_4akXHp",
+        "m_4bGNFs",
+        "m_4eAZc9"
+      ],
       "common_probability_match_ids_v2_v3": [
         "m_01uOvF",
         "m_07oHYb",
@@ -959,80 +1154,92 @@
       ],
       "metrics_by_engine_on_common_verdict_sample": {
         "v1": {
-          "eligible_predictions": 0,
-          "eligible_match_outcomes": 0,
+          "eligible_predictions": 86,
+          "eligible_match_outcomes": 86,
           "excluded_predictions": 0,
-          "accuracy": null,
-          "accuracy_wilson_95": null,
+          "accuracy": 0.4884,
+          "accuracy_wilson_95": [
+            0.3855,
+            0.5922
+          ],
           "confusion": {
-            "tp": 0,
-            "tn": 0,
-            "fp": 0,
-            "fn": 0
+            "tp": 7,
+            "tn": 35,
+            "fp": 5,
+            "fn": 39
           },
-          "precision": null,
-          "recall": null,
-          "specificity": null,
+          "precision": 0.5833,
+          "recall": 0.1522,
+          "specificity": 0.875,
           "probability_sample": 0,
           "brier_score": null,
           "log_loss": null
         },
         "v1_1": {
-          "eligible_predictions": 0,
-          "eligible_match_outcomes": 0,
+          "eligible_predictions": 86,
+          "eligible_match_outcomes": 86,
           "excluded_predictions": 0,
-          "accuracy": null,
-          "accuracy_wilson_95": null,
+          "accuracy": 0.4884,
+          "accuracy_wilson_95": [
+            0.3855,
+            0.5922
+          ],
           "confusion": {
-            "tp": 0,
-            "tn": 0,
-            "fp": 0,
-            "fn": 0
+            "tp": 8,
+            "tn": 34,
+            "fp": 6,
+            "fn": 38
           },
-          "precision": null,
-          "recall": null,
-          "specificity": null,
+          "precision": 0.5714,
+          "recall": 0.1739,
+          "specificity": 0.85,
           "probability_sample": 0,
           "brier_score": null,
           "log_loss": null
         },
         "v2": {
-          "eligible_predictions": 0,
-          "eligible_match_outcomes": 0,
+          "eligible_predictions": 86,
+          "eligible_match_outcomes": 86,
           "excluded_predictions": 0,
-          "accuracy": null,
-          "accuracy_wilson_95": null,
+          "accuracy": 0.5116,
+          "accuracy_wilson_95": [
+            0.4078,
+            0.6145
+          ],
           "confusion": {
-            "tp": 0,
-            "tn": 0,
-            "fp": 0,
-            "fn": 0
+            "tp": 5,
+            "tn": 39,
+            "fp": 1,
+            "fn": 41
           },
-          "precision": null,
-          "recall": null,
-          "specificity": null,
-          "probability_sample": 0,
-          "brier_score": null,
-          "log_loss": null
+          "precision": 0.8333,
+          "recall": 0.1087,
+          "specificity": 0.975,
+          "probability_sample": 86,
+          "brier_score": 0.24849,
+          "log_loss": 0.688524
         },
         "v3": {
-          "eligible_predictions": 0,
-          "eligible_match_outcomes": 0,
+          "eligible_predictions": 86,
+          "eligible_match_outcomes": 86,
           "excluded_predictions": 0,
-          "accuracy": null,
-          "accuracy_wilson_95": null,
+          "accuracy": 0.4651,
+          "accuracy_wilson_95": [
+            0.3635,
+            0.5698
+          ],
           "confusion": {
-            "tp": 0,
-            "tn": 0,
-            "fp": 0,
-            "fn": 0
+            "tp": 3,
+            "tn": 37,
+            "fp": 3,
+            "fn": 43
           },
-          "precision": null,
-          "recall": null,
-          "specificity": null,
-          "probability_sample": 0,
-          "brier_score": null,
-          "log_loss": null
+          "precision": 0.5,
+          "recall": 0.0652,
+          "specificity": 0.925,
+          "probability_sample": 86,
+          "brier_score": 0.252832,
+          "log_loss": 0.69807
         }
       },
       "probability_metrics_v2_v3_on_common_probability_sample": {
@@ -1084,9 +1291,96 @@
     },
     "btts": {
       "common_outcome_match_count": 89,
-      "common_verdict_match_count": 0,
+      "common_verdict_match_count": 86,
       "common_probability_match_count_v2_v3": 89,
-      "common_verdict_match_ids": [],
+      "common_verdict_match_ids": [
+        "m_01uOvF",
+        "m_07oHYb",
+        "m_0AmV5k",
+        "m_0C1WnG",
+        "m_0FT9Fw",
+        "m_0H8Vo7",
+        "m_0SwdA8",
+        "m_0TZ0Y6",
+        "m_0clzxH",
+        "m_0dXZ2C",
+        "m_0ddwIc",
+        "m_0e2RrY",
+        "m_0fpGt1",
+        "m_0fuQ35",
+        "m_0mOmWm",
+        "m_0ntmar",
+        "m_0obzfT",
+        "m_0qEDO8",
+        "m_0qKSVy",
+        "m_0utdKA",
+        "m_0v6q2m",
+        "m_109S60",
+        "m_10ii0c",
+        "m_11MHyk",
+        "m_11rrz2",
+        "m_16IrFC",
+        "m_189cAI",
+        "m_1BR8hU",
+        "m_1J5cPp",
+        "m_1KsliJ",
+        "m_1Phfld",
+        "m_1URpdi",
+        "m_1Xtweb",
+        "m_1gWkas",
+        "m_1lGkQv",
+        "m_1mNrnL",
+        "m_1mnJ79",
+        "m_1rTgKX",
+        "m_1sGD9w",
+        "m_1zayCA",
+        "m_28uqzt",
+        "m_2BX2E8",
+        "m_2Q1o5z",
+        "m_2QI0Cp",
+        "m_2R6XdR",
+        "m_2TtX4E",
+        "m_2UcC9P",
+        "m_2VD3se",
+        "m_2axaMF",
+        "m_2ca0e2",
+        "m_2edqUA",
+        "m_2fT1u0",
+        "m_2gV6la",
+        "m_2nz4Kg",
+        "m_2q2SV8",
+        "m_2ud5Qy",
+        "m_2z5NAl",
+        "m_32EZEH",
+        "m_34hh0Q",
+        "m_3C2i4b",
+        "m_3DX8k2",
+        "m_3MY6tQ",
+        "m_3UYsVM",
+        "m_3Xlox7",
+        "m_3Zac6y",
+        "m_3cZRHv",
+        "m_3ecKCo",
+        "m_3h0vxe",
+        "m_3h5Ibi",
+        "m_3lOups",
+        "m_3nsDVX",
+        "m_3v8yI3",
+        "m_3vr3oj",
+        "m_3xll0y",
+        "m_3yYyZR",
+        "m_44JFxH",
+        "m_45PBCV",
+        "m_46PtPd",
+        "m_47wVrO",
+        "m_48334Y",
+        "m_4BiPXT",
+        "m_4Vrs6K",
+        "m_4W2YYV",
+        "m_4akXHp",
+        "m_4bGNFs",
+        "m_4eAZc9"
+      ],
       "common_probability_match_ids_v2_v3": [
         "m_01uOvF",
         "m_07oHYb",
@@ -1180,80 +1474,92 @@
       ],
       "metrics_by_engine_on_common_verdict_sample": {
         "v1": {
-          "eligible_predictions": 0,
-          "eligible_match_outcomes": 0,
+          "eligible_predictions": 86,
+          "eligible_match_outcomes": 86,
           "excluded_predictions": 0,
-          "accuracy": null,
-          "accuracy_wilson_95": null,
+          "accuracy": 0.3953,
+          "accuracy_wilson_95": [
+            0.2986,
+            0.501
+          ],
           "confusion": {
-            "tp": 0,
-            "tn": 0,
-            "fp": 0,
-            "fn": 0
+            "tp": 2,
+            "tn": 32,
+            "fp": 3,
+            "fn": 49
           },
-          "precision": null,
-          "recall": null,
-          "specificity": null,
+          "precision": 0.4,
+          "recall": 0.0392,
+          "specificity": 0.9143,
           "probability_sample": 0,
           "brier_score": null,
           "log_loss": null
         },
         "v1_1": {
-          "eligible_predictions": 0,
-          "eligible_match_outcomes": 0,
+          "eligible_predictions": 86,
+          "eligible_match_outcomes": 86,
           "excluded_predictions": 0,
-          "accuracy": null,
-          "accuracy_wilson_95": null,
+          "accuracy": 0.3953,
+          "accuracy_wilson_95": [
+            0.2986,
+            0.501
+          ],
           "confusion": {
-            "tp": 0,
-            "tn": 0,
-            "fp": 0,
-            "fn": 0
+            "tp": 3,
+            "tn": 31,
+            "fp": 4,
+            "fn": 48
           },
-          "precision": null,
-          "recall": null,
-          "specificity": null,
+          "precision": 0.4286,
+          "recall": 0.0588,
+          "specificity": 0.8857,
           "probability_sample": 0,
           "brier_score": null,
           "log_loss": null
         },
         "v2": {
-          "eligible_predictions": 0,
-          "eligible_match_outcomes": 0,
+          "eligible_predictions": 86,
+          "eligible_match_outcomes": 86,
           "excluded_predictions": 0,
-          "accuracy": null,
-          "accuracy_wilson_95": null,
+          "accuracy": 0.4302,
+          "accuracy_wilson_95": [
+            0.3308,
+            0.5356
+          ],
           "confusion": {
-            "tp": 0,
-            "tn": 0,
+            "tp": 2,
+            "tn": 35,
             "fp": 0,
-            "fn": 0
+            "fn": 49
           },
-          "precision": null,
-          "recall": null,
-          "specificity": null,
-          "probability_sample": 0,
-          "brier_score": null,
-          "log_loss": null
+          "precision": 1.0,
+          "recall": 0.0392,
+          "specificity": 1.0,
+          "probability_sample": 86,
+          "brier_score": 0.246284,
+          "log_loss": 0.684502
         },
         "v3": {
-          "eligible_predictions": 0,
-          "eligible_match_outcomes": 0,
+          "eligible_predictions": 86,
+          "eligible_match_outcomes": 86,
           "excluded_predictions": 0,
-          "accuracy": null,
-          "accuracy_wilson_95": null,
+          "accuracy": 0.3953,
+          "accuracy_wilson_95": [
+            0.2986,
+            0.501
+          ],
           "confusion": {
             "tp": 0,
-            "tn": 0,
-            "fp": 0,
-            "fn": 0
+            "tn": 34,
+            "fp": 1,
+            "fn": 51
           },
-          "precision": null,
-          "recall": null,
-          "specificity": null,
-          "probability_sample": 0,
-          "brier_score": null,
-          "log_loss": null
+          "precision": 0.0,
+          "recall": 0.0,
+          "specificity": 0.9714,
+          "probability_sample": 86,
+          "brier_score": 0.252061,
+          "log_loss": 0.697314
         }
       },
       "probability_metrics_v2_v3_on_common_probability_sample": {
@@ -1374,6 +1680,74 @@
             "brier_score": null,
             "log_loss": null
           }
+        },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 13,
+            "eligible_match_outcomes": 13,
+            "excluded_predictions": 0,
+            "accuracy": 0.5385,
+            "accuracy_wilson_95": [
+              0.2914,
+              0.7679
+            ],
+            "confusion": {
+              "tp": 0,
+              "tn": 7,
+              "fp": 0,
+              "fn": 6
+            },
+            "precision": null,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 13,
+            "eligible_match_outcomes": 13,
+            "excluded_predictions": 0,
+            "accuracy": 0.3077,
+            "accuracy_wilson_95": [
+              0.1268,
+              0.5763
+            ],
+            "confusion": {
+              "tp": 4,
+              "tn": 0,
+              "fp": 6,
+              "fn": 3
+            },
+            "precision": 0.4,
+            "recall": 0.5714,
+            "specificity": 0.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 13,
+            "eligible_match_outcomes": 13,
+            "excluded_predictions": 0,
+            "accuracy": 0.3846,
+            "accuracy_wilson_95": [
+              0.1771,
+              0.6448
+            ],
+            "confusion": {
+              "tp": 0,
+              "tn": 5,
+              "fp": 2,
+              "fn": 6
+            },
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 0.7143,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
         }
       },
       "de-bundesliga": {
@@ -1440,6 +1814,74 @@
             "precision": 0.6364,
             "recall": 0.4118,
             "specificity": 0.5556,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
+        },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 20,
+            "eligible_match_outcomes": 20,
+            "excluded_predictions": 0,
+            "accuracy": 0.3,
+            "accuracy_wilson_95": [
+              0.1455,
+              0.519
+            ],
+            "confusion": {
+              "tp": 1,
+              "tn": 5,
+              "fp": 2,
+              "fn": 12
+            },
+            "precision": 0.3333,
+            "recall": 0.0769,
+            "specificity": 0.7143,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 20,
+            "eligible_match_outcomes": 20,
+            "excluded_predictions": 0,
+            "accuracy": 0.75,
+            "accuracy_wilson_95": [
+              0.5313,
+              0.8881
+            ],
+            "confusion": {
+              "tp": 14,
+              "tn": 1,
+              "fp": 2,
+              "fn": 3
+            },
+            "precision": 0.875,
+            "recall": 0.8235,
+            "specificity": 0.3333,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 20,
+            "eligible_match_outcomes": 20,
+            "excluded_predictions": 0,
+            "accuracy": 0.5,
+            "accuracy_wilson_95": [
+              0.2993,
+              0.7007
+            ],
+            "confusion": {
+              "tp": 7,
+              "tn": 3,
+              "fp": 2,
+              "fn": 8
+            },
+            "precision": 0.7778,
+            "recall": 0.4667,
+            "specificity": 0.6,
             "probability_sample": 0,
             "brier_score": null,
             "log_loss": null
@@ -1645,6 +2087,74 @@
             },
             "precision": 1.0,
             "recall": 0.1429,
+            "specificity": 1.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
+        },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 26,
+            "eligible_match_outcomes": 26,
+            "excluded_predictions": 0,
+            "accuracy": 0.3846,
+            "accuracy_wilson_95": [
+              0.2243,
+              0.5747
+            ],
+            "confusion": {
+              "tp": 4,
+              "tn": 6,
+              "fp": 1,
+              "fn": 15
+            },
+            "precision": 0.8,
+            "recall": 0.2105,
+            "specificity": 0.8571,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 26,
+            "eligible_match_outcomes": 26,
+            "excluded_predictions": 0,
+            "accuracy": 0.7692,
+            "accuracy_wilson_95": [
+              0.5795,
+              0.8897
+            ],
+            "confusion": {
+              "tp": 19,
+              "tn": 1,
+              "fp": 2,
+              "fn": 4
+            },
+            "precision": 0.9048,
+            "recall": 0.8261,
+            "specificity": 0.3333,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 26,
+            "eligible_match_outcomes": 26,
+            "excluded_predictions": 0,
+            "accuracy": 0.4231,
+            "accuracy_wilson_95": [
+              0.2554,
+              0.6105
+            ],
+            "confusion": {
+              "tp": 4,
+              "tn": 7,
+              "fp": 0,
+              "fn": 15
+            },
+            "precision": 1.0,
+            "recall": 0.2105,
             "specificity": 1.0,
             "probability_sample": 0,
             "brier_score": null,
@@ -1857,6 +2367,74 @@
             "log_loss": null
           }
         },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 21,
+            "eligible_match_outcomes": 21,
+            "excluded_predictions": 0,
+            "accuracy": 0.4286,
+            "accuracy_wilson_95": [
+              0.2447,
+              0.6345
+            ],
+            "confusion": {
+              "tp": 1,
+              "tn": 8,
+              "fp": 1,
+              "fn": 11
+            },
+            "precision": 0.5,
+            "recall": 0.0833,
+            "specificity": 0.8889,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 21,
+            "eligible_match_outcomes": 21,
+            "excluded_predictions": 0,
+            "accuracy": 0.619,
+            "accuracy_wilson_95": [
+              0.4088,
+              0.7925
+            ],
+            "confusion": {
+              "tp": 13,
+              "tn": 0,
+              "fp": 4,
+              "fn": 4
+            },
+            "precision": 0.7647,
+            "recall": 0.7647,
+            "specificity": 0.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 21,
+            "eligible_match_outcomes": 21,
+            "excluded_predictions": 0,
+            "accuracy": 0.4286,
+            "accuracy_wilson_95": [
+              0.2447,
+              0.6345
+            ],
+            "confusion": {
+              "tp": 0,
+              "tn": 9,
+              "fp": 1,
+              "fn": 11
+            },
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 0.9,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
+        },
         "v2": {
           "btts": {
             "eligible_predictions": 9,
@@ -2052,6 +2630,74 @@
             "confusion": {
               "tp": 0,
               "tn": 6,
+              "fp": 0,
+              "fn": 6
+            },
+            "precision": null,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
+        },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 10,
+            "eligible_match_outcomes": 10,
+            "excluded_predictions": 0,
+            "accuracy": 0.3,
+            "accuracy_wilson_95": [
+              0.1078,
+              0.6032
+            ],
+            "confusion": {
+              "tp": 0,
+              "tn": 3,
+              "fp": 1,
+              "fn": 6
+            },
+            "precision": 0.0,
+            "recall": 0.0,
+            "specificity": 0.75,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 10,
+            "eligible_match_outcomes": 10,
+            "excluded_predictions": 0,
+            "accuracy": 0.6,
+            "accuracy_wilson_95": [
+              0.3127,
+              0.8318
+            ],
+            "confusion": {
+              "tp": 5,
+              "tn": 1,
+              "fp": 2,
+              "fn": 2
+            },
+            "precision": 0.7143,
+            "recall": 0.7143,
+            "specificity": 0.3333,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 10,
+            "eligible_match_outcomes": 10,
+            "excluded_predictions": 0,
+            "accuracy": 0.4,
+            "accuracy_wilson_95": [
+              0.1682,
+              0.6873
+            ],
+            "confusion": {
+              "tp": 0,
+              "tn": 4,
               "fp": 0,
               "fn": 6
             },
@@ -2269,6 +2915,74 @@
             "log_loss": null
           }
         },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 33,
+            "eligible_match_outcomes": 33,
+            "excluded_predictions": 0,
+            "accuracy": 0.4242,
+            "accuracy_wilson_95": [
+              0.2724,
+              0.5919
+            ],
+            "confusion": {
+              "tp": 0,
+              "tn": 14,
+              "fp": 0,
+              "fn": 19
+            },
+            "precision": null,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 33,
+            "eligible_match_outcomes": 33,
+            "excluded_predictions": 0,
+            "accuracy": 0.7879,
+            "accuracy_wilson_95": [
+              0.6225,
+              0.8932
+            ],
+            "confusion": {
+              "tp": 26,
+              "tn": 0,
+              "fp": 4,
+              "fn": 3
+            },
+            "precision": 0.8667,
+            "recall": 0.8966,
+            "specificity": 0.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 33,
+            "eligible_match_outcomes": 33,
+            "excluded_predictions": 0,
+            "accuracy": 0.4848,
+            "accuracy_wilson_95": [
+              0.325,
+              0.6478
+            ],
+            "confusion": {
+              "tp": 1,
+              "tn": 15,
+              "fp": 0,
+              "fn": 17
+            },
+            "precision": 1.0,
+            "recall": 0.0556,
+            "specificity": 1.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
+        },
         "v2": {
           "btts": {
             "eligible_predictions": 20,
@@ -2470,6 +3184,74 @@
             "precision": 0.875,
             "recall": 0.4375,
             "specificity": 0.9167,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
+        },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 24,
+            "eligible_match_outcomes": 24,
+            "excluded_predictions": 0,
+            "accuracy": 0.625,
+            "accuracy_wilson_95": [
+              0.4271,
+              0.7884
+            ],
+            "confusion": {
+              "tp": 1,
+              "tn": 14,
+              "fp": 2,
+              "fn": 7
+            },
+            "precision": 0.3333,
+            "recall": 0.125,
+            "specificity": 0.875,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 24,
+            "eligible_match_outcomes": 24,
+            "excluded_predictions": 0,
+            "accuracy": 0.7083,
+            "accuracy_wilson_95": [
+              0.5083,
+              0.8509
+            ],
+            "confusion": {
+              "tp": 17,
+              "tn": 0,
+              "fp": 7,
+              "fn": 0
+            },
+            "precision": 0.7083,
+            "recall": 1.0,
+            "specificity": 0.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 24,
+            "eligible_match_outcomes": 24,
+            "excluded_predictions": 0,
+            "accuracy": 0.5417,
+            "accuracy_wilson_95": [
+              0.3507,
+              0.7211
+            ],
+            "confusion": {
+              "tp": 5,
+              "tn": 8,
+              "fp": 2,
+              "fn": 9
+            },
+            "precision": 0.7143,
+            "recall": 0.3571,
+            "specificity": 0.8,
             "probability_sample": 0,
             "brier_score": null,
             "log_loss": null
@@ -2681,6 +3463,74 @@
             "log_loss": null
           }
         },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 27,
+            "eligible_match_outcomes": 27,
+            "excluded_predictions": 0,
+            "accuracy": 0.4074,
+            "accuracy_wilson_95": [
+              0.2451,
+              0.5927
+            ],
+            "confusion": {
+              "tp": 0,
+              "tn": 11,
+              "fp": 0,
+              "fn": 16
+            },
+            "precision": null,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 27,
+            "eligible_match_outcomes": 27,
+            "excluded_predictions": 0,
+            "accuracy": 0.5926,
+            "accuracy_wilson_95": [
+              0.4073,
+              0.7549
+            ],
+            "confusion": {
+              "tp": 15,
+              "tn": 1,
+              "fp": 9,
+              "fn": 2
+            },
+            "precision": 0.625,
+            "recall": 0.8824,
+            "specificity": 0.1,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 27,
+            "eligible_match_outcomes": 27,
+            "excluded_predictions": 0,
+            "accuracy": 0.5185,
+            "accuracy_wilson_95": [
+              0.3399,
+              0.6926
+            ],
+            "confusion": {
+              "tp": 1,
+              "tn": 13,
+              "fp": 2,
+              "fn": 11
+            },
+            "precision": 0.3333,
+            "recall": 0.0833,
+            "specificity": 0.8667,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
+        },
         "v2": {
           "btts": {
             "eligible_predictions": 10,
@@ -2859,6 +3709,74 @@
             },
             "precision": 1.0,
             "recall": 0.5,
+            "specificity": 1.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 17,
+            "eligible_match_outcomes": 17,
+            "excluded_predictions": 0,
+            "accuracy": 0.4118,
+            "accuracy_wilson_95": [
+              0.2161,
+              0.6399
+            ],
+            "confusion": {
+              "tp": 0,
+              "tn": 7,
+              "fp": 0,
+              "fn": 10
+            },
+            "precision": null,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
+        },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 17,
+            "eligible_match_outcomes": 17,
+            "excluded_predictions": 0,
+            "accuracy": 0.4118,
+            "accuracy_wilson_95": [
+              0.2161,
+              0.6399
+            ],
+            "confusion": {
+              "tp": 0,
+              "tn": 7,
+              "fp": 0,
+              "fn": 10
+            },
+            "precision": null,
+            "recall": 0.0,
+            "specificity": 1.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 17,
+            "eligible_match_outcomes": 17,
+            "excluded_predictions": 0,
+            "accuracy": 0.7647,
+            "accuracy_wilson_95": [
+              0.5274,
+              0.9044
+            ],
+            "confusion": {
+              "tp": 10,
+              "tn": 3,
+              "fp": 0,
+              "fn": 4
+            },
+            "precision": 1.0,
+            "recall": 0.7143,
             "specificity": 1.0,
             "probability_sample": 0,
             "brier_score": null,
@@ -3092,10 +4010,146 @@
             "brier_score": null,
             "log_loss": null
           }
+        },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 18,
+            "eligible_match_outcomes": 18,
+            "excluded_predictions": 0,
+            "accuracy": 0.5,
+            "accuracy_wilson_95": [
+              0.2903,
+              0.7097
+            ],
+            "confusion": {
+              "tp": 2,
+              "tn": 7,
+              "fp": 3,
+              "fn": 6
+            },
+            "precision": 0.4,
+            "recall": 0.25,
+            "specificity": 0.7,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 18,
+            "eligible_match_outcomes": 18,
+            "excluded_predictions": 0,
+            "accuracy": 0.7222,
+            "accuracy_wilson_95": [
+              0.4913,
+              0.875
+            ],
+            "confusion": {
+              "tp": 11,
+              "tn": 2,
+              "fp": 4,
+              "fn": 1
+            },
+            "precision": 0.7333,
+            "recall": 0.9167,
+            "specificity": 0.3333,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 18,
+            "eligible_match_outcomes": 18,
+            "excluded_predictions": 0,
+            "accuracy": 0.6111,
+            "accuracy_wilson_95": [
+              0.3862,
+              0.7969
+            ],
+            "confusion": {
+              "tp": 6,
+              "tn": 5,
+              "fp": 5,
+              "fn": 2
+            },
+            "precision": 0.5455,
+            "recall": 0.75,
+            "specificity": 0.5,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
         }
       },
       "uefa-europa-league": {
         "v1": {
+          "btts": {
+            "eligible_predictions": 18,
+            "eligible_match_outcomes": 18,
+            "excluded_predictions": 0,
+            "accuracy": 0.4444,
+            "accuracy_wilson_95": [
+              0.2456,
+              0.6628
+            ],
+            "confusion": {
+              "tp": 2,
+              "tn": 6,
+              "fp": 0,
+              "fn": 10
+            },
+            "precision": 1.0,
+            "recall": 0.1667,
+            "specificity": 1.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 18,
+            "eligible_match_outcomes": 18,
+            "excluded_predictions": 0,
+            "accuracy": 0.6667,
+            "accuracy_wilson_95": [
+              0.4375,
+              0.8372
+            ],
+            "confusion": {
+              "tp": 11,
+              "tn": 1,
+              "fp": 2,
+              "fn": 4
+            },
+            "precision": 0.8462,
+            "recall": 0.7333,
+            "specificity": 0.3333,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 18,
+            "eligible_match_outcomes": 18,
+            "excluded_predictions": 0,
+            "accuracy": 0.5556,
+            "accuracy_wilson_95": [
+              0.3372,
+              0.7544
+            ],
+            "confusion": {
+              "tp": 5,
+              "tn": 5,
+              "fp": 1,
+              "fn": 7
+            },
+            "precision": 0.8333,
+            "recall": 0.4167,
+            "specificity": 0.8333,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
+        },
+        "v1_1": {
           "btts": {
             "eligible_predictions": 18,
             "eligible_match_outcomes": 18,
@@ -3228,6 +4282,74 @@
             "precision": 0.4286,
             "recall": 0.25,
             "specificity": 0.5,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
+        },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 20,
+            "eligible_match_outcomes": 20,
+            "excluded_predictions": 0,
+            "accuracy": 0.6,
+            "accuracy_wilson_95": [
+              0.3866,
+              0.7812
+            ],
+            "confusion": {
+              "tp": 4,
+              "tn": 8,
+              "fp": 0,
+              "fn": 8
+            },
+            "precision": 1.0,
+            "recall": 0.3333,
+            "specificity": 1.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 20,
+            "eligible_match_outcomes": 20,
+            "excluded_predictions": 0,
+            "accuracy": 0.65,
+            "accuracy_wilson_95": [
+              0.4329,
+              0.8188
+            ],
+            "confusion": {
+              "tp": 13,
+              "tn": 0,
+              "fp": 6,
+              "fn": 1
+            },
+            "precision": 0.6842,
+            "recall": 0.9286,
+            "specificity": 0.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 20,
+            "eligible_match_outcomes": 20,
+            "excluded_predictions": 0,
+            "accuracy": 0.4,
+            "accuracy_wilson_95": [
+              0.2188,
+              0.6134
+            ],
+            "confusion": {
+              "tp": 3,
+              "tn": 5,
+              "fp": 3,
+              "fn": 9
+            },
+            "precision": 0.5,
+            "recall": 0.25,
+            "specificity": 0.625,
             "probability_sample": 0,
             "brier_score": null,
             "log_loss": null
@@ -3441,6 +4563,74 @@
             "log_loss": null
           }
         },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 47,
+            "eligible_match_outcomes": 47,
+            "excluded_predictions": 0,
+            "accuracy": 0.4894,
+            "accuracy_wilson_95": [
+              0.3528,
+              0.6276
+            ],
+            "confusion": {
+              "tp": 4,
+              "tn": 19,
+              "fp": 0,
+              "fn": 24
+            },
+            "precision": 1.0,
+            "recall": 0.1429,
+            "specificity": 1.0,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 47,
+            "eligible_match_outcomes": 47,
+            "excluded_predictions": 0,
+            "accuracy": 0.617,
+            "accuracy_wilson_95": [
+              0.4743,
+              0.7421
+            ],
+            "confusion": {
+              "tp": 28,
+              "tn": 1,
+              "fp": 15,
+              "fn": 3
+            },
+            "precision": 0.6512,
+            "recall": 0.9032,
+            "specificity": 0.0625,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 47,
+            "eligible_match_outcomes": 47,
+            "excluded_predictions": 0,
+            "accuracy": 0.4681,
+            "accuracy_wilson_95": [
+              0.3333,
+              0.6077
+            ],
+            "confusion": {
+              "tp": 4,
+              "tn": 18,
+              "fp": 5,
+              "fn": 20
+            },
+            "precision": 0.4444,
+            "recall": 0.1667,
+            "specificity": 0.7826,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
+        },
         "v2": {
           "btts": {
             "eligible_predictions": 17,
@@ -3642,6 +4832,74 @@
             "precision": 0.6744,
             "recall": 0.218,
             "specificity": 0.8586,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
+        },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 200,
+            "eligible_match_outcomes": 200,
+            "excluded_predictions": 0,
+            "accuracy": 0.44,
+            "accuracy_wilson_95": [
+              0.373,
+              0.5093
+            ],
+            "confusion": {
+              "tp": 11,
+              "tn": 77,
+              "fp": 10,
+              "fn": 102
+            },
+            "precision": 0.5238,
+            "recall": 0.0973,
+            "specificity": 0.8851,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 200,
+            "eligible_match_outcomes": 200,
+            "excluded_predictions": 0,
+            "accuracy": 0.695,
+            "accuracy_wilson_95": [
+              0.628,
+              0.7546
+            ],
+            "confusion": {
+              "tp": 130,
+              "tn": 9,
+              "fp": 33,
+              "fn": 28
+            },
+            "precision": 0.7975,
+            "recall": 0.8228,
+            "specificity": 0.2143,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 200,
+            "eligible_match_outcomes": 200,
+            "excluded_predictions": 0,
+            "accuracy": 0.48,
+            "accuracy_wilson_95": [
+              0.4118,
+              0.549
+            ],
+            "confusion": {
+              "tp": 28,
+              "tn": 68,
+              "fp": 13,
+              "fn": 91
+            },
+            "precision": 0.6829,
+            "recall": 0.2353,
+            "specificity": 0.8395,
             "probability_sample": 0,
             "brier_score": null,
             "log_loss": null
@@ -3855,6 +5113,74 @@
             "log_loss": null
           }
         },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 157,
+            "eligible_match_outcomes": 157,
+            "excluded_predictions": 0,
+            "accuracy": 0.4777,
+            "accuracy_wilson_95": [
+              0.401,
+              0.5554
+            ],
+            "confusion": {
+              "tp": 12,
+              "tn": 63,
+              "fp": 6,
+              "fn": 76
+            },
+            "precision": 0.6667,
+            "recall": 0.1364,
+            "specificity": 0.913,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 157,
+            "eligible_match_outcomes": 157,
+            "excluded_predictions": 0,
+            "accuracy": 0.6624,
+            "accuracy_wilson_95": [
+              0.5854,
+              0.7317
+            ],
+            "confusion": {
+              "tp": 98,
+              "tn": 6,
+              "fp": 30,
+              "fn": 23
+            },
+            "precision": 0.7656,
+            "recall": 0.8099,
+            "specificity": 0.1667,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 157,
+            "eligible_match_outcomes": 157,
+            "excluded_predictions": 0,
+            "accuracy": 0.4713,
+            "accuracy_wilson_95": [
+              0.3949,
+              0.5492
+            ],
+            "confusion": {
+              "tp": 24,
+              "tn": 50,
+              "fp": 12,
+              "fn": 71
+            },
+            "precision": 0.6667,
+            "recall": 0.2526,
+            "specificity": 0.8065,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
+        },
         "v2": {
           "btts": {
             "eligible_predictions": 5,
@@ -3988,6 +5314,74 @@
             "precision": 0.5833,
             "recall": 0.1522,
             "specificity": 0.878,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          }
+        },
+        "v1_1": {
+          "btts": {
+            "eligible_predictions": 90,
+            "eligible_match_outcomes": 90,
+            "excluded_predictions": 0,
+            "accuracy": 0.4,
+            "accuracy_wilson_95": [
+              0.3049,
+              0.5033
+            ],
+            "confusion": {
+              "tp": 3,
+              "tn": 33,
+              "fp": 4,
+              "fn": 50
+            },
+            "precision": 0.4286,
+            "recall": 0.0566,
+            "specificity": 0.8919,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_1_5": {
+            "eligible_predictions": 90,
+            "eligible_match_outcomes": 90,
+            "excluded_predictions": 0,
+            "accuracy": 0.7111,
+            "accuracy_wilson_95": [
+              0.6104,
+              0.7946
+            ],
+            "confusion": {
+              "tp": 60,
+              "tn": 4,
+              "fp": 18,
+              "fn": 8
+            },
+            "precision": 0.7692,
+            "recall": 0.8824,
+            "specificity": 0.1818,
+            "probability_sample": 0,
+            "brier_score": null,
+            "log_loss": null
+          },
+          "over_2_5": {
+            "eligible_predictions": 90,
+            "eligible_match_outcomes": 90,
+            "excluded_predictions": 0,
+            "accuracy": 0.4889,
+            "accuracy_wilson_95": [
+              0.3882,
+              0.5905
+            ],
+            "confusion": {
+              "tp": 8,
+              "tn": 36,
+              "fp": 6,
+              "fn": 40
+            },
+            "precision": 0.5714,
+            "recall": 0.1667,
+            "specificity": 0.8571,
             "probability_sample": 0,
             "brier_score": null,
             "log_loss": null
@@ -4133,25 +5527,3385 @@
     },
     "paired_by_competition": {
       "be-first-division-a": {},
-      "de-bundesliga": {},
-      "es-la-liga": {},
-      "fr-ligue-1": {},
-      "fr-ligue-2": {},
-      "gb-premier-league": {},
-      "it-serie-a": {},
-      "jp-j1-league": {},
-      "pt-primeira-liga": {},
+      "de-bundesliga": {
+        "over_1_5": {
+          "common_match_count": 9,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.7778,
+              "accuracy_wilson_95": [
+                0.4526,
+                0.9368
+              ],
+              "confusion": {
+                "tp": 6,
+                "tn": 1,
+                "fp": 1,
+                "fn": 1
+              },
+              "precision": 0.8571,
+              "recall": 0.8571,
+              "specificity": 0.5,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.7778,
+              "accuracy_wilson_95": [
+                0.4526,
+                0.9368
+              ],
+              "confusion": {
+                "tp": 6,
+                "tn": 1,
+                "fp": 1,
+                "fn": 1
+              },
+              "precision": 0.8571,
+              "recall": 0.8571,
+              "specificity": 0.5,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.8889,
+              "accuracy_wilson_95": [
+                0.565,
+                0.9801
+              ],
+              "confusion": {
+                "tp": 7,
+                "tn": 1,
+                "fp": 1,
+                "fn": 0
+              },
+              "precision": 0.875,
+              "recall": 1.0,
+              "specificity": 0.5,
+              "probability_sample": 9,
+              "brier_score": 0.121072,
+              "log_loss": 0.410669
+            },
+            "v3": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.8889,
+              "accuracy_wilson_95": [
+                0.565,
+                0.9801
+              ],
+              "confusion": {
+                "tp": 7,
+                "tn": 1,
+                "fp": 1,
+                "fn": 0
+              },
+              "precision": 0.875,
+              "recall": 1.0,
+              "specificity": 0.5,
+              "probability_sample": 9,
+              "brier_score": 0.119545,
+              "log_loss": 0.397191
+            }
+          }
+        },
+        "over_2_5": {
+          "common_match_count": 9,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.6667,
+              "accuracy_wilson_95": [
+                0.3542,
+                0.8794
+              ],
+              "confusion": {
+                "tp": 3,
+                "tn": 3,
+                "fp": 1,
+                "fn": 2
+              },
+              "precision": 0.75,
+              "recall": 0.6,
+              "specificity": 0.75,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.6667,
+              "accuracy_wilson_95": [
+                0.3542,
+                0.8794
+              ],
+              "confusion": {
+                "tp": 3,
+                "tn": 3,
+                "fp": 1,
+                "fn": 2
+              },
+              "precision": 0.75,
+              "recall": 0.6,
+              "specificity": 0.75,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.5556,
+              "accuracy_wilson_95": [
+                0.2667,
+                0.8112
+              ],
+              "confusion": {
+                "tp": 2,
+                "tn": 3,
+                "fp": 1,
+                "fn": 3
+              },
+              "precision": 0.6667,
+              "recall": 0.4,
+              "specificity": 0.75,
+              "probability_sample": 9,
+              "brier_score": 0.193171,
+              "log_loss": 0.56285
+            },
+            "v3": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.6667,
+              "accuracy_wilson_95": [
+                0.3542,
+                0.8794
+              ],
+              "confusion": {
+                "tp": 2,
+                "tn": 4,
+                "fp": 0,
+                "fn": 3
+              },
+              "precision": 1.0,
+              "recall": 0.4,
+              "specificity": 1.0,
+              "probability_sample": 9,
+              "brier_score": 0.183257,
+              "log_loss": 0.542759
+            }
+          }
+        },
+        "btts": {
+          "common_match_count": 9,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.2222,
+              "accuracy_wilson_95": [
+                0.0632,
+                0.5474
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 2,
+                "fp": 1,
+                "fn": 6
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.6667,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.2222,
+              "accuracy_wilson_95": [
+                0.0632,
+                0.5474
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 2,
+                "fp": 1,
+                "fn": 6
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.6667,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.4444,
+              "accuracy_wilson_95": [
+                0.1888,
+                0.7333
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 3,
+                "fp": 0,
+                "fn": 5
+              },
+              "precision": 1.0,
+              "recall": 0.1667,
+              "specificity": 1.0,
+              "probability_sample": 9,
+              "brier_score": 0.145555,
+              "log_loss": 0.472851
+            },
+            "v3": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.3333,
+              "accuracy_wilson_95": [
+                0.1206,
+                0.6458
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 3,
+                "fp": 0,
+                "fn": 6
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 9,
+              "brier_score": 0.139792,
+              "log_loss": 0.463121
+            }
+          }
+        }
+      },
+      "es-la-liga": {
+        "over_1_5": {
+          "common_match_count": 11,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 11,
+              "eligible_match_outcomes": 11,
+              "excluded_predictions": 0,
+              "accuracy": 0.8182,
+              "accuracy_wilson_95": [
+                0.523,
+                0.9486
+              ],
+              "confusion": {
+                "tp": 9,
+                "tn": 0,
+                "fp": 0,
+                "fn": 2
+              },
+              "precision": 1.0,
+              "recall": 0.8182,
+              "specificity": null,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 11,
+              "eligible_match_outcomes": 11,
+              "excluded_predictions": 0,
+              "accuracy": 0.8182,
+              "accuracy_wilson_95": [
+                0.523,
+                0.9486
+              ],
+              "confusion": {
+                "tp": 9,
+                "tn": 0,
+                "fp": 0,
+                "fn": 2
+              },
+              "precision": 1.0,
+              "recall": 0.8182,
+              "specificity": null,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 11,
+              "eligible_match_outcomes": 11,
+              "excluded_predictions": 0,
+              "accuracy": 0.7273,
+              "accuracy_wilson_95": [
+                0.4344,
+                0.9025
+              ],
+              "confusion": {
+                "tp": 8,
+                "tn": 0,
+                "fp": 0,
+                "fn": 3
+              },
+              "precision": 1.0,
+              "recall": 0.7273,
+              "specificity": null,
+              "probability_sample": 11,
+              "brier_score": 0.068406,
+              "log_loss": 0.286552
+            },
+            "v3": {
+              "eligible_predictions": 11,
+              "eligible_match_outcomes": 11,
+              "excluded_predictions": 0,
+              "accuracy": 0.4545,
+              "accuracy_wilson_95": [
+                0.2127,
+                0.7199
+              ],
+              "confusion": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 0,
+                "fn": 6
+              },
+              "precision": 1.0,
+              "recall": 0.4545,
+              "specificity": null,
+              "probability_sample": 11,
+              "brier_score": 0.086021,
+              "log_loss": 0.334918
+            }
+          }
+        },
+        "over_2_5": {
+          "common_match_count": 11,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 11,
+              "eligible_match_outcomes": 11,
+              "excluded_predictions": 0,
+              "accuracy": 0.3636,
+              "accuracy_wilson_95": [
+                0.1517,
+                0.6462
+              ],
+              "confusion": {
+                "tp": 2,
+                "tn": 2,
+                "fp": 0,
+                "fn": 7
+              },
+              "precision": 1.0,
+              "recall": 0.2222,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 11,
+              "eligible_match_outcomes": 11,
+              "excluded_predictions": 0,
+              "accuracy": 0.4545,
+              "accuracy_wilson_95": [
+                0.2127,
+                0.7199
+              ],
+              "confusion": {
+                "tp": 3,
+                "tn": 2,
+                "fp": 0,
+                "fn": 6
+              },
+              "precision": 1.0,
+              "recall": 0.3333,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 11,
+              "eligible_match_outcomes": 11,
+              "excluded_predictions": 0,
+              "accuracy": 0.2727,
+              "accuracy_wilson_95": [
+                0.0975,
+                0.5656
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 2,
+                "fp": 0,
+                "fn": 8
+              },
+              "precision": 1.0,
+              "recall": 0.1111,
+              "specificity": 1.0,
+              "probability_sample": 11,
+              "brier_score": 0.212965,
+              "log_loss": 0.614264
+            },
+            "v3": {
+              "eligible_predictions": 11,
+              "eligible_match_outcomes": 11,
+              "excluded_predictions": 0,
+              "accuracy": 0.1818,
+              "accuracy_wilson_95": [
+                0.0514,
+                0.477
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 2,
+                "fp": 0,
+                "fn": 9
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 11,
+              "brier_score": 0.243992,
+              "log_loss": 0.679037
+            }
+          }
+        },
+        "btts": {
+          "common_match_count": 11,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 11,
+              "eligible_match_outcomes": 11,
+              "excluded_predictions": 0,
+              "accuracy": 0.2727,
+              "accuracy_wilson_95": [
+                0.0975,
+                0.5656
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 2,
+                "fp": 1,
+                "fn": 7
+              },
+              "precision": 0.5,
+              "recall": 0.125,
+              "specificity": 0.6667,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 11,
+              "eligible_match_outcomes": 11,
+              "excluded_predictions": 0,
+              "accuracy": 0.2727,
+              "accuracy_wilson_95": [
+                0.0975,
+                0.5656
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 2,
+                "fp": 1,
+                "fn": 7
+              },
+              "precision": 0.5,
+              "recall": 0.125,
+              "specificity": 0.6667,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 11,
+              "eligible_match_outcomes": 11,
+              "excluded_predictions": 0,
+              "accuracy": 0.3636,
+              "accuracy_wilson_95": [
+                0.1517,
+                0.6462
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 3,
+                "fp": 0,
+                "fn": 7
+              },
+              "precision": 1.0,
+              "recall": 0.125,
+              "specificity": 1.0,
+              "probability_sample": 11,
+              "brier_score": 0.200839,
+              "log_loss": 0.590455
+            },
+            "v3": {
+              "eligible_predictions": 11,
+              "eligible_match_outcomes": 11,
+              "excluded_predictions": 0,
+              "accuracy": 0.2727,
+              "accuracy_wilson_95": [
+                0.0975,
+                0.5656
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 3,
+                "fp": 0,
+                "fn": 8
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 11,
+              "brier_score": 0.210695,
+              "log_loss": 0.611992
+            }
+          }
+        }
+      },
+      "fr-ligue-1": {
+        "over_1_5": {
+          "common_match_count": 9,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.5556,
+              "accuracy_wilson_95": [
+                0.2667,
+                0.8112
+              ],
+              "confusion": {
+                "tp": 4,
+                "tn": 1,
+                "fp": 2,
+                "fn": 2
+              },
+              "precision": 0.6667,
+              "recall": 0.6667,
+              "specificity": 0.3333,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.5556,
+              "accuracy_wilson_95": [
+                0.2667,
+                0.8112
+              ],
+              "confusion": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 3,
+                "fn": 1
+              },
+              "precision": 0.625,
+              "recall": 0.8333,
+              "specificity": 0.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.5556,
+              "accuracy_wilson_95": [
+                0.2667,
+                0.8112
+              ],
+              "confusion": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 3,
+                "fn": 1
+              },
+              "precision": 0.625,
+              "recall": 0.8333,
+              "specificity": 0.0,
+              "probability_sample": 9,
+              "brier_score": 0.281046,
+              "log_loss": 0.81869
+            },
+            "v3": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.4444,
+              "accuracy_wilson_95": [
+                0.1888,
+                0.7333
+              ],
+              "confusion": {
+                "tp": 4,
+                "tn": 0,
+                "fp": 3,
+                "fn": 2
+              },
+              "precision": 0.5714,
+              "recall": 0.6667,
+              "specificity": 0.0,
+              "probability_sample": 9,
+              "brier_score": 0.294099,
+              "log_loss": 0.876635
+            }
+          }
+        },
+        "over_2_5": {
+          "common_match_count": 9,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.5556,
+              "accuracy_wilson_95": [
+                0.2667,
+                0.8112
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 5,
+                "fp": 1,
+                "fn": 3
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.8333,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.5556,
+              "accuracy_wilson_95": [
+                0.2667,
+                0.8112
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 5,
+                "fp": 1,
+                "fn": 3
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.8333,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.6667,
+              "accuracy_wilson_95": [
+                0.3542,
+                0.8794
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 6,
+                "fp": 0,
+                "fn": 3
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 9,
+              "brier_score": 0.330446,
+              "log_loss": 0.861062
+            },
+            "v3": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.5556,
+              "accuracy_wilson_95": [
+                0.2667,
+                0.8112
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 5,
+                "fp": 1,
+                "fn": 3
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.8333,
+              "probability_sample": 9,
+              "brier_score": 0.340437,
+              "log_loss": 0.883793
+            }
+          }
+        },
+        "btts": {
+          "common_match_count": 9,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.4444,
+              "accuracy_wilson_95": [
+                0.1888,
+                0.7333
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 4,
+                "fp": 1,
+                "fn": 4
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.8,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.4444,
+              "accuracy_wilson_95": [
+                0.1888,
+                0.7333
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 4,
+                "fp": 1,
+                "fn": 4
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.8,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.5556,
+              "accuracy_wilson_95": [
+                0.2667,
+                0.8112
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 5,
+                "fp": 0,
+                "fn": 4
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 9,
+              "brier_score": 0.294065,
+              "log_loss": 0.785074
+            },
+            "v3": {
+              "eligible_predictions": 9,
+              "eligible_match_outcomes": 9,
+              "excluded_predictions": 0,
+              "accuracy": 0.4444,
+              "accuracy_wilson_95": [
+                0.1888,
+                0.7333
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 4,
+                "fp": 1,
+                "fn": 4
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.8,
+              "probability_sample": 9,
+              "brier_score": 0.300153,
+              "log_loss": 0.799691
+            }
+          }
+        }
+      },
+      "fr-ligue-2": {
+        "over_1_5": {
+          "common_match_count": 8,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.75,
+              "accuracy_wilson_95": [
+                0.4093,
+                0.9285
+              ],
+              "confusion": {
+                "tp": 5,
+                "tn": 1,
+                "fp": 1,
+                "fn": 1
+              },
+              "precision": 0.8333,
+              "recall": 0.8333,
+              "specificity": 0.5,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.75,
+              "accuracy_wilson_95": [
+                0.4093,
+                0.9285
+              ],
+              "confusion": {
+                "tp": 5,
+                "tn": 1,
+                "fp": 1,
+                "fn": 1
+              },
+              "precision": 0.8333,
+              "recall": 0.8333,
+              "specificity": 0.5,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.1368,
+                0.6943
+              ],
+              "confusion": {
+                "tp": 3,
+                "tn": 0,
+                "fp": 2,
+                "fn": 3
+              },
+              "precision": 0.6,
+              "recall": 0.5,
+              "specificity": 0.0,
+              "probability_sample": 8,
+              "brier_score": 0.216544,
+              "log_loss": 0.639585
+            },
+            "v3": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.625,
+              "accuracy_wilson_95": [
+                0.3057,
+                0.8632
+              ],
+              "confusion": {
+                "tp": 4,
+                "tn": 1,
+                "fp": 1,
+                "fn": 2
+              },
+              "precision": 0.8,
+              "recall": 0.6667,
+              "specificity": 0.5,
+              "probability_sample": 8,
+              "brier_score": 0.201288,
+              "log_loss": 0.595484
+            }
+          }
+        },
+        "over_2_5": {
+          "common_match_count": 8,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.1368,
+                0.6943
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 3,
+                "fp": 0,
+                "fn": 5
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.1368,
+                0.6943
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 3,
+                "fp": 0,
+                "fn": 5
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.1368,
+                0.6943
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 3,
+                "fp": 0,
+                "fn": 5
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 8,
+              "brier_score": 0.287271,
+              "log_loss": 0.769103
+            },
+            "v3": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.1368,
+                0.6943
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 3,
+                "fp": 0,
+                "fn": 5
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 8,
+              "brier_score": 0.285686,
+              "log_loss": 0.766161
+            }
+          }
+        },
+        "btts": {
+          "common_match_count": 8,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.1368,
+                0.6943
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 3,
+                "fp": 0,
+                "fn": 5
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.25,
+              "accuracy_wilson_95": [
+                0.0715,
+                0.5907
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 2,
+                "fp": 1,
+                "fn": 5
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.6667,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.1368,
+                0.6943
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 3,
+                "fp": 0,
+                "fn": 5
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 8,
+              "brier_score": 0.251551,
+              "log_loss": 0.696564
+            },
+            "v3": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.1368,
+                0.6943
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 3,
+                "fp": 0,
+                "fn": 5
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 8,
+              "brier_score": 0.239213,
+              "log_loss": 0.671426
+            }
+          }
+        }
+      },
+      "gb-premier-league": {
+        "over_1_5": {
+          "common_match_count": 19,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 19,
+              "eligible_match_outcomes": 19,
+              "excluded_predictions": 0,
+              "accuracy": 0.8421,
+              "accuracy_wilson_95": [
+                0.6243,
+                0.9448
+              ],
+              "confusion": {
+                "tp": 16,
+                "tn": 0,
+                "fp": 3,
+                "fn": 0
+              },
+              "precision": 0.8421,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 19,
+              "eligible_match_outcomes": 19,
+              "excluded_predictions": 0,
+              "accuracy": 0.8421,
+              "accuracy_wilson_95": [
+                0.6243,
+                0.9448
+              ],
+              "confusion": {
+                "tp": 16,
+                "tn": 0,
+                "fp": 3,
+                "fn": 0
+              },
+              "precision": 0.8421,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 19,
+              "eligible_match_outcomes": 19,
+              "excluded_predictions": 0,
+              "accuracy": 0.5789,
+              "accuracy_wilson_95": [
+                0.3628,
+                0.7686
+              ],
+              "confusion": {
+                "tp": 10,
+                "tn": 1,
+                "fp": 2,
+                "fn": 6
+              },
+              "precision": 0.8333,
+              "recall": 0.625,
+              "specificity": 0.3333,
+              "probability_sample": 19,
+              "brier_score": 0.152838,
+              "log_loss": 0.481588
+            },
+            "v3": {
+              "eligible_predictions": 19,
+              "eligible_match_outcomes": 19,
+              "excluded_predictions": 0,
+              "accuracy": 0.4211,
+              "accuracy_wilson_95": [
+                0.2314,
+                0.6372
+              ],
+              "confusion": {
+                "tp": 7,
+                "tn": 1,
+                "fp": 2,
+                "fn": 9
+              },
+              "precision": 0.7778,
+              "recall": 0.4375,
+              "specificity": 0.3333,
+              "probability_sample": 19,
+              "brier_score": 0.170334,
+              "log_loss": 0.521676
+            }
+          }
+        },
+        "over_2_5": {
+          "common_match_count": 19,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 19,
+              "eligible_match_outcomes": 19,
+              "excluded_predictions": 0,
+              "accuracy": 0.5789,
+              "accuracy_wilson_95": [
+                0.3628,
+                0.7686
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 10,
+                "fp": 0,
+                "fn": 8
+              },
+              "precision": 1.0,
+              "recall": 0.1111,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 19,
+              "eligible_match_outcomes": 19,
+              "excluded_predictions": 0,
+              "accuracy": 0.5789,
+              "accuracy_wilson_95": [
+                0.3628,
+                0.7686
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 10,
+                "fp": 0,
+                "fn": 8
+              },
+              "precision": 1.0,
+              "recall": 0.1111,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 19,
+              "eligible_match_outcomes": 19,
+              "excluded_predictions": 0,
+              "accuracy": 0.5789,
+              "accuracy_wilson_95": [
+                0.3628,
+                0.7686
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 10,
+                "fp": 0,
+                "fn": 8
+              },
+              "precision": 1.0,
+              "recall": 0.1111,
+              "specificity": 1.0,
+              "probability_sample": 19,
+              "brier_score": 0.221685,
+              "log_loss": 0.634617
+            },
+            "v3": {
+              "eligible_predictions": 19,
+              "eligible_match_outcomes": 19,
+              "excluded_predictions": 0,
+              "accuracy": 0.5263,
+              "accuracy_wilson_95": [
+                0.3171,
+                0.7267
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 10,
+                "fp": 0,
+                "fn": 9
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 19,
+              "brier_score": 0.204513,
+              "log_loss": 0.598184
+            }
+          }
+        },
+        "btts": {
+          "common_match_count": 19,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 19,
+              "eligible_match_outcomes": 19,
+              "excluded_predictions": 0,
+              "accuracy": 0.3158,
+              "accuracy_wilson_95": [
+                0.1536,
+                0.5399
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 6,
+                "fp": 0,
+                "fn": 13
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 19,
+              "eligible_match_outcomes": 19,
+              "excluded_predictions": 0,
+              "accuracy": 0.3158,
+              "accuracy_wilson_95": [
+                0.1536,
+                0.5399
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 6,
+                "fp": 0,
+                "fn": 13
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 19,
+              "eligible_match_outcomes": 19,
+              "excluded_predictions": 0,
+              "accuracy": 0.3158,
+              "accuracy_wilson_95": [
+                0.1536,
+                0.5399
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 6,
+                "fp": 0,
+                "fn": 13
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 19,
+              "brier_score": 0.263725,
+              "log_loss": 0.720727
+            },
+            "v3": {
+              "eligible_predictions": 19,
+              "eligible_match_outcomes": 19,
+              "excluded_predictions": 0,
+              "accuracy": 0.3158,
+              "accuracy_wilson_95": [
+                0.1536,
+                0.5399
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 6,
+                "fp": 0,
+                "fn": 13
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 19,
+              "brier_score": 0.278691,
+              "log_loss": 0.752259
+            }
+          }
+        }
+      },
+      "it-serie-a": {
+        "over_1_5": {
+          "common_match_count": 8,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.75,
+              "accuracy_wilson_95": [
+                0.4093,
+                0.9285
+              ],
+              "confusion": {
+                "tp": 5,
+                "tn": 1,
+                "fp": 2,
+                "fn": 0
+              },
+              "precision": 0.7143,
+              "recall": 1.0,
+              "specificity": 0.3333,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.625,
+              "accuracy_wilson_95": [
+                0.3057,
+                0.8632
+              ],
+              "confusion": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 3,
+                "fn": 0
+              },
+              "precision": 0.625,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.625,
+              "accuracy_wilson_95": [
+                0.3057,
+                0.8632
+              ],
+              "confusion": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 3,
+                "fn": 0
+              },
+              "precision": 0.625,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "probability_sample": 8,
+              "brier_score": 0.284932,
+              "log_loss": 0.814964
+            },
+            "v3": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.625,
+              "accuracy_wilson_95": [
+                0.3057,
+                0.8632
+              ],
+              "confusion": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 3,
+                "fn": 0
+              },
+              "precision": 0.625,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "probability_sample": 8,
+              "brier_score": 0.290535,
+              "log_loss": 0.859082
+            }
+          }
+        },
+        "over_2_5": {
+          "common_match_count": 8,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.5,
+              "accuracy_wilson_95": [
+                0.2152,
+                0.7848
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 3,
+                "fp": 1,
+                "fn": 3
+              },
+              "precision": 0.5,
+              "recall": 0.25,
+              "specificity": 0.75,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.5,
+              "accuracy_wilson_95": [
+                0.2152,
+                0.7848
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 3,
+                "fp": 1,
+                "fn": 3
+              },
+              "precision": 0.5,
+              "recall": 0.25,
+              "specificity": 0.75,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.625,
+              "accuracy_wilson_95": [
+                0.3057,
+                0.8632
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 4,
+                "fp": 0,
+                "fn": 3
+              },
+              "precision": 1.0,
+              "recall": 0.25,
+              "specificity": 1.0,
+              "probability_sample": 8,
+              "brier_score": 0.294838,
+              "log_loss": 0.786838
+            },
+            "v3": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.1368,
+                0.6943
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 2,
+                "fp": 2,
+                "fn": 3
+              },
+              "precision": 0.3333,
+              "recall": 0.25,
+              "specificity": 0.5,
+              "probability_sample": 8,
+              "brier_score": 0.296652,
+              "log_loss": 0.794156
+            }
+          }
+        },
+        "btts": {
+          "common_match_count": 8,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.75,
+              "accuracy_wilson_95": [
+                0.4093,
+                0.9285
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 5,
+                "fp": 0,
+                "fn": 2
+              },
+              "precision": 1.0,
+              "recall": 0.3333,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.75,
+              "accuracy_wilson_95": [
+                0.4093,
+                0.9285
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 5,
+                "fp": 0,
+                "fn": 2
+              },
+              "precision": 1.0,
+              "recall": 0.3333,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.625,
+              "accuracy_wilson_95": [
+                0.3057,
+                0.8632
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 5,
+                "fp": 0,
+                "fn": 3
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 8,
+              "brier_score": 0.28565,
+              "log_loss": 0.765136
+            },
+            "v3": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.625,
+              "accuracy_wilson_95": [
+                0.3057,
+                0.8632
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 5,
+                "fp": 0,
+                "fn": 3
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 8,
+              "brier_score": 0.283185,
+              "log_loss": 0.761287
+            }
+          }
+        }
+      },
+      "jp-j1-league": {
+        "over_1_5": {
+          "common_match_count": 10,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 10,
+              "eligible_match_outcomes": 10,
+              "excluded_predictions": 0,
+              "accuracy": 0.2,
+              "accuracy_wilson_95": [
+                0.0567,
+                0.5098
+              ],
+              "confusion": {
+                "tp": 2,
+                "tn": 0,
+                "fp": 6,
+                "fn": 2
+              },
+              "precision": 0.25,
+              "recall": 0.5,
+              "specificity": 0.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 10,
+              "eligible_match_outcomes": 10,
+              "excluded_predictions": 0,
+              "accuracy": 0.3,
+              "accuracy_wilson_95": [
+                0.1078,
+                0.6032
+              ],
+              "confusion": {
+                "tp": 3,
+                "tn": 0,
+                "fp": 6,
+                "fn": 1
+              },
+              "precision": 0.3333,
+              "recall": 0.75,
+              "specificity": 0.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 10,
+              "eligible_match_outcomes": 10,
+              "excluded_predictions": 0,
+              "accuracy": 0.4,
+              "accuracy_wilson_95": [
+                0.1682,
+                0.6873
+              ],
+              "confusion": {
+                "tp": 4,
+                "tn": 0,
+                "fp": 6,
+                "fn": 0
+              },
+              "precision": 0.4,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "probability_sample": 10,
+              "brier_score": 0.378861,
+              "log_loss": 0.997776
+            },
+            "v3": {
+              "eligible_predictions": 10,
+              "eligible_match_outcomes": 10,
+              "excluded_predictions": 0,
+              "accuracy": 0.3,
+              "accuracy_wilson_95": [
+                0.1078,
+                0.6032
+              ],
+              "confusion": {
+                "tp": 3,
+                "tn": 0,
+                "fp": 6,
+                "fn": 1
+              },
+              "precision": 0.3333,
+              "recall": 0.75,
+              "specificity": 0.0,
+              "probability_sample": 10,
+              "brier_score": 0.384896,
+              "log_loss": 1.013046
+            }
+          }
+        },
+        "over_2_5": {
+          "common_match_count": 10,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 10,
+              "eligible_match_outcomes": 10,
+              "excluded_predictions": 0,
+              "accuracy": 0.7,
+              "accuracy_wilson_95": [
+                0.3968,
+                0.8922
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 7,
+                "fp": 1,
+                "fn": 2
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.875,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 10,
+              "eligible_match_outcomes": 10,
+              "excluded_predictions": 0,
+              "accuracy": 0.6,
+              "accuracy_wilson_95": [
+                0.3127,
+                0.8318
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 6,
+                "fp": 2,
+                "fn": 2
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.75,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 10,
+              "eligible_match_outcomes": 10,
+              "excluded_predictions": 0,
+              "accuracy": 0.8,
+              "accuracy_wilson_95": [
+                0.4902,
+                0.9433
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 8,
+                "fp": 0,
+                "fn": 2
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 10,
+              "brier_score": 0.271871,
+              "log_loss": 0.737456
+            },
+            "v3": {
+              "eligible_predictions": 10,
+              "eligible_match_outcomes": 10,
+              "excluded_predictions": 0,
+              "accuracy": 0.8,
+              "accuracy_wilson_95": [
+                0.4902,
+                0.9433
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 8,
+                "fp": 0,
+                "fn": 2
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 10,
+              "brier_score": 0.284156,
+              "log_loss": 0.762483
+            }
+          }
+        },
+        "btts": {
+          "common_match_count": 10,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 10,
+              "eligible_match_outcomes": 10,
+              "excluded_predictions": 0,
+              "accuracy": 0.6,
+              "accuracy_wilson_95": [
+                0.3127,
+                0.8318
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 6,
+                "fp": 0,
+                "fn": 4
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 10,
+              "eligible_match_outcomes": 10,
+              "excluded_predictions": 0,
+              "accuracy": 0.6,
+              "accuracy_wilson_95": [
+                0.3127,
+                0.8318
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 6,
+                "fp": 0,
+                "fn": 4
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 10,
+              "eligible_match_outcomes": 10,
+              "excluded_predictions": 0,
+              "accuracy": 0.6,
+              "accuracy_wilson_95": [
+                0.3127,
+                0.8318
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 6,
+                "fp": 0,
+                "fn": 4
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 10,
+              "brier_score": 0.268755,
+              "log_loss": 0.731107
+            },
+            "v3": {
+              "eligible_predictions": 10,
+              "eligible_match_outcomes": 10,
+              "excluded_predictions": 0,
+              "accuracy": 0.6,
+              "accuracy_wilson_95": [
+                0.3127,
+                0.8318
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 6,
+                "fp": 0,
+                "fn": 4
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 10,
+              "brier_score": 0.271569,
+              "log_loss": 0.736934
+            }
+          }
+        }
+      },
+      "pt-primeira-liga": {
+        "over_1_5": {
+          "common_match_count": 8,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.75,
+              "accuracy_wilson_95": [
+                0.4093,
+                0.9285
+              ],
+              "confusion": {
+                "tp": 4,
+                "tn": 2,
+                "fp": 0,
+                "fn": 2
+              },
+              "precision": 1.0,
+              "recall": 0.6667,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.875,
+              "accuracy_wilson_95": [
+                0.5291,
+                0.9776
+              ],
+              "confusion": {
+                "tp": 5,
+                "tn": 2,
+                "fp": 0,
+                "fn": 1
+              },
+              "precision": 1.0,
+              "recall": 0.8333,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.625,
+              "accuracy_wilson_95": [
+                0.3057,
+                0.8632
+              ],
+              "confusion": {
+                "tp": 4,
+                "tn": 1,
+                "fp": 1,
+                "fn": 2
+              },
+              "precision": 0.8,
+              "recall": 0.6667,
+              "specificity": 0.5,
+              "probability_sample": 8,
+              "brier_score": 0.180663,
+              "log_loss": 0.535964
+            },
+            "v3": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.5,
+              "accuracy_wilson_95": [
+                0.2152,
+                0.7848
+              ],
+              "confusion": {
+                "tp": 4,
+                "tn": 0,
+                "fp": 2,
+                "fn": 2
+              },
+              "precision": 0.6667,
+              "recall": 0.6667,
+              "specificity": 0.0,
+              "probability_sample": 8,
+              "brier_score": 0.197178,
+              "log_loss": 0.57826
+            }
+          }
+        },
+        "over_2_5": {
+          "common_match_count": 8,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.25,
+              "accuracy_wilson_95": [
+                0.0715,
+                0.5907
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 2,
+                "fp": 0,
+                "fn": 6
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.25,
+              "accuracy_wilson_95": [
+                0.0715,
+                0.5907
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 2,
+                "fp": 0,
+                "fn": 6
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.25,
+              "accuracy_wilson_95": [
+                0.0715,
+                0.5907
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 2,
+                "fp": 0,
+                "fn": 6
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 8,
+              "brier_score": 0.245271,
+              "log_loss": 0.683908
+            },
+            "v3": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.25,
+              "accuracy_wilson_95": [
+                0.0715,
+                0.5907
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 2,
+                "fp": 0,
+                "fn": 6
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 8,
+              "brier_score": 0.257111,
+              "log_loss": 0.709304
+            }
+          }
+        },
+        "btts": {
+          "common_match_count": 8,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.1368,
+                0.6943
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 3,
+                "fp": 0,
+                "fn": 5
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.1368,
+                0.6943
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 3,
+                "fp": 0,
+                "fn": 5
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.1368,
+                0.6943
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 3,
+                "fp": 0,
+                "fn": 5
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 8,
+              "brier_score": 0.279163,
+              "log_loss": 0.752587
+            },
+            "v3": {
+              "eligible_predictions": 8,
+              "eligible_match_outcomes": 8,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.1368,
+                0.6943
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 3,
+                "fp": 0,
+                "fn": 5
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 8,
+              "brier_score": 0.285978,
+              "log_loss": 0.766175
+            }
+          }
+        }
+      },
       "uefa-champions-league": {},
       "uefa-europa-league": {},
-      "us-mls": {}
+      "us-mls": {
+        "over_1_5": {
+          "common_match_count": 4,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 4,
+              "eligible_match_outcomes": 4,
+              "excluded_predictions": 0,
+              "accuracy": 0.75,
+              "accuracy_wilson_95": [
+                0.3006,
+                0.9544
+              ],
+              "confusion": {
+                "tp": 3,
+                "tn": 0,
+                "fp": 1,
+                "fn": 0
+              },
+              "precision": 0.75,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 4,
+              "eligible_match_outcomes": 4,
+              "excluded_predictions": 0,
+              "accuracy": 0.75,
+              "accuracy_wilson_95": [
+                0.3006,
+                0.9544
+              ],
+              "confusion": {
+                "tp": 3,
+                "tn": 0,
+                "fp": 1,
+                "fn": 0
+              },
+              "precision": 0.75,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 4,
+              "eligible_match_outcomes": 4,
+              "excluded_predictions": 0,
+              "accuracy": 0.75,
+              "accuracy_wilson_95": [
+                0.3006,
+                0.9544
+              ],
+              "confusion": {
+                "tp": 3,
+                "tn": 0,
+                "fp": 1,
+                "fn": 0
+              },
+              "precision": 0.75,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "probability_sample": 4,
+              "brier_score": 0.185762,
+              "log_loss": 0.554452
+            },
+            "v3": {
+              "eligible_predictions": 4,
+              "eligible_match_outcomes": 4,
+              "excluded_predictions": 0,
+              "accuracy": 0.75,
+              "accuracy_wilson_95": [
+                0.3006,
+                0.9544
+              ],
+              "confusion": {
+                "tp": 3,
+                "tn": 0,
+                "fp": 1,
+                "fn": 0
+              },
+              "precision": 0.75,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "probability_sample": 4,
+              "brier_score": 0.20442,
+              "log_loss": 0.612946
+            }
+          }
+        },
+        "over_2_5": {
+          "common_match_count": 4,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 4,
+              "eligible_match_outcomes": 4,
+              "excluded_predictions": 0,
+              "accuracy": 0.0,
+              "accuracy_wilson_95": [
+                0.0,
+                0.4899
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 0,
+                "fp": 1,
+                "fn": 3
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 4,
+              "eligible_match_outcomes": 4,
+              "excluded_predictions": 0,
+              "accuracy": 0.0,
+              "accuracy_wilson_95": [
+                0.0,
+                0.4899
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 0,
+                "fp": 1,
+                "fn": 3
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 4,
+              "eligible_match_outcomes": 4,
+              "excluded_predictions": 0,
+              "accuracy": 0.25,
+              "accuracy_wilson_95": [
+                0.0456,
+                0.6994
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 1,
+                "fp": 0,
+                "fn": 3
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 4,
+              "brier_score": 0.191294,
+              "log_loss": 0.572466
+            },
+            "v3": {
+              "eligible_predictions": 4,
+              "eligible_match_outcomes": 4,
+              "excluded_predictions": 0,
+              "accuracy": 0.25,
+              "accuracy_wilson_95": [
+                0.0456,
+                0.6994
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 1,
+                "fp": 0,
+                "fn": 3
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 4,
+              "brier_score": 0.225871,
+              "log_loss": 0.644589
+            }
+          }
+        },
+        "btts": {
+          "common_match_count": 4,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 4,
+              "eligible_match_outcomes": 4,
+              "excluded_predictions": 0,
+              "accuracy": 0.25,
+              "accuracy_wilson_95": [
+                0.0456,
+                0.6994
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 1,
+                "fp": 0,
+                "fn": 3
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 4,
+              "eligible_match_outcomes": 4,
+              "excluded_predictions": 0,
+              "accuracy": 0.5,
+              "accuracy_wilson_95": [
+                0.15,
+                0.85
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 1,
+                "fp": 0,
+                "fn": 2
+              },
+              "precision": 1.0,
+              "recall": 0.3333,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 4,
+              "eligible_match_outcomes": 4,
+              "excluded_predictions": 0,
+              "accuracy": 0.25,
+              "accuracy_wilson_95": [
+                0.0456,
+                0.6994
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 1,
+                "fp": 0,
+                "fn": 3
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 4,
+              "brier_score": 0.196346,
+              "log_loss": 0.582924
+            },
+            "v3": {
+              "eligible_predictions": 4,
+              "eligible_match_outcomes": 4,
+              "excluded_predictions": 0,
+              "accuracy": 0.25,
+              "accuracy_wilson_95": [
+                0.0456,
+                0.6994
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 1,
+                "fp": 0,
+                "fn": 3
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 4,
+              "brier_score": 0.230578,
+              "log_loss": 0.654605
+            }
+          }
+        }
+      }
     },
     "paired_by_season": {
-      "2026": {},
-      "2026/2027": {}
+      "2026": {
+        "over_1_5": {
+          "common_match_count": 14,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 14,
+              "eligible_match_outcomes": 14,
+              "excluded_predictions": 0,
+              "accuracy": 0.3571,
+              "accuracy_wilson_95": [
+                0.1634,
+                0.6124
+              ],
+              "confusion": {
+                "tp": 5,
+                "tn": 0,
+                "fp": 7,
+                "fn": 2
+              },
+              "precision": 0.4167,
+              "recall": 0.7143,
+              "specificity": 0.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 14,
+              "eligible_match_outcomes": 14,
+              "excluded_predictions": 0,
+              "accuracy": 0.4286,
+              "accuracy_wilson_95": [
+                0.2138,
+                0.6741
+              ],
+              "confusion": {
+                "tp": 6,
+                "tn": 0,
+                "fp": 7,
+                "fn": 1
+              },
+              "precision": 0.4615,
+              "recall": 0.8571,
+              "specificity": 0.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 14,
+              "eligible_match_outcomes": 14,
+              "excluded_predictions": 0,
+              "accuracy": 0.5,
+              "accuracy_wilson_95": [
+                0.268,
+                0.732
+              ],
+              "confusion": {
+                "tp": 7,
+                "tn": 0,
+                "fp": 7,
+                "fn": 0
+              },
+              "precision": 0.5,
+              "recall": 1.0,
+              "specificity": 0.0,
+              "probability_sample": 14,
+              "brier_score": 0.32369,
+              "log_loss": 0.871112
+            },
+            "v3": {
+              "eligible_predictions": 14,
+              "eligible_match_outcomes": 14,
+              "excluded_predictions": 0,
+              "accuracy": 0.4286,
+              "accuracy_wilson_95": [
+                0.2138,
+                0.6741
+              ],
+              "confusion": {
+                "tp": 6,
+                "tn": 0,
+                "fp": 7,
+                "fn": 1
+              },
+              "precision": 0.4615,
+              "recall": 0.8571,
+              "specificity": 0.0,
+              "probability_sample": 14,
+              "brier_score": 0.333332,
+              "log_loss": 0.898732
+            }
+          }
+        },
+        "over_2_5": {
+          "common_match_count": 14,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 14,
+              "eligible_match_outcomes": 14,
+              "excluded_predictions": 0,
+              "accuracy": 0.5,
+              "accuracy_wilson_95": [
+                0.268,
+                0.732
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 7,
+                "fp": 2,
+                "fn": 5
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.7778,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 14,
+              "eligible_match_outcomes": 14,
+              "excluded_predictions": 0,
+              "accuracy": 0.4286,
+              "accuracy_wilson_95": [
+                0.2138,
+                0.6741
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 6,
+                "fp": 3,
+                "fn": 5
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.6667,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 14,
+              "eligible_match_outcomes": 14,
+              "excluded_predictions": 0,
+              "accuracy": 0.6429,
+              "accuracy_wilson_95": [
+                0.3876,
+                0.8366
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 9,
+                "fp": 0,
+                "fn": 5
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 14,
+              "brier_score": 0.248849,
+              "log_loss": 0.690316
+            },
+            "v3": {
+              "eligible_predictions": 14,
+              "eligible_match_outcomes": 14,
+              "excluded_predictions": 0,
+              "accuracy": 0.6429,
+              "accuracy_wilson_95": [
+                0.3876,
+                0.8366
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 9,
+                "fp": 0,
+                "fn": 5
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 14,
+              "brier_score": 0.267503,
+              "log_loss": 0.728799
+            }
+          }
+        },
+        "btts": {
+          "common_match_count": 14,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 14,
+              "eligible_match_outcomes": 14,
+              "excluded_predictions": 0,
+              "accuracy": 0.5,
+              "accuracy_wilson_95": [
+                0.268,
+                0.732
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 7,
+                "fp": 0,
+                "fn": 7
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 14,
+              "eligible_match_outcomes": 14,
+              "excluded_predictions": 0,
+              "accuracy": 0.5714,
+              "accuracy_wilson_95": [
+                0.3259,
+                0.7862
+              ],
+              "confusion": {
+                "tp": 1,
+                "tn": 7,
+                "fp": 0,
+                "fn": 6
+              },
+              "precision": 1.0,
+              "recall": 0.1429,
+              "specificity": 1.0,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 14,
+              "eligible_match_outcomes": 14,
+              "excluded_predictions": 0,
+              "accuracy": 0.5,
+              "accuracy_wilson_95": [
+                0.268,
+                0.732
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 7,
+                "fp": 0,
+                "fn": 7
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 14,
+              "brier_score": 0.248067,
+              "log_loss": 0.688769
+            },
+            "v3": {
+              "eligible_predictions": 14,
+              "eligible_match_outcomes": 14,
+              "excluded_predictions": 0,
+              "accuracy": 0.5,
+              "accuracy_wilson_95": [
+                0.268,
+                0.732
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 7,
+                "fp": 0,
+                "fn": 7
+              },
+              "precision": null,
+              "recall": 0.0,
+              "specificity": 1.0,
+              "probability_sample": 14,
+              "brier_score": 0.259857,
+              "log_loss": 0.713411
+            }
+          }
+        }
+      },
+      "2026/2027": {
+        "over_1_5": {
+          "common_match_count": 72,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 72,
+              "eligible_match_outcomes": 72,
+              "excluded_predictions": 0,
+              "accuracy": 0.7639,
+              "accuracy_wilson_95": [
+                0.654,
+                0.847
+              ],
+              "confusion": {
+                "tp": 49,
+                "tn": 6,
+                "fp": 9,
+                "fn": 8
+              },
+              "precision": 0.8448,
+              "recall": 0.8596,
+              "specificity": 0.4,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 72,
+              "eligible_match_outcomes": 72,
+              "excluded_predictions": 0,
+              "accuracy": 0.7639,
+              "accuracy_wilson_95": [
+                0.654,
+                0.847
+              ],
+              "confusion": {
+                "tp": 51,
+                "tn": 4,
+                "fp": 11,
+                "fn": 6
+              },
+              "precision": 0.8226,
+              "recall": 0.8947,
+              "specificity": 0.2667,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 72,
+              "eligible_match_outcomes": 72,
+              "excluded_predictions": 0,
+              "accuracy": 0.625,
+              "accuracy_wilson_95": [
+                0.5095,
+                0.7278
+              ],
+              "confusion": {
+                "tp": 42,
+                "tn": 3,
+                "fp": 12,
+                "fn": 15
+              },
+              "precision": 0.7778,
+              "recall": 0.7368,
+              "specificity": 0.2,
+              "probability_sample": 72,
+              "brier_score": 0.176841,
+              "log_loss": 0.545703
+            },
+            "v3": {
+              "eligible_predictions": 72,
+              "eligible_match_outcomes": 72,
+              "excluded_predictions": 0,
+              "accuracy": 0.5417,
+              "accuracy_wilson_95": [
+                0.4274,
+                0.6517
+              ],
+              "confusion": {
+                "tp": 36,
+                "tn": 3,
+                "fp": 12,
+                "fn": 21
+              },
+              "precision": 0.75,
+              "recall": 0.6316,
+              "specificity": 0.2,
+              "probability_sample": 72,
+              "brier_score": 0.186352,
+              "log_loss": 0.57393
+            }
+          }
+        },
+        "over_2_5": {
+          "common_match_count": 72,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 72,
+              "eligible_match_outcomes": 72,
+              "excluded_predictions": 0,
+              "accuracy": 0.4861,
+              "accuracy_wilson_95": [
+                0.3743,
+                0.5993
+              ],
+              "confusion": {
+                "tp": 7,
+                "tn": 28,
+                "fp": 3,
+                "fn": 34
+              },
+              "precision": 0.7,
+              "recall": 0.1707,
+              "specificity": 0.9032,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 72,
+              "eligible_match_outcomes": 72,
+              "excluded_predictions": 0,
+              "accuracy": 0.5,
+              "accuracy_wilson_95": [
+                0.3875,
+                0.6125
+              ],
+              "confusion": {
+                "tp": 8,
+                "tn": 28,
+                "fp": 3,
+                "fn": 33
+              },
+              "precision": 0.7273,
+              "recall": 0.1951,
+              "specificity": 0.9032,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 72,
+              "eligible_match_outcomes": 72,
+              "excluded_predictions": 0,
+              "accuracy": 0.4861,
+              "accuracy_wilson_95": [
+                0.3743,
+                0.5993
+              ],
+              "confusion": {
+                "tp": 5,
+                "tn": 30,
+                "fp": 1,
+                "fn": 36
+              },
+              "precision": 0.8333,
+              "recall": 0.122,
+              "specificity": 0.9677,
+              "probability_sample": 72,
+              "brier_score": 0.24842,
+              "log_loss": 0.688175
+            },
+            "v3": {
+              "eligible_predictions": 72,
+              "eligible_match_outcomes": 72,
+              "excluded_predictions": 0,
+              "accuracy": 0.4306,
+              "accuracy_wilson_95": [
+                0.3226,
+                0.5456
+              ],
+              "confusion": {
+                "tp": 3,
+                "tn": 28,
+                "fp": 3,
+                "fn": 38
+              },
+              "precision": 0.5,
+              "recall": 0.0732,
+              "specificity": 0.9032,
+              "probability_sample": 72,
+              "brier_score": 0.249979,
+              "log_loss": 0.692095
+            }
+          }
+        },
+        "btts": {
+          "common_match_count": 72,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 72,
+              "eligible_match_outcomes": 72,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.2722,
+                0.4905
+              ],
+              "confusion": {
+                "tp": 2,
+                "tn": 25,
+                "fp": 3,
+                "fn": 42
+              },
+              "precision": 0.4,
+              "recall": 0.0455,
+              "specificity": 0.8929,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 72,
+              "eligible_match_outcomes": 72,
+              "excluded_predictions": 0,
+              "accuracy": 0.3611,
+              "accuracy_wilson_95": [
+                0.2598,
+                0.4765
+              ],
+              "confusion": {
+                "tp": 2,
+                "tn": 24,
+                "fp": 4,
+                "fn": 42
+              },
+              "precision": 0.3333,
+              "recall": 0.0455,
+              "specificity": 0.8571,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 72,
+              "eligible_match_outcomes": 72,
+              "excluded_predictions": 0,
+              "accuracy": 0.4167,
+              "accuracy_wilson_95": [
+                0.3099,
+                0.5319
+              ],
+              "confusion": {
+                "tp": 2,
+                "tn": 28,
+                "fp": 0,
+                "fn": 42
+              },
+              "precision": 1.0,
+              "recall": 0.0455,
+              "specificity": 1.0,
+              "probability_sample": 72,
+              "brier_score": 0.245937,
+              "log_loss": 0.683673
+            },
+            "v3": {
+              "eligible_predictions": 72,
+              "eligible_match_outcomes": 72,
+              "excluded_predictions": 0,
+              "accuracy": 0.375,
+              "accuracy_wilson_95": [
+                0.2722,
+                0.4905
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 27,
+                "fp": 1,
+                "fn": 44
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9643,
+              "probability_sample": 72,
+              "brier_score": 0.250546,
+              "log_loss": 0.694184
+            }
+          }
+        }
+      }
     },
     "paired_by_month": {
       "2026-11": {},
-      "2026-12": {}
+      "2026-12": {
+        "over_1_5": {
+          "common_match_count": 86,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 86,
+              "eligible_match_outcomes": 86,
+              "excluded_predictions": 0,
+              "accuracy": 0.6977,
+              "accuracy_wilson_95": [
+                0.5939,
+                0.7846
+              ],
+              "confusion": {
+                "tp": 54,
+                "tn": 6,
+                "fp": 16,
+                "fn": 10
+              },
+              "precision": 0.7714,
+              "recall": 0.8438,
+              "specificity": 0.2727,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 86,
+              "eligible_match_outcomes": 86,
+              "excluded_predictions": 0,
+              "accuracy": 0.7093,
+              "accuracy_wilson_95": [
+                0.606,
+                0.7947
+              ],
+              "confusion": {
+                "tp": 57,
+                "tn": 4,
+                "fp": 18,
+                "fn": 7
+              },
+              "precision": 0.76,
+              "recall": 0.8906,
+              "specificity": 0.1818,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 86,
+              "eligible_match_outcomes": 86,
+              "excluded_predictions": 0,
+              "accuracy": 0.6047,
+              "accuracy_wilson_95": [
+                0.499,
+                0.7014
+              ],
+              "confusion": {
+                "tp": 49,
+                "tn": 3,
+                "fp": 19,
+                "fn": 15
+              },
+              "precision": 0.7206,
+              "recall": 0.7656,
+              "specificity": 0.1364,
+              "probability_sample": 86,
+              "brier_score": 0.200747,
+              "log_loss": 0.598676
+            },
+            "v3": {
+              "eligible_predictions": 86,
+              "eligible_match_outcomes": 86,
+              "excluded_predictions": 0,
+              "accuracy": 0.5233,
+              "accuracy_wilson_95": [
+                0.419,
+                0.6255
+              ],
+              "confusion": {
+                "tp": 42,
+                "tn": 3,
+                "fp": 19,
+                "fn": 22
+              },
+              "precision": 0.6885,
+              "recall": 0.6562,
+              "specificity": 0.1364,
+              "probability_sample": 86,
+              "brier_score": 0.210279,
+              "log_loss": 0.626805
+            }
+          }
+        },
+        "over_2_5": {
+          "common_match_count": 86,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 86,
+              "eligible_match_outcomes": 86,
+              "excluded_predictions": 0,
+              "accuracy": 0.4884,
+              "accuracy_wilson_95": [
+                0.3855,
+                0.5922
+              ],
+              "confusion": {
+                "tp": 7,
+                "tn": 35,
+                "fp": 5,
+                "fn": 39
+              },
+              "precision": 0.5833,
+              "recall": 0.1522,
+              "specificity": 0.875,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 86,
+              "eligible_match_outcomes": 86,
+              "excluded_predictions": 0,
+              "accuracy": 0.4884,
+              "accuracy_wilson_95": [
+                0.3855,
+                0.5922
+              ],
+              "confusion": {
+                "tp": 8,
+                "tn": 34,
+                "fp": 6,
+                "fn": 38
+              },
+              "precision": 0.5714,
+              "recall": 0.1739,
+              "specificity": 0.85,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 86,
+              "eligible_match_outcomes": 86,
+              "excluded_predictions": 0,
+              "accuracy": 0.5116,
+              "accuracy_wilson_95": [
+                0.4078,
+                0.6145
+              ],
+              "confusion": {
+                "tp": 5,
+                "tn": 39,
+                "fp": 1,
+                "fn": 41
+              },
+              "precision": 0.8333,
+              "recall": 0.1087,
+              "specificity": 0.975,
+              "probability_sample": 86,
+              "brier_score": 0.24849,
+              "log_loss": 0.688524
+            },
+            "v3": {
+              "eligible_predictions": 86,
+              "eligible_match_outcomes": 86,
+              "excluded_predictions": 0,
+              "accuracy": 0.4651,
+              "accuracy_wilson_95": [
+                0.3635,
+                0.5698
+              ],
+              "confusion": {
+                "tp": 3,
+                "tn": 37,
+                "fp": 3,
+                "fn": 43
+              },
+              "precision": 0.5,
+              "recall": 0.0652,
+              "specificity": 0.925,
+              "probability_sample": 86,
+              "brier_score": 0.252832,
+              "log_loss": 0.69807
+            }
+          }
+        },
+        "btts": {
+          "common_match_count": 86,
+          "metrics_by_engine": {
+            "v1": {
+              "eligible_predictions": 86,
+              "eligible_match_outcomes": 86,
+              "excluded_predictions": 0,
+              "accuracy": 0.3953,
+              "accuracy_wilson_95": [
+                0.2986,
+                0.501
+              ],
+              "confusion": {
+                "tp": 2,
+                "tn": 32,
+                "fp": 3,
+                "fn": 49
+              },
+              "precision": 0.4,
+              "recall": 0.0392,
+              "specificity": 0.9143,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v1_1": {
+              "eligible_predictions": 86,
+              "eligible_match_outcomes": 86,
+              "excluded_predictions": 0,
+              "accuracy": 0.3953,
+              "accuracy_wilson_95": [
+                0.2986,
+                0.501
+              ],
+              "confusion": {
+                "tp": 3,
+                "tn": 31,
+                "fp": 4,
+                "fn": 48
+              },
+              "precision": 0.4286,
+              "recall": 0.0588,
+              "specificity": 0.8857,
+              "probability_sample": 0,
+              "brier_score": null,
+              "log_loss": null
+            },
+            "v2": {
+              "eligible_predictions": 86,
+              "eligible_match_outcomes": 86,
+              "excluded_predictions": 0,
+              "accuracy": 0.4302,
+              "accuracy_wilson_95": [
+                0.3308,
+                0.5356
+              ],
+              "confusion": {
+                "tp": 2,
+                "tn": 35,
+                "fp": 0,
+                "fn": 49
+              },
+              "precision": 1.0,
+              "recall": 0.0392,
+              "specificity": 1.0,
+              "probability_sample": 86,
+              "brier_score": 0.246284,
+              "log_loss": 0.684502
+            },
+            "v3": {
+              "eligible_predictions": 86,
+              "eligible_match_outcomes": 86,
+              "excluded_predictions": 0,
+              "accuracy": 0.3953,
+              "accuracy_wilson_95": [
+                0.2986,
+                0.501
+              ],
+              "confusion": {
+                "tp": 0,
+                "tn": 34,
+                "fp": 1,
+                "fn": 51
+              },
+              "precision": 0.0,
+              "recall": 0.0,
+              "specificity": 0.9714,
+              "probability_sample": 86,
+              "brier_score": 0.252061,
+              "log_loss": 0.697314
+            }
+          }
+        }
+      }
     }
   },
   "confidence_reliability_by_band": {
@@ -4415,7 +9169,7 @@
   "engine_versions": {
     "v1": {
       "archive_schema_version": 2,
-      "archive_generated_at_utc": "2026-12-07T12:45:13.557449Z",
+      "archive_generated_at_utc": "2026-12-07T13:45:07.185213Z",
       "engine_metadata": {
         "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité."
       },
@@ -4423,7 +9177,7 @@
     },
     "v1_1": {
       "archive_schema_version": 1,
-      "archive_generated_at_utc": "2026-12-07T12:43:05.263606Z",
+      "archive_generated_at_utc": "2026-12-07T13:39:47.200655Z",
       "engine_metadata": {
         "description": "Moteur V1.1 indépendant : seuil normal de 70 % sur les deux équipes; exception si une équipe dépasse strictement 80 % et l’autre atteint au moins 60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
         "name": "Fréquences historiques V1.1",
@@ -4440,7 +9194,7 @@
     },
     "v2": {
       "archive_schema_version": 4,
-      "archive_generated_at_utc": "2026-12-07T12:45:13.657555Z",
+      "archive_generated_at_utc": "2026-12-07T13:45:07.337710Z",
       "engine_metadata": {
         "engine": "V2",
         "model": "independent_poisson_total_goals_btts_v1",
@@ -4452,7 +9206,7 @@
     },
     "v3": {
       "archive_schema_version": 3,
-      "archive_generated_at_utc": "2026-12-07T12:45:13.740593Z",
+      "archive_generated_at_utc": "2026-12-07T13:45:07.463674Z",
       "engine_metadata": {
         "engine": "V3",
         "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
