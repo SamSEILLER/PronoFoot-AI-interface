@@ -240,7 +240,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   const uniqueMatches=[...new Map(records.filter(r=>r.match_id).map(r=>[r.match_id,r])).values()];
   const played=uniqueMatches.filter(match=>Date.parse(match.kickoff_utc)<=Date.now()).length;
   const waiting=unique-played;
-  $("kpi-total-detail").textContent=fmtInt(unique)+" au total · "+fmtInt(played)+" joués · "+fmtInt(waiting)+" en attente";
+  $("kpi-total-detail").textContent=fmtInt(played)+" joués · "+fmtInt(waiting)+" en attente";
   const winners=MARKET_ORDER.map((market,index)=>{
    const eligible=rowsByEngine.map(row=>({id:row.id,...row.cells[index]})).filter(x=>x.evaluated>0);
    eligible.sort((a,b)=>b.rate-a.rate||b.evaluated-a.evaluated);
