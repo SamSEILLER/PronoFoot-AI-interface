@@ -1506,6 +1506,7 @@
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
+        pronostics?.insertAdjacentHTML("beforeend", renderV1_1Panel("over_1_5", "+1,5 buts"));
         renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
         (() => {
           const record = o15V21Index.get(selectedPredictionKey);
@@ -1546,6 +1547,7 @@
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
+        pronostics?.insertAdjacentHTML("beforeend", renderV1_1Panel("over_2_5", "+2,5 buts"));
         renderO25V2Poisson(pronostics, o25V2Index, selectedPredictionKey);
         renderO25V21(pronostics, o25V21Index, selectedPredictionKey);
         renderFixedHistoricalEngine(pronostics, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 70, "team_scored_count", [
@@ -1558,6 +1560,7 @@
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
+        pronostics?.insertAdjacentHTML("beforeend", renderV1_1Panel("btts", "BTTS"));
         renderBttsV2Poisson(pronostics, bttsV2Index, selectedPredictionKey);
         renderBttsV21(pronostics, bttsV21Index, selectedPredictionKey);
         const renderOverUnderV2 = (panel, marketKey, label) => {
