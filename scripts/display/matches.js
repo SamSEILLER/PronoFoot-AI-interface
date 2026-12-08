@@ -1183,9 +1183,6 @@
             const normal = enough && homePct>=80 && awayPct>=80;
             const exception = enough && ((homePct>=90 && awayPct>=65) || (awayPct>=90 && homePct>=65));
             const selected = normal || exception;
-            const homePct = teamStats[0]?.pct ?? null;
-            const awayPct = teamStats[1]?.pct ?? null;
-            const selected = sufficient && ((homePct>=65&&awayPct>=65)||(homePct>=80&&awayPct>=60)||(awayPct>=80&&homePct>=60));
             const v1Teams = teamStats.map((team,index) => ({
               ...team,
               sideLabel: index===0 ? "Équipe domicile" : "Équipe extérieure",
@@ -1234,10 +1231,13 @@
           );
           const sufficient = teamStats.every(team=>team.validCount>=2 && team.pct!==null);
           const v1Html = (() => {
+            const homePct = teamStats[0]?.pct ?? null;
+            const awayPct = teamStats[1]?.pct ?? null;
+            const selected = sufficient && ((homePct>=65&&awayPct>=65)||(homePct>=80&&awayPct>=60)||(awayPct>=80&&homePct>=60));
             const v1Teams = teamStats.map((team,index) => ({
               ...team,
               sideLabel: index===0 ? "Équipe domicile" : "Équipe extérieure",
-              accepted: team.status==="yes"
+              accepted: selected
             }));
             const teamCards = v1Teams.map(team =>
               '<section class="over15-v1-team '+(team.accepted?'is-yes':'is-no')+'">'
