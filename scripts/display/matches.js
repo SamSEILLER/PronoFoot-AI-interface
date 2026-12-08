@@ -388,9 +388,6 @@
       };
       const renderV1_1Panel = (marketKey, engineName, marketLabel) => {
         const market = getPrecomputedV1_1Market(marketKey);
-        const status = market?.status || "unavailable";
-        const verdict = status === "yes" ? "OUI" : status === "no" ? "NON" : "INDISPONIBLE";
-        const color = status === "yes" ? "#15803d" : status === "no" ? "#b91c1c" : "#64748b";
         const home = market?.home_frequency || {};
         const away = market?.away_frequency || {};
         const homeMatches = Number(home.matches || 0);
@@ -399,6 +396,11 @@
         const awayPct = Number(away.percentage);
         const enough = homeMatches >= 2 && awayMatches >= 2
           && Number.isFinite(homePct) && Number.isFinite(awayPct);
+        const status = marketKey === "over_1_5"
+          ? (enough ? (homePct >= 65 && awayPct >= 65 ? "yes" : "no") : "unavailable")
+          : (market?.status || "unavailable");
+        const verdict = status === "yes" ? "OUI" : status === "no" ? "NON" : "INDISPONIBLE";
+        const color = status === "yes" ? "#15803d" : status === "no" ? "#b91c1c" : "#64748b";
         const fmt = value => Number(value).toFixed(2).replace(".", ",") + " %";
         const section = document.createElement("section");
         section.className = "over15-v2-design fixed-historical-engine-panel over15-v1-1-panel";
@@ -420,8 +422,8 @@
               + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
               + '<li>Il s’agit d’une fréquence historique, pas d’une probabilité prédictive.</li>'
             : marketKey === "over_1_5"
-              ? '<li>Seuil normal : au moins 73 % pour chacune des deux équipes.</li>'
-                + '<li>Exception : une équipe à 85 % minimum et l’autre à 65 % minimum.</li>'
+              ? '<li>Nouveau seuil de test : au moins 65 % pour chacune des deux équipes.</li>'
+                + '<li>Seuil appliqué uniformément aux deux équipes ; minimum 2 matchs par équipe.</li>'
                 + '<li>Minimum : 2 matchs par équipe.</li>'
                 + '<li>Maximum : 10 matchs par équipe (les 10 plus récents).</li>'
                 + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
