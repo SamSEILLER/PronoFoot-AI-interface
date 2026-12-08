@@ -7,7 +7,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 2,
-      "generated_at_utc": "2026-12-08T12:34:57.524027Z",
+      "generated_at_utc": "2026-12-08T12:36:07.500490Z",
       "engine_metadata": {
         "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité."
       },
@@ -115,12 +115,17 @@
       "exists": true,
       "readable": true,
       "schema_version": 4,
-      "generated_at_utc": "2026-12-08T12:34:57.676409Z",
+      "generated_at_utc": "2026-12-08T12:36:07.638195Z",
       "engine_metadata": {
         "engine": "V2",
         "model": "independent_poisson_total_goals_btts_v1",
         "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
         "threshold": 70,
+        "thresholds": {
+          "over_1_5": 65,
+          "over_2_5": 70,
+          "btts": 70
+        },
         "calibration_status": "not_calibrated"
       },
       "records": 119,
@@ -168,7 +173,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 3,
-      "generated_at_utc": "2026-12-08T12:34:57.802182Z",
+      "generated_at_utc": "2026-12-08T12:36:07.755274Z",
       "engine_metadata": {
         "engine": "V3",
         "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
@@ -212,15 +217,15 @@
       },
       "snapshot_lag_hours": {
         "count": 113,
-        "mean": 11.26,
+        "mean": 11.25,
         "min": 0.6,
-        "max": 31.42
+        "max": 31.4
       },
       "source_provenance": {
         "v3_live_base_plus_context_recalculated": 114
       }
     }
   },
-  "generated_at_utc": "2026-12-08T12:34:59.170265+00:00",
+  "generated_at_utc": "2026-12-08T12:36:09.146015+00:00",
   "read_only": true
 }
