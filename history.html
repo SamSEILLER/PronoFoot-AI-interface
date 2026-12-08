@@ -211,6 +211,13 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
 .market-heading>div{min-width:0}
 .market-rate{min-height:70px}
 @media(max-width:700px){.summary-icon svg{width:42px;height:42px}.market-icon{width:48px;height:48px}.market-icon svg{width:30px;height:30px}}
+
+/* Synthèse O15 : verdict du meilleur moteur, sans moyenne Oui/Non */
+.market-rate-best{min-height:0;padding:7px 10px;gap:8px;border-radius:11px;font-size:15px}
+.market-rate-best>span{font-size:15px;font-weight:850}
+.market-rate-best .kpi-rate{min-width:76px;padding:6px 12px;font-size:16px}
+.best-engine-cell{font-weight:850;color:#173451}
+.best-engine-cell strong{display:inline-flex;align-items:center;justify-content:center;padding:5px 9px;border-radius:16px;background:#e2f8e9;color:#08703b;font-size:12px}
 </style>
 </head>
 <body>
@@ -223,7 +230,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
 </header>
 <section class="overview" aria-label="Synthèse des archives">
  <article class="kpi kpi-summary"><div class="summary-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="11" width="34" height="31" rx="5"/><path d="M15 6v10M33 6v10M7 20h34M15 27h6M27 27h6M15 34h6"/></svg></div><div class="summary-main"><div class="kpi-label">Matchs (J-1 et J-0) <span class="info-mark" title="Rencontres de la veille et du jour : matchs joués ou à venir.">i</span></div><div class="summary-total"><strong id="kpi-total">—</strong><span>matchs</span></div><div class="summary-status"><span class="summary-status-played"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></b><strong id="kpi-total-played">— joués</strong></span><span class="summary-status-waiting"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 5.5 5 9s-5 4-5 9M17 3c0 5-5 5.5-5 9s5 4 5 9"/></svg></b><strong id="kpi-total-waiting">— en attente</strong></span></div></div></article>
- <article class="kpi kpi-market"><div class="market-heading"><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><path d="m19 24 4 4 8-9"/></svg></span><div><div class="kpi-label">O15 <small>(plus de 1,5 but)</small></div><div class="market-total" id="kpi-o15-count">— matchs</div></div></div><div class="market-status"><span class="market-played"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></b><strong id="kpi-o15-played">— joués</strong></span><span class="market-waiting"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 5.5 5 9s-5 4-5 9M17 3c0 5-5 5.5-5 9s5 4 5 9"/></svg></b><strong id="kpi-o15-waiting">— en attente</strong></span></div><div class="market-rate"><span>Meilleur moteur <small>taux de réussite</small></span><strong class="kpi-rate waiting" id="kpi-o15">En attente</strong></div></article>
+ <article class="kpi kpi-market"><div class="market-heading"><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><path d="m19 24 4 4 8-9"/></svg></span><div><div class="kpi-label">O15 <small>(plus de 1,5 but)</small></div><div class="market-total" id="kpi-o15-count">— matchs</div></div></div><div class="market-status"><span class="market-played"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></b><strong id="kpi-o15-played">— joués</strong></span><span class="market-waiting"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 5.5 5 9s-5 4-5 9M17 3c0 5-5 5.5-5 9s5 4 5 9"/></svg></b><strong id="kpi-o15-waiting">— en attente</strong></span></div><div class="market-rate market-rate-best"><span>Meilleur moteur</span><strong class="kpi-rate waiting" id="kpi-o15">En attente</strong></div></article>
  <article class="kpi kpi-market"><div class="market-heading"><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><path d="m19 24 4 4 8-9"/></svg></span><div><div class="kpi-label">O25 <small>(plus de 2,5 buts)</small></div><div class="market-total" id="kpi-o25-count">— matchs</div></div></div><div class="market-status"><span class="market-played"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></b><strong id="kpi-o25-played">— joués</strong></span><span class="market-waiting"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 5.5 5 9s-5 4-5 9M17 3c0 5-5 5.5-5 9s5 4 5 9"/></svg></b><strong id="kpi-o25-waiting">— en attente</strong></span></div><div class="market-rate"><span>Taux de réussite <small>(sur matchs joués)</small></span><strong class="kpi-rate waiting" id="kpi-o25">En attente</strong></div></article>
  <article class="kpi kpi-market"><div class="market-heading"><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><path d="m19 24 4 4 8-9"/></svg></span><div><div class="kpi-label">BTTS <small>(les deux équipes marquent)</small></div><div class="market-total" id="kpi-btts-count">— matchs</div></div></div><div class="market-status"><span class="market-played"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></b><strong id="kpi-btts-played">— joués</strong></span><span class="market-waiting"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 5.5 5 9s-5 4-5 9M17 3c0 5-5 5.5-5 9s5 4 5 9"/></svg></b><strong id="kpi-btts-waiting">— en attente</strong></span></div><div class="market-rate"><span>Taux de réussite <small>(sur matchs joués)</small></span><strong class="kpi-rate waiting" id="kpi-btts">En attente</strong></div></article>
 </section>
@@ -273,7 +280,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
 (async function(){
  const MARKET_NAMES={o15:"O15 (plus de 1,5 but)",o25:"O25 (plus de 2,5 buts)",btts:"BTTS (les deux équipes marquent)"};
  const ENGINE_NAMES={v1:"V1 (Frq.)",v1_1:"V1.1 (Frq. hist.)",v2:"V2 (Conf.)",v2_1:"V2.1 (Conf.)"};
- const state={market:["o15"],engine:["v1"],status:"all",season:"all",page:1,pageSize:20,matches:[],summary:null};
+ const state={market:["o15"],engine:["v1"],status:"all",season:"all",page:1,pageSize:20,matches:[],summary:null,bestEngines:{}};
  const ENGINE_ORDER=["v1","v1_1","v2","v2_1"];
  const MARKET_ORDER=["o15","o25","btts"];
  const fmtInt=n=>Number(n||0).toLocaleString("fr-FR");
@@ -339,11 +346,19 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
    $("kpi-"+market+"-played").textContent=fmtInt(marketPlayed)+" joués";
    $("kpi-"+market+"-waiting").textContent=fmtInt(marketWaiting)+" en attente";
    const rateEl=$("kpi-"+market);
-   rateEl.textContent=winner?fmtPct(rate)+" · "+winner.id.toUpperCase().replace("_","."):"Échantillon insuffisant";
+   if(market==="o15"){
+    state.bestEngines.o15=winner?.id||null;
+    rateEl.textContent=winner?winner.id.toUpperCase().replace("_","."):"Indisponible";
+    rateEl.title=winner
+     ?"Meilleur moteur O15 : "+ENGINE_NAMES[winner.id]+" · "+winner.correct+" réussites sur "+winner.evaluated+" matchs communs aux 4 versions"
+     :"Aucun moteur n’atteint le minimum de "+MIN_EVALUATED_MATCHES+" matchs évalués";
+   }else{
+    rateEl.textContent=winner?fmtPct(rate)+" · "+winner.id.toUpperCase().replace("_","."):"Échantillon insuffisant";
+    rateEl.title=winner
+     ?"Meilleur moteur : "+ENGINE_NAMES[winner.id]+" · "+winner.correct+" réussites sur "+winner.evaluated+" matchs communs aux 4 versions"
+     :"Aucun moteur n’atteint le minimum de "+MIN_EVALUATED_MATCHES+" matchs évalués";
+   }
    rateEl.classList.toggle("waiting",!winner);
-   rateEl.title=winner
-    ?"Meilleur moteur : "+ENGINE_NAMES[winner.id]+" · "+winner.correct+" réussites sur "+winner.evaluated+" matchs communs aux 4 versions"
-    :"Aucun moteur n’atteint le minimum de "+MIN_EVALUATED_MATCHES+" matchs évalués";
   }
   $("performance-body").innerHTML=rowsByEngine.map(row=>{
    let tr="<tr><td>"+ENGINE_NAMES[row.id]+"</td>";
@@ -424,6 +439,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   const {markets,engines}=selectedColumns();
   let first='<tr><th rowspan="2">Date ↓</th><th rowspan="2" class="match-col">Match</th>';
   for(const market of markets)first+='<th class="group-head" colspan="'+engines.length+'">'+MARKET_NAMES[market]+'</th>';
+  if(markets.includes("o15"))first+='<th rowspan="2" class="group-start">Meilleur moteur</th>';
   first+='<th rowspan="2" class="group-start">Statut</th><th rowspan="2">Résultat</th></tr><tr>';
   for(const market of markets)for(let i=0;i<engines.length;i++)first+='<th class="sub-head '+(i===0?"group-start":"")+'">'+ENGINE_NAMES[engines[i]]+'</th>';
   first+='</tr>';head.innerHTML=first;
@@ -461,6 +477,13 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
     for(const market of markets)for(let i=0;i<engines.length;i++){
      const record=match.byKey[market+":"+engines[i]];
      row+='<td class="'+(i===0?"group-start":"")+'">'+prediction(record,showPercent)+'</td>';
+    }
+    if(markets.includes("o15")){
+     const bestId=state.bestEngines.o15;
+     const bestRecord=bestId?match.byKey["o15:"+bestId]:null;
+     const bestVerdict=bestRecord?.forecast==="yes"?"OUI":bestRecord?.forecast==="no"?"NON":"—";
+     const bestLabel=bestId?bestId.toUpperCase().replace("_","."):"";
+     row+='<td class="best-engine-cell group-start">'+(bestId&&bestVerdict!=="—"?'<strong>'+bestLabel+' · '+bestVerdict+'</strong>':'—')+'</td>';
     }
     const status=statusOf(match);
     row+='<td class="group-start"><span class="status-pill '+status+'">'+statusLabel(status)+'</span></td><td>'+resultLabel(match)+'</td></tr>';
