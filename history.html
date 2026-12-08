@@ -124,6 +124,11 @@ h1{font-size:30px;line-height:1.1;margin:0 0 6px;color:#fff;font-weight:850;lett
 .performance-table .engine-name{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border-radius:999px;background:#e1effc;border:1px solid #c9e2f8}
 .performance-table .rate-value{font-weight:900}
 .performance-table .average-goals{font-weight:800;color:#132b4b}
+.performance-table .success-combined{white-space:nowrap;font-weight:850}
+.performance-table .success-combined .rate-value{font-weight:950}
+.performance-table .success-combined .goals-value{display:block;margin-top:3px;font-size:12px;font-weight:700;color:#45617e}
+.performance-table .detail-count{font-weight:800;white-space:nowrap}
+.performance-table .market-icon{width:28px;height:28px;margin-right:8px;border:0;border-radius:0;font-size:22px;line-height:1}
 .best-engines{grid-template-columns:1.25fr repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;padding:12px 0;background:transparent}
 .best-title{font-size:20px;white-space:normal}
 .best-title .trophy{font-size:30px}
@@ -267,9 +272,9 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
  <div style="overflow-x:auto">
  <table class="performance-table" aria-label="Comparaison des performances par marché">
   <thead>
-   <tr><th rowspan="3">Moteur</th><th colspan="5"><span class="market-icon" aria-hidden="true">◎</span> O15</th><th colspan="5"><span class="market-icon" aria-hidden="true">◎</span> O25</th><th colspan="5"><span class="market-icon" aria-hidden="true">◎</span> BTTS</th></tr>
+   <tr><th rowspan="3">Moteur</th><th colspan="5"><span class="market-icon" aria-hidden="true">⚽</span> O15</th><th colspan="5"><span class="market-icon" aria-hidden="true">🥅</span> O25</th><th colspan="5"><span class="market-icon" aria-hidden="true">👥</span> BTTS</th></tr>
    <tr><th rowspan="2">Matchs</th><th colspan="2">Oui</th><th colspan="2">Non</th><th rowspan="2">Matchs</th><th colspan="2">Oui</th><th colspan="2">Non</th><th rowspan="2">Matchs</th><th colspan="2">Oui</th><th colspan="2">Non</th></tr>
-   <tr><th>Réussite</th><th>Buts moy.</th><th>Réussite</th><th>Buts moy.</th><th>Réussite</th><th>Buts moy.</th><th>Réussite</th><th>Buts moy.</th><th>Réussite</th><th>Buts moy.</th><th>Réussite</th><th>Buts moy.</th></tr>
+   <tr><th>Réussite · Buts moy.</th><th>Détail</th><th>Réussite · Buts moy.</th><th>Détail</th><th>Réussite · Buts moy.</th><th>Détail</th><th>Réussite · Buts moy.</th><th>Détail</th><th>Réussite · Buts moy.</th><th>Détail</th><th>Réussite · Buts moy.</th><th>Détail</th></tr>
   </thead>
   <tbody id="performance-body"><tr><td colspan="16" class="waiting">Chargement des performances…</td></tr></tbody>
  </table>
@@ -280,7 +285,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   <div class="best-market waiting"><strong>O25</strong><span>En attente de résultats</span></div>
   <div class="best-market waiting"><strong>BTTS</strong><span>En attente de résultats</span></div>
  </div>
- <p class="performance-note">Le taux de réussite OUI et NON est calculé séparément sur les pronostics disposant d’un résultat final. « Buts moy. » correspond au nombre moyen total de buts des matchs du groupe. Les matchs en attente et les pronostics indisponibles ne sont pas inclus.</p>
+ <p class="performance-note">Pour chaque marché, le taux de réussite et la moyenne de buts sont regroupés dans une même cellule. « Détail » conserve le nombre de pronostics corrects / le nombre de pronostics évalués (ex. : 11 / 13). Les matchs en attente et les pronostics indisponibles ne sont pas inclus.</p>
 </section>
 <section aria-label="Filtres et liste des matchs">
  <div class="filters">
@@ -407,10 +412,10 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
     };
     const best=winners[index]?.id===row.id;
     tr+='<td class="'+(best?"best":"")+'">'+(cell.evaluated?fmtInt(cell.evaluated):"—")+"</td>";
-    tr+='<td class="'+(yesRate===null?"waiting":best?"best":"")+'">'+(yesRate===null?"—":'<span class="rate-value">'+fmtPct(yesRate)+'</span>')+"</td>";
-    tr+='<td class="average-goals">'+avgGoals(yes)+"</td>";
-    tr+='<td class="'+(noRate===null?"waiting":best?"best":"")+'">'+(noRate===null?"—":'<span class="rate-value">'+fmtPct(noRate)+'</span>')+"</td>";
-    tr+='<td class="average-goals">'+avgGoals(no)+"</td>";
+    tr+='<td class="success-combined '+(yesRate===null?"waiting":best?"best":"")+'">'+(yesRate===null?"—":'<span class="rate-value">'+fmtPct(yesRate)+'</span><span class="goals-value">'+avgGoals(yes)+' buts en moyenne</span>')+"</td>";
+    tr+='<td class="detail-count '+(yes.length?"":"waiting")+'">'+(yes.length?fmtInt(yesCorrect)+" / "+fmtInt(yes.length):"—")+"</td>";
+    tr+='<td class="success-combined '+(noRate===null?"waiting":best?"best":"")+'">'+(noRate===null?"—":'<span class="rate-value">'+fmtPct(noRate)+'</span><span class="goals-value">'+avgGoals(no)+' buts en moyenne</span>')+"</td>";
+    tr+='<td class="detail-count '+(no.length?"":"waiting")+'">'+(no.length?fmtInt(noCorrect)+" / "+fmtInt(no.length):"—")+"</td>";
    });
    return tr+"</tr>";
   }).join("");
