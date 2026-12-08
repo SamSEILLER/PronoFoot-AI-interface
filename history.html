@@ -743,10 +743,29 @@ thead th.group-start{border-left:1px solid #ffffff35}
    }
   }
   const now=new Date();
+  // Toutes les bornes calendaires sont calculées dans le fuseau Europe/Paris,
+  // indépendamment du fuseau configuré sur l'appareil du visiteur.
+  const parisDateParts=new Intl.DateTimeFormat("en-CA",{
+   timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit"
+  }).formatToParts(now);
+  const parisDate=Object.fromEntries(parisDateParts.map(part=>[part.type,part.value]));
+  const parisMidnightUtc=(year,month,day)=>{
+   const utcMidnight=Date.UTC(year,month-1,day);
+   const parts=new Intl.DateTimeFormat("en-GB",{
+    timeZone:"Europe/Paris",year:"numeric",month:"2-digit",day:"2-digit",
+    hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
+   }).formatToParts(new Date(utcMidnight));
+   const values=Object.fromEntries(parts.map(part=>[part.type,part.value]));
+   const parisClockAsUtc=Date.UTC(Number(values.year),Number(values.month)-1,Number(values.day),
+    Number(values.hour),Number(values.minute),Number(values.second));
+   return new Date(utcMidnight-(parisClockAsUtc-utcMidnight));
+  };
   // Périmètre demandé : archives à partir du 06/12/2026 12:00
   // (heure de Paris), plus les rencontres futures de J0 et J+1 uniquement.
   const archiveCutoff=new Date("2026-12-06T11:00:00Z");
-  const endOfDayAfterTomorrow=new Date(now.getFullYear(),now.getMonth(),now.getDate()+2);
+  const endOfDayAfterTomorrow=parisMidnightUtc(
+   Number(parisDate.year),Number(parisDate.month),Number(parisDate.day)+2
+  );
   state.matches=[...groups.values()]
    .filter(match=>{
     const kickoff=new Date(match.kickoff);
