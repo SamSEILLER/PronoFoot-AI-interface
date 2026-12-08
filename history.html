@@ -537,14 +537,16 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   if(!v11Response.ok)throw new Error("Impossible de charger les archives V1.1.");
   if(!v1Response.ok)throw new Error("Impossible de charger les calculs V1.");
   const [archive,v11Archive,v1Archive]=await Promise.all([response.json(),v11Response.json(),v1Response.json()]);
-  // Seuils O15 historiques : V1 80 % / exception >=90/65 ; V1.1 73 % / exception >=85/65 ; V2/V2.1 65 %.
+  // Recalcul des verdicts archivés avec les seuils actuels : O15 V2/V2.1 65 % ; O25 V2/V2.1 70 %.
   for(const record of archive.records||[]){
-   if(record.market!=="o15"||!["v2","v2_1"].includes(record.engine)||!Number.isFinite(Number(record.probability_yes)))continue;
-   record.selection_threshold_pct=65;
-   record.forecast=Number(record.probability_yes)>=65?"yes":"no";
+   if(!["o15","o25"].includes(record.market)||!["v2","v2_1"].includes(record.engine)||!Number.isFinite(Number(record.probability_yes)))continue;
+   const threshold=record.market==="o25"?70:65;
+   const minimumGoals=record.market==="o25"?3:2;
+   record.selection_threshold_pct=threshold;
+   record.forecast=Number(record.probability_yes)>=threshold?"yes":"no";
    record.selection_status=record.forecast;
    if(Number.isInteger(record.actual?.home_score)&&Number.isInteger(record.actual?.away_score)){
-    record.correct=record.forecast===(record.actual.home_score+record.actual.away_score>=2?"yes":"no");
+    record.correct=record.forecast===(record.actual.home_score+record.actual.away_score>=minimumGoals?"yes":"no");
    }else record.correct=null;
   }
   const groups=new Map();
