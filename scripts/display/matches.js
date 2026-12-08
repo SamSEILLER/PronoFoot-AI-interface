@@ -420,8 +420,8 @@
               + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
               + '<li>Il s’agit d’une fréquence historique, pas d’une probabilité prédictive.</li>'
             : marketKey === "over_1_5"
-              ? '<li>Seuil normal de 75 % sur les deux équipes.</li>'
-                + '<li>Exception : une équipe strictement au-dessus de 85 % et l’autre à 60 % minimum.</li>'
+              ? '<li>Seuil normal : au moins 73 % pour chacune des deux équipes.</li>'
+                + '<li>Exception : une équipe à 85 % minimum et l’autre à 65 % minimum.</li>'
                 + '<li>Minimum : 2 matchs par équipe.</li>'
                 + '<li>Maximum : 10 matchs par équipe (les 10 plus récents).</li>'
                 + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
