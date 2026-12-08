@@ -291,12 +291,6 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   <tbody id="performance-body"><tr><td colspan="16" class="waiting">Chargement des performances…</td></tr></tbody>
  </table>
  </div>
- <div class="best-engines" id="best-engines">
-  <div class="best-title"><span class="trophy">🏆</span> Meilleur moteur par marché</div>
-  <div class="best-market waiting"><strong>O15</strong><span>En attente de résultats</span></div>
-  <div class="best-market waiting"><strong>O25</strong><span>En attente de résultats</span></div>
-  <div class="best-market waiting"><strong>BTTS</strong><span>En attente de résultats</span></div>
- </div>
  <p class="performance-note">Chaque marché affiche les résultats OUI et NON sous la forme « taux de réussite · pronostics corrects / pronostics évalués ». Les matchs en attente et les pronostics indisponibles ne sont pas inclus.</p>
 </section>
 <section aria-label="Filtres et liste des matchs">
@@ -428,11 +422,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
    });
    return tr+"</tr>";
   }).join("");
-  $("best-engines").innerHTML='<div class="best-title"><span class="trophy">🏆</span> Meilleur moteur par marché</div>'+MARKET_ORDER.map((market,i)=>{
-   const winner=winners[i];
-   const maxSample=Math.max(...rowsByEngine.map(row=>row.cells[i].evaluated));
-   return '<div class="best-market '+(winner?"":"waiting")+'"><strong aria-hidden="true">'+market.toUpperCase()+'</strong><span>'+(winner?market.toUpperCase()+" : "+ENGINE_NAMES[winner.id]:"Échantillon insuffisant ("+fmtInt(maxSample)+"/"+MIN_EVALUATED_MATCHES+")")+'</span>'+(winner?'<b class="best-rate">'+fmtPct(winner.rate)+'</b>':'<b class="best-rate">—</b>')+'</div>';
-  }).join("");
+
  }
 
  const head=document.getElementById("table-head"),body=document.getElementById("table-body"),pagination=document.getElementById("pagination");
