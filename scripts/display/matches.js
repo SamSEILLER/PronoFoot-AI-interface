@@ -1183,6 +1183,9 @@
             const normal = enough && homePct>=80 && awayPct>=80;
             const exception = enough && ((homePct>=90 && awayPct>=65) || (awayPct>=90 && homePct>=65));
             const selected = normal || exception;
+            const homePct = teamStats[0]?.pct ?? null;
+            const awayPct = teamStats[1]?.pct ?? null;
+            const selected = sufficient && ((homePct>=65&&awayPct>=65)||(homePct>=80&&awayPct>=60)||(awayPct>=80&&homePct>=60));
             const v1Teams = teamStats.map((team,index) => ({
               ...team,
               sideLabel: index===0 ? "Équipe domicile" : "Équipe extérieure",
@@ -1243,7 +1246,7 @@
                 +'<small>'+(team.pct===null?'Critère indisponible':team.accepted?'Seuil atteint':'Seuil non atteint')+'</small>'
               +'</section>'
             ).join("");
-            const v1Label = precomputedMarket?.status==="yes" ? "OUI" : precomputedMarket?.status==="no" ? "NON" : "INDISPONIBLE";
+            const v1Label = !sufficient ? "INDISPONIBLE" : selected ? "OUI" : "NON";
             return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Fréquence +2,5 : 65 % par équipe · exception ≥80 % / ≥60 %</span></header></section>';
           })();
           
@@ -1267,33 +1270,37 @@
           const combined = typeof frequency.combined_mean_pct === "number" && Number.isFinite(frequency.combined_mean_pct) ? frequency.combined_mean_pct : null;
           const minimum = Number(record?.minimum_matches_per_side || 5);
           const enough = Number(home.matches_count || 0) >= minimum && Number(away.matches_count || 0) >= minimum && homePct !== null && awayPct !== null && combined !== null;
-          const fixedThreshold = Number(record?.selection_threshold_pct ?? threshold);
+          const fixedThreshold = engineLabel === "O25 V1" ? 65 : Number(record?.selection_threshold_pct ?? threshold);
           const isO15V1 = engineLabel === "O15 V1";
+          const isO25V1 = engineLabel === "O25 V1";
           const exceptionThreshold = Number(exceptionOptions.threshold ?? 90);
           const exceptionFloor = Number(exceptionOptions.floor ?? (isO15V1 ? 65 : 60));
           const exceptionInclusive = exceptionOptions.inclusive ?? isO15V1;
           const exceptionHome = homePct !== null && (exceptionInclusive ? homePct >= exceptionThreshold : homePct > exceptionThreshold);
           const exceptionAway = awayPct !== null && (exceptionInclusive ? awayPct >= exceptionThreshold : awayPct > exceptionThreshold);
-          const hybridSelected = homePct !== null && awayPct !== null && (
-            (homePct >= fixedThreshold && awayPct >= fixedThreshold)
-            || (exceptionHome && awayPct >= exceptionFloor)
-            || (exceptionAway && homePct >= exceptionFloor)
-          );
-          const selected = isO15V1
+          const normalSelected = homePct !== null && awayPct !== null && homePct >= fixedThreshold && awayPct >= fixedThreshold;
+          const exceptionSelected = homePct !== null && awayPct !== null
+            && ((exceptionHome && awayPct >= exceptionFloor) || (exceptionAway && homePct >= exceptionFloor));
+          const hybridSelected = normalSelected || exceptionSelected;
+          const selected = (isO15V1 || isO25V1)
             ? hybridSelected
             : record?.selection_status
               ? record.selection_status === "candidate"
               : hybridSelected;
           const status = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT" : selected ? "OUI" : "NON";
-          const selectionRule = record?.selection_rule === "one_side_at_least_80_other_at_least_60"
-            ? "Exception : un côté ≥ 80 % et l’autre ≥ 60 %"
-            : record?.selection_rule === "one_side_at_least_90_other_at_least_65"
-            ? "Exception : un côté ≥ 90 % et l’autre ≥ 65 %"
-            : record?.selection_rule === "one_side_over_90_other_at_least_60"
-              ? "Exception : un côté > 90 % et l’autre ≥ 60 %"
-              : record?.selection_rule === "both_sides_at_threshold"
-              ? "Règle normale : les deux côtés atteignent le seuil"
-              : selected ? "Règle hybride validée" : "Règle hybride non satisfaite";
+          const selectionRule = isO25V1
+            ? normalSelected ? "Règle normale : les deux côtés atteignent 65 %"
+              : exceptionSelected ? "Exception : un côté ≥ 80 % et l’autre ≥ 60 %"
+              : "Règle hybride non satisfaite"
+            : record?.selection_rule === "one_side_at_least_80_other_at_least_60"
+              ? "Exception : un côté ≥ 80 % et l’autre ≥ 60 %"
+              : record?.selection_rule === "one_side_at_least_90_other_at_least_65"
+                ? "Exception : un côté ≥ 90 % et l’autre ≥ 65 %"
+                : record?.selection_rule === "one_side_over_90_other_at_least_60"
+                  ? "Exception : un côté > 90 % et l’autre ≥ 60 %"
+                  : record?.selection_rule === "both_sides_at_threshold"
+                    ? "Règle normale : les deux côtés atteignent le seuil"
+                    : selected ? "Règle hybride validée" : "Règle hybride non satisfaite";
           const color = status === "OUI" ? "#15803d" : status === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => value === null ? "—" : value.toFixed(2).replace(".", ",") + " %";
           const card = document.createElement("section");
