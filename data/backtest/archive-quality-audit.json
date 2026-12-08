@@ -7,7 +7,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 2,
-      "generated_at_utc": "2026-12-08T11:51:51.109106Z",
+      "generated_at_utc": "2026-12-08T12:15:21.267815Z",
       "engine_metadata": {
         "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité."
       },
@@ -56,12 +56,12 @@
       "exists": true,
       "readable": true,
       "schema_version": 1,
-      "generated_at_utc": "2026-12-08T11:49:19.609410Z",
+      "generated_at_utc": "2026-12-08T11:59:18.434130Z",
       "engine_metadata": {
         "description": "Moteur V1.1 indépendant : seuils normaux O15=73 %, O25=70 %, BTTS=70 %; exception O15 >=85 % et autre équipe >=65 %, O25/BTTS strictement >80 % et autre équipe >=60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
         "name": "Fréquences historiques V1.1",
         "thresholds": {
-          "over_1_5": 73,
+          "over_1_5": 70,
           "over_2_5": 70,
           "btts": 70
         },
@@ -115,7 +115,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 4,
-      "generated_at_utc": "2026-12-08T11:51:51.231794Z",
+      "generated_at_utc": "2026-12-08T12:15:21.428116Z",
       "engine_metadata": {
         "engine": "V2",
         "model": "independent_poisson_total_goals_btts_v1",
@@ -168,7 +168,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 3,
-      "generated_at_utc": "2026-12-08T11:51:51.392587Z",
+      "generated_at_utc": "2026-12-08T12:15:21.564945Z",
       "engine_metadata": {
         "engine": "V3",
         "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
@@ -212,15 +212,15 @@
       },
       "snapshot_lag_hours": {
         "count": 113,
-        "mean": 11.38,
+        "mean": 11.31,
         "min": 0.6,
-        "max": 32.14
+        "max": 31.74
       },
       "source_provenance": {
         "v3_live_base_plus_context_recalculated": 114
       }
     }
   },
-  "generated_at_utc": "2026-12-08T11:51:52.635700+00:00",
+  "generated_at_utc": "2026-12-08T12:15:23.014825+00:00",
   "read_only": true
 }
