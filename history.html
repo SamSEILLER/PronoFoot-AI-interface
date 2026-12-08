@@ -282,11 +282,25 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   const records=Array.isArray(archive.records)?archive.records:[];
   // Recalculer les indicateurs depuis les prédictions évaluées, sans dépendre
   // d'un résumé JSON potentiellement ancien ou incohérent.
+  // Comparaison équitable : chaque moteur est évalué sur les mêmes
+  // identifiants de matchs terminés, avec un verdict disponible pour les 4.
+  const comparableByMarket={};
+  for(const market of MARKET_ORDER){
+   const byEngine=Object.fromEntries(ENGINE_ORDER.map(id=>[id,new Map(
+    records.filter(r=>r.market===market&&r.engine===id&&r.match_id)
+     .map(r=>[r.match_id,r])
+   )]));
+   const commonIds=[...byEngine[ENGINE_ORDER[0]].keys()].filter(matchId=>
+    ENGINE_ORDER.every(id=>typeof byEngine[id].get(matchId)?.correct==="boolean")
+   );
+   comparableByMarket[market]={byEngine,commonIds};
+  }
   const rowsByEngine=ENGINE_ORDER.map(id=>({id,cells:MARKET_ORDER.map(market=>{
-   const subset=records.filter(r=>r.market===market&&r.engine===id);
-   const evaluated=subset.filter(r=>typeof r.correct==="boolean");
-   const correct=evaluated.filter(r=>r.correct===true).length;
-   return {evaluated:evaluated.length,correct,snapshots:subset.length,rate:evaluated.length?100*correct/evaluated.length:null};
+   const comparison=comparableByMarket[market];
+   const subset=comparison.commonIds.map(matchId=>comparison.byEngine[id].get(matchId));
+   const correct=subset.filter(r=>r.correct===true).length;
+   const snapshots=records.filter(r=>r.market===market&&r.engine===id).length;
+   return {evaluated:subset.length,correct,snapshots,rate:subset.length?100*correct/subset.length:null};
   })}));
   const matchesById=new Map();
   records.filter(r=>r.match_id).forEach(record=>{
@@ -325,10 +339,10 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
    $("kpi-"+market+"-played").textContent=fmtInt(marketPlayed)+" joués";
    $("kpi-"+market+"-waiting").textContent=fmtInt(marketWaiting)+" en attente";
    const rateEl=$("kpi-"+market);
-   rateEl.textContent=winner?fmtPct(rate):"Échantillon insuffisant";
+   rateEl.textContent=winner?fmtPct(rate)+" · "+winner.id.toUpperCase().replace("_","."):"Échantillon insuffisant";
    rateEl.classList.toggle("waiting",!winner);
    rateEl.title=winner
-    ?"Meilleur moteur : "+ENGINE_NAMES[winner.id]+" · "+winner.correct+" réussites sur "+winner.evaluated+" matchs évalués"
+    ?"Meilleur moteur : "+ENGINE_NAMES[winner.id]+" · "+winner.correct+" réussites sur "+winner.evaluated+" matchs communs aux 4 versions"
     :"Aucun moteur n’atteint le minimum de "+MIN_EVALUATED_MATCHES+" matchs évalués";
   }
   $("performance-body").innerHTML=rowsByEngine.map(row=>{
