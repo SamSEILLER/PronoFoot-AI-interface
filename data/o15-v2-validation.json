@@ -3,7 +3,7 @@
   "engine": "O15 V2",
   "model": "venue_attack_defence_smoothed_independent_poisson_v1",
   "validation_method": "chronological_walk_forward_strictly_prior_same_competition_season",
-  "generated_at_utc": "2026-12-08T10:21:53.078254Z",
+  "generated_at_utc": "2026-12-08T10:22:41.588246Z",
   "calibration_status": "evaluation_pending_review",
   "threshold_pct_evaluated": 70.0,
   "source_quality": {
@@ -304,6 +304,60 @@
         }
       ]
     },
+    "uncalibrated_same_sample_metrics": {
+      "sample_count": 7953,
+      "brier_score": 0.181342,
+      "log_loss": 0.550396,
+      "observed_rate": 0.770653,
+      "mean_predicted_probability": 0.750612,
+      "expected_calibration_error": 0.054963,
+      "calibration_bins": [
+        {
+          "band_pct": "30-40",
+          "count": 12,
+          "mean_probability_pct": 36.66,
+          "observed_frequency_pct": 75.0
+        },
+        {
+          "band_pct": "40-50",
+          "count": 109,
+          "mean_probability_pct": 46.59,
+          "observed_frequency_pct": 69.72
+        },
+        {
+          "band_pct": "50-60",
+          "count": 554,
+          "mean_probability_pct": 56.12,
+          "observed_frequency_pct": 70.22
+        },
+        {
+          "band_pct": "60-70",
+          "count": 1622,
+          "mean_probability_pct": 65.78,
+          "observed_frequency_pct": 74.85
+        },
+        {
+          "band_pct": "70-80",
+          "count": 2872,
+          "mean_probability_pct": 75.13,
+          "observed_frequency_pct": 76.64
+        },
+        {
+          "band_pct": "80-90",
+          "count": 2383,
+          "mean_probability_pct": 84.31,
+          "observed_frequency_pct": 79.82
+        },
+        {
+          "band_pct": "90-100",
+          "count": 401,
+          "mean_probability_pct": 92.22,
+          "observed_frequency_pct": 84.29
+        }
+      ]
+    },
+    "brier_improvement_vs_uncalibrated": 0.005344,
+    "log_loss_improvement_vs_uncalibrated": 0.014059,
     "decision_at_70_pct": {
       "threshold_pct": 70.0,
       "sample_count": 7953,
@@ -743,6 +797,54 @@
         }
       ]
     },
+    "uncalibrated_same_sample_metrics": {
+      "sample_count": 2399,
+      "brier_score": 0.17683,
+      "log_loss": 0.542202,
+      "observed_rate": 0.781576,
+      "mean_predicted_probability": 0.765744,
+      "expected_calibration_error": 0.058311,
+      "calibration_bins": [
+        {
+          "band_pct": "40-50",
+          "count": 20,
+          "mean_probability_pct": 46.52,
+          "observed_frequency_pct": 70.0
+        },
+        {
+          "band_pct": "50-60",
+          "count": 111,
+          "mean_probability_pct": 56.37,
+          "observed_frequency_pct": 68.47
+        },
+        {
+          "band_pct": "60-70",
+          "count": 438,
+          "mean_probability_pct": 65.94,
+          "observed_frequency_pct": 80.37
+        },
+        {
+          "band_pct": "70-80",
+          "count": 872,
+          "mean_probability_pct": 75.27,
+          "observed_frequency_pct": 76.15
+        },
+        {
+          "band_pct": "80-90",
+          "count": 812,
+          "mean_probability_pct": 84.37,
+          "observed_frequency_pct": 79.19
+        },
+        {
+          "band_pct": "90-100",
+          "count": 146,
+          "mean_probability_pct": 92.39,
+          "observed_frequency_pct": 86.3
+        }
+      ]
+    },
+    "brier_improvement_vs_uncalibrated": 0.006117,
+    "log_loss_improvement_vs_uncalibrated": 0.017367,
     "decision_at_70_pct": {
       "threshold_pct": 70.0,
       "sample_count": 2399,
