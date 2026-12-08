@@ -104,6 +104,7 @@ h1{font-size:30px;line-height:1.1;margin:0 0 6px;color:#fff;font-weight:850;lett
 .best-market strong{display:none}
 .best-market span{color:inherit;font-weight:900}
 .best-market.waiting{background:#f0f4f8;border-color:#dce5ee;color:#687b90}
+.performance-no{margin-top:18px}.performance-no h3{margin:0 0 10px;color:#102b4b;font-size:16px;font-weight:850}.performance-no-table th:not(:first-child),.performance-no-table td:not(:first-child){text-align:center}.performance-no-table td{font-weight:750}
 .performance-note{font-size:11px;color:#60758d;margin:8px 2px 0;line-height:1.35}
 @media(max-width:1100px){.overview{gap:9px}.kpi{padding:10px;gap:9px}.kpi-icon{width:48px;height:48px;font-size:27px}.kpi-label{font-size:14px}.kpi-rate{min-width:82px;font-size:14px}.best-engines{grid-template-columns:1fr 1fr}.best-title{grid-column:1/-1}}
 @media(max-width:700px){.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.page-heading{padding:12px 16px;gap:12px}.page-heading:before{right:1%;font-size:64px}.heading-icon{width:44px;height:44px}h1{font-size:23px}.page-heading p{font-size:13px}.kpi{min-height:78px}.kpi-detail{font-size:14px}.kpi-value{font-size:25px}.best-engines{grid-template-columns:1fr}.best-title{grid-column:auto}.best-market{white-space:normal}}
@@ -241,7 +242,16 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   <div class="best-market waiting"><strong>O25</strong><span>En attente de résultats</span></div>
   <div class="best-market waiting"><strong>BTTS</strong><span>En attente de résultats</span></div>
  </div>
- <p class="performance-note">Réussite calculée uniquement sur les pronostics disposant d’un résultat final. Les matchs en attente ne sont pas inclus.</p>
+ <div class="performance-no" aria-labelledby="performance-no-title">
+  <h3 id="performance-no-title">Réussite des pronostics NON</h3>
+  <div style="overflow-x:auto">
+   <table class="performance-table performance-no-table">
+    <thead><tr><th>Moteur</th><th>O15</th><th>O25</th><th>BTTS</th></tr></thead>
+    <tbody id="performance-no-body"><tr><td colspan="4" class="waiting">Chargement des performances…</td></tr></tbody>
+   </table>
+  </div>
+ </div>
+ <p class="performance-note">Réussite OUI et NON calculée séparément, uniquement sur les pronostics concernés disposant d’un résultat final. Les matchs en attente et les pronostics indisponibles ne sont pas inclus.</p>
 </section>
 <section aria-label="Filtres et liste des matchs">
  <div class="filters">
@@ -334,6 +344,18 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
     tr+='<td class="'+(best?"best":"")+'">'+(cell.evaluated?fmtInt(cell.evaluated):"—")+"</td>";
     tr+='<td class="'+(best?"best":cell.evaluated?"":"waiting")+'">'+(cell.evaluated?fmtPct(cell.rate):"En attente")+"</td>";
     tr+='<td class="'+(best?"best":"")+'">'+fmtInt(cell.correct)+" / "+fmtInt(cell.evaluated)+"</td>";
+   });
+   return tr+"</tr>";
+  }).join("");
+  // Mesurer la réussite des verdicts NON indépendamment des verdicts OUI.
+  // Le dénominateur comprend uniquement les pronostics NON évalués.
+  $("performance-no-body").innerHTML=ENGINE_ORDER.map(engine=>{
+   let tr="<tr><td>"+ENGINE_NAMES[engine]+"</td>";
+   MARKET_ORDER.forEach(market=>{
+    const evaluated=records.filter(r=>r.market===market&&r.engine===engine&&r.forecast==="no"&&typeof r.correct==="boolean");
+    const correct=evaluated.filter(r=>r.correct===true).length;
+    const rate=evaluated.length?100*correct/evaluated.length:null;
+    tr+='<td class="'+(rate===null?"waiting":"")+'"'+(evaluated.length?' title="'+correct+' réussites sur '+evaluated.length+' pronostics NON évalués"':"")+'>'+(rate===null?"—":fmtPct(rate))+"</td>";
    });
    return tr+"</tr>";
   }).join("");
