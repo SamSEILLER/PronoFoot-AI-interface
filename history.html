@@ -319,9 +319,19 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   $("kpi-total-played").textContent=fmtInt(played)+" joués";
   $("kpi-total-waiting").textContent=fmtInt(waiting)+" en attente";
   const MIN_EVALUATED_MATCHES=20;
+  // Pour O15, le meilleur moteur est celui qui a le meilleur taux
+  // de réussite sur ses pronostics OUI, comme dans la colonne "Oui / Réussite".
+  // Le minimum d'échantillon reste contrôlé sur les matchs communs aux 4 moteurs.
+  const o15YesStats=Object.fromEntries(ENGINE_ORDER.map(id=>{
+   const yes=records.filter(r=>r.market==="o15"&&r.engine===id&&r.forecast==="yes"&&typeof r.correct==="boolean");
+   const correct=yes.filter(r=>r.correct===true).length;
+   return [id,{yesCount:yes.length,correct,rate:yes.length?100*correct/yes.length:null}];
+  }));
   const winners=MARKET_ORDER.map((market,index)=>{
-   const eligible=rowsByEngine.map(row=>({id:row.id,...row.cells[index]}))
-    .filter(x=>x.evaluated>=MIN_EVALUATED_MATCHES);
+   const eligible=rowsByEngine.map(row=>{
+    if(market==="o15")return {id:row.id,...row.cells[index],...o15YesStats[row.id]};
+    return {id:row.id,...row.cells[index]};
+   }).filter(x=>x.evaluated>=MIN_EVALUATED_MATCHES&&(market!=="o15"||Number.isFinite(x.rate)));
    eligible.sort((a,b)=>b.rate-a.rate||b.evaluated-a.evaluated);
    return eligible[0]||null;
   });
@@ -344,14 +354,10 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
    const rateEl=$("kpi-"+market);
    if(market==="o15"){
     state.bestEngines.o15=winner?.id||null;
-    const upcoming=records.filter(r=>r.market==="o15"&&r.match_id&&Date.parse(r.kickoff_utc)>Date.now()&&["yes","no"].includes(r.forecast));
-    const candidates=upcoming.map(record=>({record,score:selectedSidePct(record)})).filter(x=>Number.isFinite(x.score));
-    candidates.sort((a,b)=>b.score-a.score||Date.parse(a.record.kickoff_utc)-Date.parse(b.record.kickoff_utc));
-    const bestPick=candidates[0]||null;
-    rateEl.textContent=bestPick?fmtPrecisePct(bestPick.score)+" · "+bestPick.record.engine.toUpperCase().replace("_",".")+" · "+(bestPick.record.forecast==="yes"?"OUI":"NON"):"Aucun pronostic disponible";
-    rateEl.title=bestPick
-     ?"Meilleur pronostic O15 à venir : "+bestPick.record.home_team+" – "+bestPick.record.away_team+" · "+new Date(bestPick.record.kickoff_utc).toLocaleString("fr-FR")+" · "+(bestPick.record.metric_type==="historical_frequency_not_prediction_probability"?"fréquence historique moyenne orientée selon le verdict":"probabilité du verdict issue du modèle")
-     :"Aucune rencontre future avec un pronostic O15 exploitable";
+    rateEl.textContent=winner?fmtPct(winner.rate)+" · "+winner.id.toUpperCase().replace("_",".")+" · OUI":"Échantillon insuffisant";
+    rateEl.title=winner
+     ?"Meilleur moteur O15 sur les pronostics OUI : "+ENGINE_NAMES[winner.id]+" · "+winner.correct+" réussites sur "+winner.yesCount+" pronostics OUI évalués · "+winner.evaluated+" matchs communs aux 4 versions"
+     :"Aucun moteur ne dispose d'un échantillon suffisant de "+MIN_EVALUATED_MATCHES+" matchs communs et de pronostics OUI évalués";
    }else{
     rateEl.textContent=winner?fmtPct(rate)+" · "+winner.id.toUpperCase().replace("_","."):"Échantillon insuffisant";
     rateEl.title=winner
