@@ -549,7 +549,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
     record.correct=record.forecast===(record.actual.home_score+record.actual.away_score>=minimumGoals?"yes":"no");
    }else record.correct=null;
   }
-  // O25 V1 spécialisé : seuil 65 % ; exception inclusive >=80 % / >=60 %.
+  // O25 V1 spécialisé : seuil 65 % ; exception inclusive >=75 % / >=60 %.
   for(const record of archive.records||[]){
    if(record.market!=="o25"||record.engine!=="v1"||!record.historical_frequency)continue;
    const frequency=record.historical_frequency;
@@ -567,15 +567,15 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
    }else{
     const homePct=home.frequency_pct,awayPct=away.frequency_pct;
     const normal=homePct>=65&&awayPct>=65;
-    const exception=(homePct>=80&&awayPct>=60)||(awayPct>=80&&homePct>=60);
+    const exception=(homePct>=75&&awayPct>=60)||(awayPct>=75&&homePct>=60);
     record.forecast=normal||exception?"yes":"no";
     record.selection_status=normal||exception?"candidate":"below_threshold";
-    record.selection_rule=normal?"both_sides_at_threshold":exception?"one_side_at_least_80_other_at_least_60":"threshold_and_exception_not_met";
+    record.selection_rule=normal?"both_sides_at_threshold":exception?"one_side_at_least_75_other_at_least_60":"threshold_and_exception_not_met";
     record.selection_reason=normal
      ?"Les deux fréquences historiques atteignent le seuil de 65 %."
      :exception
-      ?"Exception : une fréquence atteint au moins 80 % et l'autre reste au moins à 60 %."
-      :"Les deux fréquences n'atteignent pas 65 % et l'exception >=80 % / >=60 % n'est pas réunie.";
+      ?"Exception : une fréquence atteint au moins 75 % et l'autre reste au moins à 60 %."
+      :"Les deux fréquences n'atteignent pas 65 % et l'exception >=75 % / >=60 % n'est pas réunie.";
    }
    if(Number.isInteger(record.actual?.home_score)&&Number.isInteger(record.actual?.away_score)&&record.forecast){
     record.correct=record.forecast===(record.actual.home_score+record.actual.away_score>=3?"yes":"no");
