@@ -400,7 +400,9 @@
           ? (enough ? ((homePct >= 73 && awayPct >= 73) || (homePct >= 85 && awayPct >= 65) || (awayPct >= 85 && homePct >= 65) ? "yes" : "no") : "unavailable")
           : marketKey === "over_2_5"
             ? (enough ? ((homePct >= 70 && awayPct >= 70) || (homePct >= 80 && awayPct >= 65) || (awayPct >= 80 && homePct >= 65) ? "yes" : "no") : "unavailable")
-            : (market?.status || "unavailable");
+            : marketKey === "btts"
+              ? (enough ? ((homePct >= 70 && awayPct >= 70) || (homePct >= 80 && awayPct >= 65) || (awayPct >= 80 && homePct >= 65) ? "yes" : "no") : "unavailable")
+              : (market?.status || "unavailable");
         const verdict = status === "yes" ? "OUI" : status === "no" ? "NON" : "INDISPONIBLE";
         const color = status === "yes" ? "#15803d" : status === "no" ? "#b91c1c" : "#64748b";
         const fmt = value => Number(value).toFixed(2).replace(".", ",") + " %";
@@ -418,7 +420,7 @@
               + '<li>Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.</li>'
               + '<li>Le but de l’adversaire n’est pas nécessaire.</li>'
               + '<li>Seuil normal : au moins 70 % pour chacune des deux équipes.</li>'
-              + '<li>Exception : une équipe au-dessus de 80 % et l’autre à 60 % minimum.</li>'
+              + '<li>Exception inclusive : une équipe à 80 % minimum et l’autre à 65 % minimum.</li>'
               + '<li>Minimum : 2 matchs par équipe.</li>'
               + '<li>Maximum : 10 matchs par équipe (les 10 plus récents).</li>'
               + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
@@ -1272,25 +1274,26 @@
           const combined = typeof frequency.combined_mean_pct === "number" && Number.isFinite(frequency.combined_mean_pct) ? frequency.combined_mean_pct : null;
           const minimum = Number(record?.minimum_matches_per_side || 5);
           const enough = Number(home.matches_count || 0) >= minimum && Number(away.matches_count || 0) >= minimum && homePct !== null && awayPct !== null && combined !== null;
-          const fixedThreshold = engineLabel === "O25 V1" ? 65 : Number(record?.selection_threshold_pct ?? threshold);
           const isO15V1 = engineLabel === "O15 V1";
           const isO25V1 = engineLabel === "O25 V1";
-          const exceptionThreshold = Number(exceptionOptions.threshold ?? 90);
+          const isBttsV1 = engineLabel === "BTTS V1";
+          const fixedThreshold = (isO25V1 || isBttsV1) ? 65 : Number(record?.selection_threshold_pct ?? threshold);
+          const exceptionThreshold = Number(exceptionOptions.threshold ?? (isBttsV1 ? 75 : 90));
           const exceptionFloor = Number(exceptionOptions.floor ?? (isO15V1 ? 65 : 60));
-          const exceptionInclusive = exceptionOptions.inclusive ?? isO15V1;
+          const exceptionInclusive = exceptionOptions.inclusive ?? (isO15V1 || isBttsV1);
           const exceptionHome = homePct !== null && (exceptionInclusive ? homePct >= exceptionThreshold : homePct > exceptionThreshold);
           const exceptionAway = awayPct !== null && (exceptionInclusive ? awayPct >= exceptionThreshold : awayPct > exceptionThreshold);
           const normalSelected = homePct !== null && awayPct !== null && homePct >= fixedThreshold && awayPct >= fixedThreshold;
           const exceptionSelected = homePct !== null && awayPct !== null
             && ((exceptionHome && awayPct >= exceptionFloor) || (exceptionAway && homePct >= exceptionFloor));
           const hybridSelected = normalSelected || exceptionSelected;
-          const selected = (isO15V1 || isO25V1)
+          const selected = (isO15V1 || isO25V1 || isBttsV1)
             ? hybridSelected
             : record?.selection_status
               ? record.selection_status === "candidate"
               : hybridSelected;
           const status = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT" : selected ? "OUI" : "NON";
-          const selectionRule = isO25V1
+          const selectionRule = isO25V1 || isBttsV1
             ? normalSelected ? "Règle normale : les deux côtés atteignent 65 %"
               : exceptionSelected ? "Exception : un côté ≥ 75 % et l’autre ≥ 60 %"
               : "Règle hybride non satisfaite"
@@ -1493,9 +1496,9 @@
           }
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const yes = Number(record.probability_yes), no = Number(record.probability_no);
-          const decision = record.selection || "NON";
+          const threshold = 70;
+          const decision = yes >= threshold ? "OUI" : "NON";
           const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
-          const threshold = Number(record.threshold_pct ?? 70);
           const teamRow = (name, data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
           section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+escapeHtml(decision)+'</span></strong><span>Repos et fatigue · les deux équipes marquent</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
@@ -1533,11 +1536,11 @@
               + '<footer class="over15-v2-design-foot"><span>Seuil : <b>70 %</b></span><span>Modèle indépendant · non calibré</span></footer>';
             target.appendChild(section); return;
           }
-          const decision = record.selection || "NON";
+          const threshold = 70;
+          const decision = yes >= threshold ? "OUI" : "NON";
           const color = decision === "OUI" ? "#15803d" : "#b91c1c";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lh = Number(expected.lambda_home), la = Number(expected.lambda_away);
-          const threshold = Number(record.threshold_pct ?? 70);
           section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · les deux équipes marquent</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="BTTS OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
@@ -1626,12 +1629,13 @@
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
           "Le but de l’adversaire n’est pas nécessaire.",
-          "Seuil normal de 70 % sur les deux équipes ; exception : une équipe au-dessus de 90 % et l’autre à 60 % minimum.",
+          "Seuil normal de 65 % sur les deux équipes.",
+          "Exception inclusive : une équipe à 75 % minimum et l’autre à 60 % minimum.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
-        ]);
+        ], {threshold:75,floor:60,inclusive:true});
         pronostics?.insertAdjacentHTML("beforeend", renderV1_1Panel("btts", "BTTS V1.1", "BTTS"));
         renderBttsV2Poisson(pronostics, bttsV2Index, selectedPredictionKey);
         renderBttsV21(pronostics, bttsV21Index, selectedPredictionKey);
