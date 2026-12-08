@@ -344,10 +344,14 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
    const rateEl=$("kpi-"+market);
    if(market==="o15"){
     state.bestEngines.o15=winner?.id||null;
-    rateEl.textContent=winner?fmtPct(rate)+" · "+winner.id.toUpperCase().replace("_","."):"Échantillon insuffisant";
-    rateEl.title=winner
-     ?"Meilleur moteur O15 : "+ENGINE_NAMES[winner.id]+" · "+winner.correct+" réussites sur "+winner.evaluated+" matchs communs aux 4 versions"
-     :"Aucun moteur n’atteint le minimum de "+MIN_EVALUATED_MATCHES+" matchs évalués";
+    const upcoming=records.filter(r=>r.market==="o15"&&r.match_id&&Date.parse(r.kickoff_utc)>Date.now()&&["yes","no"].includes(r.forecast));
+    const candidates=upcoming.map(record=>({record,score:selectedSidePct(record)})).filter(x=>Number.isFinite(x.score));
+    candidates.sort((a,b)=>b.score-a.score||Date.parse(a.record.kickoff_utc)-Date.parse(b.record.kickoff_utc));
+    const bestPick=candidates[0]||null;
+    rateEl.textContent=bestPick?fmtPrecisePct(bestPick.score)+" · "+bestPick.record.engine.toUpperCase().replace("_",".")+" · "+(bestPick.record.forecast==="yes"?"OUI":"NON"):"Aucun pronostic disponible";
+    rateEl.title=bestPick
+     ?"Meilleur pronostic O15 à venir : "+bestPick.record.home_team+" – "+bestPick.record.away_team+" · "+new Date(bestPick.record.kickoff_utc).toLocaleString("fr-FR")+" · "+(bestPick.record.metric_type==="historical_frequency_not_prediction_probability"?"fréquence historique moyenne orientée selon le verdict":"probabilité du verdict issue du modèle")
+     :"Aucune rencontre future avec un pronostic O15 exploitable";
    }else{
     rateEl.textContent=winner?fmtPct(rate)+" · "+winner.id.toUpperCase().replace("_","."):"Échantillon insuffisant";
     rateEl.title=winner
@@ -397,16 +401,22 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   return new Date(match.kickoff).getTime()<=Date.now()?"pending":"scheduled";
  }
  function statusLabel(status){return status==="finished"?"Terminé":status==="pending"?"Joué · en attente":"À jouer";}
- function pctText(record){
-  if(!record)return "—";
-  // V1 reports the historical OUI frequency, not a selection probability.
+ function selectedSidePct(record){
+  if(!record||!["yes","no"].includes(record.forecast))return null;
   if(record.engine==="v1"||record.engine==="v1_1"){
    const combined=record.historical_frequency?.combined_mean_pct;
-   return Number.isFinite(combined)?Math.round(combined)+" %":"—";
+   if(!Number.isFinite(combined))return null;
+   return record.forecast==="yes"?combined:100-combined;
   }
-  if(!Number.isFinite(record.probability_yes))return "—";
-  const p=record.forecast==="yes"?record.probability_yes:100-record.probability_yes;
-  return Math.round(p)+" %";
+  if(!Number.isFinite(record.probability_yes))return null;
+  return record.forecast==="yes"?record.probability_yes:100-record.probability_yes;
+ }
+ function fmtPrecisePct(value){
+  return Number(value).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
+ }
+ function pctText(record){
+  const value=selectedSidePct(record);
+  return Number.isFinite(value)?fmtPrecisePct(value):"—";
  }
  function probabilityLabel(record){
   return "";
