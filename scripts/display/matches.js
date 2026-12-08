@@ -1644,7 +1644,7 @@
             section.innerHTML = '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · '+label+'</span></header><p class="match-detail-empty">Pronostic V2 indisponible pour ce match.</p>';
           } else {
             const yes = Number(market.probability_yes), no = Number(market.probability_no);
-            const threshold = Number(market.threshold ?? engine.threshold ?? 70);
+            const threshold = Number(market.threshold ?? engine.thresholds?.[marketKey] ?? engine.threshold ?? 70);
             const decision = market.prediction || (yes >= threshold ? "OUI" : "NON");
             const isYes = decision === "OUI";
             const decisionColor = isYes ? "#15803d" : "#b91c1c";
