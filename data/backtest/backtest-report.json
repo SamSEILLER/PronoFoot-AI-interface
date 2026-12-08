@@ -1,7 +1,7 @@
 {
   "schema_version": 4,
   "report_type": "prediction_archive_audit_and_backtest",
-  "generated_at_utc": "2026-12-07T15:14:15.523255+00:00",
+  "generated_at_utc": "2026-12-08T04:24:29.905127+00:00",
   "read_only": true,
   "archives": {
     "v1": {
@@ -10,19 +10,19 @@
       "exists": true,
       "readable": true,
       "schema_version": 2,
-      "generated_at_utc": "2026-12-07T15:14:14.382528Z",
+      "generated_at_utc": "2026-12-08T04:24:28.296752Z",
       "engine_metadata": {
         "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité."
       },
-      "records": 303,
-      "unique_match_ids": 303,
+      "records": 313,
+      "unique_match_ids": 313,
       "missing_match_ids": 0,
       "duplicate_match_ids": [],
       "duplicate_record_count": 0,
       "counters": {
-        "non_historical_or_future_record": 14,
-        "missing_or_invalid_final_score": 14,
-        "evaluation_status_pending": 14,
+        "non_historical_or_future_record": 24,
+        "missing_or_invalid_final_score": 24,
+        "evaluation_status_pending": 24,
         "valid_final_score": 289,
         "evaluation_status_finished": 289
       },
@@ -30,24 +30,24 @@
       "eligible_match_records": 289,
       "markets": {
         "over_1_5": {
-          "present": 303,
-          "verdict_available": 300,
-          "descriptive_frequency": 303
+          "present": 313,
+          "verdict_available": 310,
+          "descriptive_frequency": 313
         },
         "over_2_5": {
-          "present": 303,
-          "verdict_available": 300,
-          "descriptive_frequency": 303
+          "present": 313,
+          "verdict_available": 310,
+          "descriptive_frequency": 313
         },
         "btts": {
-          "present": 303,
-          "verdict_available": 300,
-          "descriptive_frequency": 303
+          "present": 313,
+          "verdict_available": 310,
+          "descriptive_frequency": 313
         }
       },
       "snapshot_lag_hours": {
-        "count": 303,
-        "mean": 34.48,
+        "count": 313,
+        "mean": 34.63,
         "min": 6.97,
         "max": 60.1
       },
@@ -118,7 +118,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 4,
-      "generated_at_utc": "2026-12-07T15:14:14.481080Z",
+      "generated_at_utc": "2026-12-08T04:24:28.446165Z",
       "engine_metadata": {
         "engine": "V2",
         "model": "independent_poisson_total_goals_btts_v1",
@@ -126,15 +126,15 @@
         "threshold": 70,
         "calibration_status": "not_calibrated"
       },
-      "records": 109,
-      "unique_match_ids": 109,
+      "records": 119,
+      "unique_match_ids": 119,
       "missing_match_ids": 0,
       "duplicate_match_ids": [],
       "duplicate_record_count": 0,
       "counters": {
-        "non_historical_or_future_record": 14,
-        "missing_or_invalid_final_score": 14,
-        "evaluation_status_pending": 14,
+        "non_historical_or_future_record": 24,
+        "missing_or_invalid_final_score": 24,
+        "evaluation_status_pending": 24,
         "valid_final_score": 95,
         "evaluation_status_finished": 95
       },
@@ -142,24 +142,24 @@
       "eligible_match_records": 95,
       "markets": {
         "over_1_5": {
-          "present": 109,
-          "valid_probability": 109,
-          "verdict_available": 109
+          "present": 119,
+          "valid_probability": 119,
+          "verdict_available": 119
         },
         "over_2_5": {
-          "present": 109,
-          "valid_probability": 109,
-          "verdict_available": 109
+          "present": 119,
+          "valid_probability": 119,
+          "verdict_available": 119
         },
         "btts": {
-          "present": 109,
-          "valid_probability": 109,
-          "verdict_available": 109
+          "present": 119,
+          "valid_probability": 119,
+          "verdict_available": 119
         }
       },
       "snapshot_lag_hours": {
-        "count": 109,
-        "mean": 33.62,
+        "count": 119,
+        "mean": 34.08,
         "min": 15.49,
         "max": 42.51
       },
@@ -171,7 +171,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 3,
-      "generated_at_utc": "2026-12-07T15:14:14.565634Z",
+      "generated_at_utc": "2026-12-08T04:24:28.571075Z",
       "engine_metadata": {
         "engine": "V3",
         "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
@@ -181,15 +181,15 @@
         "initial_history_bootstrap_completed": true,
         "initial_history_bootstrap_source": "prediction-history-v2-poisson.json"
       },
-      "records": 104,
-      "unique_match_ids": 104,
+      "records": 114,
+      "unique_match_ids": 114,
       "missing_match_ids": 0,
       "duplicate_match_ids": [],
       "duplicate_record_count": 0,
       "counters": {
-        "non_historical_or_future_record": 14,
-        "missing_or_invalid_final_score": 14,
-        "evaluation_status_pending": 14,
+        "non_historical_or_future_record": 24,
+        "missing_or_invalid_final_score": 24,
+        "evaluation_status_pending": 24,
         "valid_final_score": 90,
         "evaluation_status_finished": 90,
         "snapshot_not_before_kickoff": 1
@@ -198,29 +198,29 @@
       "eligible_match_records": 89,
       "markets": {
         "over_1_5": {
-          "present": 104,
-          "valid_probability": 104,
-          "verdict_available": 104
+          "present": 114,
+          "valid_probability": 114,
+          "verdict_available": 114
         },
         "over_2_5": {
-          "present": 104,
-          "valid_probability": 104,
-          "verdict_available": 104
+          "present": 114,
+          "valid_probability": 114,
+          "verdict_available": 114
         },
         "btts": {
-          "present": 104,
-          "valid_probability": 104,
-          "verdict_available": 104
+          "present": 114,
+          "valid_probability": 114,
+          "verdict_available": 114
         }
       },
       "snapshot_lag_hours": {
-        "count": 103,
-        "mean": 11.16,
+        "count": 113,
+        "mean": 12.63,
         "min": 0.6,
-        "max": 28.76
+        "max": 39.59
       },
       "source_provenance": {
-        "v3_live_base_plus_context_recalculated": 104
+        "v3_live_base_plus_context_recalculated": 114
       }
     }
   },
@@ -228,7 +228,7 @@
     "v1:over_1_5:all": {
       "eligible_predictions": 286,
       "eligible_match_outcomes": 289,
-      "excluded_predictions": 17,
+      "excluded_predictions": 27,
       "accuracy": 0.6294,
       "accuracy_wilson_95": [
         0.572,
@@ -250,7 +250,7 @@
     "v1:over_2_5:all": {
       "eligible_predictions": 286,
       "eligible_match_outcomes": 289,
-      "excluded_predictions": 17,
+      "excluded_predictions": 27,
       "accuracy": 0.4895,
       "accuracy_wilson_95": [
         0.4321,
@@ -272,7 +272,7 @@
     "v1:btts:all": {
       "eligible_predictions": 286,
       "eligible_match_outcomes": 289,
-      "excluded_predictions": 17,
+      "excluded_predictions": 27,
       "accuracy": 0.4685,
       "accuracy_wilson_95": [
         0.4115,
@@ -360,7 +360,7 @@
     "v2:over_1_5:all": {
       "eligible_predictions": 95,
       "eligible_match_outcomes": 95,
-      "excluded_predictions": 14,
+      "excluded_predictions": 24,
       "accuracy": 0.6316,
       "accuracy_wilson_95": [
         0.5312,
@@ -382,7 +382,7 @@
     "v2:over_2_5:all": {
       "eligible_predictions": 95,
       "eligible_match_outcomes": 95,
-      "excluded_predictions": 14,
+      "excluded_predictions": 24,
       "accuracy": 0.5053,
       "accuracy_wilson_95": [
         0.4065,
@@ -404,7 +404,7 @@
     "v2:btts:all": {
       "eligible_predictions": 95,
       "eligible_match_outcomes": 95,
-      "excluded_predictions": 14,
+      "excluded_predictions": 24,
       "accuracy": 0.4316,
       "accuracy_wilson_95": [
         0.3366,
@@ -426,7 +426,7 @@
     "v3:over_1_5:all": {
       "eligible_predictions": 89,
       "eligible_match_outcomes": 89,
-      "excluded_predictions": 15,
+      "excluded_predictions": 25,
       "accuracy": 0.5393,
       "accuracy_wilson_95": [
         0.4363,
@@ -448,7 +448,7 @@
     "v3:over_2_5:all": {
       "eligible_predictions": 89,
       "eligible_match_outcomes": 89,
-      "excluded_predictions": 15,
+      "excluded_predictions": 25,
       "accuracy": 0.4607,
       "accuracy_wilson_95": [
         0.3609,
@@ -470,7 +470,7 @@
     "v3:btts:all": {
       "eligible_predictions": 89,
       "eligible_match_outcomes": 89,
-      "excluded_predictions": 15,
+      "excluded_predictions": 25,
       "accuracy": 0.3933,
       "accuracy_wilson_95": [
         0.2982,
@@ -492,7 +492,7 @@
     "v3:over_1_5:v3_live_base_plus_context_recalculated": {
       "eligible_predictions": 89,
       "eligible_match_outcomes": 89,
-      "excluded_predictions": 15,
+      "excluded_predictions": 25,
       "accuracy": 0.5393,
       "accuracy_wilson_95": [
         0.4363,
@@ -514,7 +514,7 @@
     "v3:over_2_5:v3_live_base_plus_context_recalculated": {
       "eligible_predictions": 89,
       "eligible_match_outcomes": 89,
-      "excluded_predictions": 15,
+      "excluded_predictions": 25,
       "accuracy": 0.4607,
       "accuracy_wilson_95": [
         0.3609,
@@ -536,7 +536,7 @@
     "v3:btts:v3_live_base_plus_context_recalculated": {
       "eligible_predictions": 89,
       "eligible_match_outcomes": 89,
-      "excluded_predictions": 15,
+      "excluded_predictions": 25,
       "accuracy": 0.3933,
       "accuracy_wilson_95": [
         0.2982,
@@ -9169,7 +9169,7 @@
   "engine_versions": {
     "v1": {
       "archive_schema_version": 2,
-      "archive_generated_at_utc": "2026-12-07T15:14:14.382528Z",
+      "archive_generated_at_utc": "2026-12-08T04:24:28.296752Z",
       "engine_metadata": {
         "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité."
       },
@@ -9194,7 +9194,7 @@
     },
     "v2": {
       "archive_schema_version": 4,
-      "archive_generated_at_utc": "2026-12-07T15:14:14.481080Z",
+      "archive_generated_at_utc": "2026-12-08T04:24:28.446165Z",
       "engine_metadata": {
         "engine": "V2",
         "model": "independent_poisson_total_goals_btts_v1",
@@ -9206,7 +9206,7 @@
     },
     "v3": {
       "archive_schema_version": 3,
-      "archive_generated_at_utc": "2026-12-07T15:14:14.565634Z",
+      "archive_generated_at_utc": "2026-12-08T04:24:28.571075Z",
       "engine_metadata": {
         "engine": "V3",
         "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
