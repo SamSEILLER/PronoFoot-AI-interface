@@ -231,9 +231,9 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
  <h2 id="performance-title">▥ Performance des moteurs par marché</h2>
  <div style="overflow-x:auto">
  <table class="performance-table">
-  <thead><tr><th rowspan="2">Moteur</th><th colspan="3">O15</th><th colspan="3">O25</th><th colspan="3">BTTS</th></tr>
-  <tr><th>Matchs</th><th>Réussite</th><th>Détail</th><th>Matchs</th><th>Réussite</th><th>Détail</th><th>Matchs</th><th>Réussite</th><th>Détail</th></tr></thead>
-  <tbody id="performance-body"><tr><td colspan="10" class="waiting">Chargement des performances…</td></tr></tbody>
+  <thead><tr><th rowspan="2">Moteur</th><th colspan="5">O15</th><th colspan="5">O25</th><th colspan="5">BTTS</th></tr>
+  <tr><th>Matchs</th><th>Réussite OUI</th><th>Détail OUI</th><th>Réussite NON</th><th>Détail NON</th><th>Matchs</th><th>Réussite OUI</th><th>Détail OUI</th><th>Réussite NON</th><th>Détail NON</th><th>Matchs</th><th>Réussite OUI</th><th>Détail OUI</th><th>Réussite NON</th><th>Détail NON</th></tr></thead>
+  <tbody id="performance-body"><tr><td colspan="16" class="waiting">Chargement des performances…</td></tr></tbody>
  </table>
  </div>
  <div class="best-engines" id="best-engines">
@@ -241,15 +241,6 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   <div class="best-market waiting"><strong>O15</strong><span>En attente de résultats</span></div>
   <div class="best-market waiting"><strong>O25</strong><span>En attente de résultats</span></div>
   <div class="best-market waiting"><strong>BTTS</strong><span>En attente de résultats</span></div>
- </div>
- <div class="performance-no" aria-labelledby="performance-no-title">
-  <h3 id="performance-no-title">Réussite des pronostics NON</h3>
-  <div style="overflow-x:auto">
-   <table class="performance-table performance-no-table">
-    <thead><tr><th>Moteur</th><th>O15</th><th>O25</th><th>BTTS</th></tr></thead>
-    <tbody id="performance-no-body"><tr><td colspan="4" class="waiting">Chargement des performances…</td></tr></tbody>
-   </table>
-  </div>
  </div>
  <p class="performance-note">Réussite OUI et NON calculée séparément, uniquement sur les pronostics concernés disposant d’un résultat final. Les matchs en attente et les pronostics indisponibles ne sont pas inclus.</p>
 </section>
@@ -340,22 +331,19 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   $("performance-body").innerHTML=rowsByEngine.map(row=>{
    let tr="<tr><td>"+ENGINE_NAMES[row.id]+"</td>";
    row.cells.forEach((cell,index)=>{
+    const market=MARKET_ORDER[index];
+    const yes=records.filter(r=>r.market===market&&r.engine===row.id&&r.forecast==="yes"&&typeof r.correct==="boolean");
+    const no=records.filter(r=>r.market===market&&r.engine===row.id&&r.forecast==="no"&&typeof r.correct==="boolean");
+    const yesCorrect=yes.filter(r=>r.correct===true).length;
+    const noCorrect=no.filter(r=>r.correct===true).length;
+    const yesRate=yes.length?100*yesCorrect/yes.length:null;
+    const noRate=no.length?100*noCorrect/no.length:null;
     const best=winners[index]?.id===row.id;
     tr+='<td class="'+(best?"best":"")+'">'+(cell.evaluated?fmtInt(cell.evaluated):"—")+"</td>";
-    tr+='<td class="'+(best?"best":cell.evaluated?"":"waiting")+'">'+(cell.evaluated?fmtPct(cell.rate):"En attente")+"</td>";
-    tr+='<td class="'+(best?"best":"")+'">'+fmtInt(cell.correct)+" / "+fmtInt(cell.evaluated)+"</td>";
-   });
-   return tr+"</tr>";
-  }).join("");
-  // Mesurer la réussite des verdicts NON indépendamment des verdicts OUI.
-  // Le dénominateur comprend uniquement les pronostics NON évalués.
-  $("performance-no-body").innerHTML=ENGINE_ORDER.map(engine=>{
-   let tr="<tr><td>"+ENGINE_NAMES[engine]+"</td>";
-   MARKET_ORDER.forEach(market=>{
-    const evaluated=records.filter(r=>r.market===market&&r.engine===engine&&r.forecast==="no"&&typeof r.correct==="boolean");
-    const correct=evaluated.filter(r=>r.correct===true).length;
-    const rate=evaluated.length?100*correct/evaluated.length:null;
-    tr+='<td class="'+(rate===null?"waiting":"")+'"'+(evaluated.length?' title="'+correct+' réussites sur '+evaluated.length+' pronostics NON évalués"':"")+'>'+(rate===null?"—":fmtPct(rate))+"</td>";
+    tr+='<td class="'+(yesRate===null?"waiting":best?"best":"")+'">'+(yesRate===null?"—":fmtPct(yesRate))+"</td>";
+    tr+='<td class="'+(best?"best":"")+'">'+fmtInt(yesCorrect)+" / "+fmtInt(yes.length)+"</td>";
+    tr+='<td class="'+(noRate===null?"waiting":best?"best":"")+'">'+(noRate===null?"—":fmtPct(noRate))+"</td>";
+    tr+='<td class="'+(best?"best":"")+'">'+fmtInt(noCorrect)+" / "+fmtInt(no.length)+"</td>";
    });
    return tr+"</tr>";
   }).join("");
