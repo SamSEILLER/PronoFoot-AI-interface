@@ -1644,7 +1644,8 @@
             section.innerHTML = '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · '+label+'</span></header><p class="match-detail-empty">Pronostic V2 indisponible pour ce match.</p>';
           } else {
             const yes = Number(market.probability_yes), no = Number(market.probability_no);
-            const decision = market.prediction || "INDISPONIBLE";
+            const threshold = Number(market.threshold ?? engine.threshold ?? 70);
+            const decision = market.prediction || (yes >= threshold ? "OUI" : "NON");
             const isYes = decision === "OUI";
             const decisionColor = isYes ? "#15803d" : "#b91c1c";
             const decisionBg = isYes ? "#eaf8ef" : "#fff0e4";
@@ -1653,7 +1654,7 @@
             section.innerHTML = '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 · <span style="color:'+decisionColor+'">'+decision+'</span></strong><span>Poisson · <b>'+label+'</b></span></header>'
               +'<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+probabilityYes+' %</b></div><div class="no"><strong>NON</strong><b>'+probabilityNo+' %</b></div></div>'
               +'<div class="over15-v2-design-bar" role="img" aria-label="OUI '+probabilityYes+' %, NON '+probabilityNo+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-              +'<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>70 %</b></span><span>'+lambdaFooter+'</span></footer>'
+              +'<footer class="over15-v2-design-foot"><span>Seuil de décision : <b>'+threshold+' %</b></span><span>'+lambdaFooter+'</span></footer>'
               +(marketKey === "over_1_5" ? (() => {
                 const lambdaTotal = Number.isFinite(lambdaHome) && Number.isFinite(lambdaAway) ? lambdaHome + lambdaAway : null;
                 const calculated = lambdaTotal === null ? null : (1 - Math.exp(-lambdaTotal) * (1 + lambdaTotal)) * 100;
