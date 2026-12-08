@@ -1160,13 +1160,14 @@
             {id:String(selectedDetailMatch.home_team_id||""),name:selectedDetailMatch.home_team,side:"home"},
             {id:String(selectedDetailMatch.away_team_id||""),name:selectedDetailMatch.away_team,side:"away"}
           ];
-          const precomputedMarket = getPrecomputedV1Market("over_1_5");
+          const o15V1Record = o15V1Index.get(String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || ""));
+          const o15V1Frequency = o15V1Record?.historical_frequency || {};
           const teamStats = sides.map((team,index) => {
-            const frequency = index===0 ? precomputedMarket?.home_frequency : precomputedMarket?.away_frequency;
-            const count = Number(frequency?.matches || 0);
-            const hits = Number(frequency?.count || 0);
-            const pct = Number.isFinite(Number(frequency?.percentage)) ? Number(frequency.percentage) : null;
-            return {name:team.name,over:hits,scoredAtLeastOne:hits,validCount:count,requestedCount:count,pct,status:frequency?.status||"unavailable"};
+            const frequency = index===0 ? o15V1Frequency.home_team_home : o15V1Frequency.away_team_away;
+            const count = Number(frequency?.matches_count || 0);
+            const hits = Number(frequency?.over_1_5_count || 0);
+            const pct = typeof frequency?.frequency_pct === "number" && Number.isFinite(frequency.frequency_pct) ? frequency.frequency_pct : null;
+            return {name:team.name,over:hits,scoredAtLeastOne:hits,validCount:count,requestedCount:count,pct};
           });
           const cards = teamStats.map((team,index) =>
             '<section class="over15-team-card">'
@@ -1175,23 +1176,27 @@
               +'<p>'+(team.validCount?team.over+' / '+team.validCount+' matchs avec au moins 2 buts':'Aucun score exploitable')
               +'</p></section>'
           );
-          const sufficient = teamStats.every(team=>team.validCount>=2 && team.pct!==null);
-          const both = teamStats.every(team=>team.pct!==null);
           const v1Html = (() => {
+            const homePct = teamStats[0]?.pct ?? null;
+            const awayPct = teamStats[1]?.pct ?? null;
+            const enough = teamStats.every(team=>team.validCount>=2 && team.pct!==null);
+            const normal = enough && homePct>=80 && awayPct>=80;
+            const exception = enough && ((homePct>=90 && awayPct>=65) || (awayPct>=90 && homePct>=65));
+            const selected = normal || exception;
             const v1Teams = teamStats.map((team,index) => ({
               ...team,
               sideLabel: index===0 ? "Équipe domicile" : "Équipe extérieure",
-              accepted: team.status==="yes"
+              accepted: selected
             }));
             const teamCards = v1Teams.map(team =>
               '<section class="over15-v1-team '+(team.accepted?'is-yes':'is-no')+'">'
                 +'<div class="over15-v1-team-label">'+team.sideLabel+'</div>'
                 +'<div class="over15-v1-team-result"><span class="over15-v1-chip">'+(team.pct===null?'INDISPONIBLE':team.accepted?'OUI':'NON')+'</span></div>'
-                +'<small>'+(team.pct===null?'Critère indisponible':team.accepted?'Seuil atteint':'Seuil non atteint')+'</small>'
+                +'<small>'+(team.pct===null?'Critère indisponible':team.accepted?'Sélection O15 validée':'Sélection O15 non retenue')+'</small>'
               +'</section>'
             ).join("");
-            const v1Label = precomputedMarket?.status==="yes" ? "OUI" : precomputedMarket?.status==="no" ? "NON" : "INDISPONIBLE";
-            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Fréquence +1,5 ≥ 70 % par équipe</span></header></section>';
+            const v1Label = !enough ? "INDISPONIBLE" : selected ? "OUI" : "NON";
+            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Seuil : 80 % par équipe · exception ≥90 % / ≥65 %</span></header><div class="over15-v1-teams">'+teamCards+'</div></section>';
           })();
           
           const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
