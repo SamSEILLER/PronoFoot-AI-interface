@@ -398,7 +398,9 @@
           && Number.isFinite(homePct) && Number.isFinite(awayPct);
         const status = marketKey === "over_1_5"
           ? (enough ? ((homePct >= 73 && awayPct >= 73) || (homePct >= 85 && awayPct >= 65) || (awayPct >= 85 && homePct >= 65) ? "yes" : "no") : "unavailable")
-          : (market?.status || "unavailable");
+          : marketKey === "over_2_5"
+            ? (enough ? ((homePct >= 70 && awayPct >= 70) || (homePct >= 80 && awayPct >= 65) || (awayPct >= 80 && homePct >= 65) ? "yes" : "no") : "unavailable")
+            : (market?.status || "unavailable");
         const verdict = status === "yes" ? "OUI" : status === "no" ? "NON" : "INDISPONIBLE";
         const color = status === "yes" ? "#15803d" : status === "no" ? "#b91c1c" : "#64748b";
         const fmt = value => Number(value).toFixed(2).replace(".", ",") + " %";
