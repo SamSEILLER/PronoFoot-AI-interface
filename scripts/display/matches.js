@@ -1196,7 +1196,7 @@
               +'</section>'
             ).join("");
             const v1Label = !enough ? "INDISPONIBLE" : selected ? "OUI" : "NON";
-            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Seuil : 80 % par équipe · exception ≥90 % / ≥65 %</span></header><div class="over15-v1-teams">'+teamCards+'</div></section>';
+            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Seuil : 80 % par équipe · exception ≥90 % / ≥65 %</span></header><div class="over15-v1-team-grid">'+teamCards+'</div></section>';
           })();
           
           const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
