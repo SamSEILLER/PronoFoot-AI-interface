@@ -106,42 +106,30 @@ h1{font-size:30px;line-height:1.1;margin:0 0 6px;color:#fff;font-weight:850;lett
 .best-market.waiting{background:#f0f4f8;border-color:#dce5ee;color:#687b90}
 .performance-no{margin-top:18px}.performance-no h3{margin:0 0 10px;color:#102b4b;font-size:16px;font-weight:850}.performance-no-table th:not(:first-child),.performance-no-table td:not(:first-child){text-align:center}.performance-no-table td{font-weight:750}
 .performance-note{font-size:11px;color:#60758d;margin:8px 2px 0;line-height:1.35}
-/* Tableau de performance — nouvelle présentation validée */
-.performance{padding:18px 18px 14px;border-radius:16px;background:linear-gradient(180deg,#f8fbff,#eef6ff);border-color:#d6e8fa}
-.performance h2{display:flex;align-items:center;gap:10px;font-size:23px;margin-bottom:16px}
-.performance-table{min-width:980px;border-collapse:separate;border-spacing:0;table-layout:auto;font-size:15px}
-.performance-table th{padding:10px 9px}
-.performance-table thead tr:first-child th:not(:first-child){font-size:21px;padding:12px 8px}
-.performance-table thead tr:first-child th:first-child{min-width:185px;text-align:left;padding-left:18px}
-.performance-table thead tr:nth-child(2) th{font-size:15px;padding:8px 7px}
-.performance-table thead tr:nth-child(3) th{font-size:14px;padding:8px 7px}
-.performance-table td{padding:10px 8px;font-size:15px;font-weight:650;background:#fff}
-.performance-table tbody tr:nth-child(even) td{background:#f2f7fd}
-.performance-table td:first-child{text-align:left;padding-left:14px;background:#eaf3fc;font-size:16px;white-space:nowrap}
-.performance-table .best{background:#e1f7e8!important;color:#08702b!important;font-weight:900}
-.performance-table td.waiting{color:#718196}
-.performance-table .market-icon{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:26px;height:26px;margin-right:8px;border:none !important;border-radius:50%;font-size:15px}
-.performance-table .engine-name{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border-radius:999px;background:#e1effc;border:1px solid #c9e2f8}
-.performance-table .rate-value{font-weight:900}
-.performance-table .average-goals{font-weight:800;color:#132b4b}
-.performance-table .success-combined{white-space:nowrap;font-weight:850}
-.performance-table .success-combined .rate-value{font-weight:950}
-.performance-table .success-combined .goals-value{display:block;margin-top:3px;font-size:12px;font-weight:700;color:#45617e}
-.performance-table .detail-count{font-weight:800;white-space:nowrap}
-.performance-table .market-icon{width:43px;height:43px;margin-right:8px;padding:0;border:0;border-radius:0;font-size:0;line-height:1;flex:none}.performance-table .market-icon svg{display:block;width:43px;height:43px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.best-engines{grid-template-columns:1.25fr repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;padding:12px 0;background:transparent}
-.best-title{font-size:20px;white-space:normal}
-.best-title .trophy{font-size:30px}
-.best-market{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:8px 10px;border-radius:15px;background:linear-gradient(180deg,#e9ffed,#ddf8e2);border-color:#c7efd1;font-size:15px;white-space:normal}
-.best-market strong{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:2px solid #0b9a3e;border-radius:50%;color:#0b9a3e;font-size:0;flex:none}
-.best-market strong:after{content:"◎";font-size:18px;line-height:1}
-.best-market span{font-weight:850}
-.best-market .best-rate{display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;border-radius:999px;background:#08a83f;color:#fff;font-size:17px;font-weight:900;white-space:nowrap}
-.best-market.waiting{background:#f0f4f8;border-color:#dce5ee}
-.best-market.waiting .best-rate{background:#e2e8f0;color:#64748b}
-.performance-note{padding-top:10px;border-top:1px solid #cfe2f5;font-size:12px;color:#405b7a}
-@media(max-width:1100px){.best-engines{grid-template-columns:1fr 1fr}.best-title{grid-column:1/-1}}
-@media(max-width:700px){.best-engines{grid-template-columns:1fr}.best-title{grid-column:auto}.performance h2{font-size:19px}}
+/* Tableau de performance — présentation épurée */
+.performance{padding:18px 18px 14px;border:1px solid #dce8f4;border-radius:16px;background:#f8fbff}
+.performance h2{display:flex;align-items:center;gap:10px;font-size:22px;margin-bottom:16px;color:#102b4b}
+.performance>div{border-radius:12px}
+.performance-table{width:100%;min-width:980px;table-layout:fixed;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:12px;font-size:15px}
+.performance-table th{padding:11px 9px;background:linear-gradient(180deg,#07528f,#064477);color:#fff;text-align:center;border-right:1px solid #ffffff24;font-size:15px}
+.performance-table thead tr:first-child th:not(:first-child){font-size:21px;padding:13px 8px}
+.performance-table thead tr:first-child th:first-child{width:20%;min-width:185px;text-align:left;padding-left:18px;border-radius:12px 0 0 0}
+.performance-table thead tr:first-child th:last-child{border-radius:0 12px 0 0}
+.performance-table thead tr:nth-child(2) th{width:13.3333%;padding:8px;background:#176da8;font-size:14px;font-weight:800}
+.performance-table td{padding:12px 8px;text-align:center;font-size:15px;font-weight:700;color:#17283d;background:#fff;border-bottom:1px solid #e8eef5;border-right:1px solid #edf2f7}
+.performance-table tbody tr:nth-child(even) td{background:#f5f8fc}
+.performance-table td:first-child{width:20%;text-align:left;padding:10px 14px;background:#edf4fb;font-size:15px;white-space:nowrap;border-right:1px solid #dce7f2}
+.performance-table tbody tr:nth-child(even) td:first-child{background:#e8f1fa}
+.performance-table tbody tr:last-child td{border-bottom:0}
+.performance-table .engine-name{display:inline-flex;align-items:center;min-height:30px;padding:4px 11px;border:1px solid #d5e5f4;border-radius:999px;background:#eaf3fc;color:#183451;font-size:14px;font-weight:800}
+.performance-table .best{background:#e3f6e8!important;color:#08702b!important;font-weight:900}
+.performance-table td.waiting{color:#8291a3}
+.performance-table .market-icon{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:38px;height:38px;margin-right:8px;padding:0;border:0;border-radius:0;font-size:0;line-height:1;flex:none}
+.performance-table .market-icon svg{display:block;width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.performance-table .success-combined{white-space:nowrap;font-weight:750}
+.performance-table .rate-value{font-weight:950}
+.performance-note{padding-top:10px;border-top:1px solid #e1eaf3;font-size:12px;color:#60758d}
+@media(max-width:700px){.performance{padding:13px 10px}.performance h2{font-size:19px}.performance-table{min-width:980px}}
 
 @media(max-width:1100px){.overview{gap:9px}.kpi{padding:10px;gap:9px}.kpi-icon{width:48px;height:48px;font-size:27px}.kpi-label{font-size:14px}.kpi-rate{min-width:82px;font-size:14px}.best-engines{grid-template-columns:1fr 1fr}.best-title{grid-column:1/-1}}
 @media(max-width:700px){.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.page-heading{padding:12px 16px;gap:12px}.page-heading:before{right:1%;font-size:64px}.heading-icon{width:44px;height:44px}h1{font-size:23px}.page-heading p{font-size:13px}.kpi{min-height:78px}.kpi-detail{font-size:14px}.kpi-value{font-size:25px}.best-engines{grid-template-columns:1fr}.best-title{grid-column:auto}.best-market{white-space:normal}}
