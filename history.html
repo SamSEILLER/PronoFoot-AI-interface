@@ -748,7 +748,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
    .filter(match=>{
     const kickoff=new Date(match.kickoff);
     return Number.isFinite(kickoff.getTime())
-     && kickoff>archiveCutoff
+     && kickoff>=archiveCutoff
      && kickoff<endOfDayAfterTomorrow;
    })
    .sort((a,b)=>new Date(b.kickoff)-new Date(a.kickoff));
