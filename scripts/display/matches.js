@@ -394,7 +394,8 @@
         const awayMatches = Number(away.matches || 0);
         const homePct = Number(home.percentage);
         const awayPct = Number(away.percentage);
-        const enough = Number.isFinite(homePct) && Number.isFinite(awayPct);
+        const enough = homeMatches >= 2 && awayMatches >= 2
+          && Number.isFinite(homePct) && Number.isFinite(awayPct);
         const status = marketKey === "over_1_5"
           ? (enough ? ((homePct >= 70 && awayPct >= 70) || (homePct > 85 && awayPct >= 65) || (awayPct > 85 && homePct >= 65) ? "yes" : "no") : "unavailable")
           : (market?.status || "unavailable");
@@ -407,7 +408,7 @@
           '<header class="over15-v2-design-head"><strong>'+engineName+' · <span style="color:'+color+'">'+verdict+'</span></strong><span>'+marketLabel+' · fréquence historique</span></header>'
           + (enough
             ? '<div class="over15-v2-design-probs fixed-team-columns"><div class="team-home"><strong>'+escapeHtml(selectedDetailMatch.home_team || "Équipe domicile")+'</strong><b>'+fmt(homePct)+'</b><span class="fixed-team-progress" role="img" aria-label="Fréquence '+fmt(homePct)+'"><i style="width:'+Math.max(0,Math.min(100,homePct))+'%"></i></span><small class="over15-historical-samples">'+Number(home.count || 0)+' / '+homeMatches+' matchs à domicile</small></div><div class="team-away"><strong>'+escapeHtml(selectedDetailMatch.away_team || "Équipe extérieure")+'</strong><b>'+fmt(awayPct)+'</b><span class="fixed-team-progress" role="img" aria-label="Fréquence '+fmt(awayPct)+'"><i style="width:'+Math.max(0,Math.min(100,awayPct))+'%"></i></span><small class="over15-historical-samples">'+Number(away.count || 0)+' / '+awayMatches+' matchs à l’extérieur</small></div></div>'
-            : '<p class="match-detail-empty">Fréquences historiques par équipe indisponibles : données manquantes.</p>')
+            : '<p class="match-detail-empty">Fréquences historiques par équipe indisponibles : minimum 2 matchs par équipe ou données manquantes.</p>')
           + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le moteur</summary><ul class="o15-v1-rules-note">'
 
           + (marketKey === "btts"
@@ -423,7 +424,7 @@
             : marketKey === "over_1_5"
               ? '<li>Seuil normal : au moins 70 % pour chacune des deux équipes.</li>'
                 + '<li>Exception : une équipe au-dessus de 85 % et l’autre à 65 % minimum.</li>'
-                + '<li>Aucun minimum de matchs par équipe.</li>'
+                + '<li>Minimum : 2 matchs par équipe.</li>'
                 + '<li>Maximum : 10 matchs par équipe (les 10 plus récents).</li>'
                 + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
                 + '<li>Il s’agit d’une fréquence historique, pas d’une probabilité prédictive.</li>'
