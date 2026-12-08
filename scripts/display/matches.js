@@ -429,7 +429,7 @@
                 + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
                 + '<li>Il s’agit d’une fréquence historique, pas d’une probabilité prédictive.</li>'
               : '<li>Seuil normal de 70 % sur les deux équipes.</li>'
-                + '<li>Exception : une équipe au-dessus de 80 % et l’autre à 60 % minimum.</li>'
+                + '<li>Exception inclusive : une équipe à 80 % minimum et l’autre à 65 % minimum.</li>'
                 + '<li>Minimum : 2 matchs par équipe.</li>'
               + '<li>Maximum : 10 matchs par équipe (les 10 plus récents).</li>'
               + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
