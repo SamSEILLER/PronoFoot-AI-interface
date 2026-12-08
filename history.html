@@ -484,8 +484,8 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
     let row='<tr><td class="date">'+esc(dateFmt.format(new Date(match.kickoff)))+'</td><td class="match">'+esc(match.home)+'<span class="team-separator">–</span>'+esc(match.away)+'</td>';
     for(const market of markets)for(let i=0;i<engines.length;i++){
      const record=match.byKey[market+":"+engines[i]];
-     const isBestO15=market==="o15"&&engines[i]===state.bestEngines.o15;
-     row+='<td class="'+(i===0?"group-start":"")+'">'+prediction(record,showPercent,isBestO15)+'</td>';
+     // Les colonnes O15 utilisent le même rendu ; V1.1 sert de référence visuelle.
+     row+='<td class="'+(i===0?"group-start":"")+'">'+prediction(record,showPercent,false)+'</td>';
     }
     const status=statusOf(match);
     row+='<td class="group-start"><span class="status-pill '+status+'">'+statusLabel(status)+'</span></td><td>'+resultLabel(match)+'</td></tr>';
