@@ -3,7 +3,7 @@
   "engine": "O25 V1",
   "model": "historical_same_competition_season_venue_frequency_v1",
   "market": "over_2_5",
-  "generated_at_utc": "2026-12-08T22:47:20.700109Z",
+  "generated_at_utc": "2026-12-08T22:50:43.176657Z",
   "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
   "selection_parameters": {
     "minimum_frequency_pct": 65.0,
@@ -4705,41 +4705,6 @@
       "history_cutoff_exclusive_utc": "2026-12-18T21:00:00Z",
       "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
-    "m_3uWxjs": {
-      "match_id": "m_3uWxjs",
-      "competition_slug": "uefa-champions-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-08T20:00:00Z",
-      "home_team": "AEK Athens",
-      "away_team": "Galatasaray",
-      "market": "over_2_5",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "over_2_5_count": 1,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 50.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "over_2_5_count": 2,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "combined_mean_pct": 75.0
-      },
-      "selection_threshold_pct": 65.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_reason": "Les deux fréquences n'atteignent pas le seuil et les conditions de l'exception >=75 % / >=60 % ne sont pas réunies.",
-      "selection_rule": "threshold_and_exception_not_met",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-08T20:00:00Z",
-      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-    },
     "m_1bwCon": {
       "match_id": "m_1bwCon",
       "competition_slug": "uefa-champions-league",
@@ -6457,17 +6422,17 @@
     }
   },
   "quality": {
-    "fixtures_received": 184,
-    "fixtures_evaluated": 184,
+    "fixtures_received": 183,
+    "fixtures_evaluated": 183,
     "selection_candidates": 32,
-    "below_threshold": 151,
+    "below_threshold": 150,
     "insufficient_history": 1,
     "invalid_fixtures": 0
   },
   "history_quality": {
     "files_read": 12,
-    "records_scanned": 9722,
-    "finished_valid_matches": 9718,
+    "records_scanned": 9723,
+    "finished_valid_matches": 9719,
     "invalid_or_unfinished": 4,
     "duplicates": 0,
     "files_missing": 0
