@@ -507,7 +507,7 @@
       const teamSearch = document.getElementById("matchTeamSearch");
       const competitionFilter = document.getElementById("competitionFilter");
       const countNode = document.getElementById("matchPeriodCount");
-      let activeDateFilter = "today-tomorrow";
+      let activeDateFilter = "all-upcoming";
       let activeCompetition = "";
       if (competitionFilter) {
         const competitions = new Map();
@@ -544,17 +544,6 @@
         const date = new Date(Date.UTC(year, month - 1, day + days));
         return date.toISOString().slice(0, 10);
       };
-      // Périmètre strict : aujourd'hui (J-0) et demain (J-1) à Paris uniquement.
-      const todayKey = parisDateKey(NOW);
-      const tomorrowKey = shiftDateKey(todayKey, 1);
-      upcoming = upcoming.filter(({ kickoff }) => {
-        const matchDate = parisDateKey(kickoff);
-        return matchDate >= todayKey && matchDate <= tomorrowKey;
-      });
-      // Masquer les filtres qui exposeraient des journées futures au-delà de J-1.
-      dateButtons.forEach((button) => {
-        if (button.dataset.dateFilter !== "today-tomorrow") button.hidden = true;
-      });
       const weekdayFormatter = new Intl.DateTimeFormat("fr-FR", {
         weekday: "long", timeZone: "Europe/Paris"
       });
@@ -2360,7 +2349,7 @@
         const query = (teamSearch?.value || "").trim().toLocaleLowerCase("fr");
         const filtered = upcoming.filter(({ match, kickoff }) => {
           const matchDate = parisDateKey(kickoff);
-          const dateMatches = matchDate >= firstDate && matchDate <= lastDate;
+          const dateMatches = activeDateFilter === "all-upcoming" || (matchDate >= firstDate && matchDate <= lastDate);
           const teamMatches = !query || [match.home_team, match.away_team]
             .some((team) => String(team).toLocaleLowerCase("fr").includes(query));
           const competitionMatches = !activeCompetition || String(match.competition_slug || "") === activeCompetition;
