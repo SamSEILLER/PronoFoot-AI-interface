@@ -1307,13 +1307,13 @@
             const reason = record?.reason || expected.reason || "prediction_unavailable";
             section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · +1,5 buts</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(reason.replaceAll("_", " ")) + '.</p>'
-              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 73 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
+              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 65 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
             target.appendChild(section);
             return;
           }
           const yes = Number(record.probability_yes);
           const no = Number(record.probability_no);
-          const threshold = 73;
+          const threshold = 65;
           const decision = yes >= threshold ? "OUI" : "NON";
           const isYes = decision === "OUI";
           const color = isYes ? "#15803d" : "#b91c1c";
@@ -1560,7 +1560,7 @@
           } else {
             const fmt = n => Number(n).toFixed(2).replace(".", ",");
             const yes = Number(record.probability_yes), no = Number(record.probability_no);
-            const threshold = 73;
+            const threshold = 65;
             const decision = yes >= threshold ? "OUI" : "NON";
             const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
             const teamRow = (name, data) => '<tr><td>'+escapeHtml(name)+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
@@ -1578,7 +1578,7 @@
               + '<li>Base : probabilité O15 V2 inchangée.</li>'
               + '<li>Repos ≤ 24 h : fatigue très élevée, −4 points par équipe.</li><li>Repos > 24 h à 48 h : fatigue élevée, −3 points.</li>'
               + '<li>Repos > 48 h à 72 h : fatigue modérée, −2 points.</li><li>Repos > 72 h à 96 h : fatigue faible, −1 point.</li>'
-              + '<li>Repos > 96 h : fatigue très faible, 0 point.</li><li>Les pénalités des deux équipes s’additionnent (jusqu’à −8 points). Données indisponibles : 0 point et signalement.</li><li>Seuil de sélection : 73 %.</li>'
+              + '<li>Repos > 96 h : fatigue très faible, 0 point.</li><li>Les pénalités des deux équipes s’additionnent (jusqu’à −8 points). Données indisponibles : 0 point et signalement.</li><li>Seuil de sélection : 65 %.</li>'
               + '<li>Historique partiel : 5 matchs récents maximum par compétition ; la charge réelle peut être sous-estimée.</li><li>Modèle exploratoire non calibré.</li></ul></div></details>';
           }
           pronostics.appendChild(section);
