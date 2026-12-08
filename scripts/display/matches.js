@@ -397,7 +397,7 @@
         const enough = homeMatches >= 2 && awayMatches >= 2
           && Number.isFinite(homePct) && Number.isFinite(awayPct);
         const status = marketKey === "over_1_5"
-          ? (enough ? ((homePct >= 70 && awayPct >= 70) || (homePct > 90 && awayPct >= 65) || (awayPct > 90 && homePct >= 65) ? "yes" : "no") : "unavailable")
+          ? (enough ? ((homePct >= 73 && awayPct >= 73) || (homePct >= 85 && awayPct >= 65) || (awayPct >= 85 && homePct >= 65) ? "yes" : "no") : "unavailable")
           : (market?.status || "unavailable");
         const verdict = status === "yes" ? "OUI" : status === "no" ? "NON" : "INDISPONIBLE";
         const color = status === "yes" ? "#15803d" : status === "no" ? "#b91c1c" : "#64748b";
@@ -422,8 +422,8 @@
               + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
               + '<li>Il s’agit d’une fréquence historique, pas d’une probabilité prédictive.</li>'
             : marketKey === "over_1_5"
-              ? '<li>Seuil normal : au moins 70 % pour chacune des deux équipes.</li>'
-                + '<li>Exception : une équipe au-dessus de 90 % et l’autre à 65 % minimum.</li>'
+              ? '<li>Seuil normal : au moins 73 % pour chacune des deux équipes.</li>'
+                + '<li>Exception : une équipe à 85 % minimum et l’autre à 65 % minimum.</li>'
                 + '<li>Minimum : 2 matchs par équipe.</li>'
                 + '<li>Maximum : 10 matchs par équipe (les 10 plus récents).</li>'
                 + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
@@ -1263,18 +1263,26 @@
           const minimum = Number(record?.minimum_matches_per_side || 5);
           const enough = Number(home.matches_count || 0) >= minimum && Number(away.matches_count || 0) >= minimum && homePct !== null && awayPct !== null && combined !== null;
           const fixedThreshold = Number(record?.selection_threshold_pct ?? threshold);
+          const isO15V1 = engineLabel === "O15 V1";
+          const exceptionHome = homePct !== null && (isO15V1 ? homePct >= 90 : homePct > 90);
+          const exceptionAway = awayPct !== null && (isO15V1 ? awayPct >= 90 : awayPct > 90);
+          const exceptionFloor = isO15V1 ? 65 : 60;
           const hybridSelected = homePct !== null && awayPct !== null && (
             (homePct >= fixedThreshold && awayPct >= fixedThreshold)
-            || (homePct > 90 && awayPct >= 60)
-            || (awayPct > 90 && homePct >= 60)
+            || (exceptionHome && awayPct >= exceptionFloor)
+            || (exceptionAway && homePct >= exceptionFloor)
           );
-          const selected = record?.selection_status
-            ? record.selection_status === "candidate"
-            : hybridSelected;
+          const selected = isO15V1
+            ? hybridSelected
+            : record?.selection_status
+              ? record.selection_status === "candidate"
+              : hybridSelected;
           const status = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT" : selected ? "OUI" : "NON";
-          const selectionRule = record?.selection_rule === "one_side_over_90_other_at_least_60"
-            ? "Exception : un côté > 90 % et l’autre ≥ 60 %"
-            : record?.selection_rule === "both_sides_at_threshold"
+          const selectionRule = record?.selection_rule === "one_side_at_least_90_other_at_least_65"
+            ? "Exception : un côté ≥ 90 % et l’autre ≥ 65 %"
+            : record?.selection_rule === "one_side_over_90_other_at_least_60"
+              ? "Exception : un côté > 90 % et l’autre ≥ 60 %"
+              : record?.selection_rule === "both_sides_at_threshold"
               ? "Règle normale : les deux côtés atteignent le seuil"
               : selected ? "Règle hybride validée" : "Règle hybride non satisfaite";
           const color = status === "OUI" ? "#15803d" : status === "NON" ? "#b91c1c" : "#64748b";
@@ -1545,7 +1553,7 @@
         const selectedPredictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
         renderFixedHistoricalEngine(pronostics, o15V1Index, selectedPredictionKey, "O15 V1", "+1,5 buts", 80, "over_1_5_count", [
           "Seuil normal de 80 % sur les deux équipes.",
-          "Exception : une équipe au-dessus de 90 % et l’autre à 60 % minimum.",
+          "Exception : une équipe à 90 % minimum et l’autre à 65 % minimum.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
