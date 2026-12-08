@@ -319,19 +319,19 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   $("kpi-total-played").textContent=fmtInt(played)+" joués";
   $("kpi-total-waiting").textContent=fmtInt(waiting)+" en attente";
   const MIN_EVALUATED_MATCHES=20;
-  // Pour O15, le meilleur moteur est celui qui a le meilleur taux
-  // de réussite sur ses pronostics OUI, comme dans la colonne "Oui / Réussite".
+  // Pour les trois marchés, sélectionner le moteur ayant le meilleur
+  // taux de réussite parmi ses pronostics OUI évalués (colonne "Oui / Réussite").
   // Le minimum d'échantillon reste contrôlé sur les matchs communs aux 4 moteurs.
-  const o15YesStats=Object.fromEntries(ENGINE_ORDER.map(id=>{
-   const yes=records.filter(r=>r.market==="o15"&&r.engine===id&&r.forecast==="yes"&&typeof r.correct==="boolean");
-   const correct=yes.filter(r=>r.correct===true).length;
-   return [id,{yesCount:yes.length,correct,rate:yes.length?100*correct/yes.length:null}];
-  }));
+  const yesStatsByMarket=Object.fromEntries(MARKET_ORDER.map(market=>[market,
+   Object.fromEntries(ENGINE_ORDER.map(id=>{
+    const yes=records.filter(r=>r.market===market&&r.engine===id&&r.forecast==="yes"&&typeof r.correct==="boolean");
+    const correct=yes.filter(r=>r.correct===true).length;
+    return [id,{yesCount:yes.length,correct,rate:yes.length?100*correct/yes.length:null}];
+   }))
+  ]));
   const winners=MARKET_ORDER.map((market,index)=>{
-   const eligible=rowsByEngine.map(row=>{
-    if(market==="o15")return {id:row.id,...row.cells[index],...o15YesStats[row.id]};
-    return {id:row.id,...row.cells[index]};
-   }).filter(x=>x.evaluated>=MIN_EVALUATED_MATCHES&&(market!=="o15"||Number.isFinite(x.rate)));
+   const eligible=rowsByEngine.map(row=>({id:row.id,...row.cells[index],...yesStatsByMarket[market][row.id]}))
+    .filter(x=>x.evaluated>=MIN_EVALUATED_MATCHES&&Number.isFinite(x.rate));
    eligible.sort((a,b)=>b.rate-a.rate||b.evaluated-a.evaluated);
    return eligible[0]||null;
   });
@@ -352,18 +352,11 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
    $("kpi-"+market+"-played").textContent=fmtInt(marketPlayed)+" joués";
    $("kpi-"+market+"-waiting").textContent=fmtInt(marketWaiting)+" en attente";
    const rateEl=$("kpi-"+market);
-   if(market==="o15"){
-    state.bestEngines.o15=winner?.id||null;
-    rateEl.textContent=winner?fmtPct(winner.rate)+" · "+winner.id.toUpperCase().replace("_",".")+" · OUI":"Échantillon insuffisant";
-    rateEl.title=winner
-     ?"Meilleur moteur O15 sur les pronostics OUI : "+ENGINE_NAMES[winner.id]+" · "+winner.correct+" réussites sur "+winner.yesCount+" pronostics OUI évalués · "+winner.evaluated+" matchs communs aux 4 versions"
-     :"Aucun moteur ne dispose d'un échantillon suffisant de "+MIN_EVALUATED_MATCHES+" matchs communs et de pronostics OUI évalués";
-   }else{
-    rateEl.textContent=winner?fmtPct(rate)+" · "+winner.id.toUpperCase().replace("_","."):"Échantillon insuffisant";
-    rateEl.title=winner
-     ?"Meilleur moteur : "+ENGINE_NAMES[winner.id]+" · "+winner.correct+" réussites sur "+winner.evaluated+" matchs communs aux 4 versions"
-     :"Aucun moteur n’atteint le minimum de "+MIN_EVALUATED_MATCHES+" matchs évalués";
-   }
+   state.bestEngines[market]=winner?.id||null;
+   rateEl.textContent=winner?fmtPct(winner.rate)+" · "+winner.id.toUpperCase().replace("_",".")+" · OUI":"Échantillon insuffisant";
+   rateEl.title=winner
+    ?"Meilleur moteur "+market.toUpperCase()+" sur les pronostics OUI : "+ENGINE_NAMES[winner.id]+" · "+winner.correct+" réussites sur "+winner.yesCount+" pronostics OUI évalués · "+winner.evaluated+" matchs communs aux 4 versions"
+    :"Aucun moteur ne dispose d'un échantillon suffisant de "+MIN_EVALUATED_MATCHES+" matchs communs et de pronostics OUI évalués";
    rateEl.classList.toggle("waiting",!winner);
   }
   $("performance-body").innerHTML=rowsByEngine.map(row=>{
