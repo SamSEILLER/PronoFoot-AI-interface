@@ -106,6 +106,38 @@ h1{font-size:30px;line-height:1.1;margin:0 0 6px;color:#fff;font-weight:850;lett
 .best-market.waiting{background:#f0f4f8;border-color:#dce5ee;color:#687b90}
 .performance-no{margin-top:18px}.performance-no h3{margin:0 0 10px;color:#102b4b;font-size:16px;font-weight:850}.performance-no-table th:not(:first-child),.performance-no-table td:not(:first-child){text-align:center}.performance-no-table td{font-weight:750}
 .performance-note{font-size:11px;color:#60758d;margin:8px 2px 0;line-height:1.35}
+/* Tableau de performance — nouvelle présentation validée */
+.performance{padding:18px 18px 14px;border-radius:16px;background:linear-gradient(180deg,#f8fbff,#eef6ff);border-color:#d6e8fa}
+.performance h2{display:flex;align-items:center;gap:10px;font-size:23px;margin-bottom:16px}
+.performance-table{min-width:1500px;border-collapse:separate;border-spacing:0;table-layout:auto;font-size:15px}
+.performance-table th{padding:10px 9px}
+.performance-table thead tr:first-child th:not(:first-child){font-size:21px;padding:12px 8px}
+.performance-table thead tr:first-child th:first-child{min-width:185px;text-align:left;padding-left:18px}
+.performance-table thead tr:nth-child(2) th{font-size:15px;padding:8px 7px}
+.performance-table thead tr:nth-child(3) th{font-size:14px;padding:8px 7px}
+.performance-table td{padding:10px 8px;font-size:15px;font-weight:650;background:#fff}
+.performance-table tbody tr:nth-child(even) td{background:#f2f7fd}
+.performance-table td:first-child{text-align:left;padding-left:14px;background:#eaf3fc;font-size:16px;white-space:nowrap}
+.performance-table .best{background:#e1f7e8!important;color:#08702b!important;font-weight:900}
+.performance-table td.waiting{color:#718196}
+.performance-table .market-icon{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:26px;height:26px;margin-right:8px;border:2px solid currentColor;border-radius:50%;font-size:15px}
+.performance-table .engine-name{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border-radius:999px;background:#e1effc;border:1px solid #c9e2f8}
+.performance-table .rate-value{font-weight:900}
+.performance-table .average-goals{font-weight:800;color:#132b4b}
+.best-engines{grid-template-columns:1.25fr repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;padding:12px 0;background:transparent}
+.best-title{font-size:20px;white-space:normal}
+.best-title .trophy{font-size:30px}
+.best-market{display:flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:8px 10px;border-radius:15px;background:linear-gradient(180deg,#e9ffed,#ddf8e2);border-color:#c7efd1;font-size:15px;white-space:normal}
+.best-market strong{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border:2px solid #0b9a3e;border-radius:50%;color:#0b9a3e;font-size:0;flex:none}
+.best-market strong:after{content:"◎";font-size:18px;line-height:1}
+.best-market span{font-weight:850}
+.best-market .best-rate{display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;border-radius:999px;background:#08a83f;color:#fff;font-size:17px;font-weight:900;white-space:nowrap}
+.best-market.waiting{background:#f0f4f8;border-color:#dce5ee}
+.best-market.waiting .best-rate{background:#e2e8f0;color:#64748b}
+.performance-note{padding-top:10px;border-top:1px solid #cfe2f5;font-size:12px;color:#405b7a}
+@media(max-width:1100px){.best-engines{grid-template-columns:1fr 1fr}.best-title{grid-column:1/-1}}
+@media(max-width:700px){.best-engines{grid-template-columns:1fr}.best-title{grid-column:auto}.performance h2{font-size:19px}}
+
 @media(max-width:1100px){.overview{gap:9px}.kpi{padding:10px;gap:9px}.kpi-icon{width:48px;height:48px;font-size:27px}.kpi-label{font-size:14px}.kpi-rate{min-width:82px;font-size:14px}.best-engines{grid-template-columns:1fr 1fr}.best-title{grid-column:1/-1}}
 @media(max-width:700px){.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.page-heading{padding:12px 16px;gap:12px}.page-heading:before{right:1%;font-size:64px}.heading-icon{width:44px;height:44px}h1{font-size:23px}.page-heading p{font-size:13px}.kpi{min-height:78px}.kpi-detail{font-size:14px}.kpi-value{font-size:25px}.best-engines{grid-template-columns:1fr}.best-title{grid-column:auto}.best-market{white-space:normal}}
 @media(max-width:420px){.kpi{align-items:flex-start;flex-direction:column}.kpi-icon{width:38px;height:38px}.kpi-copy{width:100%}.kpi-label{white-space:normal}.kpi-rate{margin-top:5px}}
@@ -231,13 +263,13 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
  <article class="kpi kpi-market"><div class="market-heading"><span class="market-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><path d="m19 24 4 4 8-9"/></svg></span><div><div class="kpi-label">BTTS <small>(les deux équipes marquent)</small></div><div class="market-total" id="kpi-btts-count">— matchs</div></div></div><div class="market-status"><span class="market-played"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></b><strong id="kpi-btts-played">— joués</strong></span><span class="market-waiting"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 5.5 5 9s-5 4-5 9M17 3c0 5-5 5.5-5 9s5 4 5 9"/></svg></b><strong id="kpi-btts-waiting">— en attente</strong></span></div><div class="market-rate"><span>Meilleur moteur</span><strong class="kpi-rate waiting" id="kpi-btts">En attente</strong></div></article>
 </section>
 <section class="performance" aria-labelledby="performance-title">
- <h2 id="performance-title">▥ Performance des moteurs par marché</h2>
+ <h2 id="performance-title"><span aria-hidden="true">▥</span> Performance des moteurs par marché</h2>
  <div style="overflow-x:auto">
- <table class="performance-table">
+ <table class="performance-table" aria-label="Comparaison des performances par marché">
   <thead>
-   <tr><th rowspan="3">Moteur</th><th colspan="5">O15</th><th colspan="5">O25</th><th colspan="5">BTTS</th></tr>
+   <tr><th rowspan="3">Moteur</th><th colspan="5"><span class="market-icon" aria-hidden="true">◎</span> O15</th><th colspan="5"><span class="market-icon" aria-hidden="true">◎</span> O25</th><th colspan="5"><span class="market-icon" aria-hidden="true">◎</span> BTTS</th></tr>
    <tr><th rowspan="2">Matchs</th><th colspan="2">Oui</th><th colspan="2">Non</th><th rowspan="2">Matchs</th><th colspan="2">Oui</th><th colspan="2">Non</th><th rowspan="2">Matchs</th><th colspan="2">Oui</th><th colspan="2">Non</th></tr>
-   <tr><th>Réussite</th><th>Détail</th><th>Réussite</th><th>Détail</th><th>Réussite</th><th>Détail</th><th>Réussite</th><th>Détail</th><th>Réussite</th><th>Détail</th><th>Réussite</th><th>Détail</th></tr>
+   <tr><th>Réussite</th><th>Buts moy.</th><th>Réussite</th><th>Buts moy.</th><th>Réussite</th><th>Buts moy.</th><th>Réussite</th><th>Buts moy.</th><th>Réussite</th><th>Buts moy.</th><th>Réussite</th><th>Buts moy.</th></tr>
   </thead>
   <tbody id="performance-body"><tr><td colspan="16" class="waiting">Chargement des performances…</td></tr></tbody>
  </table>
@@ -360,7 +392,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
    rateEl.classList.toggle("waiting",!winner);
   }
   $("performance-body").innerHTML=rowsByEngine.map(row=>{
-   let tr="<tr><td>"+ENGINE_NAMES[row.id]+"</td>";
+   let tr='<tr><td><span class="engine-name">'+ENGINE_NAMES[row.id]+'</span></td>';
    row.cells.forEach((cell,index)=>{
     const market=MARKET_ORDER[index];
     const yes=records.filter(r=>r.market===market&&r.engine===row.id&&r.forecast==="yes"&&typeof r.correct==="boolean");
@@ -369,19 +401,23 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
     const noCorrect=no.filter(r=>r.correct===true).length;
     const yesRate=yes.length?100*yesCorrect/yes.length:null;
     const noRate=no.length?100*noCorrect/no.length:null;
+    const avgGoals=list=>{
+     const totals=list.filter(r=>Number.isInteger(r.actual?.home_score)&&Number.isInteger(r.actual?.away_score)).map(r=>r.actual.home_score+r.actual.away_score);
+     return totals.length?(totals.reduce((sum,value)=>sum+value,0)/totals.length).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}):"—";
+    };
     const best=winners[index]?.id===row.id;
     tr+='<td class="'+(best?"best":"")+'">'+(cell.evaluated?fmtInt(cell.evaluated):"—")+"</td>";
-    tr+='<td class="'+(yesRate===null?"waiting":best?"best":"")+'">'+(yesRate===null?"—":fmtPct(yesRate))+"</td>";
-    tr+='<td class="'+(best?"best":"")+'">'+fmtInt(yesCorrect)+" / "+fmtInt(yes.length)+"</td>";
-    tr+='<td class="'+(noRate===null?"waiting":best?"best":"")+'">'+(noRate===null?"—":fmtPct(noRate))+"</td>";
-    tr+='<td class="'+(best?"best":"")+'">'+fmtInt(noCorrect)+" / "+fmtInt(no.length)+"</td>";
+    tr+='<td class="'+(yesRate===null?"waiting":best?"best":"")+'">'+(yesRate===null?"—":'<span class="rate-value">'+fmtPct(yesRate)+'</span>')+"</td>";
+    tr+='<td class="average-goals">'+avgGoals(yes)+"</td>";
+    tr+='<td class="'+(noRate===null?"waiting":best?"best":"")+'">'+(noRate===null?"—":'<span class="rate-value">'+fmtPct(noRate)+'</span>')+"</td>";
+    tr+='<td class="average-goals">'+avgGoals(no)+"</td>";
    });
    return tr+"</tr>";
   }).join("");
   $("best-engines").innerHTML='<div class="best-title"><span class="trophy">🏆</span> Meilleur moteur par marché</div>'+MARKET_ORDER.map((market,i)=>{
    const winner=winners[i];
    const maxSample=Math.max(...rowsByEngine.map(row=>row.cells[i].evaluated));
-   return '<div class="best-market '+(winner?"":"waiting")+'"><strong>'+market.toUpperCase()+'</strong><span>'+(winner?market.toUpperCase()+" : "+ENGINE_NAMES[winner.id]+" ("+fmtPct(winner.rate)+")":"Échantillon insuffisant ("+fmtInt(maxSample)+"/"+MIN_EVALUATED_MATCHES+")")+'</span></div>';
+   return '<div class="best-market '+(winner?"":"waiting")+'"><strong aria-hidden="true">'+market.toUpperCase()+'</strong><span>'+(winner?market.toUpperCase()+" : "+ENGINE_NAMES[winner.id]:"Échantillon insuffisant ("+fmtInt(maxSample)+"/"+MIN_EVALUATED_MATCHES+")")+'</span>'+(winner?'<b class="best-rate">'+fmtPct(winner.rate)+'</b>':'<b class="best-rate">—</b>')+'</div>';
   }).join("");
  }
 
