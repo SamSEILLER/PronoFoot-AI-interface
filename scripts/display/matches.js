@@ -397,7 +397,7 @@
         const enough = homeMatches >= 2 && awayMatches >= 2
           && Number.isFinite(homePct) && Number.isFinite(awayPct);
         const status = marketKey === "over_1_5"
-          ? (enough ? ((homePct >= 70 && awayPct >= 70) || (homePct > 85 && awayPct >= 65) || (awayPct > 85 && homePct >= 65) ? "yes" : "no") : "unavailable")
+          ? (enough ? ((homePct >= 70 && awayPct >= 70) || (homePct > 90 && awayPct >= 65) || (awayPct > 90 && homePct >= 65) ? "yes" : "no") : "unavailable")
           : (market?.status || "unavailable");
         const verdict = status === "yes" ? "OUI" : status === "no" ? "NON" : "INDISPONIBLE";
         const color = status === "yes" ? "#15803d" : status === "no" ? "#b91c1c" : "#64748b";
@@ -423,7 +423,7 @@
               + '<li>Il s’agit d’une fréquence historique, pas d’une probabilité prédictive.</li>'
             : marketKey === "over_1_5"
               ? '<li>Seuil normal : au moins 70 % pour chacune des deux équipes.</li>'
-                + '<li>Exception : une équipe au-dessus de 85 % et l’autre à 65 % minimum.</li>'
+                + '<li>Exception : une équipe au-dessus de 90 % et l’autre à 65 % minimum.</li>'
                 + '<li>Minimum : 2 matchs par équipe.</li>'
                 + '<li>Maximum : 10 matchs par équipe (les 10 plus récents).</li>'
                 + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
