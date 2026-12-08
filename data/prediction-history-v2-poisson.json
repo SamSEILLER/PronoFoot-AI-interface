@@ -2,7 +2,7 @@
   "schema_version": 4,
   "engine": "V2",
   "model": "independent_poisson_total_goals_btts_v1",
-  "generated_at_utc": "2026-12-08T04:24:28.446165Z",
+  "generated_at_utc": "2026-12-08T06:17:30.870259Z",
   "description": "Archive permanente V2 Poisson : snapshots créés uniquement à J-1 comme V1. Scores finaux et évaluations ajoutés après disponibilité; aucun snapshot rétroactif créé.",
   "markets": [
     "over_1_5",
@@ -19,7 +19,7 @@
       "kickoff_utc": "2026-12-09T20:00:00Z",
       "home_team": "VfB Stuttgart",
       "away_team": "Lille",
-      "snapshot_at_utc": "2026-12-08T04:24:28.446165Z",
+      "snapshot_at_utc": "2026-12-08T06:16:36.764719Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.75,
@@ -63,7 +63,7 @@
       "kickoff_utc": "2026-12-09T20:00:00Z",
       "home_team": "PSV Eindhoven",
       "away_team": "Atlético Madrid",
-      "snapshot_at_utc": "2026-12-08T04:24:28.446165Z",
+      "snapshot_at_utc": "2026-12-08T06:16:36.764719Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.25,
@@ -107,7 +107,7 @@
       "kickoff_utc": "2026-12-09T20:00:00Z",
       "home_team": "Arsenal",
       "away_team": "Real Madrid",
-      "snapshot_at_utc": "2026-12-08T04:24:28.446165Z",
+      "snapshot_at_utc": "2026-12-08T06:16:36.764719Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 2.25,
@@ -151,7 +151,7 @@
       "kickoff_utc": "2026-12-09T20:00:00Z",
       "home_team": "Borussia Dortmund",
       "away_team": "Inter",
-      "snapshot_at_utc": "2026-12-08T04:24:28.446165Z",
+      "snapshot_at_utc": "2026-12-08T06:16:36.764719Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.75,
@@ -195,7 +195,7 @@
       "kickoff_utc": "2026-12-09T20:00:00Z",
       "home_team": "LASK",
       "away_team": "Fenerbahçe",
-      "snapshot_at_utc": "2026-12-08T04:24:28.446165Z",
+      "snapshot_at_utc": "2026-12-08T06:16:36.764719Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 3.25,
@@ -239,7 +239,7 @@
       "kickoff_utc": "2026-12-09T20:00:00Z",
       "home_team": "Lens",
       "away_team": "Bodø/Glimt",
-      "snapshot_at_utc": "2026-12-08T04:24:28.446165Z",
+      "snapshot_at_utc": "2026-12-08T06:16:36.764719Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 2.5,
@@ -283,7 +283,7 @@
       "kickoff_utc": "2026-12-09T20:00:00Z",
       "home_team": "Liverpool",
       "away_team": "FC Porto",
-      "snapshot_at_utc": "2026-12-08T04:24:28.446165Z",
+      "snapshot_at_utc": "2026-12-08T06:16:36.764719Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 2.25,
@@ -327,7 +327,7 @@
       "kickoff_utc": "2026-12-09T19:00:00Z",
       "home_team": "Rayo Vallecano",
       "away_team": "Athletic Club",
-      "snapshot_at_utc": "2026-12-08T04:24:28.446165Z",
+      "snapshot_at_utc": "2026-12-08T06:16:36.764719Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 1.5357,
@@ -371,7 +371,7 @@
       "kickoff_utc": "2026-12-09T17:45:00Z",
       "home_team": "Slovan Bratislava",
       "away_team": "Shakhtar Donetsk",
-      "snapshot_at_utc": "2026-12-08T04:24:28.446165Z",
+      "snapshot_at_utc": "2026-12-08T06:16:36.764719Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 0.5,
@@ -415,7 +415,7 @@
       "kickoff_utc": "2026-12-09T17:45:00Z",
       "home_team": "Real Betis",
       "away_team": "Como",
-      "snapshot_at_utc": "2026-12-08T04:24:28.446165Z",
+      "snapshot_at_utc": "2026-12-08T06:16:36.764719Z",
       "snapshot_stage": "J-1",
       "model": "independent_poisson_total_goals_btts_v1",
       "lambda_home": 2.0,
@@ -887,10 +887,27 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 4,
+        "away_score": 2
       },
-      "evaluation_status": "pending"
+      "evaluation_status": "evaluated",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_4ZGP6b",
@@ -931,10 +948,27 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 6,
+        "away_score": 1
       },
-      "evaluation_status": "pending"
+      "evaluation_status": "evaluated",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_3gFHXh",
@@ -975,10 +1009,27 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 3,
+        "away_score": 1
       },
-      "evaluation_status": "pending"
+      "evaluation_status": "evaluated",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_2mA8Yh",
@@ -1019,10 +1070,27 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 0,
+        "away_score": 1
       },
-      "evaluation_status": "pending"
+      "evaluation_status": "evaluated",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "NON",
+          "prediction": "OUI",
+          "success": false
+        },
+        "over_2_5": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        },
+        "btts": {
+          "actual": "NON",
+          "prediction": "NON",
+          "success": true
+        }
+      }
     },
     {
       "match_id": "m_301fHR",
@@ -1063,10 +1131,27 @@
         }
       },
       "actual": {
-        "home_score": null,
-        "away_score": null
+        "home_score": 2,
+        "away_score": 1
       },
-      "evaluation_status": "pending"
+      "evaluation_status": "evaluated",
+      "evaluation": {
+        "over_1_5": {
+          "actual": "OUI",
+          "prediction": "OUI",
+          "success": true
+        },
+        "over_2_5": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        },
+        "btts": {
+          "actual": "OUI",
+          "prediction": "NON",
+          "success": false
+        }
+      }
     },
     {
       "match_id": "m_4K7s6d",
@@ -6874,7 +6959,7 @@
       "btts_backfill_status": "retrocalculated_from_archived_lambdas"
     }
   ],
-  "snapshots_created_this_run": 10,
+  "snapshots_created_this_run": 0,
   "evaluated_this_run": 0,
   "btts_backfilled_this_run": 0,
   "legacy_invalid_removed_this_run": 0

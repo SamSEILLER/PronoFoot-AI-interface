@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "O25 V2",
   "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-  "generated_at_utc": "2026-12-08T04:24:26.516363Z",
+  "generated_at_utc": "2026-12-08T06:17:28.913233Z",
   "scope": "same_competition_same_season_strictly_prior_matches",
   "selection": {
     "minimum_probability_pct": 65.0
@@ -697,6 +697,42 @@
       "selection": "NON",
       "calibration_status": "not_calibrated"
     },
+    "m_1K4kuY": {
+      "match_id": "m_1K4kuY",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "home_team": "Chelsea",
+      "away_team": "Aston Villa",
+      "history_cutoff_exclusive_utc": "2026-12-21T20:00:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
+        "lambda_home": 2.3801,
+        "lambda_away": 1.7749,
+        "lambda_total": 4.1549,
+        "samples": {
+          "home_venue": 8,
+          "away_venue": 6,
+          "competition": 140
+        },
+        "sample_level": "medium",
+        "prior_matches": 5.0,
+        "competition_baselines": {
+          "home_goals_per_match": 1.5571,
+          "away_goals_per_match": 1.1929
+        },
+        "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
+        "calibration_status": "not_calibrated"
+      },
+      "status": "available",
+      "market": "over_2_5",
+      "probability_yes": 78.37,
+      "probability_no": 21.63,
+      "threshold_pct": 65.0,
+      "selection": "OUI",
+      "calibration_status": "not_calibrated"
+    },
     "m_20Jxs2": {
       "match_id": "m_20Jxs2",
       "competition_slug": "de-bundesliga",
@@ -1345,42 +1381,6 @@
       "selection": "NON",
       "calibration_status": "not_calibrated"
     },
-    "m_4ZGP6b": {
-      "match_id": "m_4ZGP6b",
-      "competition_slug": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-07T20:00:00Z",
-      "home_team": "Sevilla",
-      "away_team": "Málaga",
-      "history_cutoff_exclusive_utc": "2026-12-07T20:00:00Z",
-      "expected_goals": {
-        "status": "estimated",
-        "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.3889,
-        "lambda_away": 0.7453,
-        "lambda_total": 2.1342,
-        "samples": {
-          "home_venue": 7,
-          "away_venue": 7,
-          "competition": 150
-        },
-        "sample_level": "medium",
-        "prior_matches": 5.0,
-        "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
-        },
-        "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
-        "calibration_status": "not_calibrated"
-      },
-      "status": "available",
-      "market": "over_2_5",
-      "probability_yes": 35.96,
-      "probability_no": 64.04,
-      "threshold_pct": 65.0,
-      "selection": "NON",
-      "calibration_status": "not_calibrated"
-    },
     "m_19qggZ": {
       "match_id": "m_19qggZ",
       "competition_slug": "es-la-liga",
@@ -1392,27 +1392,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.5293,
-        "lambda_away": 1.2975,
-        "lambda_total": 2.8269,
+        "lambda_home": 1.5265,
+        "lambda_away": 1.2978,
+        "lambda_total": 2.8242,
         "samples": {
           "home_venue": 7,
           "away_venue": 6,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 53.69,
-      "probability_no": 46.31,
+      "probability_yes": 53.63,
+      "probability_no": 46.37,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -1428,19 +1428,19 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.3368,
-        "lambda_away": 2.4912,
-        "lambda_total": 3.828,
+        "lambda_home": 1.3353,
+        "lambda_away": 2.493,
+        "lambda_total": 3.8283,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
@@ -1464,27 +1464,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.9966,
-        "lambda_away": 1.4809,
-        "lambda_total": 3.4775,
+        "lambda_home": 1.9877,
+        "lambda_away": 1.4814,
+        "lambda_total": 3.469,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 67.5,
-      "probability_no": 32.5,
+      "probability_yes": 67.34,
+      "probability_no": 32.66,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated"
@@ -1500,27 +1500,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.8142,
+        "lambda_home": 1.8073,
         "lambda_away": 1.0414,
-        "lambda_total": 2.8556,
+        "lambda_total": 2.8488,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 54.37,
-      "probability_no": 45.63,
+      "probability_yes": 54.21,
+      "probability_no": 45.79,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -1536,27 +1536,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.1068,
-        "lambda_away": 4.0878,
-        "lambda_total": 5.1946,
+        "lambda_home": 1.1069,
+        "lambda_away": 4.0917,
+        "lambda_total": 5.1986,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 89.08,
-      "probability_no": 10.92,
+      "probability_yes": 89.11,
+      "probability_no": 10.89,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated"
@@ -1572,27 +1572,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 2.4305,
-        "lambda_away": 1.2684,
-        "lambda_total": 3.6989,
+        "lambda_home": 2.417,
+        "lambda_away": 1.2686,
+        "lambda_total": 3.6856,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 71.44,
-      "probability_no": 28.56,
+      "probability_yes": 71.21,
+      "probability_no": 28.79,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated"
@@ -1608,27 +1608,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.5191,
-        "lambda_away": 1.4262,
-        "lambda_total": 2.9453,
+        "lambda_home": 1.5162,
+        "lambda_away": 1.4267,
+        "lambda_total": 2.9429,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 56.44,
-      "probability_no": 43.56,
+      "probability_yes": 56.39,
+      "probability_no": 43.61,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -1644,27 +1644,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.3684,
-        "lambda_away": 1.459,
-        "lambda_total": 2.8274,
+        "lambda_home": 1.367,
+        "lambda_away": 1.4594,
+        "lambda_total": 2.8265,
         "samples": {
           "home_venue": 7,
           "away_venue": 6,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 53.71,
-      "probability_no": 46.29,
+      "probability_yes": 53.68,
+      "probability_no": 46.32,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -1680,27 +1680,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.5865,
-        "lambda_away": 0.7073,
-        "lambda_total": 2.2938,
+        "lambda_home": 1.5812,
+        "lambda_away": 0.7068,
+        "lambda_total": 2.288,
         "samples": {
           "home_venue": 8,
           "away_venue": 7,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 40.23,
-      "probability_no": 59.77,
+      "probability_yes": 40.08,
+      "probability_no": 59.92,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -1716,27 +1716,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 3.4027,
+        "lambda_home": 3.3767,
         "lambda_away": 0.9673,
-        "lambda_total": 4.37,
+        "lambda_total": 4.3441,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 81.13,
-      "probability_no": 18.87,
+      "probability_yes": 80.81,
+      "probability_no": 19.19,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated"
@@ -1752,19 +1752,19 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.0937,
-        "lambda_away": 0.6958,
-        "lambda_total": 1.7895,
+        "lambda_home": 1.0941,
+        "lambda_away": 0.6955,
+        "lambda_total": 1.7897,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
@@ -1788,29 +1788,29 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.9445,
-        "lambda_away": 1.1894,
-        "lambda_total": 3.1339,
+        "lambda_home": 2.4525,
+        "lambda_away": 1.1711,
+        "lambda_total": 3.6236,
         "samples": {
-          "home_venue": 7,
+          "home_venue": 8,
           "away_venue": 7,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 60.61,
-      "probability_no": 39.39,
+      "probability_yes": 70.14,
+      "probability_no": 29.86,
       "threshold_pct": 65.0,
-      "selection": "NON",
+      "selection": "OUI",
       "calibration_status": "not_calibrated"
     },
     "m_1wATip": {
@@ -1824,27 +1824,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 0.7544,
-        "lambda_away": 1.5767,
-        "lambda_total": 2.3312,
+        "lambda_home": 0.7564,
+        "lambda_away": 1.5775,
+        "lambda_total": 2.3339,
         "samples": {
           "home_venue": 8,
           "away_venue": 8,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 41.22,
-      "probability_no": 58.78,
+      "probability_yes": 41.29,
+      "probability_no": 58.71,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -1860,27 +1860,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.1834,
-        "lambda_away": 0.9297,
-        "lambda_total": 2.1132,
+        "lambda_home": 1.1814,
+        "lambda_away": 0.9298,
+        "lambda_total": 2.1112,
         "samples": {
           "home_venue": 8,
           "away_venue": 8,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 35.39,
-      "probability_no": 64.61,
+      "probability_yes": 35.34,
+      "probability_no": 64.66,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -1896,27 +1896,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 3.8015,
-        "lambda_away": 1.6201,
-        "lambda_total": 5.4217,
+        "lambda_home": 3.7671,
+        "lambda_away": 1.6211,
+        "lambda_total": 5.3881,
         "samples": {
           "home_venue": 9,
           "away_venue": 8,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 90.67,
-      "probability_no": 9.33,
+      "probability_yes": 90.45,
+      "probability_no": 9.55,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated"
@@ -1932,27 +1932,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.6493,
-        "lambda_away": 0.7947,
-        "lambda_total": 2.444,
+        "lambda_home": 1.9696,
+        "lambda_away": 0.8063,
+        "lambda_total": 2.776,
         "samples": {
           "home_venue": 7,
-          "away_venue": 7,
-          "competition": 150
+          "away_venue": 8,
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 44.17,
-      "probability_no": 55.83,
+      "probability_yes": 52.48,
+      "probability_no": 47.52,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -1968,27 +1968,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.0508,
-        "lambda_away": 1.4683,
-        "lambda_total": 2.5191,
+        "lambda_home": 1.0493,
+        "lambda_away": 1.469,
+        "lambda_total": 2.5183,
         "samples": {
           "home_venue": 8,
           "away_venue": 9,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 46.11,
-      "probability_no": 53.89,
+      "probability_yes": 46.09,
+      "probability_no": 53.91,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2004,27 +2004,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.5089,
-        "lambda_away": 1.2153,
-        "lambda_total": 2.7241,
+        "lambda_home": 1.5037,
+        "lambda_away": 1.2157,
+        "lambda_total": 2.7193,
         "samples": {
           "home_venue": 8,
           "away_venue": 8,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 51.23,
-      "probability_no": 48.77,
+      "probability_yes": 51.11,
+      "probability_no": 48.89,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2040,27 +2040,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.1243,
+        "lambda_home": 1.1228,
         "lambda_away": 0.7907,
-        "lambda_total": 1.915,
+        "lambda_total": 1.9134,
         "samples": {
           "home_venue": 8,
           "away_venue": 8,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 30.03,
-      "probability_no": 69.97,
+      "probability_yes": 29.99,
+      "probability_no": 70.01,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2076,99 +2076,63 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.0119,
-        "lambda_away": 1.9834,
-        "lambda_total": 2.9953,
+        "lambda_home": 1.0115,
+        "lambda_away": 1.9847,
+        "lambda_total": 2.9961,
         "samples": {
           "home_venue": 7,
           "away_venue": 9,
-          "competition": 150
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6,
-          "away_goals_per_match": 1.4133
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 57.58,
-      "probability_no": 42.42,
+      "probability_yes": 57.6,
+      "probability_no": 42.4,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
     },
-    "m_301fHR": {
-      "match_id": "m_301fHR",
-      "competition_slug": "it-serie-a",
+    "m_00dgg0": {
+      "match_id": "m_00dgg0",
+      "competition_slug": "es-la-liga",
       "season": "2026/2027",
-      "kickoff_utc": "2026-12-07T17:30:00Z",
-      "home_team": "Venezia",
-      "away_team": "Sassuolo",
-      "history_cutoff_exclusive_utc": "2026-12-07T17:30:00Z",
+      "kickoff_utc": "2026-12-21T20:00:00Z",
+      "home_team": "Athletic Club",
+      "away_team": "Real Betis",
+      "history_cutoff_exclusive_utc": "2026-12-21T20:00:00Z",
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.4139,
-        "lambda_away": 1.2663,
-        "lambda_total": 2.6802,
+        "lambda_home": 1.5473,
+        "lambda_away": 1.3,
+        "lambda_total": 2.8473,
         "samples": {
-          "home_venue": 7,
-          "away_venue": 6,
-          "competition": 138
+          "home_venue": 8,
+          "away_venue": 8,
+          "competition": 151
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.6291,
+          "away_goals_per_match": 1.4106
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 50.15,
-      "probability_no": 49.85,
-      "threshold_pct": 65.0,
-      "selection": "NON",
-      "calibration_status": "not_calibrated"
-    },
-    "m_3gFHXh": {
-      "match_id": "m_3gFHXh",
-      "competition_slug": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-07T19:45:00Z",
-      "home_team": "Fiorentina",
-      "away_team": "Cagliari",
-      "history_cutoff_exclusive_utc": "2026-12-07T19:45:00Z",
-      "expected_goals": {
-        "status": "estimated",
-        "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.4857,
-        "lambda_away": 1.5154,
-        "lambda_total": 3.0011,
-        "samples": {
-          "home_venue": 6,
-          "away_venue": 7,
-          "competition": 138
-        },
-        "sample_level": "medium",
-        "prior_matches": 5.0,
-        "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
-        },
-        "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
-        "calibration_status": "not_calibrated"
-      },
-      "status": "available",
-      "market": "over_2_5",
-      "probability_yes": 57.71,
-      "probability_no": 42.29,
+      "probability_yes": 54.17,
+      "probability_no": 45.83,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2185,26 +2149,26 @@
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
         "lambda_home": 1.3536,
-        "lambda_away": 1.8186,
-        "lambda_total": 3.1722,
+        "lambda_away": 1.8203,
+        "lambda_total": 3.1739,
         "samples": {
           "home_venue": 7,
           "away_venue": 6,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 61.43,
-      "probability_no": 38.57,
+      "probability_yes": 61.46,
+      "probability_no": 38.54,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2220,19 +2184,19 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.2569,
-        "lambda_away": 0.7082,
-        "lambda_total": 1.9651,
+        "lambda_home": 1.2579,
+        "lambda_away": 0.7074,
+        "lambda_total": 1.9652,
         "samples": {
           "home_venue": 6,
           "away_venue": 6,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
@@ -2256,27 +2220,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.6571,
-        "lambda_away": 1.6118,
-        "lambda_total": 3.2689,
+        "lambda_home": 1.6477,
+        "lambda_away": 1.5923,
+        "lambda_total": 3.24,
         "samples": {
           "home_venue": 6,
-          "away_venue": 6,
-          "competition": 138
+          "away_venue": 7,
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 63.43,
-      "probability_no": 36.57,
+      "probability_yes": 62.84,
+      "probability_no": 37.16,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2292,27 +2256,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.195,
-        "lambda_away": 0.7357,
-        "lambda_total": 1.9308,
+        "lambda_home": 1.1954,
+        "lambda_away": 0.7349,
+        "lambda_total": 1.9303,
         "samples": {
           "home_venue": 6,
           "away_venue": 7,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 30.46,
-      "probability_no": 69.54,
+      "probability_yes": 30.45,
+      "probability_no": 69.55,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2328,27 +2292,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.4889,
-        "lambda_away": 1.806,
-        "lambda_total": 3.2949,
+        "lambda_home": 1.488,
+        "lambda_away": 1.8077,
+        "lambda_total": 3.2957,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 63.95,
-      "probability_no": 36.05,
+      "probability_yes": 63.97,
+      "probability_no": 36.03,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2364,27 +2328,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 2.2556,
-        "lambda_away": 1.1112,
-        "lambda_total": 3.3668,
+        "lambda_home": 2.2518,
+        "lambda_away": 1.1115,
+        "lambda_total": 3.3633,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 65.38,
-      "probability_no": 34.62,
+      "probability_yes": 65.31,
+      "probability_no": 34.69,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated"
@@ -2400,27 +2364,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.3513,
-        "lambda_away": 1.6869,
-        "lambda_total": 3.0382,
+        "lambda_home": 1.3511,
+        "lambda_away": 1.6886,
+        "lambda_total": 3.0397,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 58.53,
-      "probability_no": 41.47,
+      "probability_yes": 58.56,
+      "probability_no": 41.44,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2436,27 +2400,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.0955,
-        "lambda_away": 1.2501,
-        "lambda_total": 2.3456,
+        "lambda_home": 1.0958,
+        "lambda_away": 1.2507,
+        "lambda_total": 2.3465,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 41.6,
-      "probability_no": 58.4,
+      "probability_yes": 41.63,
+      "probability_no": 58.37,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2472,27 +2436,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.9398,
-        "lambda_away": 1.4287,
-        "lambda_total": 3.3685,
+        "lambda_home": 1.9374,
+        "lambda_away": 1.4293,
+        "lambda_total": 3.3667,
         "samples": {
           "home_venue": 7,
           "away_venue": 6,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 65.41,
-      "probability_no": 34.59,
+      "probability_yes": 65.38,
+      "probability_no": 34.62,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated"
@@ -2508,27 +2472,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 2.7423,
-        "lambda_away": 0.8184,
-        "lambda_total": 3.5607,
+        "lambda_home": 2.7359,
+        "lambda_away": 0.818,
+        "lambda_total": 3.5539,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 69.02,
-      "probability_no": 30.98,
+      "probability_yes": 68.9,
+      "probability_no": 31.1,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated"
@@ -2544,27 +2508,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.6046,
-        "lambda_away": 1.8687,
-        "lambda_total": 3.4733,
+        "lambda_home": 1.6035,
+        "lambda_away": 1.871,
+        "lambda_total": 3.4745,
         "samples": {
           "home_venue": 8,
           "away_venue": 7,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 67.42,
-      "probability_no": 32.58,
+      "probability_yes": 67.44,
+      "probability_no": 32.56,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated"
@@ -2580,27 +2544,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.4543,
-        "lambda_away": 2.7283,
-        "lambda_total": 4.1825,
+        "lambda_home": 1.4539,
+        "lambda_away": 2.7325,
+        "lambda_total": 4.1864,
         "samples": {
           "home_venue": 6,
           "away_venue": 7,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 78.75,
-      "probability_no": 21.25,
+      "probability_yes": 78.8,
+      "probability_no": 21.2,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated"
@@ -2616,27 +2580,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.6264,
-        "lambda_away": 1.3692,
-        "lambda_total": 2.9956,
+        "lambda_home": 1.6248,
+        "lambda_away": 1.3698,
+        "lambda_total": 2.9946,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 57.58,
-      "probability_no": 42.42,
+      "probability_yes": 57.56,
+      "probability_no": 42.44,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2652,27 +2616,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 2.0256,
-        "lambda_away": 1.3739,
-        "lambda_total": 3.3995,
+        "lambda_home": 2.0221,
+        "lambda_away": 1.3749,
+        "lambda_total": 3.397,
         "samples": {
           "home_venue": 7,
           "away_venue": 8,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 66.02,
-      "probability_no": 33.98,
+      "probability_yes": 65.97,
+      "probability_no": 34.03,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated"
@@ -2688,27 +2652,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 2.3543,
-        "lambda_away": 0.8928,
-        "lambda_total": 3.2472,
+        "lambda_home": 2.3499,
+        "lambda_away": 0.8927,
+        "lambda_total": 3.2425,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 62.98,
-      "probability_no": 37.02,
+      "probability_yes": 62.89,
+      "probability_no": 37.11,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2724,27 +2688,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.0006,
-        "lambda_away": 1.8403,
-        "lambda_total": 2.8409,
+        "lambda_home": 1.0958,
+        "lambda_away": 1.7732,
+        "lambda_total": 2.8689,
         "samples": {
-          "home_venue": 6,
+          "home_venue": 7,
           "away_venue": 7,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 54.02,
-      "probability_no": 45.98,
+      "probability_yes": 54.68,
+      "probability_no": 45.32,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2760,27 +2724,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.5382,
-        "lambda_away": 1.3891,
-        "lambda_total": 2.9273,
+        "lambda_home": 1.6167,
+        "lambda_away": 1.3749,
+        "lambda_total": 2.9916,
         "samples": {
           "home_venue": 7,
-          "away_venue": 7,
-          "competition": 138
+          "away_venue": 8,
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 56.03,
-      "probability_no": 43.97,
+      "probability_yes": 57.49,
+      "probability_no": 42.51,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2796,27 +2760,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.5725,
-        "lambda_away": 1.3395,
-        "lambda_total": 2.912,
+        "lambda_home": 1.6657,
+        "lambda_away": 1.3061,
+        "lambda_total": 2.9718,
         "samples": {
-          "home_venue": 7,
+          "home_venue": 8,
           "away_venue": 7,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 55.68,
-      "probability_no": 44.32,
+      "probability_yes": 57.05,
+      "probability_no": 42.95,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2832,27 +2796,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.7114,
-        "lambda_away": 1.3922,
-        "lambda_total": 3.1036,
+        "lambda_home": 1.7091,
+        "lambda_away": 1.3933,
+        "lambda_total": 3.1024,
         "samples": {
           "home_venue": 8,
           "away_venue": 7,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 59.96,
-      "probability_no": 40.04,
+      "probability_yes": 59.94,
+      "probability_no": 40.06,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -2868,27 +2832,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.5853,
-        "lambda_away": 1.7465,
-        "lambda_total": 3.3318,
+        "lambda_home": 1.584,
+        "lambda_away": 1.7482,
+        "lambda_total": 3.3322,
         "samples": {
           "home_venue": 7,
           "away_venue": 7,
-          "competition": 138
+          "competition": 140
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.6884,
-          "away_goals_per_match": 1.3986
+          "home_goals_per_match": 1.7,
+          "away_goals_per_match": 1.3929
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 64.69,
-      "probability_no": 35.31,
+      "probability_yes": 64.7,
+      "probability_no": 35.3,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -3217,42 +3181,6 @@
       "selection": "NON",
       "calibration_status": "not_calibrated"
     },
-    "m_2mA8Yh": {
-      "match_id": "m_2mA8Yh",
-      "competition_slug": "fr-ligue-2",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-07T19:45:00Z",
-      "home_team": "Rodez",
-      "away_team": "Reims",
-      "history_cutoff_exclusive_utc": "2026-12-07T19:45:00Z",
-      "expected_goals": {
-        "status": "estimated",
-        "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.2083,
-        "lambda_away": 1.9614,
-        "lambda_total": 3.1697,
-        "samples": {
-          "home_venue": 5,
-          "away_venue": 5,
-          "competition": 115
-        },
-        "sample_level": "medium",
-        "prior_matches": 5.0,
-        "competition_baselines": {
-          "home_goals_per_match": 1.4174,
-          "away_goals_per_match": 1.3217
-        },
-        "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
-        "calibration_status": "not_calibrated"
-      },
-      "status": "available",
-      "market": "over_2_5",
-      "probability_yes": 61.37,
-      "probability_no": 38.63,
-      "threshold_pct": 65.0,
-      "selection": "NON",
-      "calibration_status": "not_calibrated"
-    },
     "m_1tEkgm": {
       "match_id": "m_1tEkgm",
       "competition_slug": "fr-ligue-2",
@@ -3264,27 +3192,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.5124,
-        "lambda_away": 0.8596,
-        "lambda_total": 2.3721,
+        "lambda_home": 1.5143,
+        "lambda_away": 0.8595,
+        "lambda_total": 2.3738,
         "samples": {
           "home_venue": 7,
           "away_venue": 6,
-          "competition": 115
+          "competition": 116
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.4174,
-          "away_goals_per_match": 1.3217
+          "home_goals_per_match": 1.4052,
+          "away_goals_per_match": 1.319
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 42.3,
-      "probability_no": 57.7,
+      "probability_yes": 42.34,
+      "probability_no": 57.66,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -3300,27 +3228,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.4035,
-        "lambda_away": 1.4257,
-        "lambda_total": 2.8293,
+        "lambda_home": 1.4045,
+        "lambda_away": 1.4261,
+        "lambda_total": 2.8307,
         "samples": {
           "home_venue": 6,
           "away_venue": 6,
-          "competition": 115
+          "competition": 116
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.4174,
-          "away_goals_per_match": 1.3217
+          "home_goals_per_match": 1.4052,
+          "away_goals_per_match": 1.319
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 53.75,
-      "probability_no": 46.25,
+      "probability_yes": 53.78,
+      "probability_no": 46.22,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -3336,27 +3264,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.6411,
-        "lambda_away": 1.4859,
-        "lambda_total": 3.127,
+        "lambda_home": 1.6438,
+        "lambda_away": 1.4864,
+        "lambda_total": 3.1303,
         "samples": {
           "home_venue": 7,
           "away_venue": 6,
-          "competition": 115
+          "competition": 116
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.4174,
-          "away_goals_per_match": 1.3217
+          "home_goals_per_match": 1.4052,
+          "away_goals_per_match": 1.319
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 60.47,
-      "probability_no": 39.53,
+      "probability_yes": 60.53,
+      "probability_no": 39.47,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -3372,27 +3300,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.6412,
-        "lambda_away": 1.6648,
-        "lambda_total": 3.306,
+        "lambda_home": 1.6439,
+        "lambda_away": 1.6656,
+        "lambda_total": 3.3094,
         "samples": {
           "home_venue": 7,
           "away_venue": 6,
-          "competition": 115
+          "competition": 116
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.4174,
-          "away_goals_per_match": 1.3217
+          "home_goals_per_match": 1.4052,
+          "away_goals_per_match": 1.319
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 64.18,
-      "probability_no": 35.82,
+      "probability_yes": 64.25,
+      "probability_no": 35.75,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -3408,27 +3336,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.9418,
-        "lambda_away": 1.4744,
-        "lambda_total": 3.4162,
+        "lambda_home": 1.9461,
+        "lambda_away": 1.4749,
+        "lambda_total": 3.421,
         "samples": {
           "home_venue": 6,
           "away_venue": 7,
-          "competition": 115
+          "competition": 116
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.4174,
-          "away_goals_per_match": 1.3217
+          "home_goals_per_match": 1.4052,
+          "away_goals_per_match": 1.319
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 66.34,
-      "probability_no": 33.66,
+      "probability_yes": 66.43,
+      "probability_no": 33.57,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated"
@@ -3444,19 +3372,19 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.2471,
+        "lambda_home": 1.2469,
         "lambda_away": 1.1664,
-        "lambda_total": 2.4135,
+        "lambda_total": 2.4132,
         "samples": {
           "home_venue": 5,
           "away_venue": 6,
-          "competition": 115
+          "competition": 116
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.4174,
-          "away_goals_per_match": 1.3217
+          "home_goals_per_match": 1.4052,
+          "away_goals_per_match": 1.319
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
@@ -3480,27 +3408,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.1337,
+        "lambda_home": 1.1335,
         "lambda_away": 1.2056,
-        "lambda_total": 2.3393,
+        "lambda_total": 2.3391,
         "samples": {
           "home_venue": 6,
           "away_venue": 6,
-          "competition": 115
+          "competition": 116
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.4174,
-          "away_goals_per_match": 1.3217
+          "home_goals_per_match": 1.4052,
+          "away_goals_per_match": 1.319
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 41.44,
-      "probability_no": 58.56,
+      "probability_yes": 41.43,
+      "probability_no": 58.57,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -3516,29 +3444,29 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.6861,
-        "lambda_away": 1.7831,
-        "lambda_total": 3.4691,
+        "lambda_home": 1.5342,
+        "lambda_away": 1.7256,
+        "lambda_total": 3.2598,
         "samples": {
           "home_venue": 6,
-          "away_venue": 5,
-          "competition": 115
+          "away_venue": 6,
+          "competition": 116
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.4174,
-          "away_goals_per_match": 1.3217
+          "home_goals_per_match": 1.4052,
+          "away_goals_per_match": 1.319
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 67.34,
-      "probability_no": 32.66,
+      "probability_yes": 63.24,
+      "probability_no": 36.76,
       "threshold_pct": 65.0,
-      "selection": "OUI",
+      "selection": "NON",
       "calibration_status": "not_calibrated"
     },
     "m_0ZTtrP": {
@@ -3552,27 +3480,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 0.93,
-        "lambda_away": 1.4251,
-        "lambda_total": 2.3551,
+        "lambda_home": 0.929,
+        "lambda_away": 1.4254,
+        "lambda_total": 2.3544,
         "samples": {
           "home_venue": 5,
           "away_venue": 7,
-          "competition": 115
+          "competition": 116
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.4174,
-          "away_goals_per_match": 1.3217
+          "home_goals_per_match": 1.4052,
+          "away_goals_per_match": 1.319
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 41.85,
-      "probability_no": 58.15,
+      "probability_yes": 41.83,
+      "probability_no": 58.17,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -4225,42 +4153,6 @@
       "selection": "OUI",
       "calibration_status": "not_calibrated"
     },
-    "m_11d9nm": {
-      "match_id": "m_11d9nm",
-      "competition_slug": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-07T20:15:00Z",
-      "home_team": "Alverca",
-      "away_team": "Moreirense",
-      "history_cutoff_exclusive_utc": "2026-12-07T20:15:00Z",
-      "expected_goals": {
-        "status": "estimated",
-        "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.2308,
-        "lambda_away": 1.0739,
-        "lambda_total": 2.3047,
-        "samples": {
-          "home_venue": 6,
-          "away_venue": 6,
-          "competition": 107
-        },
-        "sample_level": "medium",
-        "prior_matches": 5.0,
-        "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
-        },
-        "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
-        "calibration_status": "not_calibrated"
-      },
-      "status": "available",
-      "market": "over_2_5",
-      "probability_yes": 40.52,
-      "probability_no": 59.48,
-      "threshold_pct": 65.0,
-      "selection": "NON",
-      "calibration_status": "not_calibrated"
-    },
     "m_12nr90": {
       "match_id": "m_12nr90",
       "competition_slug": "pt-primeira-liga",
@@ -4272,27 +4164,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.2433,
-        "lambda_away": 1.1331,
-        "lambda_total": 2.3765,
+        "lambda_home": 1.2419,
+        "lambda_away": 1.1332,
+        "lambda_total": 2.3752,
         "samples": {
           "home_venue": 6,
           "away_venue": 6,
-          "competition": 107
+          "competition": 108
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 42.41,
-      "probability_no": 57.59,
+      "probability_yes": 42.38,
+      "probability_no": 57.62,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -4308,27 +4200,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 0.5089,
-        "lambda_away": 1.4557,
-        "lambda_total": 1.9646,
+        "lambda_home": 0.514,
+        "lambda_away": 1.4553,
+        "lambda_total": 1.9693,
         "samples": {
           "home_venue": 5,
           "away_venue": 6,
-          "competition": 107
+          "competition": 108
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 31.37,
-      "probability_no": 68.63,
+      "probability_yes": 31.5,
+      "probability_no": 68.5,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -4344,27 +4236,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.0919,
-        "lambda_away": 1.2844,
-        "lambda_total": 2.3763,
+        "lambda_home": 1.0942,
+        "lambda_away": 1.2848,
+        "lambda_total": 2.379,
         "samples": {
           "home_venue": 5,
           "away_venue": 5,
-          "competition": 107
+          "competition": 108
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 42.41,
-      "probability_no": 57.59,
+      "probability_yes": 42.48,
+      "probability_no": 57.52,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -4380,27 +4272,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 0.9927,
-        "lambda_away": 1.2136,
-        "lambda_total": 2.2063,
+        "lambda_home": 0.9947,
+        "lambda_away": 1.2139,
+        "lambda_total": 2.2086,
         "samples": {
           "home_venue": 6,
           "away_venue": 5,
-          "competition": 107
+          "competition": 108
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 37.9,
-      "probability_no": 62.1,
+      "probability_yes": 37.96,
+      "probability_no": 62.04,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -4416,27 +4308,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.3263,
-        "lambda_away": 1.7695,
-        "lambda_total": 3.0958,
+        "lambda_home": 1.3255,
+        "lambda_away": 1.7684,
+        "lambda_total": 3.0939,
         "samples": {
           "home_venue": 5,
           "away_venue": 6,
-          "competition": 107
+          "competition": 108
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 59.79,
-      "probability_no": 40.21,
+      "probability_yes": 59.75,
+      "probability_no": 40.25,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -4452,27 +4344,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 0.8936,
-        "lambda_away": 1.7685,
-        "lambda_total": 2.662,
+        "lambda_home": 0.8964,
+        "lambda_away": 1.7673,
+        "lambda_total": 2.6637,
         "samples": {
           "home_venue": 6,
           "away_venue": 6,
-          "competition": 107
+          "competition": 108
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 49.7,
-      "probability_no": 50.3,
+      "probability_yes": 49.74,
+      "probability_no": 50.26,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -4488,27 +4380,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.4614,
-        "lambda_away": 1.2136,
-        "lambda_total": 2.675,
+        "lambda_home": 1.459,
+        "lambda_away": 1.2139,
+        "lambda_total": 2.6729,
         "samples": {
           "home_venue": 6,
           "away_venue": 5,
-          "competition": 107
+          "competition": 108
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 50.02,
-      "probability_no": 49.98,
+      "probability_yes": 49.97,
+      "probability_no": 50.03,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -4524,27 +4416,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 2.3769,
-        "lambda_away": 0.9913,
-        "lambda_total": 3.3682,
+        "lambda_home": 2.3643,
+        "lambda_away": 0.992,
+        "lambda_total": 3.3563,
         "samples": {
           "home_venue": 5,
           "away_venue": 6,
-          "competition": 107
+          "competition": 108
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 65.41,
-      "probability_no": 34.59,
+      "probability_yes": 65.18,
+      "probability_no": 34.82,
       "threshold_pct": 65.0,
       "selection": "OUI",
       "calibration_status": "not_calibrated"
@@ -4560,27 +4452,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.4861,
-        "lambda_away": 0.6983,
-        "lambda_total": 2.1844,
+        "lambda_home": 1.4841,
+        "lambda_away": 0.6993,
+        "lambda_total": 2.1834,
         "samples": {
           "home_venue": 5,
           "away_venue": 6,
-          "competition": 107
+          "competition": 108
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 37.31,
-      "probability_no": 62.69,
+      "probability_yes": 37.28,
+      "probability_no": 62.72,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -4596,27 +4488,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 0.9939,
-        "lambda_away": 1.0739,
-        "lambda_total": 2.0678,
+        "lambda_home": 1.1989,
+        "lambda_away": 1.1258,
+        "lambda_total": 2.3247,
         "samples": {
-          "home_venue": 6,
+          "home_venue": 7,
           "away_venue": 6,
-          "competition": 107
+          "competition": 108
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 34.17,
-      "probability_no": 65.83,
+      "probability_yes": 41.05,
+      "probability_no": 58.95,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -4632,27 +4524,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.2308,
-        "lambda_away": 0.8245,
-        "lambda_total": 2.0553,
+        "lambda_home": 1.2296,
+        "lambda_away": 0.8252,
+        "lambda_total": 2.0548,
         "samples": {
           "home_venue": 6,
           "away_venue": 6,
-          "competition": 107
+          "competition": 108
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 33.83,
-      "probability_no": 66.17,
+      "probability_yes": 33.82,
+      "probability_no": 66.18,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -4668,27 +4560,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.2178,
-        "lambda_away": 1.4796,
-        "lambda_total": 2.6974,
+        "lambda_home": 1.3982,
+        "lambda_away": 1.565,
+        "lambda_total": 2.9632,
         "samples": {
           "home_venue": 7,
-          "away_venue": 6,
-          "competition": 107
+          "away_venue": 7,
+          "competition": 108
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 50.57,
-      "probability_no": 49.43,
+      "probability_yes": 56.85,
+      "probability_no": 43.15,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -4704,27 +4596,27 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.8399,
-        "lambda_away": 1.4065,
-        "lambda_total": 3.2464,
+        "lambda_home": 1.8328,
+        "lambda_away": 1.406,
+        "lambda_total": 3.2389,
         "samples": {
           "home_venue": 6,
           "away_venue": 6,
-          "competition": 107
+          "competition": 108
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 62.97,
-      "probability_no": 37.03,
+      "probability_yes": 62.81,
+      "probability_no": 37.19,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -4740,27 +4632,99 @@
       "expected_goals": {
         "status": "estimated",
         "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
-        "lambda_home": 1.4751,
-        "lambda_away": 0.8101,
-        "lambda_total": 2.2852,
+        "lambda_home": 1.4705,
+        "lambda_away": 0.8106,
+        "lambda_total": 2.2811,
         "samples": {
           "home_venue": 7,
           "away_venue": 6,
-          "competition": 107
+          "competition": 108
         },
         "sample_level": "medium",
         "prior_matches": 5.0,
         "competition_baselines": {
-          "home_goals_per_match": 1.3178,
-          "away_goals_per_match": 1.3832
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
         },
         "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
         "calibration_status": "not_calibrated"
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 40.0,
-      "probability_no": 60.0,
+      "probability_yes": 39.89,
+      "probability_no": 60.11,
+      "threshold_pct": 65.0,
+      "selection": "NON",
+      "calibration_status": "not_calibrated"
+    },
+    "m_1iLjw3": {
+      "match_id": "m_1iLjw3",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-21T18:45:00Z",
+      "home_team": "Rio Ave",
+      "away_team": "Benfica",
+      "history_cutoff_exclusive_utc": "2026-12-21T18:45:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
+        "lambda_home": 0.9675,
+        "lambda_away": 3.8594,
+        "lambda_total": 4.8269,
+        "samples": {
+          "home_venue": 7,
+          "away_venue": 7,
+          "competition": 108
+        },
+        "sample_level": "medium",
+        "prior_matches": 5.0,
+        "competition_baselines": {
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
+        },
+        "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
+        "calibration_status": "not_calibrated"
+      },
+      "status": "available",
+      "market": "over_2_5",
+      "probability_yes": 86.0,
+      "probability_no": 14.0,
+      "threshold_pct": 65.0,
+      "selection": "OUI",
+      "calibration_status": "not_calibrated"
+    },
+    "m_1UlitO": {
+      "match_id": "m_1UlitO",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-21T20:45:00Z",
+      "home_team": "Famalicão",
+      "away_team": "FC Porto",
+      "history_cutoff_exclusive_utc": "2026-12-21T20:45:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
+        "lambda_home": 0.9063,
+        "lambda_away": 1.8703,
+        "lambda_total": 2.7766,
+        "samples": {
+          "home_venue": 6,
+          "away_venue": 7,
+          "competition": 108
+        },
+        "sample_level": "medium",
+        "prior_matches": 5.0,
+        "competition_baselines": {
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
+        },
+        "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
+        "calibration_status": "not_calibrated"
+      },
+      "status": "available",
+      "market": "over_2_5",
+      "probability_yes": 52.49,
+      "probability_no": 47.51,
       "threshold_pct": 65.0,
       "selection": "NON",
       "calibration_status": "not_calibrated"
@@ -4842,8 +4806,8 @@
       "competition_slug": "us-mls",
       "season": "2026",
       "kickoff_utc": "2026-12-18T21:00:00Z",
-      "home_team": "Winner SF 1",
-      "away_team": "Winner SF 2",
+      "home_team": "New England Revolution/Charlotte FC",
+      "away_team": "Vancouver Whitecaps/St. Louis City",
       "history_cutoff_exclusive_utc": "2026-12-18T21:00:00Z",
       "expected_goals": {
         "status": "unavailable",
@@ -6947,16 +6911,16 @@
     }
   },
   "quality": {
-    "history_matches_loaded": 2083,
-    "fixtures_loaded": 193,
-    "fixtures_with_records": 193,
+    "history_matches_loaded": 2088,
+    "fixtures_loaded": 192,
+    "fixtures_with_records": 192,
     "fixtures_without_features": 0,
-    "fixtures_with_probability": 192,
-    "selected_oui": 56,
-    "selected_non": 136,
+    "fixtures_with_probability": 191,
+    "selected_oui": 58,
+    "selected_non": 133,
     "fixtures_insufficient_or_invalid_history": 1,
     "feature_builder": {
-      "matches_with_features": 2276,
+      "matches_with_features": 2280,
       "matches_skipped": 0,
       "competition_seasons": 12,
       "same_kickoff_batching": true
