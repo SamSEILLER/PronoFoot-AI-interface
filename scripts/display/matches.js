@@ -1165,7 +1165,7 @@
           const teamStats = sides.map((team,index) => {
             const frequency = index===0 ? o15V1Frequency.home_team_home : o15V1Frequency.away_team_away;
             const count = Number(frequency?.matches_count || 0);
-            const hits = Number(frequency?.over_1_5_count || 0);
+            const hits = Number(frequency?.over_count || 0);
             const pct = typeof frequency?.frequency_pct === "number" && Number.isFinite(frequency.frequency_pct) ? frequency.frequency_pct : null;
             return {name:team.name,over:hits,scoredAtLeastOne:hits,validCount:count,requestedCount:count,pct};
           });
