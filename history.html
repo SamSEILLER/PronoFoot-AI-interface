@@ -498,7 +498,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   if(!v11Response.ok)throw new Error("Impossible de charger les archives V1.1.");
   if(!v1Response.ok)throw new Error("Impossible de charger les calculs V1.");
   const [archive,v11Archive,v1Archive]=await Promise.all([response.json(),v11Response.json(),v1Response.json()]);
-  // Seuil O15 : V2, V2.1 à 65 % et V1.1 à 70 % dans l’historique.
+  // Seuil O15 : V2, V2.1 à 65 % et V1.1 à 70 %, avec exception 85/65, dans l’historique.
   for(const record of archive.records||[]){
    if(record.market!=="o15"||!["v2","v2_1"].includes(record.engine)||!Number.isFinite(Number(record.probability_yes)))continue;
    record.selection_threshold_pct=65;
@@ -533,7 +533,7 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
     const awayPct=Number.isFinite(away.percentage)?away.percentage:null;
     const mean=homePct!==null&&awayPct!==null?(homePct+awayPct)/2:null;
     const enoughO15=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null;
-    if(market==="o15")forecast=enoughO15?(homePct>=70&&awayPct>=70?"yes":"no"):null;
+    if(market==="o15")forecast=enoughO15?((homePct>=70&&awayPct>=70)||(homePct>85&&awayPct>=65)||(awayPct>85&&homePct>=65)?"yes":"no"):null;
     let outcomeValue=null;
     if(actual){
      const total=actual.home_score+actual.away_score;
