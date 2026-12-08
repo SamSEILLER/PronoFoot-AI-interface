@@ -1233,7 +1233,7 @@
           const v1Html = (() => {
             const homePct = teamStats[0]?.pct ?? null;
             const awayPct = teamStats[1]?.pct ?? null;
-            const selected = sufficient && ((homePct>=65&&awayPct>=65)||(homePct>=80&&awayPct>=60)||(awayPct>=80&&homePct>=60));
+            const selected = sufficient && ((homePct>=65&&awayPct>=65)||(homePct>=75&&awayPct>=60)||(awayPct>=75&&homePct>=60));
             const v1Teams = teamStats.map((team,index) => ({
               ...team,
               sideLabel: index===0 ? "Équipe domicile" : "Équipe extérieure",
@@ -1247,7 +1247,7 @@
               +'</section>'
             ).join("");
             const v1Label = !sufficient ? "INDISPONIBLE" : selected ? "OUI" : "NON";
-            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Fréquence +2,5 : 65 % par équipe · exception ≥80 % / ≥60 %</span></header></section>';
+            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Fréquence +2,5 : 65 % par équipe · exception ≥75 % / ≥60 %</span></header></section>';
           })();
           
           const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
@@ -1290,7 +1290,7 @@
           const status = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT" : selected ? "OUI" : "NON";
           const selectionRule = isO25V1
             ? normalSelected ? "Règle normale : les deux côtés atteignent 65 %"
-              : exceptionSelected ? "Exception : un côté ≥ 80 % et l’autre ≥ 60 %"
+              : exceptionSelected ? "Exception : un côté ≥ 75 % et l’autre ≥ 60 %"
               : "Règle hybride non satisfaite"
             : record?.selection_rule === "one_side_at_least_80_other_at_least_60"
               ? "Exception : un côté ≥ 80 % et l’autre ≥ 60 %"
@@ -1611,12 +1611,12 @@
         })();
         renderFixedHistoricalEngine(pronostics, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 65, "over_2_5_count", [
           "Seuil normal de 65 % sur les deux équipes.",
-          "Exception inclusive : une équipe à 80 % minimum et l’autre à 60 % minimum.",
+          "Exception inclusive : une équipe à 75 % minimum et l’autre à 60 % minimum.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
-        ], {threshold:80,floor:60,inclusive:true});
+        ], {threshold:75,floor:60,inclusive:true});
         pronostics?.insertAdjacentHTML("beforeend", renderV1_1Panel("over_2_5", "O25 V1.1", "+2,5 buts"));
         renderO25V2Poisson(pronostics, o25V2Index, selectedPredictionKey);
         renderO25V21(pronostics, o25V21Index, selectedPredictionKey);
