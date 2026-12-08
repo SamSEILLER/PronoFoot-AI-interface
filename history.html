@@ -498,11 +498,11 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
   if(!v11Response.ok)throw new Error("Impossible de charger les archives V1.1.");
   if(!v1Response.ok)throw new Error("Impossible de charger les calculs V1.");
   const [archive,v11Archive,v1Archive]=await Promise.all([response.json(),v11Response.json(),v1Response.json()]);
-  // Nouveau seuil O15 : V2 et V2.1 sont réévalués à 73 % dans l’historique.
+  // Nouveau seuil O15 : V2 et V2.1 sont réévalués à 65 % dans l’historique.
   for(const record of archive.records||[]){
    if(record.market!=="o15"||!["v2","v2_1"].includes(record.engine)||!Number.isFinite(Number(record.probability_yes)))continue;
-   record.selection_threshold_pct=73;
-   record.forecast=Number(record.probability_yes)>=73?"yes":"no";
+   record.selection_threshold_pct=65;
+   record.forecast=Number(record.probability_yes)>=65?"yes":"no";
    record.selection_status=record.forecast;
    if(Number.isInteger(record.actual?.home_score)&&Number.isInteger(record.actual?.away_score)){
     record.correct=record.forecast===(record.actual.home_score+record.actual.away_score>=2?"yes":"no");
