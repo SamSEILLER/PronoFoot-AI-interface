@@ -564,7 +564,8 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
     const homePct=Number.isFinite(home.percentage)?home.percentage:null;
     const awayPct=Number.isFinite(away.percentage)?away.percentage:null;
     const mean=homePct!==null&&awayPct!==null?(homePct+awayPct)/2:null;
-    if(market==="o15")forecast=homePct!==null&&awayPct!==null?((homePct>=70&&awayPct>=70)||(homePct>85&&awayPct>=65)||(awayPct>85&&homePct>=65)?"yes":"no"):null;
+    const enoughO15=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null;
+    if(market==="o15")forecast=enoughO15?((homePct>=70&&awayPct>=70)||(homePct>85&&awayPct>=65)||(awayPct>85&&homePct>=65)?"yes":"no"):null;
     let outcomeValue=null;
     if(actual){
      const total=actual.home_score+actual.away_score;
