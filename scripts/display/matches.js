@@ -507,7 +507,7 @@
       const teamSearch = document.getElementById("matchTeamSearch");
       const competitionFilter = document.getElementById("competitionFilter");
       const countNode = document.getElementById("matchPeriodCount");
-      let activeDateFilter = "all-upcoming";
+      let activeDateFilter = "today-tomorrow";
       let activeCompetition = "";
       if (competitionFilter) {
         const competitions = new Map();
