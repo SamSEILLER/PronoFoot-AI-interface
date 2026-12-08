@@ -549,6 +549,38 @@ h1{color:var(--ink);font-size:29px;line-height:1.15;margin:3px 0 7px;font-weight
     record.correct=record.forecast===(record.actual.home_score+record.actual.away_score>=minimumGoals?"yes":"no");
    }else record.correct=null;
   }
+  // O25 V1 spécialisé : seuil 65 % ; exception inclusive >=80 % / >=60 %.
+  for(const record of archive.records||[]){
+   if(record.market!=="o25"||record.engine!=="v1"||!record.historical_frequency)continue;
+   const frequency=record.historical_frequency;
+   const home=frequency.home_team_home||{};
+   const away=frequency.away_team_away||{};
+   const minimum=Number(record.minimum_matches_per_side||2);
+   const enough=Number(home.matches_count||0)>=minimum&&Number(away.matches_count||0)>=minimum
+    &&Number.isFinite(home.frequency_pct)&&Number.isFinite(away.frequency_pct);
+   record.selection_threshold_pct=65;
+   if(!enough){
+    record.forecast=null;
+    record.selection_status="insufficient_history";
+    record.selection_rule="insufficient_history";
+    record.selection_reason="Historique domicile ou extérieur insuffisant.";
+   }else{
+    const homePct=home.frequency_pct,awayPct=away.frequency_pct;
+    const normal=homePct>=65&&awayPct>=65;
+    const exception=(homePct>=80&&awayPct>=60)||(awayPct>=80&&homePct>=60);
+    record.forecast=normal||exception?"yes":"no";
+    record.selection_status=normal||exception?"candidate":"below_threshold";
+    record.selection_rule=normal?"both_sides_at_threshold":exception?"one_side_at_least_80_other_at_least_60":"threshold_and_exception_not_met";
+    record.selection_reason=normal
+     ?"Les deux fréquences historiques atteignent le seuil de 65 %."
+     :exception
+      ?"Exception : une fréquence atteint au moins 80 % et l'autre reste au moins à 60 %."
+      :"Les deux fréquences n'atteignent pas 65 % et l'exception >=80 % / >=60 % n'est pas réunie.";
+   }
+   if(Number.isInteger(record.actual?.home_score)&&Number.isInteger(record.actual?.away_score)&&record.forecast){
+    record.correct=record.forecast===(record.actual.home_score+record.actual.away_score>=3?"yes":"no");
+   }else record.correct=null;
+  }
   const groups=new Map();
   for(const record of archive.records||[]){
    if(!record.match_id||!record.kickoff_utc)continue;
