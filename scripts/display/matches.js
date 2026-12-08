@@ -1307,19 +1307,19 @@
             const reason = record?.reason || expected.reason || "prediction_unavailable";
             section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · +1,5 buts</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(reason.replaceAll("_", " ")) + '.</p>'
-              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + Number(record?.threshold_pct ?? o15V2Data?.selection?.minimum_probability_pct ?? 70) + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
+              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 73 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
             target.appendChild(section);
             return;
           }
           const yes = Number(record.probability_yes);
           const no = Number(record.probability_no);
-          const decision = record.selection || "NON";
+          const threshold = 73;
+          const decision = yes >= threshold ? "OUI" : "NON";
           const isYes = decision === "OUI";
           const color = isYes ? "#15803d" : "#b91c1c";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lambdaHome = Number(expected.lambda_home);
           const lambdaAway = Number(expected.lambda_away);
-          const threshold = Number(record.threshold_pct ?? o15V2Data?.selection?.minimum_probability_pct ?? 70);
           section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · +1,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
@@ -1560,13 +1560,14 @@
           } else {
             const fmt = n => Number(n).toFixed(2).replace(".", ",");
             const yes = Number(record.probability_yes), no = Number(record.probability_no);
-            const decision = record.selection || "NON";
+            const threshold = 73;
+            const decision = yes >= threshold ? "OUI" : "NON";
             const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
             const teamRow = (name, data) => '<tr><td>'+escapeHtml(name)+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
             section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>Repos et fatigue · +1,5 buts</span></header>'
               + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
               + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-              + '<footer class="over15-v2-design-foot"><span>Base O15 V2 : <b>'+fmt(record.base_probability_yes)+' %</b> · Ajustement fatigue : <b>'+fmt(record.fatigue_adjustment_points)+' pt</b></span><span>Seuil : '+fmt(record.threshold_pct)+' % · non calibré</span></footer>'
+              + '<footer class="over15-v2-design-foot"><span>Base O15 V2 : <b>'+fmt(record.base_probability_yes)+' %</b> · Ajustement fatigue : <b>'+fmt(record.fatigue_adjustment_points)+' pt</b></span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer>'
               + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation">'
               + '<div class="over15-poisson-title">FORMULE O15 V2.1</div><div class="over15-poisson-formula">P(O15 V2.1) = P(O15 V2) + ajustement repos/fatigue</div>'
               + '<div class="over15-poisson-substitution">'+fmt(record.base_probability_yes)+' % '+(Number(record.fatigue_adjustment_points)>=0?"+":"−")+' '+fmt(Math.abs(Number(record.fatigue_adjustment_points)))+' pt = '+fmt(yes)+' %</div>'
@@ -1577,7 +1578,7 @@
               + '<li>Base : probabilité O15 V2 inchangée.</li>'
               + '<li>Repos ≤ 24 h : fatigue très élevée, −4 points par équipe.</li><li>Repos > 24 h à 48 h : fatigue élevée, −3 points.</li>'
               + '<li>Repos > 48 h à 72 h : fatigue modérée, −2 points.</li><li>Repos > 72 h à 96 h : fatigue faible, −1 point.</li>'
-              + '<li>Repos > 96 h : fatigue très faible, 0 point.</li><li>Les pénalités des deux équipes s’additionnent (jusqu’à −8 points). Données indisponibles : 0 point et signalement.</li><li>Seuil de sélection : 70 %.</li>'
+              + '<li>Repos > 96 h : fatigue très faible, 0 point.</li><li>Les pénalités des deux équipes s’additionnent (jusqu’à −8 points). Données indisponibles : 0 point et signalement.</li><li>Seuil de sélection : 73 %.</li>'
               + '<li>Historique partiel : 5 matchs récents maximum par compétition ; la charge réelle peut être sous-estimée.</li><li>Modèle exploratoire non calibré.</li></ul></div></details>';
           }
           pronostics.appendChild(section);
