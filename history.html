@@ -646,28 +646,6 @@ thead th.group-start{border-left:1px solid #ffffff35}
     record.correct=record.forecast===(record.actual.home_score>0&&record.actual.away_score>0?"yes":"no");
    }else record.correct=null;
   }
-  // BTTS V1.1 : seuil normal 70 % / exception inclusive 80 % et 65 %.
-  for(const item of v11Archive.matches||[]){
-   const engine=item.engines?.v1_1;
-   const prediction=engine?.prediction?.btts;
-   if(!item.match_id||!item.kickoff_utc||!prediction)continue;
-   const home=prediction.home_frequency||{},away=prediction.away_frequency||{};
-   const homePct=Number.isFinite(home.percentage)?home.percentage:null;
-   const awayPct=Number.isFinite(away.percentage)?away.percentage:null;
-   const enough=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null;
-   const normal=enough&&homePct>=70&&awayPct>=70;
-   const exception=enough&&((homePct>=80&&awayPct>=65)||(awayPct>=80&&homePct>=65));
-   const record=archive.records.find(r=>r.match_id===item.match_id&&r.market==="btts"&&r.engine==="v1_1");
-   if(record){
-    record.selection_threshold_pct=70;
-    record.forecast=enough?(normal||exception?"yes":"no"):null;
-    record.selection_status=!enough?"insufficient_history":normal||exception?"candidate":"below_threshold";
-    record.selection_rule=!enough?"insufficient_history":normal?"both_sides_at_threshold":exception?"one_side_at_least_80_other_at_least_65":"threshold_and_exception_not_met";
-    if(Number.isInteger(record.actual?.home_score)&&Number.isInteger(record.actual?.away_score)&&record.forecast){
-     record.correct=record.forecast===(record.actual.home_score>0&&record.actual.away_score>0?"yes":"no");
-    }else record.correct=null;
-   }
-  }
   const groups=new Map();
   for(const record of archive.records||[]){
    if(!record.match_id||!record.kickoff_utc)continue;
