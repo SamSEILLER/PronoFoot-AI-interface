@@ -589,7 +589,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
     const actualYes=record.market==="btts"
      ? record.actual.home_score>0&&record.actual.away_score>0
      : record.actual.home_score+record.actual.away_score>=minimumGoals;
-    record.correct=record.forecast===(actualYes?"yes":"no");
+    record.correct=decision!=="neutral"&&record.forecast===(actualYes?"yes":"no");
    }else record.correct=null;
   }
   // O25 V1 spécialisé : seuil 65 % ; exception inclusive >=75 % / >=60 %.
@@ -611,9 +611,9 @@ thead th.group-start{border-left:1px solid #ffffff35}
     const homePct=home.frequency_pct,awayPct=away.frequency_pct;
     const normal=homePct>=65&&awayPct>=65;
     const exception=(homePct>=75&&awayPct>=60)||(awayPct>=75&&homePct>=60);
-    record.forecast=normal||exception?"yes":"no";
-    record.selection_status=normal||exception?"candidate":"below_threshold";
-    record.selection_rule=normal?"both_sides_at_threshold":exception?"one_side_at_least_75_other_at_least_60":"threshold_and_exception_not_met";
+    record.forecast=normal||exception?"yes":home.frequency_pct<=30&&away.frequency_pct<=30?"no":"neutral";
+    record.selection_status=normal||exception?"candidate":record.forecast==="no"?"no":"neutral";
+    record.selection_rule=normal?"both_sides_at_threshold":exception?"one_side_over_90_other_at_least_60":record.forecast==="no"?"both_side_frequencies_lte_30_no_exception":"neutral_if_yes_not_validated";
     record.selection_reason=normal
      ?"Les deux fréquences historiques atteignent le seuil de 65 %."
      :exception
@@ -621,7 +621,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
       :"Les deux fréquences n'atteignent pas 65 % et l'exception >=75 % / >=60 % n'est pas réunie.";
    }
    if(Number.isInteger(record.actual?.home_score)&&Number.isInteger(record.actual?.away_score)&&record.forecast){
-    record.correct=record.forecast===(record.actual.home_score+record.actual.away_score>=3?"yes":"no");
+    record.correct=["yes","no"].includes(record.forecast)&&record.forecast===(record.actual.home_score+record.actual.away_score>=3?"yes":"no");
    }else record.correct=null;
   }
   // BTTS V1 : seuil normal 65 % / exception inclusive 75 % et 60 %.
@@ -636,14 +636,14 @@ thead th.group-start{border-left:1px solid #ffffff35}
    record.selection_threshold_pct=65;
    if(!enough){record.forecast=null;record.selection_status="insufficient_history";record.selection_rule="insufficient_history";}
    else{
-    const normal=home.frequency_pct>=65&&away.frequency_pct>=65;
-    const exception=(home.frequency_pct>=75&&away.frequency_pct>=60)||(away.frequency_pct>=75&&home.frequency_pct>=60);
+    const normal=home.frequency_pct>=70&&away.frequency_pct>=70;
+    const exception=(home.frequency_pct>90&&away.frequency_pct>=60)||(away.frequency_pct>90&&home.frequency_pct>=60);
     record.forecast=normal||exception?"yes":"no";
     record.selection_status=normal||exception?"candidate":"below_threshold";
     record.selection_rule=normal?"both_sides_at_threshold":exception?"one_side_at_least_75_other_at_least_60":"threshold_and_exception_not_met";
    }
    if(Number.isInteger(record.actual?.home_score)&&Number.isInteger(record.actual?.away_score)&&record.forecast){
-    record.correct=record.forecast===(record.actual.home_score>0&&record.actual.away_score>0?"yes":"no");
+    record.correct=["yes","no"].includes(record.forecast)&&record.forecast===(record.actual.home_score>0&&record.actual.away_score>0?"yes":"no");
    }else record.correct=null;
   }
   const groups=new Map();
@@ -671,7 +671,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
     const awayPct=Number.isFinite(away.percentage)?away.percentage:null;
     const mean=homePct!==null&&awayPct!==null?(homePct+awayPct)/2:null;
     const enoughO15=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null;
-    if(market==="o15")forecast=enoughO15?((homePct>=80&&awayPct>=80)||(homePct>=90&&awayPct>=65)||(awayPct>=90&&homePct>=65)?"yes":"no"):null;
+    if(market==="o15")forecast=enoughO15?((homePct>=80&&awayPct>=80)||(homePct>=90&&awayPct>=65)||(awayPct>=90&&homePct>=65)?"yes":homePct<=30&&awayPct<=30?"no":"neutral"):null;
     if(market==="btts")forecast=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null
      ?((homePct>=65&&awayPct>=65)||(homePct>=75&&awayPct>=60)||(awayPct>=75&&homePct>=60)?"yes":"no"):null;
     let outcomeValue=null;
@@ -706,9 +706,9 @@ thead th.group-start{border-left:1px solid #ffffff35}
     const mean=homePct!==null&&awayPct!==null?(homePct+awayPct)/2:null;
     const enoughO15=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null;
     const enoughO25=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null;
-    if(market==="o15")forecast=enoughO15?((homePct>=73&&awayPct>=73)||(homePct>=85&&awayPct>=65)||(awayPct>=85&&homePct>=65)?"yes":"no"):null;
-    if(market==="o25")forecast=enoughO25?((homePct>=70&&awayPct>=70)||(homePct>=80&&awayPct>=65)||(awayPct>=80&&homePct>=65)?"yes":"no"):null;
-    if(market==="btts")forecast=enoughO25?((homePct>=70&&awayPct>=70)||(homePct>=80&&awayPct>=65)||(awayPct>=80&&homePct>=65)?"yes":"no"):null;
+    if(market==="o15")forecast=enoughO15?((homePct>=73&&awayPct>=73)||(homePct>=85&&awayPct>=65)||(awayPct>=85&&homePct>=65)?"yes":homePct<=30&&awayPct<=30?"no":"neutral"):null;
+    if(market==="o25")forecast=enoughO25?((homePct>=70&&awayPct>=70)||(homePct>=80&&awayPct>=65)||(awayPct>=80&&homePct>=65)?"yes":homePct<=30&&awayPct<=30?"no":"neutral"):null;
+    if(market==="btts")forecast=enoughO25?((homePct>=70&&awayPct>=70)||(homePct>80&&awayPct>=60)||(awayPct>80&&homePct>=60)?"yes":homePct<=30&&awayPct<=30?"no":"neutral"):null;
     let outcomeValue=null;
     if(actual){
      const total=actual.home_score+actual.away_score;
