@@ -20,6 +20,8 @@ Les fichiers JSON sont publiés dans `data/` par le moteur V2 ou synchronisés d
 - `odds_latest.json` — dernier relevé des cotes Unibet ; peut légitimement contenir zéro événement.
 - `site-status.json` — fraîcheur, couverture et état des collectes.
 - `prediction-engine-v1-1.json` — variante indépendante du V1, avec seuils de décision de 85 % (+1,5), 75 % (+2,5) et 65 % (BTTS), affichée dans `index.html` et `history.html`.
+- `o15-v2-1-predictions.json` — O15 V2.1 : base O15 V2 + repos/fatigue, sans dynamique des équipes.
+- `o15-v2-2-predictions.json` — O15 V2.2 : même base que V2.1, avec le critère DYNAMIQUE DES ÉQUIPES.
 - `compositions.json` — instantanés PitchAPI, listes de titulaires/remplaçants lorsqu'elles sont fournies et statuts explicites des données indisponibles.
 
 ## Fiche match
