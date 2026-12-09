@@ -19,7 +19,7 @@ Les fichiers JSON sont publiés dans `data/` par le moteur V2 ou synchronisés d
 - `recent-form.json`, `head-to-head.json` — forme et confrontations historiques.
 - `odds_latest.json` — dernier relevé des cotes Unibet ; peut légitimement contenir zéro événement.
 - `site-status.json` — fraîcheur, couverture et état des collectes.
-- `prediction-engine-v1-1.json` — variante indépendante du V1, avec seuils de décision de 85 % (+1,5), 75 % (+2,5) et 65 % (BTTS), affichée dans `index.html` et `history.html`.
+- `prediction-engine-v1-1.json` — variante indépendante du V1, avec seuils normaux de 73 % (O15), 70 % (O25) et 70 % (BTTS), exceptions OUI conservées et verdict NON uniquement si les deux fréquences sont sous le complément du seuil normal ; les cas intermédiaires sont NEUTRES.
 - `o15-v2-1-predictions.json` — O15 V2.1 : base O15 V2 + repos/fatigue, sans dynamique des équipes.
 - `o15-v2-2-predictions.json` — O15 V2.2 : base O15 V2 + DYNAMIQUE DES ÉQUIPES uniquement, sans repos ni fatigue.
 - `o15-v2-3-predictions.json` — O15 V2.3 : base O15 V2 + critère MÉTÉO uniquement ; diagnostic qualitatif sans ajustement de probabilité.
@@ -54,3 +54,5 @@ L'indicateur de statut résume l'état technique et la fraîcheur des collectes.
 \n\n## Historique des pronostics\n\n- `history.html` affiche les snapshots spécialisés O15/O25/BTTS, les résultats finaux et les taux de réussite, avec filtres marché, moteur, statut et saison. Les moteurs V2.2 et les variantes météo sont archivés et consultables ; les anciennes entrées génériques V2/V3 ont été retirées de l'index des versions.
 - `history.html` intègre aussi le laboratoire comparatif : performances appariées par marché, ventilation par compétition/saison/mois, fiabilité des probabilités V2/V3 par bande et historique des versions moteur/archives.
 - Les rapports sont publiés dans `data/backtest/` : `backtest-report.json`, `backtest-matches.json`, `backtest-predictions-by-market.json`, `archive-quality-audit.json` et `backtest-version-history.json`.\n- `data/prediction-history.json` initialise le schéma public de l'archive. Il est volontairement vide tant que le moteur n'enregistre pas de snapshots pré-match immuables.\n- Un pronostic ne doit être évalué que si sa prévision horodatée avant le coup d'envoi et le score final sont tous deux disponibles. Les anciennes prévisions ne seront pas reconstituées à partir des données actuelles.\n
+
+Les moteurs de fréquences historiques V1 et V1.1 affichent désormais OUI / NEUTRE / NON. Les exceptions ne s'appliquent qu'au OUI ; le NON exige que les deux fréquences domicile/extérieur soient inférieures ou égales au complément du seuil normal. Les cas intermédiaires sont NEUTRES et les historiques insuffisants restent indisponibles.
