@@ -594,7 +594,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
     const actualYes=record.market==="btts"
      ? record.actual.home_score>0&&record.actual.away_score>0
      : record.actual.home_score+record.actual.away_score>=minimumGoals;
-    record.correct=decision!=="neutral"&&record.forecast===(actualYes?"yes":"no");
+    record.correct=decision==="neutral"?null:record.forecast===(actualYes?"yes":"no");
    }else record.correct=null;
   }
   // O25 V1 spécialisé : seuil 65 % ; exception inclusive >=75 % / >=60 %.
