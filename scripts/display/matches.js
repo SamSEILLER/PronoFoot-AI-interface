@@ -1702,31 +1702,53 @@
         pronosticsOver25?.insertAdjacentHTML("beforeend", renderV1_1Panel("over_2_5", "O25 V1.1", "+2,5 buts"));
         renderO25V2Poisson(pronosticsOver25, o25V2Index, selectedPredictionKey);
         renderO25V21(pronosticsOver25, o25V21Index, selectedPredictionKey);
-        const renderO25Variant = (index, version, kind) => {
-          const record=index.get(selectedPredictionKey), section=document.createElement("section");
-          section.className="over15-v2-design";
-          const weather=kind==="weather", criterion=weather?"Météo uniquement":"Dynamique des équipes";
-          if (!record || record.status!=="available") {
-            section.innerHTML='<header class="over15-v2-design-head"><strong>'+version+' · <span style="color:#64748b">INDISPONIBLE</span></strong><span>'+criterion+' · +2,5 buts</span></header><p class="match-detail-empty">Données '+version+' indisponibles pour ce match.</p>';
+        const renderO25Variant = (index, engineLabel, includeDynamics) => {
+          const record = index.get(selectedPredictionKey);
+          const section = document.createElement("section");
+          section.className = "over15-v2-design";
+          const criterionLabel = includeDynamics ? "Dynamique des équipes" : "Météo uniquement";
+          if (!record || record.status !== "available") {
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:#64748b">INDISPONIBLE</span></strong><span>'+criterionLabel+' · +2,5 buts</span></header><p class="match-detail-empty">Données '+engineLabel+' indisponibles pour ce match.</p>';
             pronosticsOver25.appendChild(section); return;
           }
-          const yes=Number(record.probability_yes), no=Number(record.probability_no), threshold=Number(record.threshold_pct||70), decision=yes>=threshold?"OUI":"NON";
-          const fmt=n=>Number(n).toFixed(2).replace(".",",");
-          let detail="";
-          if (weather) {
-            const wx=record.weather||{}, sig=wx.signals||{}, adverse=wx.adverse_signals||[];
-            const fields=[["Température","temperature_2m"," °C"],["Probabilité pluie","precipitation_probability"," %"],["Précipitations","precipitation"," mm"],["Neige","snowfall"," cm"],["Vent","wind_speed_10m"," km/h"],["Rafales","wind_gusts_10m"," km/h"],["Code WMO","weather_code",""]];
-            const rows=fields.map(([label,key,unit])=>'<tr><td>'+label+'</td><td><b>'+(sig[key]==null?"—":fmt(sig[key])+unit)+'</b></td></tr>').join("");
-            detail='<div class="over15-poisson-title">FORMULE O25 V2.3</div><div class="over15-poisson-formula">P(O25 V2.3) = P(O25 V2) + Météo</div><div class="over15-poisson-result">Probabilité conservée : <b>'+fmt(yes)+' %</b></div><div class="over15-poisson-title">CRITÈRE MÉTÉO · '+escapeHtml(wx.status||"non évaluée")+'</div><table style="width:100%;font-size:10px"><tbody>'+rows+'</tbody></table><p>'+ (adverse.length?adverse.map(escapeHtml).join(" · "):"Aucun signal météo sévère détecté.")+'</p><p>Diagnostic qualitatif uniquement : aucun point météo n’est ajouté ni retiré. Seuil O25 : '+fmt(threshold)+' % inclusif.</p>';
+          const fmt = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(2).replace(".", ",");
+          const fmtWeather = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1).replace(".", ",");
+          const yes = Number(record.probability_yes), no = Number(record.probability_no);
+          const threshold = Number(record.threshold_pct || 70), decision = yes >= threshold ? "OUI" : "NON";
+          let details = "", footer = 'Base O25 V2 : <b>'+fmt(record.base_probability_yes)+' %</b>', formula = "";
+          if (includeDynamics) {
+            const dynamics = record.team_dynamics || {}, teams = dynamics.teams || {};
+            const homeD = teams.home || {}, awayD = teams.away || {};
+            const signed = n => (Number(n)>0?"+":Number(n)<0?"−":"")+fmt(Math.abs(Number(n)||0));
+            const signal = value => !value || value.applied !== true ? '<span style="color:#94a3b8">indisponible</span>' : escapeHtml(value.diagnostic || "neutre")+' · '+signed(value.points)+' pt';
+            const row = (name,data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+signal(data.offense)+'</td><td>'+signal(data.defense)+'</td></tr>';
+            const dp = Number(record.team_dynamics_adjustment_points ?? dynamics.points ?? 0);
+            footer += ' · Dynamique : <b>'+signed(dp)+' pt</b>';
+            formula = 'P(O25 V2.2) = P(O25 V2) + dynamique des équipes';
+            details += '<div class="over15-poisson-title">DYNAMIQUE DES ÉQUIPES</div><div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Offensif</th><th>Défensif</th></tr></thead><tbody>'+row(record.home_team,homeD)+row(record.away_team,awayD)+'</tbody></table></div><p style="margin:5px 0;color:#718096;font-size:10px">Ajustement dynamique total : <b>'+signed(dp)+' pt</b>. Favorable +2 ; neutre 0 ; défavorable −2 par signal.</p>';
+            details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité O25 V2 inchangée.</li><li>Dynamique : diagnostic offensif et défensif ; favorable +2 points, neutre 0, défavorable −2 points par signal. Les diagnostics partagés comparent les 5 derniers matchs aux 5 précédents dans la même compétition et saison.</li><li>Signal dynamique indisponible : 0 point pour le signal concerné.</li><li>Seuil de sélection : '+fmt(threshold)+' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li><li>Modèle exploratoire non calibré.</li></ul>';
           } else {
-            const teams=record.team_dynamics?.teams||{}, rows=[["Domicile",teams.home],["Extérieur",teams.away]].map(([label,t])=>{t=t||{};return '<tr><td>'+label+'</td><td>'+escapeHtml(String(t.offense?.diagnostic||"indisponible"))+' ('+fmt(t.offense?.points||0)+' pt)</td><td>'+escapeHtml(String(t.defense?.diagnostic||"indisponible"))+' ('+fmt(t.defense?.points||0)+' pt)</td></tr>';}).join("");
-            detail='<div class="over15-poisson-title">FORMULE O25 V2.2</div><div class="over15-poisson-formula">P(O25 V2.2) = clamp(P(O25 V2) + dynamique des équipes, 0, 100)</div><div class="over15-poisson-result">Probabilité calculée : <b>'+fmt(yes)+' %</b></div><table style="width:100%;font-size:10px"><thead><tr><th>Équipe</th><th>Attaque</th><th>Défense</th></tr></thead><tbody>'+rows+'</tbody></table><p>Favorable +2 points, neutre 0, défavorable −2 points par signal ; maximum théorique ±8. Données absentes : 0 point, signalées indisponibles. Seuil O25 : '+fmt(threshold)+' % inclusif.</p>';
+            const wx = record.weather || {}, signals = wx.signals || {};
+            const weatherStatus = wx.status === "available" ? "ÉVALUÉE" : wx.status === "partial" ? "PARTIELLE" : "NON ÉVALUÉE";
+            const adverse = Array.isArray(wx.adverse_signals) ? wx.adverse_signals : [];
+            const labels = [["temperature_2m","Température"," °C"],["precipitation_probability","Probabilité de pluie"," %"],["precipitation","Précipitations"," mm"],["snowfall","Neige"," cm"],["wind_speed_10m","Vent"," km/h"],["wind_gusts_10m","Rafales"," km/h"],["weather_code","Code météo WMO",""]];
+            const weatherRows = labels.map(([key,label,unit]) => '<tr><td>'+label+'</td><td><b>'+fmtWeather(signals[key])+unit+'</b></td></tr>').join("");
+            const adverseHtml = adverse.length ? '<ul style="margin:6px 0;padding-left:20px">'+adverse.map(item=>'<li>'+escapeHtml(item)+'</li>').join("")+'</ul>' : '<p style="margin:6px 0">Aucun signal météo sévère détecté.</p>';
+            footer += ' · Météo : <b>'+weatherStatus+'</b>';
+            formula = 'P(O25 V2.3) = P(O25 V2) + Météo';
+            details += '<div class="over15-poisson-title">CRITÈRE MÉTÉO · '+weatherStatus+'</div><div style="overflow-x:auto"><table style="width:100%;font-size:11px;border-collapse:collapse"><tbody>'+weatherRows+'</tbody></table></div>'+adverseHtml;
+            details += '<p style="margin:6px 0;color:#718096;font-size:10px">Prévision horaire : '+escapeHtml(wx.forecast_time_utc || "indisponible")+' · Collecte : '+escapeHtml(wx.retrieved_at_utc || "indisponible")+' · Horizon : '+escapeHtml(wx.forecast_horizon || "indisponible")+'</p>';
+            details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité O25 V2 inchangée.</li><li>La météo est un contrôle qualitatif ; aucun point n’est ajouté ni retiré.</li><li>Créneau météo à 90 minutes maximum du coup d’envoi ; données absentes ou partielles signalées.</li><li>Seuil de sélection : '+fmt(threshold)+' % ; modèle non calibré.</li><li>Les seuils météo sont exploratoires et ne constituent pas une relation prédictive validée.</li></ul>';
           }
-          section.innerHTML='<header class="over15-v2-design-head"><strong>'+version+' · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>'+criterion+' · +2,5 buts</span></header><div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div><div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div><footer class="over15-v2-design-foot"><span>Base O25 V2 : <b>'+fmt(record.base_probability_yes)+' %</b></span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer><details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et le critère</summary><div class="over15-poisson-explanation">'+detail+'</div></details>';
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>'+criterionLabel+' · +2,5 buts</span></header>'
+            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
+            + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
+            + '<footer class="over15-v2-design-foot"><span>'+footer+'</span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer>'
+            + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">FORMULE '+engineLabel.toUpperCase()+'</div><div class="over15-poisson-formula">'+formula+'</div><div class="over15-poisson-result">'+(includeDynamics?'Probabilité calculée':'Probabilité conservée')+' : <b>'+fmt(yes)+' %</b></div>'+details+'</div></details>';
           pronosticsOver25.appendChild(section);
         };
-        renderO25Variant(o25V22Index,"O25 V2.2","dynamics");
-        renderO25Variant(o25V23Index,"O25 V2.3","weather");
+        renderO25Variant(o25V22Index,"O25 V2.2",true);
+        renderO25Variant(o25V23Index,"O25 V2.3",false);
         renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 70, "team_scored_count", [
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
