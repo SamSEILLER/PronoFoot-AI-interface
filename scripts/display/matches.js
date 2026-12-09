@@ -15,6 +15,8 @@
   const O15_V33_URL = "./data/o15-v3-3-predictions.json";
   const O25_V2_URL = "./data/o25-v2-predictions.json";
   const O25_V21_URL = "./data/o25-v2-1-predictions.json";
+  const O25_V22_URL = "./data/o25-v2-2-predictions.json";
+  const O25_V23_URL = "./data/o25-v2-3-predictions.json";
   const O25_V1_URL = "./data/o25-v1-predictions.json";
   const BTTS_V1_URL = "./data/btts-v1-predictions.json";
   const BTTS_V2_URL = "./data/btts-v2-predictions.json";
@@ -331,6 +333,8 @@
     fetch(O25_V21_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O25 V2.1 repos/fatigue indisponibles.", error); return null; }),
+    fetch(O25_V22_URL + "?v=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP "+r.status); return r.json(); }).catch(e => { console.warn("Données O25 V2.2 indisponibles.",e); return null; }),
+    fetch(O25_V23_URL + "?v=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP "+r.status); return r.json(); }).catch(e => { console.warn("Données O25 V2.3 indisponibles.",e); return null; }),
     fetch(O15_V1_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O15 V1 indisponibles.", error); return null; }),
@@ -360,7 +364,7 @@
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
   ])
-     .then(([matches, standings, goalPredictions, overUnderV2, o15V2Data, o15V21Data, o15V22Data, o15V33Data, o25V2Data, o25V21Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, bttsV21Data, unifiedResults, v1_1Results, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
+     .then(([matches, standings, goalPredictions, overUnderV2, o15V2Data, o15V21Data, o15V22Data, o15V33Data, o25V2Data, o25V21Data, o25V22Data, o25V23Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, bttsV21Data, unifiedResults, v1_1Results, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -373,6 +377,8 @@
       const o15V33Index = new Map(Object.entries(o15V33Data?.matches && typeof o15V33Data.matches === "object" ? o15V33Data.matches : {}));
       const o25V2Index = new Map(Object.entries(o25V2Data?.matches && typeof o25V2Data.matches === "object" ? o25V2Data.matches : {}));
       const o25V21Index = new Map(Object.entries(o25V21Data?.matches && typeof o25V21Data.matches === "object" ? o25V21Data.matches : {}));
+       const o25V22Index = new Map(Object.entries(o25V22Data?.matches && typeof o25V22Data.matches === "object" ? o25V22Data.matches : {}));
+       const o25V23Index = new Map(Object.entries(o25V23Data?.matches && typeof o25V23Data.matches === "object" ? o25V23Data.matches : {}));
       const o15V1Index = new Map(Object.entries(o15V1Data?.matches && typeof o15V1Data.matches === "object" ? o15V1Data.matches : {}));
       const o25V1Index = new Map(Object.entries(o25V1Data?.matches && typeof o25V1Data.matches === "object" ? o25V1Data.matches : {}));
       const bttsV1Index = new Map(Object.entries(bttsV1Data?.matches && typeof bttsV1Data.matches === "object" ? bttsV1Data.matches : {}));
@@ -1696,6 +1702,31 @@
         pronosticsOver25?.insertAdjacentHTML("beforeend", renderV1_1Panel("over_2_5", "O25 V1.1", "+2,5 buts"));
         renderO25V2Poisson(pronosticsOver25, o25V2Index, selectedPredictionKey);
         renderO25V21(pronosticsOver25, o25V21Index, selectedPredictionKey);
+        const renderO25Variant = (index, version, kind) => {
+          const record=index.get(selectedPredictionKey), section=document.createElement("section");
+          section.className="over15-v2-design";
+          const weather=kind==="weather", criterion=weather?"Météo uniquement":"Dynamique des équipes";
+          if (!record || record.status!=="available") {
+            section.innerHTML='<header class="over15-v2-design-head"><strong>'+version+' · <span style="color:#64748b">INDISPONIBLE</span></strong><span>'+criterion+' · +2,5 buts</span></header><p class="match-detail-empty">Données '+version+' indisponibles pour ce match.</p>';
+            pronosticsOver25.appendChild(section); return;
+          }
+          const yes=Number(record.probability_yes), no=Number(record.probability_no), threshold=Number(record.threshold_pct||70), decision=yes>=threshold?"OUI":"NON";
+          const fmt=n=>Number(n).toFixed(2).replace(".",",");
+          let detail="";
+          if (weather) {
+            const wx=record.weather||{}, sig=wx.signals||{}, adverse=wx.adverse_signals||[];
+            const fields=[["Température","temperature_2m"," °C"],["Probabilité pluie","precipitation_probability"," %"],["Précipitations","precipitation"," mm"],["Neige","snowfall"," cm"],["Vent","wind_speed_10m"," km/h"],["Rafales","wind_gusts_10m"," km/h"],["Code WMO","weather_code",""]];
+            const rows=fields.map(([label,key,unit])=>'<tr><td>'+label+'</td><td><b>'+(sig[key]==null?"—":fmt(sig[key])+unit)+'</b></td></tr>').join("");
+            detail='<div class="over15-poisson-title">FORMULE O25 V2.3</div><div class="over15-poisson-formula">P(O25 V2.3) = P(O25 V2) + Météo</div><div class="over15-poisson-result">Probabilité conservée : <b>'+fmt(yes)+' %</b></div><div class="over15-poisson-title">CRITÈRE MÉTÉO · '+escapeHtml(wx.status||"non évaluée")+'</div><table style="width:100%;font-size:10px"><tbody>'+rows+'</tbody></table><p>'+ (adverse.length?adverse.map(escapeHtml).join(" · "):"Aucun signal météo sévère détecté.")+'</p><p>Diagnostic qualitatif uniquement : aucun point météo n’est ajouté ni retiré. Seuil O25 : '+fmt(threshold)+' % inclusif.</p>';
+          } else {
+            const teams=record.team_dynamics?.teams||{}, rows=[["Domicile",teams.home],["Extérieur",teams.away]].map(([label,t])=>{t=t||{};return '<tr><td>'+label+'</td><td>'+escapeHtml(String(t.offense?.diagnostic||"indisponible"))+' ('+fmt(t.offense?.points||0)+' pt)</td><td>'+escapeHtml(String(t.defense?.diagnostic||"indisponible"))+' ('+fmt(t.defense?.points||0)+' pt)</td></tr>';}).join("");
+            detail='<div class="over15-poisson-title">FORMULE O25 V2.2</div><div class="over15-poisson-formula">P(O25 V2.2) = clamp(P(O25 V2) + dynamique des équipes, 0, 100)</div><div class="over15-poisson-result">Probabilité calculée : <b>'+fmt(yes)+' %</b></div><table style="width:100%;font-size:10px"><thead><tr><th>Équipe</th><th>Attaque</th><th>Défense</th></tr></thead><tbody>'+rows+'</tbody></table><p>Favorable +2 points, neutre 0, défavorable −2 points par signal ; maximum théorique ±8. Données absentes : 0 point, signalées indisponibles. Seuil O25 : '+fmt(threshold)+' % inclusif.</p>';
+          }
+          section.innerHTML='<header class="over15-v2-design-head"><strong>'+version+' · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>'+criterion+' · +2,5 buts</span></header><div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div><div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div><footer class="over15-v2-design-foot"><span>Base O25 V2 : <b>'+fmt(record.base_probability_yes)+' %</b></span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer><details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et le critère</summary><div class="over15-poisson-explanation">'+detail+'</div></details>';
+          pronosticsOver25.appendChild(section);
+        };
+        renderO25Variant(o25V22Index,"O25 V2.2","dynamics");
+        renderO25Variant(o25V23Index,"O25 V2.3","weather");
         renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 70, "team_scored_count", [
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
