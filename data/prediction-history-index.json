@@ -20,23 +20,6 @@
       "engine_model": "historical_team_goal_frequency_v1_1_market_thresholds",
       "status": "experimental",
       "description": "Variante indépendante du V1 : conserve exactement les fréquences historiques V1 et applique un seuil aux deux équipes selon le marché : 85 % pour +1,5 buts, 75 % pour +2,5 buts et 65 % pour BTTS. Minimum 2 matchs valides par équipe. Fréquences descriptives, pas des probabilités calibrées. Seuils expérimentaux issus du backtest historique disponible."
-    },
-    {
-      "id": "poisson-v2",
-      "label": "Moteur V2 — Poisson +1.5 / +2.5 / BTTS",
-      "archive": "prediction-history-v2-poisson.json",
-      "engine_model": "independent_poisson_total_goals_v1",
-      "created_at_utc": "2026-11-29T13:00:00Z",
-      "status": "experimental",
-      "description": "Moteur Poisson indépendant V2 : Over 1.5, Over 2.5 et BTTS. Les trois marchés sont calculés à partir des lambdas domicile et extérieur; BTTS Oui = (1 − e^−λ domicile) × (1 − e^−λ extérieur). Seuil de décision 70 %. Snapshots uniquement à J-1. Modèle non calibré."
-    },
-    {
-      "id": "poisson-v3",
-      "label": "Moteur V3 — Poisson +1.5 / +2.5 / BTTS + filtres",
-      "archive": "prediction-history-v3-poisson.json",
-      "engine_model": "v3_snapshot_lambdas_poisson_markets_context_v1",
-      "status": "experimental",
-      "description": "Archive V3 : probabilités finales recalculées depuis les probabilités de base live, puis ajustées avec les critères de dynamique, repos/fatigue et météo/température selon les règles V3. Les ajustements et leurs sources sont enregistrés dans chaque snapshot. Ajustements exploratoires non calibrés; seuil 70 %."
     }
   ]
 }
