@@ -12,7 +12,7 @@
   const O15_V2_URL = "./data/o15-v2-predictions.json";
   const O15_V21_URL = "./data/o15-v2-1-predictions.json";
   const O15_V22_URL = "./data/o15-v2-2-predictions.json";
-  const O15_V33_URL = "./data/o15-v3-3-predictions.json";
+  const O15_V33_URL = "./data/o15-v2-3-predictions.json";
   const O25_V2_URL = "./data/o25-v2-predictions.json";
   const O25_V21_URL = "./data/o25-v2-1-predictions.json";
   const O25_V22_URL = "./data/o25-v2-2-predictions.json";
