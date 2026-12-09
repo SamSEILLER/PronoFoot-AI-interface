@@ -583,8 +583,13 @@ thead th.group-start{border-left:1px solid #ffffff35}
    const threshold=record.market==="o15"?65:70;
    const minimumGoals=record.market==="o25"?3:2;
    record.selection_threshold_pct=threshold;
-   record.forecast=Number(record.probability_yes)>=threshold?"yes":"no";
-   record.selection_status=record.forecast;
+   const probabilityYes=Number(record.probability_yes);
+    const probabilityNo=Number.isFinite(Number(record.probability_no))?Number(record.probability_no):100-probabilityYes;
+    const decision=probabilityYes>=threshold?"yes":probabilityNo>70?"no":"neutral";
+    record.probability_no=probabilityNo;
+    record.forecast=decision;
+    record.selection_status=decision;
+    record.selection_rule="oui_threshold_then_probability_no_strictly_gt_70_else_neutral";
    if(Number.isInteger(record.actual?.home_score)&&Number.isInteger(record.actual?.away_score)){
     const actualYes=record.market==="btts"
      ? record.actual.home_score>0&&record.actual.away_score>0
@@ -672,8 +677,10 @@ thead th.group-start{border-left:1px solid #ffffff35}
     const mean=homePct!==null&&awayPct!==null?(homePct+awayPct)/2:null;
     const enoughO15=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null;
     if(market==="o15")forecast=enoughO15?((homePct>=80&&awayPct>=80)||(homePct>=90&&awayPct>=65)||(awayPct>=90&&homePct>=65)?"yes":homePct<=30&&awayPct<=30?"no":"neutral"):null;
-    if(market==="btts")forecast=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null
-     ?((homePct>=65&&awayPct>=65)||(homePct>=75&&awayPct>=60)||(awayPct>=75&&homePct>=60)?"yes":"no"):null;
+     if(market==="o25")forecast=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null
+      ?((homePct>=65&&awayPct>=65)||(homePct>=75&&awayPct>=60)||(awayPct>=75&&homePct>=60)?"yes":homePct<=30&&awayPct<=30?"no":"neutral"):null;
+     if(market==="btts")forecast=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null
+     ?((homePct>=70&&awayPct>=70)||(homePct>90&&awayPct>=60)||(awayPct>90&&homePct>=60)?"yes":homePct<=30&&awayPct<=30?"no":"neutral"):null;
     let outcomeValue=null;
     if(actual){
      const total=actual.home_score+actual.away_score;
