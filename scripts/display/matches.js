@@ -462,7 +462,7 @@
             : marketKey === "over_1_5"
               ? '<li>Seuil normal : au moins 73 % pour chacune des deux équipes.</li>'
                 + '<li>Exception OUI : une équipe à 85 % minimum et l’autre à 65 % minimum.</li>'
-                + '<li>NON sans exception : les deux fréquences sont au plus à 27 % ; sinon NEUTRE si le OUI n’est pas validé.</li>'
+                + '<li>NON sans exception : les deux fréquences sont au plus à 30 % ; sinon NEUTRE si le OUI n’est pas validé.</li>'
                 + '<li>Minimum : 2 matchs par équipe.</li>'
                 + '<li>Maximum : 10 matchs par équipe (les 10 plus récents).</li>'
                 + '<li>Historique de la même compétition et de la même saison, avant le coup d’envoi.</li>'
@@ -1333,7 +1333,7 @@
               ? record.selection_status === "candidate"
               : hybridSelected;
           const complementNo = homePct !== null && awayPct !== null
-            && homePct <= 100 - fixedThreshold && awayPct <= 100 - fixedThreshold;
+            && homePct <= 30 && awayPct <= 30;
           const selectionVerdict = record?.selection_verdict
             || (selected ? "yes" : complementNo ? "no" : "neutral");
           const status = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT"
@@ -1343,7 +1343,7 @@
             : (isO25V1 || isBttsV1)
             ? normalSelected ? "Règle normale : les deux côtés atteignent le seuil"
               : exceptionSelected ? "Exception OUI conservée"
-              : "Règle NON sans exception : les deux côtés sous le complément du seuil"
+              : "Règle NON sans exception : les deux fréquences sont ≤30 %"
             : record?.selection_rule === "one_side_at_least_80_other_at_least_60"
               ? "Exception : un côté ≥ 80 % et l’autre ≥ 60 %"
               : record?.selection_rule === "one_side_at_least_90_other_at_least_65"
@@ -1376,7 +1376,7 @@
           const home = history.home || {}, away = history.away || {};
           const pct = value => value == null || !Number.isFinite(Number(value)) ? "indisponible" : fmt(value) + " %";
           const sample = value => Number.isFinite(Number(value)) ? " (" + Number(value) + " matchs)" : "";
-          return '<li>NON sans exception : les deux fréquences doivent être inférieures ou égales au seuil NON applicable (' + pct(record?.no_threshold_pct) + ') ; sinon NEUTRE si le OUI n’est pas validé.</li>'
+          return '<li>NON sans exception : probabilité NON = 100 % − probabilité OUI ; NON uniquement si elle est strictement supérieure à 70 % (' + pct(record?.probability_no) + ') ; sinon NEUTRE si le OUI n’est pas validé.</li>'
             + '<li>Fréquence recevant à domicile : ' + pct(home.frequency_pct) + sample(home.sample_size) + ' ; fréquence visiteur à l’extérieur : ' + pct(away.frequency_pct) + sample(away.sample_size) + '.</li>';
         };
         const renderO15V2Poisson = (target, index, matchId) => {
@@ -1636,7 +1636,7 @@
         renderFixedHistoricalEngine(pronostics, o15V1Index, selectedPredictionKey, "O15 V1", "+1,5 buts", 80, "over_1_5_count", [
           "Seuil normal de 80 % sur les deux équipes.",
           "Exception OUI : une équipe à 90 % minimum et l’autre à 65 % minimum.",
-          "NON sans exception : les deux fréquences sont au plus à 20 % ; sinon NEUTRE si le OUI n’est pas validé.",
+          "NON sans exception : les deux fréquences sont au plus à 30 % ; sinon NEUTRE si le OUI n’est pas validé.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
@@ -1733,7 +1733,7 @@
         renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 65, "over_2_5_count", [
           "Seuil normal de 65 % sur les deux équipes.",
           "Exception OUI inclusive : une équipe à 75 % minimum et l’autre à 60 % minimum.",
-          "NON sans exception : les deux fréquences sont au plus à 35 % ; sinon NEUTRE si le OUI n’est pas validé.",
+          "NON sans exception : les deux fréquences sont au plus à 30 % ; sinon NEUTRE si le OUI n’est pas validé.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
