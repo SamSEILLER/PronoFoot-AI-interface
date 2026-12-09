@@ -1359,6 +1359,8 @@
           const isYes = decision === "OUI";
           const color = isYes ? "#15803d" : "#b91c1c";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
+          const fmtPct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
+          const fmtPct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lambdaHome = Number(expected.lambda_home);
           const lambdaAway = Number(expected.lambda_away);
           section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · +1,5 buts</span></header>'
@@ -1778,6 +1780,7 @@
           const total = Number(breakdown.total_adjustment || 0);
           const base = Number.isFinite(Number(breakdown.base_probability_yes)) ? Number(breakdown.base_probability_yes) : null;
           const fmt = value => Number(value).toFixed(2).replace(".", ",");
+          const fmtPct = value => Number(value).toFixed(2).replace(".", ",");
           const signed = value => (value > 0 ? "+" : "") + fmt(value);
           const homeName = escapeHtml(selectedDetailMatch.home_team || "Équipe domicile");
           const awayName = escapeHtml(selectedDetailMatch.away_team || "Équipe extérieur");
@@ -1899,6 +1902,7 @@
             const verdict = String(market.prediction || "INDISPONIBLE");
             const color = verdict === "OUI" ? "#15803d" : "#b91c1c";
             const fmt = value => value.toFixed(2).replace(".",",");
+            const fmtPct = value => value.toFixed(2).replace(".",",");
             const lh = Number(engine.lambda_home), la = Number(engine.lambda_away);
             const lambdaText = Number.isFinite(lh) && Number.isFinite(la) ? "λ domicile : "+lh.toFixed(2)+" · λ extérieur : "+la.toFixed(2) : "Paramètres λ indisponibles";
             return '<section class="over15-v2-design over15-v2-btts">'
