@@ -1800,8 +1800,6 @@
             + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">FORMULE '+engineLabel.toUpperCase()+'</div><div class="over15-poisson-formula">'+formula+'</div><div class="over15-poisson-result">'+(includeDynamics?'Probabilité calculée':'Probabilité conservée')+' : <b>'+fmt(yes)+' %</b></div>'+details+'</div></details>';
           target.appendChild(section);
         };
-        renderBttsVariant(pronosticsBtts,bttsV22Index,"BTTS V2.2",true);
-        renderBttsVariant(pronosticsBtts,bttsV23Index,"BTTS V2.3",false);
         renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 70, "team_scored_count", [
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
@@ -1816,6 +1814,8 @@
         pronosticsBtts?.insertAdjacentHTML("beforeend", renderV1_1Panel("btts", "BTTS V1.1", "BTTS"));
         renderBttsV2Poisson(pronosticsBtts, bttsV2Index, selectedPredictionKey);
         renderBttsV21(pronosticsBtts, bttsV21Index, selectedPredictionKey);
+        renderBttsVariant(pronosticsBtts,bttsV22Index,"BTTS V2.2",true);
+        renderBttsVariant(pronosticsBtts,bttsV23Index,"BTTS V2.3",false);
         const renderOverUnderV2 = (panel, marketKey, label) => {
           if (!panel) return;
           const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
