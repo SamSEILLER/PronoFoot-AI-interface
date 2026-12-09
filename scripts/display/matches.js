@@ -1689,7 +1689,7 @@
             + adverseHtml
             + '<p style="margin:6px 0;color:#718096;font-size:10px">Prévision horaire : '+escapeHtml(wx.forecast_time_utc || "indisponible")+' · Collecte : '+escapeHtml(wx.retrieved_at_utc || "indisponible")+' · Horizon : '+escapeHtml(wx.forecast_horizon || "indisponible")+'</p>'
             + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>O15 V2.3 reprend la probabilité de base O15 V2 sans modification.</li><li>La météo est un contrôle qualitatif ; aucun point n&#39;est ajouté ni retiré.</li><li>Seuil de sélection : '+fmt(threshold)+' % ; modèle non calibré.</li><li>Les seuils météo sont exploratoires et ne constituent pas une relation prédictive validée.</li></ul>';
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2.3 · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>Météo uniquement · +1,5 buts</span></header>'
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2.3 · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+decision+'</span></strong><span>Météo uniquement · +1,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmtPct(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmtPct(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Base O15 V2 : <b>'+fmtPct(record.base_probability_yes)+' %</b> · Météo : <b>'+weatherStatus+'</b></span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer>'
@@ -1884,7 +1884,7 @@
           const no = Math.round((100-yes)*100)/100;
           const threshold = Number(market.threshold || engine.threshold || 70);
           const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
-          const color = decision === "OUI" ? "#15803d" : "#b91c1c";
+          const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const dynamic = Number(breakdown.dynamic_adjustment || 0);
           const fatigue = Number(breakdown.fatigue_adjustment || 0);
           const weather = Number(breakdown.weather_adjustment || 0);
