@@ -1403,7 +1403,7 @@
             + '<li>Maximum 10 matchs par équipe : les 10 plus récents dans le contexte domicile/extérieur correspondant.</li>'
             + '<li>Moyennes de compétition calculées sur tous les matchs admissibles disponibles ; aucun minimum de 5 matchs imposé.</li>'
             + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
-            + '<li>Seuil de sélection : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil, sinon NON.</li>'
+            + '<li>Seuil de sélection : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint le seuil, NON si elle est inférieure ou égale au seuil complémentaire (100 % − seuil), NEUTRE entre les deux.</li>'
             + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></div></details>';
           target.appendChild(section);
@@ -1431,7 +1431,7 @@
           const threshold = 70;
           const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
           const isYes = decision === "OUI";
-          const color = isYes ? "#15803d" : "#b91c1c";
+          const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lambdaHome = Number(expected.lambda_home);
           const lambdaAway = Number(expected.lambda_away);
@@ -1529,7 +1529,7 @@
           const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
           const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
           const teamRow = (name, data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+escapeHtml(decision)+'</span></strong><span>Repos et fatigue · les deux équipes marquent</span></header>'
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+escapeHtml(decision)+'</span></strong><span>Repos et fatigue · les deux équipes marquent</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmtPct(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmtPct(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="BTTS OUI '+fmtPct(yes)+' %, NON '+fmtPct(no)+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Base BTTS V2 : <b>'+fmtPct(record.base_probability_yes)+' %</b> · Ajustement fatigue : <b>'+fmt(record.fatigue_adjustment_points)+' pt</b></span><span>Seuil : <b>'+fmt(threshold)+' %</b> · non calibré</span></footer>'
@@ -1643,7 +1643,7 @@
             details += '<div class="over15-poisson-title">DYNAMIQUE DES ÉQUIPES</div><div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Offensif</th><th>Défensif</th></tr></thead><tbody>'+row(record.home_team,homeD)+row(record.away_team,awayD)+'</tbody></table></div><p style="margin:5px 0;color:#718096;font-size:10px">Ajustement dynamique total : <b>'+signed(dp)+' pt</b>. Favorable +2 ; neutre 0 ; défavorable −2 par signal.</p>';
           }
           details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité O15 V2 inchangée.</li>'+(includeDynamics?'':'<li>Repos ≤ 24 h : −4 points ; 24–48 h : −3 ; 48–72 h : −2 ; 72–96 h : −1 ; plus de 96 h : 0 point par équipe.</li><li>Les pénalités de repos des deux équipes s’additionnent.</li>')+''+(includeDynamics?'<li>Dynamique : diagnostic offensif et défensif ; favorable +2 points, neutre 0, défavorable −2 points par signal. Les diagnostics partagés comparent les 5 derniers matchs aux 5 précédents dans la même compétition et saison.</li><li>Signal dynamique indisponible : 0 point pour le signal concerné.</li>':'')+'<li>Seuil de sélection : '+fmt(threshold)+' % ; modèle non calibré.</li>'+(includeDynamics?'':'<li>Historique de repos partiel : 5 matchs récents maximum par compétition.</li>')+'</ul>';
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>'+(includeDynamics?'Dynamique des équipes':'Repos et fatigue')+' · +1,5 buts</span></header>'
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+decision+'</span></strong><span>'+(includeDynamics?'Dynamique des équipes':'Repos et fatigue')+' · +1,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>'+footer+'</span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer>'
@@ -1841,8 +1841,8 @@
             const threshold = Number(market.threshold ?? engine.thresholds?.[marketKey] ?? engine.threshold ?? 70);
             const decision = market.prediction || (yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE");
             const isYes = decision === "OUI";
-            const decisionColor = isYes ? "#15803d" : "#b91c1c";
-            const decisionBg = isYes ? "#eaf8ef" : "#fff0e4";
+            const decisionColor = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
+            const decisionBg = decision === "OUI" ? "#eaf8ef" : decision === "NON" ? "#fff0e4" : "#f1f5f9";
             const probabilityYes = yes.toFixed(2).replace(".",",");
             const probabilityNo = no.toFixed(2).replace(".",",");
             section.innerHTML = '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 · <span style="color:'+decisionColor+'">'+decision+'</span></strong><span>Poisson · <b>'+label+'</b></span></header>'
