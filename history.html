@@ -400,8 +400,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
     :"Aucun moteur ne dispose actuellement de pronostics OUI évalués pour ce marché";
    rateEl.classList.toggle("waiting",!winner);
   }
-  const enginesWithResults=rowsByEngine.filter(row=>records.some(r=>r.engine===row.id&&MARKET_ORDER.includes(r.market)&&typeof r.correct==="boolean"));
-  $("performance-body").innerHTML=enginesWithResults.map(row=>{
+  $("performance-body").innerHTML=rowsByEngine.map(row=>{
    let tr='<tr><td><span class="engine-name">'+ENGINE_NAMES[row.id]+'</span></td>';
    row.cells.forEach((cell,index)=>{
     const market=MARKET_ORDER[index];
