@@ -1153,6 +1153,8 @@
         const overview = detailPanel.querySelector('[data-detail-panel="overview"]');
         const experiment = detailPanel.querySelector('[data-detail-panel="experimentation"]');
         const pronostics = detailPanel.querySelector('[data-detail-panel="pronostics"]');
+        const pronosticsOver25 = detailPanel.querySelector('[data-detail-panel="pronostics-over25"]');
+        const pronosticsBtts = detailPanel.querySelector('[data-detail-panel="pronostics-btts"]');
         const experimentOver25 = detailPanel.querySelector('[data-detail-panel="experimentation-over25"]');
         const experimentBtts = detailPanel.querySelector('[data-detail-panel="experimentation-btts"]');
         const odds = detailPanel.querySelector('[data-detail-panel="odds"]');
@@ -1163,6 +1165,8 @@
         if (overview) renderHistoryOverview(overview, selectedDetailMatch);
         if (experiment) experiment.replaceChildren();
         if (pronostics) pronostics.replaceChildren();
+        if (pronosticsOver25) pronosticsOver25.replaceChildren();
+        if (pronosticsBtts) pronosticsBtts.replaceChildren();
         if (experimentOver25) experimentOver25.replaceChildren();
         if (experimentBtts) experimentBtts.replaceChildren();
         if (odds) renderOdds(odds, selectedDetailMatch);
@@ -1681,7 +1685,7 @@
           pronostics.appendChild(section);
         };
         renderO15V33Weather();
-        renderFixedHistoricalEngine(pronostics, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 65, "over_2_5_count", [
+        renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 65, "over_2_5_count", [
           "Seuil normal de 65 % sur les deux équipes.",
           "Exception inclusive : une équipe à 75 % minimum et l’autre à 60 % minimum.",
           "Minimum : 2 matchs par équipe.",
@@ -1689,10 +1693,10 @@
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ], {threshold:75,floor:60,inclusive:true});
-        pronostics?.insertAdjacentHTML("beforeend", renderV1_1Panel("over_2_5", "O25 V1.1", "+2,5 buts"));
-        renderO25V2Poisson(pronostics, o25V2Index, selectedPredictionKey);
-        renderO25V21(pronostics, o25V21Index, selectedPredictionKey);
-        renderFixedHistoricalEngine(pronostics, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 70, "team_scored_count", [
+        pronosticsOver25?.insertAdjacentHTML("beforeend", renderV1_1Panel("over_2_5", "O25 V1.1", "+2,5 buts"));
+        renderO25V2Poisson(pronosticsOver25, o25V2Index, selectedPredictionKey);
+        renderO25V21(pronosticsOver25, o25V21Index, selectedPredictionKey);
+        renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 70, "team_scored_count", [
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
           "Le but de l’adversaire n’est pas nécessaire.",
@@ -1703,9 +1707,9 @@
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ], {threshold:75,floor:60,inclusive:true});
-        pronostics?.insertAdjacentHTML("beforeend", renderV1_1Panel("btts", "BTTS V1.1", "BTTS"));
-        renderBttsV2Poisson(pronostics, bttsV2Index, selectedPredictionKey);
-        renderBttsV21(pronostics, bttsV21Index, selectedPredictionKey);
+        pronosticsBtts?.insertAdjacentHTML("beforeend", renderV1_1Panel("btts", "BTTS V1.1", "BTTS"));
+        renderBttsV2Poisson(pronosticsBtts, bttsV2Index, selectedPredictionKey);
+        renderBttsV21(pronosticsBtts, bttsV21Index, selectedPredictionKey);
         const renderOverUnderV2 = (panel, marketKey, label) => {
           if (!panel) return;
           const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
@@ -1749,7 +1753,7 @@
           }
           panel.appendChild(section);
         };
-        renderOverUnderV2(experiment.querySelector(".over15-engine-container"), "over_1_5", "Over 1.5");
+        renderOverUnderV2(pronostics, "over_1_5", "Over 1.5");
         const renderOverUnderV3 = (panel, marketKey, marketLabel) => {
           if (!panel) return;
           const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
@@ -1846,7 +1850,7 @@
             + '</div></details>';
           panel.appendChild(section);
         };
-        renderOverUnderV2(experimentOver25.querySelector(".over15-engine-container"), "over_2_5", "Over 2.5");
+        renderOverUnderV2(pronosticsOver25, "over_2_5", "Over 2.5");
         const renderBttsExperiment = () => {
           if (!experimentBtts) return;
           const sides = [
@@ -2302,9 +2306,9 @@
                 if (teamStats) {
           renderRecentTeamStats();
         }
-        renderOverUnderV3(experiment.querySelector(".over15-engine-container"), "over_1_5", "Over 1.5");
-        renderOverUnderV3(experimentOver25?.querySelector(".over15-engine-container"), "over_2_5", "Over 2.5");
-        renderOverUnderV3(experimentBtts?.querySelector(".over15-v3-btts-container"), "btts", "BTTS");
+        renderOverUnderV3(pronostics, "over_1_5", "Over 1.5");
+        renderOverUnderV3(pronosticsOver25, "over_2_5", "Over 2.5");
+        renderOverUnderV3(pronosticsBtts, "btts", "BTTS");
         if (shots) shots.innerHTML = renderRecentShots();
       };
       const selectMatch = (card, match) => {
@@ -2403,8 +2407,16 @@
                 <div class="match-detail-accordion-body" data-detail-panel="overview">Chargement des données…</div>
               </details>
               <details class="match-detail-accordion" name="match-detail">
-                <summary><span class="match-detail-accordion-icon">🎯</span><span>Pronostics</span><span class="match-detail-accordion-chevron" aria-hidden="true">⌄</span></summary>
+                <summary><span class="match-detail-accordion-icon">🎯</span><span>Pronostics +1.5 Buts</span><span class="match-detail-accordion-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="match-detail-accordion-body" data-detail-panel="pronostics"></div>
+              </details>
+              <details class="match-detail-accordion" name="match-detail">
+                <summary><span class="match-detail-accordion-icon">🎯</span><span>Pronostics +2,5 Buts</span><span class="match-detail-accordion-chevron" aria-hidden="true">⌄</span></summary>
+                <div class="match-detail-accordion-body" data-detail-panel="pronostics-over25"></div>
+              </details>
+              <details class="match-detail-accordion" name="match-detail">
+                <summary><span class="match-detail-accordion-icon">🎯</span><span>Pronostics BTTS</span><span class="match-detail-accordion-chevron" aria-hidden="true">⌄</span></summary>
+                <div class="match-detail-accordion-body" data-detail-panel="pronostics-btts"></div>
               </details>
               
               
