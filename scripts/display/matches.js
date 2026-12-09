@@ -2411,7 +2411,7 @@
                 <div class="match-detail-accordion-body" data-detail-panel="pronostics"></div>
               </details>
               <details class="match-detail-accordion" name="match-detail">
-                <summary><span class="match-detail-accordion-icon">🎯</span><span>Pronostics +2,5 Buts</span><span class="match-detail-accordion-chevron" aria-hidden="true">⌄</span></summary>
+                <summary><span class="match-detail-accordion-icon">🎯</span><span>Pronostics +2.5 Buts</span><span class="match-detail-accordion-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="match-detail-accordion-body" data-detail-panel="pronostics-over25"></div>
               </details>
               <details class="match-detail-accordion" name="match-detail">
