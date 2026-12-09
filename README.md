@@ -25,6 +25,8 @@ Les fichiers JSON sont publiés dans `data/` par le moteur V2 ou synchronisés d
 - `o15-v3-3-predictions.json` — O15 V3.3 : base O15 V2 + critère MÉTÉO uniquement ; diagnostic qualitatif sans ajustement de probabilité.
 - `o25-v2-2-predictions.json` — O25 V2.2 : base O25 V2 + DYNAMIQUE DES ÉQUIPES uniquement ; seuil O25 conservé à 70 %.
 - `o25-v2-3-predictions.json` — O25 V2.3 : base O25 V2 + critère MÉTÉO uniquement ; diagnostic qualitatif sans ajustement, seuil O25 conservé à 70 %.
+- `btts-v2-2-predictions.json` — BTTS V2.2 : base BTTS V2 + DYNAMIQUE DES ÉQUIPES uniquement ; seuil BTTS conservé à 70 %.
+- `btts-v2-3-predictions.json` — BTTS V2.3 : base BTTS V2 + critère MÉTÉO uniquement ; diagnostic qualitatif sans ajustement, seuil BTTS conservé à 70 %.
 - `compositions.json` — instantanés PitchAPI, listes de titulaires/remplaçants lorsqu'elles sont fournies et statuts explicites des données indisponibles.
 
 ## Fiche match
