@@ -1648,6 +1648,7 @@
             ["precipitation","Précipitations"," mm"],
             ["snowfall","Neige"," cm"],
             ["wind_speed_10m","Vent"," km/h"],
+            ["wind_gusts_10m","Rafales"," km/h"],
             ["weather_code","Code météo WMO",""]
           ];
           const weatherRows = labels.map(([key,label,unit]) => '<tr><td>'+label+'</td><td><b>'+fmt(signals[key])+unit+'</b></td></tr>').join("");
