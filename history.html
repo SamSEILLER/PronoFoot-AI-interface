@@ -477,7 +477,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
    const engine=record.engine.toUpperCase().replace("_",".");
    return '<span class="prediction '+(yes?"yes":"no")+' best-engine-prediction"'+(title?' title="'+esc(title)+'"':'')+'>'+engine+' · '+(neutral?"NEUTRE":yes?"OUI":"NON")+(pct!=="—"?" · "+esc(pct):"")+'</span>';
   }
-  const verdict='<span class="prediction '+(yes?"yes":"no")+'">'+(yes?"Oui":"Non")+'</span>';
+  const verdict='<span class="prediction '+(neutral?"neutral":yes?"yes":"no")+'">'+(neutral?"Neutre":yes?"Oui":"Non")+'</span>';
   if(!showPercent)return verdict;
   return verdict+' <span class="probability"'+(title?' title="'+esc(title)+'"':'')+'>'+esc(probabilityLabel(record)+pct)+'</span>';
  }
