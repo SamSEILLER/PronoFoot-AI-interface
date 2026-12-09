@@ -1800,8 +1800,6 @@
             + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">FORMULE '+engineLabel.toUpperCase()+'</div><div class="over15-poisson-formula">'+formula+'</div><div class="over15-poisson-result">'+(includeDynamics?'Probabilité calculée':'Probabilité conservée')+' : <b>'+fmt(yes)+' %</b></div>'+details+'</div></details>';
           target.appendChild(section);
         };
-        renderBTTSVariant(o25V22Index,"BTTS V2.2",true);
-        renderBTTSVariant(o25V23Index,"BTTS V2.3",false);
         renderBttsVariant(pronosticsBtts,bttsV22Index,"BTTS V2.2",true);
         renderBttsVariant(pronosticsBtts,bttsV23Index,"BTTS V2.3",false);
         renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 70, "team_scored_count", [
