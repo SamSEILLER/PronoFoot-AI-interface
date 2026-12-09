@@ -1592,7 +1592,7 @@
           const section = document.createElement("section");
           section.className = "over15-v2-design";
           if (!record || record.status !== "available") {
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Repos, fatigue'+(includeDynamics?' et dynamique':'')+' · +1,5 buts</span></header><p class="match-detail-empty">Données '+engineLabel+' indisponibles pour ce match.</p>';
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:#64748b">INDISPONIBLE</span></strong><span>'+(includeDynamics?'Dynamique des équipes':'Repos et fatigue')+' · +1,5 buts</span></header><p class="match-detail-empty">Données '+engineLabel+' indisponibles pour ce match.</p>';
             pronostics.appendChild(section);
             return;
           }
@@ -1604,9 +1604,9 @@
           const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
           const fatiguePoints = Number(record.fatigue_adjustment_points || 0);
           const fatigueRow = (name,data) => '<tr><td>'+escapeHtml(name)+'</td><td>'+escapeHtml(data.category||"indisponible")+'</td><td>'+(data.rest_days==null?"—":fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points||0)+' pt</td></tr>';
-          let details = '<div class="over15-poisson-title">REPOS ET CHARGE PAR ÉQUIPE</div><div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Fatigue</th><th>Repos</th><th>Ajust.</th></tr></thead><tbody>'+fatigueRow(record.home_team,home)+fatigueRow(record.away_team,away)+'</tbody></table></div>';
-          let footer = 'Base O15 V2 : <b>'+fmt(record.base_probability_yes)+' %</b> · Fatigue : <b>'+signed(fatiguePoints)+' pt</b>';
-          let formula = 'P('+engineLabel+') = P(O15 V2) + ajustement repos/fatigue';
+          let details = includeDynamics ? '' : '<div class="over15-poisson-title">REPOS ET CHARGE PAR ÉQUIPE</div><div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Fatigue</th><th>Repos</th><th>Ajust.</th></tr></thead><tbody>'+fatigueRow(record.home_team,home)+fatigueRow(record.away_team,away)+'</tbody></table></div>';
+          let footer = 'Base O15 V2 : <b>'+fmt(record.base_probability_yes)+' %</b>' + (includeDynamics ? '' : ' · Fatigue : <b>'+signed(fatiguePoints)+' pt</b>');
+          let formula = includeDynamics ? 'P('+engineLabel+') = P(O15 V2) + dynamique des équipes' : 'P('+engineLabel+') = P(O15 V2) + ajustement repos/fatigue';
           if (includeDynamics) {
             const dynamics = record.team_dynamics || {};
             const teams = dynamics.teams || {};
@@ -1615,11 +1615,11 @@
             const row = (name,data) => '<tr><td>'+escapeHtml(name)+'</td><td>'+signal(data.offense)+'</td><td>'+signal(data.defense)+'</td></tr>';
             const dp = Number(record.team_dynamics_adjustment_points ?? dynamics.points ?? 0);
             footer += ' · Dynamique : <b>'+signed(dp)+' pt</b>';
-            formula = 'P('+engineLabel+') = P(O15 V2) + ajustement repos/fatigue + dynamique des équipes';
+            formula = 'P('+engineLabel+') = P(O15 V2) + dynamique des équipes';
             details += '<div class="over15-poisson-title">DYNAMIQUE DES ÉQUIPES</div><div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Offensif</th><th>Défensif</th></tr></thead><tbody>'+row(record.home_team,homeD)+row(record.away_team,awayD)+'</tbody></table></div><p style="margin:5px 0;color:#718096;font-size:10px">Ajustement dynamique total : <b>'+signed(dp)+' pt</b>. Favorable +2 ; neutre 0 ; défavorable −2 par signal.</p>';
           }
-          details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité O15 V2 inchangée.</li><li>Repos ≤ 24 h : −4 points ; 24–48 h : −3 ; 48–72 h : −2 ; 72–96 h : −1 ; plus de 96 h : 0 point par équipe.</li><li>Les pénalités de repos des deux équipes s’additionnent.</li>'+(includeDynamics?'<li>Dynamique : diagnostic offensif et défensif ; favorable +2 points, neutre 0, défavorable −2 points par signal. Les diagnostics partagés comparent les 5 derniers matchs aux 5 précédents dans la même compétition et saison.</li><li>Signal dynamique indisponible : 0 point pour le signal concerné.</li>':'')+'<li>Seuil de sélection : '+fmt(threshold)+' % ; modèle non calibré.</li><li>Historique de repos partiel : 5 matchs récents maximum par compétition.</li></ul>';
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>Repos et fatigue'+(includeDynamics?' et dynamique':'')+' · +1,5 buts</span></header>'
+          details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité O15 V2 inchangée.</li>'+(includeDynamics?'<li>Aucun critère de repos ou de fatigue.</li>':'<li>Repos ≤ 24 h : −4 points ; 24–48 h : −3 ; 48–72 h : −2 ; 72–96 h : −1 ; plus de 96 h : 0 point par équipe.</li><li>Les pénalités de repos des deux équipes s’additionnent.</li>')+''+(includeDynamics?'<li>Dynamique : diagnostic offensif et défensif ; favorable +2 points, neutre 0, défavorable −2 points par signal. Les diagnostics partagés comparent les 5 derniers matchs aux 5 précédents dans la même compétition et saison.</li><li>Signal dynamique indisponible : 0 point pour le signal concerné.</li>':'')+'<li>Seuil de sélection : '+fmt(threshold)+' % ; modèle non calibré.</li>'+(includeDynamics?'':'<li>Historique de repos partiel : 5 matchs récents maximum par compétition.</li>')+'</ul>';
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>'+(includeDynamics?'Dynamique des équipes':'Repos et fatigue')+' · +1,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Base O15 V2 : <b>'+fmt(record.base_probability_yes)+' %</b> · '+footer+'</span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer>'
