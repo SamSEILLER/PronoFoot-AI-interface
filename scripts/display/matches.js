@@ -1371,9 +1371,9 @@
           const yes = Number(record.probability_yes);
           const no = Number(record.probability_no);
           const threshold = 65;
-          const decision = yes >= threshold ? "OUI" : "NON";
+          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
           const isYes = decision === "OUI";
-          const color = isYes ? "#15803d" : "#b91c1c";
+          const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const fmtPct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lambdaHome = Number(expected.lambda_home);
@@ -1429,7 +1429,7 @@
           const yes = Number(record.probability_yes);
           const no = Number(record.probability_no);
           const threshold = 70;
-          const decision = yes >= threshold ? "OUI" : "NON";
+          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
           const isYes = decision === "OUI";
           const color = isYes ? "#15803d" : "#b91c1c";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
@@ -1486,9 +1486,9 @@
           const home = record.fatigue?.home || {};
           const away = record.fatigue?.away || {};
           const threshold = 70;
-          const decision = yes >= threshold ? "OUI" : "NON";
+          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
           const teamRow = (name, data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+escapeHtml(decision)+'</span></strong><span>Repos et fatigue · +2,5 buts</span></header>'
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+escapeHtml(decision)+'</span></strong><span>Repos et fatigue · +2,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmtPct(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmtPct(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI '+fmtPct(yes)+' %, NON '+fmtPct(no)+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Base O25 V2 : <b>'+fmtPct(record.base_probability_yes)+' %</b> · Ajustement fatigue : <b>'+fmt(record.fatigue_adjustment_points)+' pt</b></span><span>Seuil : <b>'+fmt(threshold)+' %</b> · non calibré</span></footer>'
@@ -1526,7 +1526,7 @@
           const fmtPct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const yes = Number(record.probability_yes), no = Number(record.probability_no);
           const threshold = 70;
-          const decision = yes >= threshold ? "OUI" : "NON";
+          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
           const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
           const teamRow = (name, data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
           section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+escapeHtml(decision)+'</span></strong><span>Repos et fatigue · les deux équipes marquent</span></header>'
@@ -1566,8 +1566,8 @@
             target.appendChild(section); return;
           }
           const threshold = 70;
-          const decision = yes >= threshold ? "OUI" : "NON";
-          const color = decision === "OUI" ? "#15803d" : "#b91c1c";
+          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
+          const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lh = Number(expected.lambda_home), la = Number(expected.lambda_away);
           section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · les deux équipes marquent</span></header>'
@@ -1624,7 +1624,7 @@
           const signed = n => (n>0?"+":n<0?"−":"")+fmt(Math.abs(n));
           const yes = Number(record.probability_yes), no = Number(record.probability_no);
           const threshold = Number(record.threshold_pct || 65);
-          const decision = yes >= threshold ? "OUI" : "NON";
+          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
           const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
           const fatiguePoints = Number(record.fatigue_adjustment_points || 0);
           const fatigueRow = (name,data) => '<tr><td>'+escapeHtml(name)+'</td><td>'+escapeHtml(data.category||"indisponible")+'</td><td>'+(data.rest_days==null?"—":fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points||0)+' pt</td></tr>';
@@ -1680,7 +1680,7 @@
           const yes = Number(record.probability_yes);
           const no = Number(record.probability_no);
           const threshold = Number(record.threshold_pct || 65);
-          const decision = yes >= threshold ? "OUI" : "NON";
+          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
           const adverseHtml = adverse.length
             ? '<ul style="margin:6px 0;padding-left:20px">'+adverse.map(item => '<li>'+escapeHtml(item)+'</li>').join("")+'</ul>'
             : '<p style="margin:6px 0">Aucun signal météo sévère détecté.</p>';
@@ -1720,7 +1720,7 @@
           const fmt = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(2).replace(".", ",");
           const fmtWeather = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1).replace(".", ",");
           const yes = Number(record.probability_yes), no = Number(record.probability_no);
-          const threshold = Number(record.threshold_pct || 70), decision = yes >= threshold ? "OUI" : "NON";
+          const threshold = Number(record.threshold_pct || 70), decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
           let details = "", footer = 'Base O25 V2 : <b>'+fmt(record.base_probability_yes)+' %</b>', formula = "";
           if (includeDynamics) {
             const dynamics = record.team_dynamics || {}, teams = dynamics.teams || {};
@@ -1767,7 +1767,7 @@
           const fmt = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(2).replace(".", ",");
           const fmtWeather = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1).replace(".", ",");
           const yes = Number(record.probability_yes), no = Number(record.probability_no);
-          const threshold = Number(record.threshold_pct || 70), decision = yes >= threshold ? "OUI" : "NON";
+          const threshold = Number(record.threshold_pct || 70), decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
           let details = "", footer = 'Base BTTS V2 : <b>'+fmt(record.base_probability_yes)+' %</b>', formula = "";
           if (includeDynamics) {
             const dynamics = record.team_dynamics || {}, teams = dynamics.teams || {};
@@ -1839,7 +1839,7 @@
           } else {
             const yes = Number(market.probability_yes), no = Number(market.probability_no);
             const threshold = Number(market.threshold ?? engine.thresholds?.[marketKey] ?? engine.threshold ?? 70);
-            const decision = market.prediction || (yes >= threshold ? "OUI" : "NON");
+            const decision = market.prediction || (yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE");
             const isYes = decision === "OUI";
             const decisionColor = isYes ? "#15803d" : "#b91c1c";
             const decisionBg = isYes ? "#eaf8ef" : "#fff0e4";
@@ -1883,7 +1883,7 @@
           const yes = Math.max(1,Math.min(99,Number(market.probability_yes)+scorerPenalty));
           const no = Math.round((100-yes)*100)/100;
           const threshold = Number(market.threshold || engine.threshold || 70);
-          const decision = yes >= threshold ? "OUI" : "NON";
+          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
           const color = decision === "OUI" ? "#15803d" : "#b91c1c";
           const dynamic = Number(breakdown.dynamic_adjustment || 0);
           const fatigue = Number(breakdown.fatigue_adjustment || 0);
