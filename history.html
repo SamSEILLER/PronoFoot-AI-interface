@@ -46,6 +46,7 @@ tbody td.match{text-align:left;font-weight:750;color:#172e4b;min-width:270px}
 .prediction{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:50px;padding:4px 8px;border-radius:18px;font-size:12px;font-weight:850}
 .prediction.yes{background:#e2f8e6;color:#08702b}
 .prediction.no{background:#ffebeb;color:#d31818}
+.prediction.neutral{background:#fff5d9;color:#946200}
 .prediction.na{background:#eef2f6;color:#748296;font-weight:650}
 .probability{font-weight:750;color:#172d49;font-variant-numeric:tabular-nums}
 .status-pill{display:inline-block;padding:5px 11px;border-radius:18px;font-size:12px;font-weight:800}
@@ -467,13 +468,14 @@ thead th.group-start{border-left:1px solid #ffffff35}
   return "Fréquence domicile : "+fmt(home.frequency_pct)+" ("+(home.matches_count??"—")+" matchs) · fréquence extérieur : "+fmt(away.frequency_pct)+" ("+(away.matches_count??"—")+" matchs) · moyenne : "+fmt(frequency.combined_mean_pct)+" · seuil : "+threshold+" · fréquence historique, pas une probabilité";
  }
  function prediction(record,showPercent,isBestO15=false){
-  if(!record||!["yes","no"].includes(record.forecast))return '<span class="prediction na">—</span>';
+  if(!record||!["yes","no","neutral"].includes(record.forecast))return '<span class="prediction na">—</span>';
   const yes=record.forecast==="yes";
+  const neutral=record.forecast==="neutral";
   const title=percentageTitle(record);
   const pct=pctText(record);
   if(isBestO15){
    const engine=record.engine.toUpperCase().replace("_",".");
-   return '<span class="prediction '+(yes?"yes":"no")+' best-engine-prediction"'+(title?' title="'+esc(title)+'"':'')+'>'+engine+' · '+(yes?"OUI":"NON")+(pct!=="—"?" · "+esc(pct):"")+'</span>';
+   return '<span class="prediction '+(yes?"yes":"no")+' best-engine-prediction"'+(title?' title="'+esc(title)+'"':'')+'>'+engine+' · '+(neutral?"NEUTRE":yes?"OUI":"NON")+(pct!=="—"?" · "+esc(pct):"")+'</span>';
   }
   const verdict='<span class="prediction '+(yes?"yes":"no")+'">'+(yes?"Oui":"Non")+'</span>';
   if(!showPercent)return verdict;
