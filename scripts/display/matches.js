@@ -432,8 +432,8 @@
           || (awayTrigger && homePct >= rule.floor)
         ));
         const no = Boolean(rule && enough
-          && homePct <= 100 - rule.threshold
-          && awayPct <= 100 - rule.threshold);
+          && homePct <= 30
+          && awayPct <= 30);
         // Recompute from the two displayed frequencies; ignore potentially stale JSON verdicts.
         const status = !enough ? "unavailable" : yes ? "yes" : no ? "no" : "neutral";
         const verdict = status === "yes" ? "OUI" : status === "no" ? "NON" : status === "neutral" ? "NEUTRE" : "INDISPONIBLE";
