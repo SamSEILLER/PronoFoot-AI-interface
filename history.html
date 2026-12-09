@@ -396,7 +396,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
    state.bestEngines[market]=winner?.id||null;
    rateEl.textContent=winner?fmtPct(winner.rate)+" · "+winner.id.toUpperCase().replace("_",".")+" · OUI":"—";
    rateEl.title=winner
-    ?"Meilleur moteur "+market.toUpperCase()+" sur les pronostics OUI : "+ENGINE_NAMES[winner.id]+" · "+winner.correct+" réussites sur "+winner.yesCount+" pronostics OUI évalués · "+winner.evaluated+" matchs communs aux 4 versions"
+    ?"Meilleur moteur "+market.toUpperCase()+" sur les pronostics OUI : "+ENGINE_NAMES[winner.id]+" · "+winner.correct+" réussites sur "+winner.yesCount+" pronostics OUI évalués"
     :"Aucun moteur ne dispose actuellement de pronostics OUI évalués pour ce marché";
    rateEl.classList.toggle("waiting",!winner);
   }
