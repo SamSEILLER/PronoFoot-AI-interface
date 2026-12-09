@@ -1753,7 +1753,7 @@
           }
           panel.appendChild(section);
         };
-        renderOverUnderV2(pronostics, "over_1_5", "Over 1.5");
+
         const renderOverUnderV3 = (panel, marketKey, marketLabel) => {
           if (!panel) return;
           const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
@@ -1850,7 +1850,7 @@
             + '</div></details>';
           panel.appendChild(section);
         };
-        renderOverUnderV2(pronosticsOver25, "over_2_5", "Over 2.5");
+
         const renderBttsExperiment = () => {
           if (!experimentBtts) return;
           const sides = [
@@ -2306,9 +2306,9 @@
                 if (teamStats) {
           renderRecentTeamStats();
         }
-        renderOverUnderV3(pronostics, "over_1_5", "Over 1.5");
-        renderOverUnderV3(pronosticsOver25, "over_2_5", "Over 2.5");
-        renderOverUnderV3(pronosticsBtts, "btts", "BTTS");
+
+
+
         if (shots) shots.innerHTML = renderRecentShots();
       };
       const selectMatch = (card, match) => {
