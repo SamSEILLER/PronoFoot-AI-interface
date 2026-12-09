@@ -1674,7 +1674,7 @@
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmtPct(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmtPct(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Base O15 V2 : <b>'+fmtPct(record.base_probability_yes)+' %</b> · Météo : <b>'+weatherStatus+'</b></span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer>'
-            + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et le critère météo</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">P(O15 V2.3) = P(O15 V2)</div><div class="over15-poisson-result">Probabilité conservée : <b>'+fmtPct(yes)+' %</b></div>'+detail+'</div></details>';
+            + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et le critère météo</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">FORMULE O15 V2.3</div><div class="over15-poisson-formula">P(O15 V2.3) = P(O15 V2)</div><div class="over15-poisson-result">Probabilité conservée : <b>'+fmtPct(yes)+' %</b></div>'+detail+'</div></details>';
           pronostics.appendChild(section);
         };
         renderO15V33Weather();
