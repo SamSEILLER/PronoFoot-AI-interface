@@ -1371,6 +1371,14 @@
               : '<footer class="over15-v2-design-foot fixed-team-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b></span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>');
           target.appendChild(card);
         };
+        const frequencyRuleHtml = (record, fmt) => {
+          const history = record?.historical_frequencies || {};
+          const home = history.home || {}, away = history.away || {};
+          const pct = value => value == null || !Number.isFinite(Number(value)) ? "indisponible" : fmt(value) + " %";
+          const sample = value => Number.isFinite(Number(value)) ? " (" + Number(value) + " matchs)" : "";
+          return '<li>NON sans exception : les deux fréquences doivent être inférieures ou égales au seuil NON applicable (' + pct(record?.no_threshold_pct) + ') ; sinon NEUTRE si le OUI n’est pas validé.</li>'
+            + '<li>Fréquence recevant à domicile : ' + pct(home.frequency_pct) + sample(home.sample_size) + ' ; fréquence visiteur à l’extérieur : ' + pct(away.frequency_pct) + sample(away.sample_size) + '.</li>';
+        };
         const renderO15V2Poisson = (target, index, matchId) => {
           if (!target) return;
           const record = index.get(matchId);
@@ -1392,7 +1400,7 @@
           const yes = Number(record.probability_yes);
           const no = Number(record.probability_no);
           const threshold = 65;
-          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
+          const decision = record.selection || "INDISPONIBLE";
           const isYes = decision === "OUI";
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
@@ -1424,7 +1432,8 @@
             + '<li>Maximum 10 matchs par équipe : les 10 plus récents dans le contexte domicile/extérieur correspondant.</li>'
             + '<li>Moyennes de compétition calculées sur tous les matchs admissibles disponibles ; aucun minimum de 5 matchs imposé.</li>'
             + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
-            + '<li>Seuil de sélection : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint le seuil, NON si elle est inférieure ou égale au seuil complémentaire (100 % − seuil), NEUTRE entre les deux.</li>'
+            + '<li>Seuil OUI : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ce seuil.</li>'
+             + frequencyRuleHtml(record, fmt)
             + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></div></details>';
           target.appendChild(section);
@@ -1450,7 +1459,7 @@
           const yes = Number(record.probability_yes);
           const no = Number(record.probability_no);
           const threshold = 70;
-          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
+          const decision = record.selection || "INDISPONIBLE";
           const isYes = decision === "OUI";
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
@@ -1481,7 +1490,8 @@
             + '<li>Maximum 10 matchs par équipe : les 10 plus récents dans le contexte domicile/extérieur correspondant.</li>'
             + '<li>Moyennes de compétition calculées sur tous les matchs admissibles disponibles ; aucun minimum de 5 matchs imposé.</li>'
             + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
-            + '<li>Seuil de sélection : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil, sinon NON.</li>'
+            + '<li>Seuil OUI : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li>'
+             + frequencyRuleHtml(record, fmt)
             + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></div></details>';
           target.appendChild(section);
@@ -1507,7 +1517,7 @@
           const home = record.fatigue?.home || {};
           const away = record.fatigue?.away || {};
           const threshold = 70;
-          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
+          const decision = record.selection || "INDISPONIBLE";
           const teamRow = (name, data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
           section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+escapeHtml(decision)+'</span></strong><span>Repos et fatigue · +2,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmtPct(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmtPct(no)+' %</b></div></div>'
@@ -1524,7 +1534,7 @@
             + '<li>Repos ≤ 24 h : fatigue très élevée, −4 points par équipe.</li><li>Repos > 24 h à 48 h : fatigue élevée, −3 points.</li>'
             + '<li>Repos > 48 h à 72 h : fatigue modérée, −2 points.</li><li>Repos > 72 h à 96 h : fatigue faible, −1 point.</li>'
             + '<li>Repos > 96 h : fatigue très faible, 0 point.</li><li>Les pénalités des deux équipes s’additionnent (jusqu’à −8 points). Données indisponibles : 0 point et signalement.</li>'
-            + '<li>Seuil de sélection : '+fmt(threshold)+' % ; OUI si la probabilité atteint ou dépasse ce seuil, sinon NON.</li>'
+            + '<li>Seuil OUI : '+fmt(threshold)+' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li>'+frequencyRuleHtml(record,fmt)
             + '<li>Historique partiel : 5 matchs récents maximum par compétition ; la charge réelle peut être sous-estimée.</li>'
             + '<li>Modèle exploratoire non calibré.</li></ul></div></details>';
           target.appendChild(section);
@@ -1547,7 +1557,7 @@
           const fmtPct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const yes = Number(record.probability_yes), no = Number(record.probability_no);
           const threshold = 70;
-          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
+          const decision = record.selection || "INDISPONIBLE";
           const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
           const teamRow = (name, data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
           section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+escapeHtml(decision)+'</span></strong><span>Repos et fatigue · les deux équipes marquent</span></header>'
@@ -1565,7 +1575,7 @@
             + '<li>Repos ≤ 24 h : fatigue très élevée, −4 points par équipe.</li><li>Repos > 24 h à 48 h : fatigue élevée, −3 points.</li>'
             + '<li>Repos > 48 h à 72 h : fatigue modérée, −2 points.</li><li>Repos > 72 h à 96 h : fatigue faible, −1 point.</li>'
             + '<li>Repos > 96 h : fatigue très faible, 0 point.</li><li>Les pénalités des deux équipes s’additionnent (jusqu’à −8 points). Données indisponibles : 0 point et signalement.</li>'
-            + '<li>Seuil de sélection : '+fmt(threshold)+' % ; OUI si la probabilité atteint ou dépasse ce seuil, sinon NON.</li>'
+            + '<li>Seuil OUI : '+fmt(threshold)+' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li>'+frequencyRuleHtml(record,fmt)
             + '<li>Historique partiel : 5 matchs récents maximum par compétition ; la charge réelle peut être sous-estimée.</li>'
             + '<li>Modèle exploratoire non calibré.</li></ul></div></details>';
           target.appendChild(section);
@@ -1587,7 +1597,7 @@
             target.appendChild(section); return;
           }
           const threshold = 70;
-          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
+          const decision = record.selection || "INDISPONIBLE";
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lh = Number(expected.lambda_home), la = Number(expected.lambda_away);
@@ -1615,7 +1625,8 @@
             + '<li>Maximum 10 matchs par équipe : les 10 plus récents dans le contexte domicile/extérieur correspondant.</li>'
             + '<li>Moyennes de compétition calculées sur tous les matchs admissibles disponibles ; aucun minimum de 5 matchs imposé.</li>'
             + '<li>BTTS = les deux équipes marquent au moins un but ; calcul par Poisson indépendant.</li>'
-            + '<li>Seuil de sélection : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil, sinon NON.</li>'
+            + '<li>Seuil OUI : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li>'
+             + frequencyRuleHtml(record, fmt)
             + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></div></details>';
           target.appendChild(section);
@@ -1646,7 +1657,7 @@
           const signed = n => (n>0?"+":n<0?"−":"")+fmt(Math.abs(n));
           const yes = Number(record.probability_yes), no = Number(record.probability_no);
           const threshold = Number(record.threshold_pct || 65);
-          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
+          const decision = record.selection || "INDISPONIBLE";
           const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
           const fatiguePoints = Number(record.fatigue_adjustment_points || 0);
           const fatigueRow = (name,data) => '<tr><td>'+escapeHtml(name)+'</td><td>'+escapeHtml(data.category||"indisponible")+'</td><td>'+(data.rest_days==null?"—":fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points||0)+' pt</td></tr>';
@@ -1664,7 +1675,7 @@
             formula = 'P('+engineLabel+') = P(O15 V2) + dynamique des équipes';
             details += '<div class="over15-poisson-title">DYNAMIQUE DES ÉQUIPES</div><div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Offensif</th><th>Défensif</th></tr></thead><tbody>'+row(record.home_team,homeD)+row(record.away_team,awayD)+'</tbody></table></div><p style="margin:5px 0;color:#718096;font-size:10px">Ajustement dynamique total : <b>'+signed(dp)+' pt</b>. Favorable +2 ; neutre 0 ; défavorable −2 par signal.</p>';
           }
-          details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité O15 V2 inchangée.</li>'+(includeDynamics?'':'<li>Repos ≤ 24 h : −4 points ; 24–48 h : −3 ; 48–72 h : −2 ; 72–96 h : −1 ; plus de 96 h : 0 point par équipe.</li><li>Les pénalités de repos des deux équipes s’additionnent.</li>')+''+(includeDynamics?'<li>Dynamique : diagnostic offensif et défensif ; favorable +2 points, neutre 0, défavorable −2 points par signal. Les diagnostics partagés comparent les 5 derniers matchs aux 5 précédents dans la même compétition et saison.</li><li>Signal dynamique indisponible : 0 point pour le signal concerné.</li>':'')+'<li>Seuil de sélection : '+fmt(threshold)+' % ; modèle non calibré.</li>'+(includeDynamics?'':'<li>Historique de repos partiel : 5 matchs récents maximum par compétition.</li>')+'</ul>';
+          details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité O15 V2 inchangée.</li>'+(includeDynamics?'':'<li>Repos ≤ 24 h : −4 points ; 24–48 h : −3 ; 48–72 h : −2 ; 72–96 h : −1 ; plus de 96 h : 0 point par équipe.</li><li>Les pénalités de repos des deux équipes s’additionnent.</li>')+''+(includeDynamics?'<li>Dynamique : diagnostic offensif et défensif ; favorable +2 points, neutre 0, défavorable −2 points par signal. Les diagnostics partagés comparent les 5 derniers matchs aux 5 précédents dans la même compétition et saison.</li><li>Signal dynamique indisponible : 0 point pour le signal concerné.</li>':'')+'<li>Seuil OUI : '+fmt(threshold)+' % ; modèle non calibré.</li>'+frequencyRuleHtml(record,fmt)+(includeDynamics?'':'<li>Historique de repos partiel : 5 matchs récents maximum par compétition.</li>')+'</ul>';
           section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+decision+'</span></strong><span>'+(includeDynamics?'Dynamique des équipes':'Repos et fatigue')+' · +1,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
@@ -1702,7 +1713,7 @@
           const yes = Number(record.probability_yes);
           const no = Number(record.probability_no);
           const threshold = Number(record.threshold_pct || 65);
-          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
+          const decision = record.selection || "INDISPONIBLE";
           const adverseHtml = adverse.length
             ? '<ul style="margin:6px 0;padding-left:20px">'+adverse.map(item => '<li>'+escapeHtml(item)+'</li>').join("")+'</ul>'
             : '<p style="margin:6px 0">Aucun signal météo sévère détecté.</p>';
@@ -1710,7 +1721,7 @@
             + '<div style="overflow-x:auto"><table style="width:100%;font-size:11px;border-collapse:collapse"><tbody>'+weatherRows+'</tbody></table></div>'
             + adverseHtml
             + '<p style="margin:6px 0;color:#718096;font-size:10px">Prévision horaire : '+escapeHtml(wx.forecast_time_utc || "indisponible")+' · Collecte : '+escapeHtml(wx.retrieved_at_utc || "indisponible")+' · Horizon : '+escapeHtml(wx.forecast_horizon || "indisponible")+'</p>'
-            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>O15 V2.3 reprend la probabilité de base O15 V2 sans modification.</li><li>La météo est un contrôle qualitatif ; aucun point n&#39;est ajouté ni retiré.</li><li>Seuil de sélection : '+fmt(threshold)+' % ; modèle non calibré.</li><li>Les seuils météo sont exploratoires et ne constituent pas une relation prédictive validée.</li></ul>';
+            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>O15 V2.3 reprend la probabilité de base O15 V2 sans modification.</li><li>La météo est un contrôle qualitatif ; aucun point n&#39;est ajouté ni retiré.</li><li>Seuil OUI : '+fmt(threshold)+' % ; modèle non calibré.</li>'+frequencyRuleHtml(record,fmt)+<li>Les seuils météo sont exploratoires et ne constituent pas une relation prédictive validée.</li></ul>';
           section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2.3 · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+decision+'</span></strong><span>Météo uniquement · +1,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmtPct(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmtPct(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
@@ -1743,7 +1754,7 @@
           const fmt = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(2).replace(".", ",");
           const fmtWeather = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1).replace(".", ",");
           const yes = Number(record.probability_yes), no = Number(record.probability_no);
-          const threshold = Number(record.threshold_pct || 70), decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
+          const threshold = Number(record.threshold_pct || 70), decision = record.selection || "INDISPONIBLE";
           let details = "", footer = 'Base O25 V2 : <b>'+fmt(record.base_probability_yes)+' %</b>', formula = "";
           if (includeDynamics) {
             const dynamics = record.team_dynamics || {}, teams = dynamics.teams || {};
@@ -1767,7 +1778,7 @@
             formula = 'P(O25 V2.3) = P(O25 V2) + Météo';
             details += '<div class="over15-poisson-title">CRITÈRE MÉTÉO · '+weatherStatus+'</div><div style="overflow-x:auto"><table style="width:100%;font-size:11px;border-collapse:collapse"><tbody>'+weatherRows+'</tbody></table></div>'+adverseHtml;
             details += '<p style="margin:6px 0;color:#718096;font-size:10px">Prévision horaire : '+escapeHtml(wx.forecast_time_utc || "indisponible")+' · Collecte : '+escapeHtml(wx.retrieved_at_utc || "indisponible")+' · Horizon : '+escapeHtml(wx.forecast_horizon || "indisponible")+'</p>';
-            details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité O25 V2 inchangée.</li><li>La météo est un contrôle qualitatif ; aucun point n’est ajouté ni retiré.</li><li>Créneau météo à 90 minutes maximum du coup d’envoi ; données absentes ou partielles signalées.</li><li>Seuil de sélection : '+fmt(threshold)+' % ; modèle non calibré.</li><li>Les seuils météo sont exploratoires et ne constituent pas une relation prédictive validée.</li></ul>';
+            details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité O25 V2 inchangée.</li><li>La météo est un contrôle qualitatif ; aucun point n’est ajouté ni retiré.</li><li>Créneau météo à 90 minutes maximum du coup d’envoi ; données absentes ou partielles signalées.</li><li>Seuil OUI : '+fmt(threshold)+' % ; modèle non calibré.</li>'+frequencyRuleHtml(record,fmt)+<li>Les seuils météo sont exploratoires et ne constituent pas une relation prédictive validée.</li></ul>';
           }
           section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>'+criterionLabel+' · +2,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
@@ -1790,7 +1801,7 @@
           const fmt = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(2).replace(".", ",");
           const fmtWeather = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1).replace(".", ",");
           const yes = Number(record.probability_yes), no = Number(record.probability_no);
-          const threshold = Number(record.threshold_pct || 70), decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
+          const threshold = Number(record.threshold_pct || 70), decision = record.selection || "INDISPONIBLE";
           let details = "", footer = 'Base BTTS V2 : <b>'+fmt(record.base_probability_yes)+' %</b>', formula = "";
           if (includeDynamics) {
             const dynamics = record.team_dynamics || {}, teams = dynamics.teams || {};
@@ -1814,7 +1825,7 @@
             formula = 'P(BTTS V2.3) = P(BTTS V2) + Météo';
             details += '<div class="over15-poisson-title">CRITÈRE MÉTÉO · '+weatherStatus+'</div><div style="overflow-x:auto"><table style="width:100%;font-size:11px;border-collapse:collapse"><tbody>'+weatherRows+'</tbody></table></div>'+adverseHtml;
             details += '<p style="margin:6px 0;color:#718096;font-size:10px">Prévision horaire : '+escapeHtml(wx.forecast_time_utc || "indisponible")+' · Collecte : '+escapeHtml(wx.retrieved_at_utc || "indisponible")+' · Horizon : '+escapeHtml(wx.forecast_horizon || "indisponible")+'</p>';
-            details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité BTTS V2 inchangée.</li><li>La météo est un contrôle qualitatif ; aucun point n’est ajouté ni retiré.</li><li>Créneau météo à 90 minutes maximum du coup d’envoi ; données absentes ou partielles signalées.</li><li>Seuil de sélection : '+fmt(threshold)+' % ; modèle non calibré.</li><li>Les seuils météo sont exploratoires et ne constituent pas une relation prédictive validée.</li></ul>';
+            details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité BTTS V2 inchangée.</li><li>La météo est un contrôle qualitatif ; aucun point n’est ajouté ni retiré.</li><li>Créneau météo à 90 minutes maximum du coup d’envoi ; données absentes ou partielles signalées.</li><li>Seuil OUI : '+fmt(threshold)+' % ; modèle non calibré.</li>'+frequencyRuleHtml(record,fmt)+<li>Les seuils météo sont exploratoires et ne constituent pas une relation prédictive validée.</li></ul>';
           }
           section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>'+criterionLabel+' · les deux équipes marquent</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
