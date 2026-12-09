@@ -1297,10 +1297,10 @@
           const isO15V1 = engineLabel === "O15 V1";
           const isO25V1 = engineLabel === "O25 V1";
           const isBttsV1 = engineLabel === "BTTS V1";
-          const fixedThreshold = (isO25V1 || isBttsV1) ? 65 : Number(record?.selection_threshold_pct ?? threshold);
-          const exceptionThreshold = Number(exceptionOptions.threshold ?? (isBttsV1 ? 75 : 90));
+          const fixedThreshold = Number(record?.selection_threshold_pct ?? (isO15V1 ? 80 : isO25V1 ? 65 : isBttsV1 ? 70 : threshold));
+          const exceptionThreshold = Number(exceptionOptions.threshold ?? (isO25V1 ? 75 : 90));
           const exceptionFloor = Number(exceptionOptions.floor ?? (isO15V1 ? 65 : 60));
-          const exceptionInclusive = exceptionOptions.inclusive ?? (isO15V1 || isBttsV1);
+          const exceptionInclusive = exceptionOptions.inclusive ?? (isO15V1 || isO25V1);
           const exceptionHome = homePct !== null && (exceptionInclusive ? homePct >= exceptionThreshold : homePct > exceptionThreshold);
           const exceptionAway = awayPct !== null && (exceptionInclusive ? awayPct >= exceptionThreshold : awayPct > exceptionThreshold);
           const normalSelected = homePct !== null && awayPct !== null && homePct >= fixedThreshold && awayPct >= fixedThreshold;
