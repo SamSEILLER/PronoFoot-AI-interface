@@ -577,9 +577,9 @@ thead th.group-start{border-left:1px solid #ffffff35}
   if(!v11Response.ok)throw new Error("Impossible de charger les archives V1.1.");
   if(!v1Response.ok)throw new Error("Impossible de charger les calculs V1.");
   const [archive,v11Archive,v1Archive]=await Promise.all([response.json(),v11Response.json(),v1Response.json()]);
-  // Recalcul des verdicts archivés avec les seuils actuels : O15 V2/V2.1 65 % ; O25 V2/V2.1 70 %.
+  // Recalcul des verdicts V2, V2.1, V2.2 et V2.3 : NON si P(NON) >70 %, sinon NEUTRE.
   for(const record of archive.records||[]){
-   if(!["o15","o25","btts"].includes(record.market)||!["v2","v2_1"].includes(record.engine)||!Number.isFinite(Number(record.probability_yes)))continue;
+   if(!["o15","o25","btts"].includes(record.market)||!["v2","v2_1","v2_2","v2_3"].includes(record.engine)||!Number.isFinite(Number(record.probability_yes)))continue;
    const threshold=record.market==="o15"?65:70;
    const minimumGoals=record.market==="o25"?3:2;
    record.selection_threshold_pct=threshold;
