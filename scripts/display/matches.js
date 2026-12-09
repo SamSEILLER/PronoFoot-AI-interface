@@ -1625,7 +1625,7 @@
         renderFixedHistoricalEngine(pronostics, o15V1Index, selectedPredictionKey, "O15 V1", "+1,5 buts", 80, "over_1_5_count", [
           "Seuil normal de 80 % sur les deux équipes.",
           "Exception OUI : une équipe à 90 % minimum et l’autre à 65 % minimum.",
-          "NON sans exception : les deux fréquences sont au plus à 20 % ; sinon NEUTRE.",
+          "NON sans exception : les deux fréquences sont au plus à 20 % ; sinon NEUTRE si le OUI n’est pas validé.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
@@ -1722,7 +1722,7 @@
         renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 65, "over_2_5_count", [
           "Seuil normal de 65 % sur les deux équipes.",
           "Exception OUI inclusive : une équipe à 75 % minimum et l’autre à 60 % minimum.",
-          "NON sans exception : les deux fréquences sont au plus à 35 % ; sinon NEUTRE.",
+          "NON sans exception : les deux fréquences sont au plus à 35 % ; sinon NEUTRE si le OUI n’est pas validé.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
@@ -1829,7 +1829,7 @@
           "Le but de l’adversaire n’est pas nécessaire.",
           "Seuil normal de 70 % sur les deux équipes.",
           "Exception OUI stricte : une équipe dépasse 90 % et l’autre atteint au moins 60 %.",
-          "NON sans exception : les deux fréquences sont au plus à 30 % ; sinon NEUTRE.",
+          "NON sans exception : les deux fréquences sont au plus à 30 % ; sinon NEUTRE si le OUI n’est pas validé.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
