@@ -638,7 +638,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
    const minimum=Number(record.minimum_matches_per_side||2);
    const enough=Number(home.matches_count||0)>=minimum&&Number(away.matches_count||0)>=minimum
     &&Number.isFinite(home.frequency_pct)&&Number.isFinite(away.frequency_pct);
-   record.selection_threshold_pct=65;
+   record.selection_threshold_pct=70;
    if(!enough){record.forecast=null;record.selection_status="insufficient_history";record.selection_rule="insufficient_history";}
    else{
     const normal=home.frequency_pct>=70&&away.frequency_pct>=70;
