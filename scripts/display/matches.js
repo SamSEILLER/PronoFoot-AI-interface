@@ -1874,7 +1874,7 @@
           } else {
             const yes = Number(market.probability_yes), no = Number(market.probability_no);
             const threshold = Number(market.threshold ?? engine.thresholds?.[marketKey] ?? engine.threshold ?? 70);
-            const decision = market.prediction || (yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE");
+            const decision = market.prediction || (yes >= threshold ? "OUI" : no > 70 ? "NON" : "NEUTRE");
             const isYes = decision === "OUI";
             const decisionColor = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
             const decisionBg = decision === "OUI" ? "#eaf8ef" : decision === "NON" ? "#fff0e4" : "#f1f5f9";
