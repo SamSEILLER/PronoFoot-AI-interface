@@ -418,7 +418,24 @@
         const awayPct = Number(away.percentage);
         const enough = homeMatches >= 2 && awayMatches >= 2
           && Number.isFinite(homePct) && Number.isFinite(awayPct);
-        const status = enough ? (market?.status || "unavailable") : "unavailable";
+        const v11Rules = {
+          over_1_5: { threshold: 73, exception: 85, floor: 65, inclusive: true },
+          over_2_5: { threshold: 70, exception: 80, floor: 65, inclusive: true },
+          btts: { threshold: 70, exception: 80, floor: 60, inclusive: false }
+        };
+        const rule = v11Rules[marketKey];
+        const homeTrigger = rule && (rule.inclusive ? homePct >= rule.exception : homePct > rule.exception);
+        const awayTrigger = rule && (rule.inclusive ? awayPct >= rule.exception : awayPct > rule.exception);
+        const yes = Boolean(rule && enough && (
+          (homePct >= rule.threshold && awayPct >= rule.threshold)
+          || (homeTrigger && awayPct >= rule.floor)
+          || (awayTrigger && homePct >= rule.floor)
+        ));
+        const no = Boolean(rule && enough
+          && homePct <= 100 - rule.threshold
+          && awayPct <= 100 - rule.threshold);
+        // Recompute from the two displayed frequencies; ignore potentially stale JSON verdicts.
+        const status = !enough ? "unavailable" : yes ? "yes" : no ? "no" : "neutral";
         const verdict = status === "yes" ? "OUI" : status === "no" ? "NON" : status === "neutral" ? "NEUTRE" : "INDISPONIBLE";
         const color = status === "yes" ? "#15803d" : status === "no" ? "#b91c1c" : "#64748b";
         const fmt = value => Number(value).toFixed(2).replace(".", ",") + " %";
