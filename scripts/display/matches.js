@@ -1360,7 +1360,6 @@
           const color = isYes ? "#15803d" : "#b91c1c";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const fmtPct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
-          const fmtPct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lambdaHome = Number(expected.lambda_home);
           const lambdaAway = Number(expected.lambda_away);
           section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · +1,5 buts</span></header>'
@@ -1465,6 +1464,7 @@
             return;
           }
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
+          const fmtPct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const yes = Number(record.probability_yes);
           const no = Number(record.probability_no);
           const home = record.fatigue?.home || {};
@@ -1507,6 +1507,7 @@
             return;
           }
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
+          const fmtPct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const yes = Number(record.probability_yes), no = Number(record.probability_no);
           const threshold = 70;
           const decision = yes >= threshold ? "OUI" : "NON";
