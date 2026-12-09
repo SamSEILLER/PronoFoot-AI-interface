@@ -361,10 +361,8 @@ thead th.group-start{border-left:1px solid #ffffff35}
   $("kpi-total").textContent=fmtInt(unique);
   $("kpi-total-played").textContent=fmtInt(played)+" joués";
   $("kpi-total-waiting").textContent=fmtInt(waiting)+" en attente";
-  const MIN_EVALUATED_MATCHES=20;
-  // Pour les trois marchés, sélectionner le moteur ayant le meilleur
-  // taux de réussite parmi ses pronostics OUI évalués (colonne "Oui / Réussite").
-  // Le minimum d'échantillon reste contrôlé sur les matchs communs aux 4 moteurs.
+  // Pour chaque marché, seuls les moteurs ayant au moins un pronostic OUI évalué
+  // sont candidats au meilleur moteur. Aucun seuil arbitraire d'échantillon n'est appliqué.
   const yesStatsByMarket=Object.fromEntries(MARKET_ORDER.map(market=>[market,
    Object.fromEntries(ENGINE_ORDER.map(id=>{
     const yes=records.filter(r=>r.market===market&&r.engine===id&&r.forecast==="yes"&&typeof r.correct==="boolean");
@@ -374,7 +372,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   ]));
   const winners=MARKET_ORDER.map((market,index)=>{
    const eligible=rowsByEngine.map(row=>({id:row.id,...row.cells[index],...yesStatsByMarket[market][row.id]}))
-    .filter(x=>x.evaluated>=MIN_EVALUATED_MATCHES&&Number.isFinite(x.rate));
+    .filter(x=>x.yesCount>0&&Number.isFinite(x.rate));
    eligible.sort((a,b)=>b.rate-a.rate||b.evaluated-a.evaluated);
    return eligible[0]||null;
   });
@@ -396,13 +394,14 @@ thead th.group-start{border-left:1px solid #ffffff35}
    $("kpi-"+market+"-waiting").textContent=fmtInt(marketWaiting)+" en attente";
    const rateEl=$("kpi-"+market);
    state.bestEngines[market]=winner?.id||null;
-   rateEl.textContent=winner?fmtPct(winner.rate)+" · "+winner.id.toUpperCase().replace("_",".")+" · OUI":"Échantillon insuffisant";
+   rateEl.textContent=winner?fmtPct(winner.rate)+" · "+winner.id.toUpperCase().replace("_",".")+" · OUI":"—";
    rateEl.title=winner
     ?"Meilleur moteur "+market.toUpperCase()+" sur les pronostics OUI : "+ENGINE_NAMES[winner.id]+" · "+winner.correct+" réussites sur "+winner.yesCount+" pronostics OUI évalués · "+winner.evaluated+" matchs communs aux 4 versions"
-    :"Aucun moteur ne dispose d'un échantillon suffisant de "+MIN_EVALUATED_MATCHES+" matchs communs et de pronostics OUI évalués";
+    :"Aucun moteur ne dispose actuellement de pronostics OUI évalués pour ce marché";
    rateEl.classList.toggle("waiting",!winner);
   }
-  $("performance-body").innerHTML=rowsByEngine.map(row=>{
+  const enginesWithResults=rowsByEngine.filter(row=>records.some(r=>r.engine===row.id&&MARKET_ORDER.includes(r.market)&&typeof r.correct==="boolean"));
+  $("performance-body").innerHTML=enginesWithResults.map(row=>{
    let tr='<tr><td><span class="engine-name">'+ENGINE_NAMES[row.id]+'</span></td>';
    row.cells.forEach((cell,index)=>{
     const market=MARKET_ORDER[index];
