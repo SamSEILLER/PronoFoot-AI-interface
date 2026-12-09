@@ -1624,7 +1624,8 @@
         const selectedPredictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
         renderFixedHistoricalEngine(pronostics, o15V1Index, selectedPredictionKey, "O15 V1", "+1,5 buts", 80, "over_1_5_count", [
           "Seuil normal de 80 % sur les deux équipes.",
-          "Exception : une équipe à 90 % minimum et l’autre à 65 % minimum.",
+          "Exception OUI : une équipe à 90 % minimum et l’autre à 65 % minimum.",
+          "NON sans exception : les deux fréquences sont au plus à 20 % ; sinon NEUTRE.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
@@ -1720,7 +1721,8 @@
         renderO15V33Weather();
         renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 65, "over_2_5_count", [
           "Seuil normal de 65 % sur les deux équipes.",
-          "Exception inclusive : une équipe à 75 % minimum et l’autre à 60 % minimum.",
+          "Exception OUI inclusive : une équipe à 75 % minimum et l’autre à 60 % minimum.",
+          "NON sans exception : les deux fréquences sont au plus à 35 % ; sinon NEUTRE.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
@@ -1825,13 +1827,14 @@
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
           "Le but de l’adversaire n’est pas nécessaire.",
-          "Seuil normal de 65 % sur les deux équipes.",
-          "Exception inclusive : une équipe à 75 % minimum et l’autre à 60 % minimum.",
+          "Seuil normal de 70 % sur les deux équipes.",
+          "Exception OUI stricte : une équipe dépasse 90 % et l’autre atteint au moins 60 %.",
+          "NON sans exception : les deux fréquences sont au plus à 30 % ; sinon NEUTRE.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
-        ], {threshold:75,floor:60,inclusive:true});
+        ], {threshold:90,floor:60,inclusive:false});
         pronosticsBtts?.insertAdjacentHTML("beforeend", renderV1_1Panel("btts", "BTTS V1.1", "BTTS"));
         renderBttsV2Poisson(pronosticsBtts, bttsV2Index, selectedPredictionKey);
         renderBttsV21(pronosticsBtts, bttsV21Index, selectedPredictionKey);
