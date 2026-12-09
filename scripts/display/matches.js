@@ -418,14 +418,8 @@
         const awayPct = Number(away.percentage);
         const enough = homeMatches >= 2 && awayMatches >= 2
           && Number.isFinite(homePct) && Number.isFinite(awayPct);
-        const status = marketKey === "over_1_5"
-          ? (enough ? ((homePct >= 73 && awayPct >= 73) || (homePct >= 85 && awayPct >= 65) || (awayPct >= 85 && homePct >= 65) ? "yes" : "no") : "unavailable")
-          : marketKey === "over_2_5"
-            ? (enough ? ((homePct >= 70 && awayPct >= 70) || (homePct >= 80 && awayPct >= 65) || (awayPct >= 80 && homePct >= 65) ? "yes" : "no") : "unavailable")
-            : marketKey === "btts"
-              ? (enough ? ((homePct >= 70 && awayPct >= 70) || (homePct >= 80 && awayPct >= 65) || (awayPct >= 80 && homePct >= 65) ? "yes" : "no") : "unavailable")
-              : (market?.status || "unavailable");
-        const verdict = status === "yes" ? "OUI" : status === "no" ? "NON" : "INDISPONIBLE";
+        const status = enough ? (market?.status || "unavailable") : "unavailable";
+        const verdict = status === "yes" ? "OUI" : status === "no" ? "NON" : status === "neutral" ? "NEUTRE" : "INDISPONIBLE";
         const color = status === "yes" ? "#15803d" : status === "no" ? "#b91c1c" : "#64748b";
         const fmt = value => Number(value).toFixed(2).replace(".", ",") + " %";
         const section = document.createElement("section");
@@ -1318,11 +1312,18 @@
             : record?.selection_status
               ? record.selection_status === "candidate"
               : hybridSelected;
-          const status = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT" : selected ? "OUI" : "NON";
-          const selectionRule = isO25V1 || isBttsV1
-            ? normalSelected ? "Règle normale : les deux côtés atteignent 65 %"
-              : exceptionSelected ? "Exception : un côté ≥ 75 % et l’autre ≥ 60 %"
-              : "Règle hybride non satisfaite"
+          const complementNo = homePct !== null && awayPct !== null
+            && homePct <= 100 - fixedThreshold && awayPct <= 100 - fixedThreshold;
+          const selectionVerdict = record?.selection_verdict
+            || (selected ? "yes" : complementNo ? "no" : "neutral");
+          const status = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT"
+            : selectionVerdict === "yes" ? "OUI" : selectionVerdict === "no" ? "NON" : "NEUTRE";
+          const selectionRule = status === "NEUTRE"
+            ? "Zone intermédiaire : les conditions OUI et NON ne sont pas réunies"
+            : (isO25V1 || isBttsV1)
+            ? normalSelected ? "Règle normale : les deux côtés atteignent le seuil"
+              : exceptionSelected ? "Exception OUI conservée"
+              : "Règle NON sans exception : les deux côtés sous le complément du seuil"
             : record?.selection_rule === "one_side_at_least_80_other_at_least_60"
               ? "Exception : un côté ≥ 80 % et l’autre ≥ 60 %"
               : record?.selection_rule === "one_side_at_least_90_other_at_least_65"
