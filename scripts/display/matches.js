@@ -12,7 +12,7 @@
   const O15_V2_URL = "./data/o15-v2-predictions.json";
   const O15_V21_URL = "./data/o15-v2-1-predictions.json";
   const O15_V22_URL = "./data/o15-v2-2-predictions.json";
-  const O15_V33_URL = "./data/o15-v2-3-predictions.json";
+  const O15_V23_URL = "./data/o15-v2-3-predictions.json";
   const O25_V2_URL = "./data/o25-v2-predictions.json";
   const O25_V21_URL = "./data/o25-v2-1-predictions.json";
   const O25_V22_URL = "./data/o25-v2-2-predictions.json";
@@ -326,7 +326,7 @@
     fetch(O15_V22_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O15 V2.2 dynamique indisponibles.", error); return null; }),
-    fetch(O15_V33_URL + "?v=" + Date.now(), { cache: "no-store" })
+    fetch(O15_V23_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O15 V2.3 météo indisponibles.", error); return null; }),
     fetch(O25_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
