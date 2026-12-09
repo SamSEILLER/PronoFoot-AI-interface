@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "BTTS V2",
   "model": "venue_attack_defence_smoothed_independent_poisson_btts_v1",
-  "generated_at_utc": "2026-12-09T02:36:38.736542Z",
+  "generated_at_utc": "2026-12-09T04:57:32.209462Z",
   "scope": "same_competition_same_season_strictly_prior_matches",
   "selection": {
     "minimum_probability_pct": 70.0
@@ -4729,6 +4729,78 @@
       "selection": "NON",
       "calibration_status": "not_calibrated"
     },
+    "m_4LWU5f": {
+      "match_id": "m_4LWU5f",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-22T18:45:00Z",
+      "home_team": "Braga",
+      "away_team": "Académico Viseu",
+      "history_cutoff_exclusive_utc": "2026-12-22T18:45:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "venue_attack_defence_smoothed_independent_poisson_btts_v1",
+        "lambda_home": 1.4108,
+        "lambda_away": 1.24,
+        "lambda_total": 2.6508,
+        "samples": {
+          "home_venue": 6,
+          "away_venue": 6,
+          "competition": 108
+        },
+        "sample_level": "medium",
+        "prior_matches": 5.0,
+        "competition_baselines": {
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
+        },
+        "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
+        "calibration_status": "not_calibrated"
+      },
+      "status": "available",
+      "market": "btts",
+      "probability_yes": 53.73,
+      "probability_no": 46.27,
+      "threshold_pct": 70.0,
+      "selection": "NON",
+      "calibration_status": "not_calibrated"
+    },
+    "m_3DNHoi": {
+      "match_id": "m_3DNHoi",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-22T20:45:00Z",
+      "home_team": "Sporting CP",
+      "away_team": "Estoril",
+      "history_cutoff_exclusive_utc": "2026-12-22T20:45:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "venue_attack_defence_smoothed_independent_poisson_btts_v1",
+        "lambda_home": 2.6603,
+        "lambda_away": 0.8649,
+        "lambda_total": 3.5251,
+        "samples": {
+          "home_venue": 7,
+          "away_venue": 6,
+          "competition": 108
+        },
+        "sample_level": "medium",
+        "prior_matches": 5.0,
+        "competition_baselines": {
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
+        },
+        "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
+        "calibration_status": "not_calibrated"
+      },
+      "status": "available",
+      "market": "btts",
+      "probability_yes": 53.84,
+      "probability_no": 46.16,
+      "threshold_pct": 70.0,
+      "selection": "NON",
+      "calibration_status": "not_calibrated"
+    },
     "m_3I05Uh": {
       "match_id": "m_3I05Uh",
       "competition_slug": "us-mls",
@@ -6588,15 +6660,15 @@
   },
   "quality": {
     "history_matches_loaded": 2097,
-    "fixtures_loaded": 183,
-    "fixtures_with_records": 183,
+    "fixtures_loaded": 185,
+    "fixtures_with_records": 185,
     "fixtures_without_features": 0,
-    "fixtures_with_probability": 182,
+    "fixtures_with_probability": 184,
     "selected_oui": 19,
-    "selected_non": 163,
+    "selected_non": 165,
     "fixtures_insufficient_or_invalid_history": 1,
     "feature_builder": {
-      "matches_with_features": 2280,
+      "matches_with_features": 2282,
       "matches_skipped": 0,
       "competition_seasons": 12,
       "same_kickoff_batching": true

@@ -7,7 +7,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 2,
-      "generated_at_utc": "2026-12-09T02:36:39.290518Z",
+      "generated_at_utc": "2026-12-09T04:57:32.755877Z",
       "engine_metadata": {
         "description": "Snapshots J-1 basés sur les fréquences des 10 derniers matchs de même compétition et saison. V1 : OUI si les deux équipes atteignent 70 %, NON sinon; minimum 2 matchs valides par équipe. Les scores finaux sont complétés à mesure de leur disponibilité."
       },
@@ -56,7 +56,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 1,
-      "generated_at_utc": "2026-12-08T22:50:48.362101Z",
+      "generated_at_utc": "2026-12-09T04:56:16.775020Z",
       "engine_metadata": {
         "description": "Moteur V1.1 indépendant : seuils normaux O15=73 %, O25=70 %, BTTS=70 %; exception O15 >=85 % et autre équipe >=65 %, O25 >=80 % et autre équipe >=65 %, BTTS strictement >80 % et autre équipe >=60 %; minimum 2 et maximum 10 matchs récents par équipe; même compétition et même saison, avant le coup d’envoi. Fréquence historique, pas une probabilité prédictive.",
         "name": "Fréquences historiques V1.1",
@@ -69,41 +69,41 @@
         "source_engine": "v1_specialized_market_feeds",
         "calibration_status": "descriptive_not_probability"
       },
-      "records": 444,
-      "unique_match_ids": 444,
+      "records": 446,
+      "unique_match_ids": 446,
       "missing_match_ids": 0,
       "duplicate_match_ids": [],
       "duplicate_record_count": 0,
       "counters": {
         "valid_final_score": 261,
         "evaluation_status_finished": 261,
-        "non_historical_or_future_record": 183,
-        "missing_or_invalid_final_score": 183,
-        "evaluation_status_pending": 183,
-        "missing_snapshot_time_non_historical": 173
+        "non_historical_or_future_record": 185,
+        "missing_or_invalid_final_score": 185,
+        "evaluation_status_pending": 185,
+        "missing_snapshot_time_non_historical": 157
       },
       "historical_records": 261,
       "eligible_match_records": 261,
       "markets": {
         "over_1_5": {
-          "present": 444,
-          "verdict_available": 443,
-          "descriptive_frequency": 443
+          "present": 446,
+          "verdict_available": 445,
+          "descriptive_frequency": 445
         },
         "over_2_5": {
-          "present": 444,
-          "verdict_available": 443,
-          "descriptive_frequency": 443
+          "present": 446,
+          "verdict_available": 445,
+          "descriptive_frequency": 445
         },
         "btts": {
-          "present": 444,
-          "verdict_available": 443,
-          "descriptive_frequency": 443
+          "present": 446,
+          "verdict_available": 445,
+          "descriptive_frequency": 445
         }
       },
       "snapshot_lag_hours": {
-        "count": 271,
-        "mean": 32.72,
+        "count": 289,
+        "mean": 33.04,
         "min": 15.38,
         "max": 60.1
       },
@@ -115,7 +115,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 4,
-      "generated_at_utc": "2026-12-09T02:36:39.421526Z",
+      "generated_at_utc": "2026-12-09T04:57:32.868505Z",
       "engine_metadata": {
         "engine": "V2",
         "model": "independent_poisson_total_goals_btts_v1",
@@ -161,7 +161,7 @@
       },
       "snapshot_lag_hours": {
         "count": 137,
-        "mean": 34.76,
+        "mean": 34.45,
         "min": 15.49,
         "max": 42.51
       },
@@ -173,7 +173,7 @@
       "exists": true,
       "readable": true,
       "schema_version": 3,
-      "generated_at_utc": "2026-12-09T02:36:39.525166Z",
+      "generated_at_utc": "2026-12-09T04:57:32.959212Z",
       "engine_metadata": {
         "engine": "V3",
         "model": "v3_snapshot_lambdas_poisson_markets_context_v1",
@@ -217,15 +217,15 @@
       },
       "snapshot_lag_hours": {
         "count": 131,
-        "mean": 13.79,
+        "mean": 13.28,
         "min": 0.6,
-        "max": 41.39
+        "max": 39.04
       },
       "source_provenance": {
         "v3_live_base_plus_context_recalculated": 132
       }
     }
   },
-  "generated_at_utc": "2026-12-09T02:36:40.717848+00:00",
+  "generated_at_utc": "2026-12-09T04:57:33.987828+00:00",
   "read_only": true
 }

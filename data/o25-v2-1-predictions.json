@@ -2,7 +2,7 @@
   "schema_version": 2,
   "engine": "O25 V2.1",
   "model": "o25_v2_1_baseline_rest_time_fatigue",
-  "generated_at_utc": "2026-12-09T02:36:37.857446Z",
+  "generated_at_utc": "2026-12-09T04:57:31.370341Z",
   "threshold": 70.0,
   "base_engine": "O25 V2",
   "adjustment_method": "additive_percentage_points_per_team",
@@ -7737,6 +7737,124 @@
       },
       "coverage_note": "Historique partiel : 5 matchs récents maximum par compétition; repos potentiellement sous-estimé si d'autres compétitions ne sont pas couvertes."
     },
+    "m_4LWU5f": {
+      "match_id": "m_4LWU5f",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-22T18:45:00Z",
+      "home_team": "Braga",
+      "away_team": "Académico Viseu",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
+        "lambda_home": 1.4108,
+        "lambda_away": 1.24,
+        "lambda_total": 2.6508,
+        "samples": {
+          "home_venue": 6,
+          "away_venue": 6,
+          "competition": 108
+        },
+        "sample_level": "medium",
+        "prior_matches": 5.0,
+        "competition_baselines": {
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
+        },
+        "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
+        "calibration_status": "not_calibrated"
+      },
+      "status": "available",
+      "market": "over_2_5",
+      "base_probability_yes": 49.42,
+      "fatigue_adjustment_points": 0.0,
+      "probability_yes": 49.42,
+      "probability_no": 50.58,
+      "threshold_pct": 70.0,
+      "selection": "NON",
+      "calibration_status": "not_calibrated",
+      "base_engine": "O25 V2",
+      "fatigue": {
+        "home": {
+          "status": "available",
+          "category": "très faible",
+          "rest_days": 16.93,
+          "rest_hours": 406.2,
+          "points": 0.0,
+          "penalty_level": "very_low",
+          "coverage": "partial_5_per_competition"
+        },
+        "away": {
+          "status": "available",
+          "category": "très faible",
+          "rest_days": 15.93,
+          "rest_hours": 382.2,
+          "points": 0.0,
+          "penalty_level": "very_low",
+          "coverage": "partial_5_per_competition"
+        }
+      },
+      "coverage_note": "Historique partiel : 5 matchs récents maximum par compétition; repos potentiellement sous-estimé si d'autres compétitions ne sont pas couvertes."
+    },
+    "m_3DNHoi": {
+      "match_id": "m_3DNHoi",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-22T20:45:00Z",
+      "home_team": "Sporting CP",
+      "away_team": "Estoril",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "venue_attack_defence_smoothed_independent_poisson_o25_v1",
+        "lambda_home": 2.6603,
+        "lambda_away": 0.8649,
+        "lambda_total": 3.5251,
+        "samples": {
+          "home_venue": 7,
+          "away_venue": 6,
+          "competition": 108
+        },
+        "sample_level": "medium",
+        "prior_matches": 5.0,
+        "competition_baselines": {
+          "home_goals_per_match": 1.3426,
+          "away_goals_per_match": 1.3889
+        },
+        "method": "league_venue_baseline_times_smoothed_attack_strength_times_smoothed_opponent_defensive_weakness",
+        "calibration_status": "not_calibrated"
+      },
+      "status": "available",
+      "market": "over_2_5",
+      "base_probability_yes": 68.38,
+      "fatigue_adjustment_points": 0.0,
+      "probability_yes": 68.38,
+      "probability_no": 31.62,
+      "threshold_pct": 70.0,
+      "selection": "NON",
+      "calibration_status": "not_calibrated",
+      "base_engine": "O25 V2",
+      "fatigue": {
+        "home": {
+          "status": "available",
+          "category": "très faible",
+          "rest_days": 14.03,
+          "rest_hours": 336.8,
+          "points": 0.0,
+          "penalty_level": "very_low",
+          "coverage": "partial_5_per_competition"
+        },
+        "away": {
+          "status": "available",
+          "category": "très faible",
+          "rest_days": 16.11,
+          "rest_hours": 386.8,
+          "points": 0.0,
+          "penalty_level": "very_low",
+          "coverage": "partial_5_per_competition"
+        }
+      },
+      "coverage_note": "Historique partiel : 5 matchs récents maximum par compétition; repos potentiellement sous-estimé si d'autres compétitions ne sont pas couvertes."
+    },
     "m_3I05Uh": {
       "match_id": "m_3I05Uh",
       "competition_slug": "us-mls",
@@ -10753,8 +10871,8 @@
     }
   },
   "quality": {
-    "matches_total": 183,
-    "matches_available": 182,
+    "matches_total": 185,
+    "matches_available": 184,
     "matches_with_missing_fatigue_data": 0
   }
 }
