@@ -643,9 +643,9 @@ thead th.group-start{border-left:1px solid #ffffff35}
    else{
     const normal=home.frequency_pct>=70&&away.frequency_pct>=70;
     const exception=(home.frequency_pct>90&&away.frequency_pct>=60)||(away.frequency_pct>90&&home.frequency_pct>=60);
-    record.forecast=normal||exception?"yes":"no";
+    record.forecast=normal||exception?"yes":home.frequency_pct<=30&&away.frequency_pct<=30?"no":"neutral";
     record.selection_status=normal||exception?"candidate":record.forecast==="no"?"no":"neutral";
-    record.selection_rule=normal?"both_sides_at_threshold":exception?"one_side_at_least_75_other_at_least_60":record.forecast==="no"?"both_side_frequencies_lte_30_no_exception":"neutral_if_yes_not_validated";
+    record.selection_rule=normal?"both_sides_at_threshold":exception?"one_side_over_90_other_at_least_60":record.forecast==="no"?"both_side_frequencies_lte_30_no_exception":"neutral_if_yes_not_validated";
    }
    if(Number.isInteger(record.actual?.home_score)&&Number.isInteger(record.actual?.away_score)&&["yes","no"].includes(record.forecast)){
     record.correct=["yes","no"].includes(record.forecast)&&record.forecast===(record.actual.home_score>0&&record.actual.away_score>0?"yes":"no");
