@@ -324,7 +324,7 @@
       .catch((error) => { console.warn("Données O15 V2.2 dynamique indisponibles.", error); return null; }),
     fetch(O15_V33_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Données O15 V3.3 météo indisponibles.", error); return null; }),
+      .catch((error) => { console.warn("Données O15 V2.3 météo indisponibles.", error); return null; }),
     fetch(O25_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O25 V2 Poisson indisponibles.", error); return null; }),
@@ -1627,7 +1627,7 @@
           section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>'+(includeDynamics?'Dynamique des équipes':'Repos et fatigue')+' · +1,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Base O15 V2 : <b>'+fmt(record.base_probability_yes)+' %</b> · '+footer+'</span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer>'
+            + '<footer class="over15-v2-design-foot"><span>'+footer+'</span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer>'
             + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">FORMULE '+engineLabel.toUpperCase()+'</div><div class="over15-poisson-formula">'+formula+'</div><div class="over15-poisson-result">Probabilité calculée : <b>'+fmt(yes)+' %</b></div>'+details+'</div></details>';
           pronostics.appendChild(section);
         };
@@ -1653,7 +1653,7 @@
           ];
           const weatherRows = labels.map(([key,label,unit]) => '<tr><td>'+label+'</td><td><b>'+fmt(signals[key])+unit+'</b></td></tr>').join("");
           if (!record || record.status !== "available") {
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V3.3 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Météo uniquement · +1,5 buts</span></header><p class="match-detail-empty">Données O15 V3.3 indisponibles pour ce match.</p>';
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2.3 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Météo uniquement · +1,5 buts</span></header><p class="match-detail-empty">Données O15 V2.3 indisponibles pour ce match.</p>';
             pronostics.appendChild(section);
             return;
           }
@@ -1668,12 +1668,12 @@
             + '<div style="overflow-x:auto"><table style="width:100%;font-size:11px;border-collapse:collapse"><tbody>'+weatherRows+'</tbody></table></div>'
             + adverseHtml
             + '<p style="margin:6px 0;color:#718096;font-size:10px">Prévision horaire : '+escapeHtml(wx.forecast_time_utc || "indisponible")+' · Collecte : '+escapeHtml(wx.retrieved_at_utc || "indisponible")+' · Horizon : '+escapeHtml(wx.forecast_horizon || "indisponible")+'</p>'
-            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>O15 V3.3 reprend la probabilité de base O15 V2 sans modification.</li><li>La météo est un contrôle qualitatif ; aucun point n&#39;est ajouté ni retiré.</li><li>Seuil de sélection : '+fmt(threshold)+' % ; modèle non calibré.</li><li>Les seuils météo sont exploratoires et ne constituent pas une relation prédictive validée.</li></ul>';
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V3.3 · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>Météo uniquement · +1,5 buts</span></header>'
+            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>O15 V2.3 reprend la probabilité de base O15 V2 sans modification.</li><li>La météo est un contrôle qualitatif ; aucun point n&#39;est ajouté ni retiré.</li><li>Seuil de sélection : '+fmt(threshold)+' % ; modèle non calibré.</li><li>Les seuils météo sont exploratoires et ne constituent pas une relation prédictive validée.</li></ul>';
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2.3 · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>Météo uniquement · +1,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Base O15 V2 : <b>'+fmt(record.base_probability_yes)+' %</b> · Météo : <b>'+weatherStatus+'</b></span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer>'
-            + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et le critère météo</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">P(O15 V3.3) = P(O15 V2)</div><div class="over15-poisson-result">Probabilité conservée : <b>'+fmt(yes)+' %</b></div>'+detail+'</div></details>';
+            + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et le critère météo</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">P(O15 V2.3) = P(O15 V2)</div><div class="over15-poisson-result">Probabilité conservée : <b>'+fmt(yes)+' %</b></div>'+detail+'</div></details>';
           pronostics.appendChild(section);
         };
         renderO15V33Weather();
