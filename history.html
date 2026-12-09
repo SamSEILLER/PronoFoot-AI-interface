@@ -297,7 +297,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
  <div class="filters">
   <div class="filter-group"><span class="filter-label">Marché :</span><div class="segmented" id="market-filter"><button class="active" data-value="o15">O15</button><button data-value="o25">O25</button><button data-value="btts">BTTS</button></div></div>
   <span class="filter-divider"></span>
-  <div class="filter-group"><span class="filter-label">Moteur :</span><div class="segmented" id="engine-filter"><button class="active" data-value="v1">V1 (Frq.)</button><button data-value="v1_1">V1.1 (Frq. hist.)</button><button data-value="v2">V2 (Conf.)</button><button data-value="v2_1">V2.1 (Conf.)</button><button data-value="v2_2">V2.2 (Dynamique)</button><button data-value="v2_3">V2.3 (Météo)</button></div></div>
+  <div class="filter-group"><span class="filter-label">Moteur :</span><div class="segmented" id="engine-filter"><button class="active" data-value="v1">V1 (Frq.)</button><button data-value="v1_1">V1.1 (Frq. hist.)</button><button data-value="v2">V2 (Conf.)</button><button data-value="v2_1">V2.1 (Repos)</button><button data-value="v2_2">V2.2 (Dynamique)</button><button data-value="v2_3">V2.3 (Météo)</button></div></div>
   <span class="filter-divider"></span>
   <div class="filter-group"><label class="filter-label" for="status-filter">Statut :</label><select id="status-filter"><option value="all">Tous les matchs</option><option value="scheduled">À jouer</option><option value="pending">Joué · résultat en attente</option><option value="finished">Terminés</option></select></div>
   <div class="filter-group season"><label class="filter-label" for="season-filter">Saison :</label><select id="season-filter"><option value="all">Toutes les saisons</option></select></div>
@@ -318,7 +318,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
 <script>
 (async function(){
  const MARKET_NAMES={o15:"O15 (plus de 1,5 but)",o25:"O25 (plus de 2,5 buts)",btts:"BTTS (les deux équipes marquent)"};
- const ENGINE_NAMES={v1:"V1 (Frq.)",v1_1:"V1.1 (Frq. hist.)",v2:"V2 (Conf.)",v2_1:"V2.1 (Conf.)",v2_2:"V2.2 (Dynamique)",v2_3:"V2.3 (Météo)"};
+ const ENGINE_NAMES={v1:"V1 (Frq.)",v1_1:"V1.1 (Frq. hist.)",v2:"V2 (Conf.)",v2_1:"V2.1 (Repos)",v2_2:"V2.2 (Dynamique)",v2_3:"V2.3 (Météo)"};
  const state={market:["o15"],engine:["v1"],status:"all",season:"all",page:1,pageSize:20,matches:[],summary:null,bestEngines:{}};
  const ENGINE_ORDER=["v1","v1_1","v2","v2_1","v2_2","v2_3"];
  const MARKET_ORDER=["o15","o25","btts"];
