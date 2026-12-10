@@ -340,7 +340,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
  <div class="filters">
   <div class="filter-group"><span class="filter-label">Marché :</span><div class="segmented" id="market-filter"><button class="active" data-value="o15">O15</button><button data-value="o25">O25</button><button data-value="btts">BTTS</button></div></div>
   <span class="filter-divider"></span>
-  <div class="filter-group"><span class="filter-label">Moteur :</span><div class="segmented" id="engine-filter"><button class="active" data-value="v1">V1 (Frq.)</button><button data-value="v1_1">V1.1 (Frq. hist.)</button><button data-value="v2">V2 (Conf.)</button><button data-value="v2_1">V2.1 (Repos)</button><button data-value="v2_2">V2.2 (Dynamique)</button><button data-value="v2_3">V2.3 (Météo)</button></div></div>
+  <div class="filter-group"><span class="filter-label">Moteur :</span><div class="segmented" id="engine-filter"><button class="active" data-value="v1">V1 (Frq.)</button><button data-value="v2">V2 (Conf.)</button><button data-value="v2_1">V2.1 (Repos)</button><button data-value="v2_2">V2.2 (Dynamique)</button><button data-value="v2_3">V2.3 (Météo)</button></div></div>
   <span class="filter-divider"></span>
   <div class="filter-group"><label class="filter-label" for="status-filter">Statut :</label><select id="status-filter"><option value="all">Tous les matchs</option><option value="scheduled">À jouer</option><option value="pending">Joué · résultat en attente</option><option value="finished">Terminés</option></select></div>
   <div class="filter-group season"><label class="filter-label" for="season-filter">Saison :</label><select id="season-filter"><option value="all">Toutes les saisons</option></select></div>
@@ -361,9 +361,9 @@ thead th.group-start{border-left:1px solid #ffffff35}
 <script>
 (async function(){
  const MARKET_NAMES={o15:"O15 (plus de 1,5 but)",o25:"O25 (plus de 2,5 buts)",btts:"BTTS (les deux équipes marquent)"};
- const ENGINE_NAMES={v1:"V1 (Frq.)",v1_1:"V1.1 (Frq. hist.)",v2:"V2 (Conf.)",v2_1:"V2.1 (Repos)",v2_2:"V2.2 (Dynamique)",v2_3:"V2.3 (Météo)"};
+ const ENGINE_NAMES={v1:"V1 (Frq.)",v2:"V2 (Conf.)",v2_1:"V2.1 (Repos)",v2_2:"V2.2 (Dynamique)",v2_3:"V2.3 (Météo)"};
  const state={market:["o15"],engine:["v1"],status:"all",season:"all",page:1,pageSize:20,matches:[],summary:null,bestEngines:{}};
- const ENGINE_ORDER=["v1","v1_1","v2","v2_1","v2_2","v2_3"];
+ const ENGINE_ORDER=["v1","v2","v2_1","v2_2","v2_3"];
  const MARKET_ORDER=["o15","o25","btts"];
  const fmtInt=n=>Number(n||0).toLocaleString("fr-FR");
  const fmtPct=n=>n===null||n===undefined?"—":Number(n).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
@@ -483,7 +483,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
  function statusLabel(status){return status==="finished"?"Terminé":status==="pending"?"Joué · en attente":"À jouer";}
  function selectedSidePct(record){
   if(!record||!["yes","no"].includes(record.forecast))return null;
-  if(record.engine==="v1"||record.engine==="v1_1"){
+  if(record.engine==="v1"){
    const combined=record.historical_frequency?.combined_mean_pct;
    if(!Number.isFinite(combined))return null;
    return record.forecast==="yes"?combined:100-combined;
@@ -502,7 +502,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   return "";
  }
  function percentageTitle(record){
-  if(record?.engine!=="v1"&&record?.engine!=="v1_1")return "";
+  if(record?.engine!=="v1")return "";
   const frequency=record.historical_frequency||{};
   const home=frequency.home_team_home||{},away=frequency.away_team_away||{};
   const fmt=value=>Number.isFinite(value)?Number(value).toLocaleString("fr-FR",{maximumFractionDigits:2})+" %":"indisponible";
@@ -566,7 +566,6 @@ thead th.group-start{border-left:1px solid #ffffff35}
     let row='<tr><td class="date">'+esc(dateFmt.format(new Date(match.kickoff)))+'</td><td class="match">'+esc(match.home)+'<span class="team-separator">–</span>'+esc(match.away)+'</td>';
     for(const market of markets)for(let i=0;i<engines.length;i++){
      const record=match.byKey[market+":"+engines[i]];
-     // Les colonnes O15 utilisent le même rendu ; V1.1 sert de référence visuelle.
      row+='<td class="'+(i===0?"group-start":"")+'">'+prediction(record,showPercent,false)+'</td>';
     }
     const status=statusOf(match);
@@ -610,15 +609,13 @@ thead th.group-start{border-left:1px solid #ffffff35}
  $("season-filter").addEventListener("change",e=>{state.season=e.target.value;state.page=1;render();});
  pageSize.addEventListener("change",e=>{state.pageSize=Number(e.target.value);state.page=1;render();});
  try{
-  const [response,v11Response,v1Response]=await Promise.all([
+  const [response,v1Response]=await Promise.all([
    fetch("./data/specialized-engine-history.json",{cache:"no-store"}),
-   fetch("./data/prediction-engine-v1-1.json",{cache:"no-store"}),
    fetch("./data/prediction-engine-results.json",{cache:"no-store"})
   ]);
   if(!response.ok)throw new Error("Impossible de charger les archives.");
-  if(!v11Response.ok)throw new Error("Impossible de charger les archives V1.1.");
   if(!v1Response.ok)throw new Error("Impossible de charger les calculs V1.");
-  const [archive,v11Archive,v1Archive]=await Promise.all([response.json(),v11Response.json(),v1Response.json()]);
+  const [archive,v1Archive]=await Promise.all([response.json(),v1Response.json()]);
   // Recalcul des verdicts V2, V2.1, V2.2 et V2.3 : NON si P(NON) >70 %, sinon NEUTRE.
   for(const record of archive.records||[]){
    if(!["o15","o25","btts"].includes(record.market)||!["v2","v2_1","v2_2","v2_3"].includes(record.engine)||!Number.isFinite(Number(record.probability_yes)))continue;
@@ -718,17 +715,17 @@ thead th.group-start{border-left:1px solid #ffffff35}
     const awayPct=Number.isFinite(away.percentage)?away.percentage:null;
     const mean=homePct!==null&&awayPct!==null?(homePct+awayPct)/2:null;
     const enoughO15=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null;
-    if(market==="o15")forecast=enoughO15?((homePct>=80&&awayPct>=80)||(homePct>=90&&awayPct>=65)||(awayPct>=90&&homePct>=65)?"yes":homePct<=30&&awayPct<=30?"no":"neutral"):null;
+    if(market==="o15")forecast=enoughO15?(homePct>=80&&awayPct>=80?"yes":"neutral"):null;
      if(market==="o25")forecast=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null
-      ?((homePct>=65&&awayPct>=65)||(homePct>=75&&awayPct>=60)||(awayPct>=75&&homePct>=60)?"yes":homePct<=30&&awayPct<=30?"no":"neutral"):null;
+      ?(homePct>=80&&awayPct>=80?"yes":"neutral"):null;
      if(market==="btts")forecast=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null
-     ?((homePct>=70&&awayPct>=70)||(homePct>90&&awayPct>=60)||(awayPct>90&&homePct>=60)?"yes":homePct<=30&&awayPct<=30?"no":"neutral"):null;
+     ?(homePct>=80&&awayPct>=80?"yes":"neutral"):null;
     let outcomeValue=null;
     if(actual){
      const total=actual.home_score+actual.away_score;
      outcomeValue=market==="o15"?(total>=2?"yes":"no"):market==="o25"?(total>=3?"yes":"no"):(actual.home_score>0&&actual.away_score>0?"yes":"no");
     }
-    const record={market,engine:"v1",match_id:item.match_id,competition:item.competition,season:item.season,home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,snapshot_at_utc:engine.snapshot_at_utc,forecast,probability_yes:null,snapshot_status:forecast?"available":"unavailable",actual,correct:["yes","no"].includes(forecast)&&outcomeValue?forecast===outcomeValue:null,selection_status:forecast,selection_threshold_pct:market==="o15"?80:market==="btts"?70:prediction.threshold,historical_frequency:{home_team_home:{frequency_pct:homePct,matches_count:home.matches},away_team_away:{frequency_pct:awayPct,matches_count:away.matches},combined_mean_pct:mean},metric_type:"historical_frequency_not_prediction_probability"};
+    const record={market,engine:"v1",match_id:item.match_id,competition:item.competition,season:item.season,home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,snapshot_at_utc:engine.snapshot_at_utc,forecast,probability_yes:null,snapshot_status:forecast?"available":"unavailable",actual,correct:["yes","no"].includes(forecast)&&outcomeValue?forecast===outcomeValue:null,selection_status:forecast,selection_threshold_pct:80,historical_frequency:{home_team_home:{frequency_pct:homePct,matches_count:home.matches},away_team_away:{frequency_pct:awayPct,matches_count:away.matches},combined_mean_pct:mean},metric_type:"historical_frequency_not_prediction_probability"};
     if(!groups.has(item.match_id))groups.set(item.match_id,{id:item.match_id,kickoff:item.kickoff_utc,home:item.home_team||"Équipe domicile",away:item.away_team||"Équipe extérieure",season:item.season||"Non renseignée",records:[],byKey:{}});
     const match=groups.get(item.match_id);
     const existing=match.byKey[market+":v1"];
@@ -737,36 +734,6 @@ thead th.group-start{border-left:1px solid #ffffff35}
      else match.records.push(record);
      match.byKey[market+":v1"]=record;
     }
-   }
-  }
-  // V1.1 : trois marchés, fréquences historiques distinctes des probabilités.
-  const v11MarketMap={over_1_5:"o15",over_2_5:"o25",btts:"btts"};
-  for(const item of v11Archive.matches||[]){
-   const engine=item.engines?.v1_1;
-   if(!item.match_id||!item.kickoff_utc||!engine)continue;
-   const actual=Number.isInteger(item.actual?.home_score)&&Number.isInteger(item.actual?.away_score)
-    ?{home_score:item.actual.home_score,away_score:item.actual.away_score}:null;
-   for(const [sourceMarket,market] of Object.entries(v11MarketMap)){
-    const prediction=engine.prediction?.[sourceMarket]||{};
-    let forecast=["yes","no"].includes(prediction.status)?prediction.status:null;
-    const home=prediction.home_frequency||{},away=prediction.away_frequency||{};
-    const homePct=Number.isFinite(home.percentage)?home.percentage:null;
-    const awayPct=Number.isFinite(away.percentage)?away.percentage:null;
-    const mean=homePct!==null&&awayPct!==null?(homePct+awayPct)/2:null;
-    const enoughO15=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null;
-    const enoughO25=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&homePct!==null&&awayPct!==null;
-    if(market==="o15")forecast=enoughO15?((homePct>=73&&awayPct>=73)||(homePct>=85&&awayPct>=65)||(awayPct>=85&&homePct>=65)?"yes":homePct<=30&&awayPct<=30?"no":"neutral"):null;
-    if(market==="o25")forecast=enoughO25?((homePct>=70&&awayPct>=70)||(homePct>=80&&awayPct>=65)||(awayPct>=80&&homePct>=65)?"yes":homePct<=30&&awayPct<=30?"no":"neutral"):null;
-    if(market==="btts")forecast=enoughO25?((homePct>=70&&awayPct>=70)||(homePct>80&&awayPct>=60)||(awayPct>80&&homePct>=60)?"yes":homePct<=30&&awayPct<=30?"no":"neutral"):null;
-    let outcomeValue=null;
-    if(actual){
-     const total=actual.home_score+actual.away_score;
-     outcomeValue=market==="o15"?(total>=2?"yes":"no"):market==="o25"?(total>=3?"yes":"no"):(actual.home_score>0&&actual.away_score>0?"yes":"no");
-    }
-    const record={market,engine:"v1_1",match_id:item.match_id,competition:item.competition,season:item.season,home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,snapshot_at_utc:engine.snapshot_at_utc,forecast,probability_yes:null,snapshot_status:forecast?"available":"unavailable",actual,correct:["yes","no"].includes(forecast)&&outcomeValue?forecast===outcomeValue:null,selection_status:forecast,selection_threshold_pct:market==="o15"?73:market==="o25"?70:market==="btts"?70:prediction.threshold,maximum_matches_per_side:engine.maximum_sample_per_team,exception_rule:engine.exception_rule,historical_frequency:{home_team_home:{frequency_pct:homePct,matches_count:home.matches,count:home.count},away_team_away:{frequency_pct:awayPct,matches_count:away.matches,count:away.count},combined_mean_pct:mean},metric_type:"historical_frequency_not_prediction_probability"};
-    if(!groups.has(item.match_id))groups.set(item.match_id,{id:item.match_id,kickoff:item.kickoff_utc,home:item.home_team||"Équipe domicile",away:item.away_team||"Équipe extérieure",season:item.season||"Non renseignée",records:[],byKey:{}});
-    const match=groups.get(item.match_id);
-    if(!match.byKey[market+":v1_1"]){match.records.push(record);match.byKey[market+":v1_1"]=record;}
    }
   }
   const now=new Date();
