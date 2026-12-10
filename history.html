@@ -265,6 +265,37 @@ thead .sub-head{background:#176da8;font-size:13px;font-weight:800;padding:8px 9p
 thead th[rowspan="2"]{vertical-align:middle}
 thead th.match-col{text-align:left;padding-left:16px}
 thead th.group-start{border-left:1px solid #ffffff35}
+
+/* Analyse rétrospective des erreurs */
+.error-analysis-accordion{margin:0 0 20px;border:1px solid #cbdced;border-radius:13px;background:#fff;box-shadow:0 3px 12px #183d6410;overflow:hidden}
+.error-analysis-accordion>summary{list-style:none;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 18px;cursor:pointer;background:linear-gradient(100deg,#edf5fd,#fff);color:#102b4b}
+.error-analysis-accordion>summary::-webkit-details-marker,.ea-section>summary::-webkit-details-marker{display:none}
+.error-analysis-accordion>summary:before{content:"＋";display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:8px;background:#dcecff;color:#07549b;font-size:20px;font-weight:800}
+.error-analysis-accordion[open]>summary:before{content:"−"}
+.ea-summary-title{font-size:19px;font-weight:900}
+.ea-summary-subtitle{flex:1;min-width:220px;color:#60758d;font-size:12px}
+.ea-summary-status{color:#60758d;font-size:11px;font-weight:700}
+.ea-content{padding:16px;border-top:1px solid #e0eaf4}
+.ea-updated,.ea-note,.ea-empty{color:#60758d;font-size:12px;line-height:1.5;margin:0 0 12px}
+.ea-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+.ea-kpi{padding:12px 14px;border:1px solid #dce8f4;border-radius:10px;background:#f6faff;display:flex;flex-direction:column;gap:5px}
+.ea-kpi span{font-size:11px;color:#60758d;font-weight:700}
+.ea-kpi strong{font-size:25px;line-height:1.1;color:#102b4b;font-variant-numeric:tabular-nums}
+.ea-section{margin:9px 0;border:1px solid #dce7f2;border-radius:9px;background:#fff;overflow:hidden}
+.ea-section>summary{list-style:none;cursor:pointer;padding:12px 14px;font-size:14px;font-weight:850;color:#12375d;background:#f5f9fe}
+.ea-section>summary:before{content:"▸";display:inline-block;width:20px;color:#0870da}
+.ea-section[open]>summary:before{content:"▾"}
+.ea-section-body{padding:12px;overflow:hidden}
+.ea-table-wrap{width:100%;overflow:auto;border:1px solid #e2eaf3;border-radius:8px}
+.ea-table{width:100%;min-width:760px;border-collapse:collapse;font-size:12px}
+.ea-table th{position:sticky;top:0;padding:9px 10px;background:#0a477f;color:#fff;text-align:left;white-space:nowrap}
+.ea-table td{padding:8px 10px;border-bottom:1px solid #e8eef5;white-space:nowrap}
+.ea-table tbody tr:nth-child(even) td{background:#f6f9fd}
+.ea-table tbody tr:last-child td{border-bottom:0}
+.ea-fp{color:#c22d2d}.ea-fn{color:#a76a00}
+.ea-warning{padding:10px 12px;border:1px solid #f1d49a;border-radius:8px;background:#fff8e9;color:#805600;font-size:12px;line-height:1.5}
+.ea-limitations{margin:12px 0 0;padding-left:20px;color:#60758d;font-size:12px;line-height:1.7}
+@media(max-width:700px){.ea-content{padding:10px}.ea-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ea-kpi strong{font-size:22px}.ea-summary-title{font-size:17px}.ea-summary-subtitle{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -275,6 +306,16 @@ thead th.group-start{border-left:1px solid #ffffff35}
   <p>Consultez simplement les résultats historiques des moteurs, marché par marché.</p>
  </div>
 </header>
+<details class="error-analysis-accordion" id="analysis-erreurs">
+ <summary>
+  <span class="ea-summary-title">Analyse des erreurs</span>
+  <span class="ea-summary-subtitle">Bilan rétrospectif des moteurs, faux positifs, faux négatifs, critères et calibration</span>
+  <span class="ea-summary-status" id="error-analysis-status">Chargement…</span>
+ </summary>
+ <div class="ea-content" id="error-analysis-content">
+  <p class="ea-empty">Chargement des analyses historiques…</p>
+ </div>
+</details>
 <section class="overview" aria-label="Synthèse des archives">
  <article class="kpi kpi-summary"><div class="summary-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="7" y="11" width="34" height="31" rx="5"/><path d="M15 6v10M33 6v10M7 20h34M15 27h6M27 27h6M15 34h6"/></svg></div><div class="summary-main"><div class="kpi-label">Matchs (J-1 et J-0) <span class="info-mark" title="Rencontres de la veille et du jour : matchs joués ou à venir.">i</span></div><div class="summary-total"><strong id="kpi-total">—</strong><span>matchs</span></div><div class="summary-status"><span class="summary-status-played"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></b><strong id="kpi-total-played">— joués</strong></span><span class="summary-status-waiting"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 5.5 5 9s-5 4-5 9M17 3c0 5-5 5.5-5 9s5 4 5 9"/></svg></b><strong id="kpi-total-waiting">— en attente</strong></span></div></div></article>
  <article class="kpi kpi-market"><div class="market-heading"><span class="market-icon market-icon-stats" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 40h38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="27" width="7" height="13" rx="1.5" fill="currentColor"/><rect x="18" y="19" width="7" height="21" rx="1.5" fill="currentColor"/><rect x="29" y="10" width="7" height="30" rx="1.5" fill="currentColor"/><circle cx="35.5" cy="32.5" r="9" fill="#fff" stroke="currentColor" stroke-width="2.3"/><path d="m35.5 26.5 3.8 2.8-1.5 4.5h-4.6l-1.5-4.5z" fill="currentColor"/><path d="m35.5 26.5v-2.2m3.8 5 2.3-.7m-3.8 5 1.3 2m-7.6-2  -1.3 2m-.2-7.3-2.3-.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><div><div class="kpi-label">O15 <small>(plus de 1,5 but)</small></div><div class="market-total" id="kpi-o15-count">— matchs</div></div></div><div class="market-status"><span class="market-played"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></b><strong id="kpi-o15-played">— joués</strong></span><span class="market-waiting"><b class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 5.5 5 9s-5 4-5 9M17 3c0 5-5 5.5-5 9s5 4 5 9"/></svg></b><strong id="kpi-o15-waiting">— en attente</strong></span></div><div class="market-rate"><span>Meilleur moteur</span><strong class="kpi-rate waiting" id="kpi-o15">En attente</strong></div></article>
@@ -768,6 +809,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
  }catch(error){head.innerHTML="";body.innerHTML='<tr><td colspan="14" class="empty">'+esc(error.message)+'</td></tr>';displayCount.textContent="";}
 })();
 </script>
+<script src="./scripts/display/error-analysis.js" defer></script>
 <script src="./scripts/display/sidebar.js" defer></script>
 </body>
 </html>
