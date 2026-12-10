@@ -44,7 +44,7 @@
     status.textContent = "Actualisé le " + date(results.generated_at_utc);
     const cards = [
       ["Snapshots", global.snapshots],
-      ["Matchs évalués", global.evaluated],
+      ["Évaluations", global.evaluated],
       ["Faux positifs", global.false_positives],
       ["Faux négatifs", global.false_negatives],
       ["NEUTRE", global.neutral]
@@ -138,8 +138,8 @@
       tr(["Archive spécialisée", esc(date(quality.specialized_archive_generated_at_utc))]),
       tr(["Archive Poisson", esc(date(quality.poisson_archive_generated_at_utc))]),
       tr(["Snapshots valides avant coup d'envoi", esc(quality.valid_pre_kickoff_snapshots)]),
-      tr(["Matchs évalués", esc(quality.evaluated)]),
-      tr(["Matchs en attente / sans résultat", esc(quality.pending_or_without_result)]),
+      tr(["Évaluations de snapshots", esc(quality.evaluated)]),
+      tr(["Snapshots en attente / sans résultat", esc(quality.pending_or_without_result)]),
       tr(["Horodatages invalides ou absents", esc(quality.invalid_or_missing_snapshot_timestamp)]),
       tr(["Snapshots anciens sans critères détaillés", esc(quality.legacy_snapshots_without_criterion_payload)])
     ];
