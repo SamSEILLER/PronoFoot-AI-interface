@@ -1637,9 +1637,10 @@
         };
         renderO15V33Weather();
         renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 75, "over_2_5_count", [
-          "Seuil OUI : 80 % minimum pour chacune des deux équipes.",
+          "OUI : moyenne arithmétique des deux fréquences historiques ≥ 75 %.",
+          "NON : moyenne arithmétique strictement < 50 %.",
+          "NEUTRE : moyenne ≥ 50 % et < 75 % lorsque le OUI n’est pas validé.",
           "Aucune exception OUI.",
-          "Si le OUI n’est pas validé : NEUTRE. Aucun verdict NON.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
@@ -1743,9 +1744,10 @@
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
           "Le but de l’adversaire n’est pas nécessaire.",
-          "Seuil OUI : 80 % minimum pour chacune des deux équipes.",
+          "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 75 %.",
+          "NON : moyenne arithmétique strictement < 50 %.",
+          "NEUTRE : moyenne ≥ 50 % et < 75 % lorsque le OUI n’est pas validé.",
           "Aucune exception OUI.",
-          "Si le OUI n’est pas validé : NEUTRE. Aucun verdict NON.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
