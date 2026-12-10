@@ -9,7 +9,7 @@
   const esc = (value) => String(value ?? "—").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[char]);
-  const fmt = (value, suffix = "") => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") + suffix : "—";
+  const fmt = (value, suffix = "") => value == null || value === "" || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(2).replace(".", ",") + suffix;
   const pct = (value) => value == null ? "—" : fmt(value, " %");
   const date = (value) => {
     const parsed = new Date(value);
