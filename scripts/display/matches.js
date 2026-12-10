@@ -356,7 +356,7 @@
     fetch(BTTS_V23_URL + "?v=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP "+r.status); return r.json(); }).catch(e => { console.warn("Données BTTS V2.3 indisponibles.",e); return null; }),
     fetch("./data/prediction-engine-results.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Résultats pré-calculés V1/V2/V3 indisponibles.", error); return null; }),
+      .catch((error) => { console.warn("Résultats pré-calculés V1/V2 indisponibles.", error); return null; }),
     fetch("./data/prediction-engine-v1-1.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Résultats indépendants V1.1 indisponibles.", error); return null; }),
@@ -1895,103 +1895,6 @@
           panel.appendChild(section);
         };
 
-        const renderOverUnderV3 = (panel, marketKey, marketLabel) => {
-          if (!panel) return;
-          const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
-          const engine = engineResultsIndex.get(predictionKey)?.engines?.v3;
-          const candidateMarket = engine?.prediction?.[marketKey];
-          const market = candidateMarket
-            && Number.isFinite(Number(candidateMarket.probability_yes))
-            && Number.isFinite(Number(candidateMarket.probability_no))
-            ? candidateMarket
-            : null;
-          const section = document.createElement("section");
-          section.className = "over15-v2-design";
-          if (!market) {
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>Moteur V3 · INDISPONIBLE</strong><span>Contextuel · '+escapeHtml(marketLabel)+'</span></header><p class="match-detail-empty">Résultat V3 pré-calculé indisponible pour ce match.</p>';
-            panel.appendChild(section);
-            return;
-          }
-          const breakdown = engine.context_adjustments?.[marketKey] || {};
-          const scorerAbsence = getUnavailableGoalScorers(selectedDetailMatch);
-          const scorerPenalty = scorerAbsence.points;
-          const yes = Math.max(1,Math.min(99,Number(market.probability_yes)+scorerPenalty));
-          const no = Math.round((100-yes)*100)/100;
-          const threshold = Number(market.threshold || engine.threshold || 70);
-          const decision = yes >= threshold ? "OUI" : yes <= 100 - threshold ? "NON" : "NEUTRE";
-          const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
-          const dynamic = Number(breakdown.dynamic_adjustment || 0);
-          const fatigue = Number(breakdown.fatigue_adjustment || 0);
-          const weather = Number(breakdown.weather_adjustment || 0);
-          const total = Number(breakdown.total_adjustment || 0);
-          const base = Number.isFinite(Number(breakdown.base_probability_yes)) ? Number(breakdown.base_probability_yes) : null;
-          const fmt = value => Number(value).toFixed(2).replace(".", ",");
-          const fmtPct = value => Number(value).toFixed(2).replace(".", ",");
-          const signed = value => (value > 0 ? "+" : "") + fmt(value);
-          const homeName = escapeHtml(selectedDetailMatch.home_team || "Équipe domicile");
-          const awayName = escapeHtml(selectedDetailMatch.away_team || "Équipe extérieur");
-          const diagnostics = Array.isArray(breakdown.team_diagnostics) ? breakdown.team_diagnostics : [];
-          const fatigueRows = Array.isArray(breakdown.fatigue) ? breakdown.fatigue : [];
-          const diagnosticLabel = value => value === "favorable" ? "Favorable" : value === "défavorable" ? "Défavorable" : value ? String(value) : "Non disponible";
-          const diagnosticRows = diagnostics.length
-            ? diagnostics.map((item, index) => '<tr><td>'+ (index === 0 ? homeName : awayName) +'</td><td>'+diagnosticLabel(item.offense)+'</td><td>'+diagnosticLabel(item.defense)+'</td></tr>').join("")
-            : '<tr><td colspan="3">Diagnostics des équipes non disponibles</td></tr>';
-          const fatigueNames = [homeName, awayName];
-          const fatigueDetails = fatigueRows.length
-            ? fatigueRows.map((item, index) => '<tr><td>'+fatigueNames[index]+'</td><td>'+escapeHtml(item.category || "Non disponible")+'</td><td>'+(Number.isFinite(Number(item.rest_days)) ? escapeHtml(String(item.rest_days))+" j" : "—")+'</td><td>'+(Number.isFinite(Number(item.matches_7d)) ? escapeHtml(String(item.matches_7d)) : "—")+'</td><td>'+(Number.isFinite(Number(item.points)) ? signed(Number(item.points))+" pts" : "—")+'</td></tr>').join("")
-            : '<tr><td colspan="5">Données de repos/fatigue non disponibles</td></tr>';
-          const weatherData = breakdown.weather || {};
-          const forecast = weatherData.forecast_hour || {};
-          const weatherMetric = (label, value, suffix) => value === null || value === undefined || value === "" ? "" : '<span><b>'+label+'</b> '+escapeHtml(String(value))+suffix+'</span>';
-          const weatherDetails = weatherData.valid === true
-            ? '<div style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:#334155">'
-              + weatherMetric("Température", forecast.temperature_2m, " °C")
-              + weatherMetric("Ressenti", forecast.apparent_temperature, " °C")
-              + weatherMetric("Pluie probable", forecast.precipitation_probability, " %")
-              + weatherMetric("Précipitations", forecast.precipitation, " mm")
-              + weatherMetric("Vent", forecast.wind_speed_10m, " km/h")
-              + weatherMetric("Rafales", forecast.wind_gusts_10m, " km/h")
-              + '</div><p style="margin:7px 0 0;color:#64748b;font-size:11px">Prévision disponible. Impact appliqué par le moteur : '+signed(weather)+' point(s).</p>'
-            : '<p style="margin:0;color:#64748b;font-size:12px">Prévision météo non disponible ou non validée pour ce match ; aucun ajustement météo n’est appliqué.</p>';
-          const marketDefenseLabel = value => (marketKey === "over_1_5" || marketKey === "over_2_5")
-            ? diagnosticLabel(value)
-            : diagnosticLabel(value);
-          const dynamicExplanation = diagnostics.length
-            ? 'Diagnostic offensif : '+escapeHtml(diagnosticLabel(diagnostics[0]?.offense))+' pour '+homeName+' et '+escapeHtml(diagnosticLabel(diagnostics[1]?.offense))+' pour '+awayName+'.'
-              + '<br>Signal défensif pour le marché : '+escapeHtml(marketDefenseLabel(diagnostics[0]?.defense))+' pour '+homeName+' et '+escapeHtml(marketDefenseLabel(diagnostics[1]?.defense))+' pour '+awayName+'.'
-            : 'Les diagnostics dynamiques détaillés ne sont pas disponibles.';
-          const declineExplanation = breakdown.both_offense_decline === true
-            ? 'Le moteur signale également une baisse offensive simultanée des deux équipes.'
-            : breakdown.both_offense_decline === false
-              ? 'Le moteur ne signale pas de baisse offensive simultanée des deux équipes.'
-              : '';
-          const equation = base === null
-            ? 'Probabilité de départ non disponible.'
-            : fmt(base)+' % '+signed(total)+' points '+signed(scorerPenalty)+' points (absences de buteurs) = '+fmtPct(yes)+' % (écart éventuel lié aux arrondis).';
-          const scorerExplanation = scorerAbsence.unavailable.length
-            ? 'Buteurs indisponibles identifiés : '+scorerAbsence.unavailable.map(player=>escapeHtml(player.name)+' ('+escapeHtml(player.team)+')').join(', ')+'. Pénalité appliquée : '+signed(scorerPenalty)+' points sur ce marché.'
-            : scorerAbsence.coverage==="unavailable"
-              ? 'Croisement buteurs/absences indisponible : aucune pénalité appliquée.'
-              : 'Aucun buteur connu des 10 derniers matchs n’est signalé indisponible : aucune pénalité.';
-          const sourceNote = engine.calibration_status === "not_calibrated"
-            ? 'Modèle exploratoire non calibré : ces probabilités ne constituent pas des fréquences garanties.'
-            : 'Probabilités et ajustements pré-calculés par le moteur Python.';
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>Moteur V3 · <span style="color:'+color+'">'+escapeHtml(decision)+'</span></strong><span>Poisson · '+escapeHtml(marketLabel)+' · Repos · Tendance · Météo · Absences buteurs</span></header>'
-            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmtPct(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmtPct(no)+' %</b></div></div>'
-            + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Ajustement total : <b>'+signed(total+scorerPenalty)+' points</b></span><span>Dynamique '+signed(dynamic)+' · Repos/fatigue '+signed(fatigue)+' · Météo '+signed(weather)+' · Absences buteurs '+signed(scorerPenalty)+' · Seuil '+fmt(threshold)+' %</span></footer>'
-            + '<details class="v3-explanation" style="margin:10px 12px 12px;padding:10px 12px;border:1px solid #dce6f1;border-radius:9px;background:#f8fafc">'
-            + '<summary style="cursor:pointer;font-weight:750;color:#23415f">Comprendre la décision V3</summary>'
-            + '<div style="display:grid;gap:12px;margin-top:12px">'
-            + '<div><strong style="font-size:12px;color:#23415f">1. Probabilité de départ et résultat</strong><p style="margin:5px 0;font-size:12px;color:#334155">'+equation+'</p><p style="margin:6px 0;font-size:12px;color:#9a3412">'+scorerExplanation+'</p><p style="margin:0;font-size:12px;color:#334155">Seuil de décision : '+fmt(threshold)+' %. Verdict : '+escapeHtml(decision)+'.</p></div>'
-            + '<div><strong style="font-size:12px;color:#23415f">2. Dynamique des équipes · '+signed(dynamic)+' points</strong><p style="margin:5px 0;font-size:12px;line-height:1.6;color:#334155">'+dynamicExplanation+'</p>'+(declineExplanation?'<p style="margin:6px 0 0;font-size:12px;line-height:1.5;color:#334155">'+escapeHtml(declineExplanation)+'</p>':'')+'</div>'
-            + '<div><strong style="font-size:12px;color:#23415f">3. Repos et fatigue · '+signed(fatigue)+' points</strong><div style="overflow-x:auto;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:11px;text-align:left"><thead><tr><th>Équipe</th><th>Fatigue</th><th>Repos</th><th>Matchs / 7 j</th><th>Impact</th></tr></thead><tbody>'+fatigueDetails+'</tbody></table></div></div>'
-            + '<div><strong style="font-size:12px;color:#23415f">4. Météo et température · '+signed(weather)+' points</strong><div style="margin-top:6px">'+weatherDetails+'</div></div>'
-            + '<p style="margin:0;padding-top:8px;border-top:1px solid #e2e8f0;font-size:11px;color:#64748b">'+sourceNote+' Les facteurs indisponibles sont indiqués comme tels et ne sont pas interprétés comme des signaux favorables.</p>'
-            + '</div></details>';
-          panel.appendChild(section);
-        };
-
         const renderBttsExperiment = () => {
           if (!experimentBtts) return;
           const sides = [
@@ -2057,7 +1960,7 @@
               + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
               + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+(market.threshold || engine.threshold || 70)+' %</b></span><span>'+lambdaText+' · non calibré</span></footer></section>';
           })();
-          experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+renderV1_1Panel("btts","BTTS")+poissonV2Html+'</div><div class="over15-v3-btts-container"></div></section>';
+          experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+renderV1_1Panel("btts","BTTS")+poissonV2Html+'</div></section>';
         };
         renderBttsExperiment();
         const renderRecentTeamStats = () => {
@@ -2277,7 +2180,7 @@
             const mainTone = formTone==="positive"?"positive":formTone==="negative"?"negative":(formTone==="warning"||formTone==="info")?"warning":"neutral";
             const mainDelta = before.points.value==null||latest.points.value==null||Math.abs(before.points.value)<0.001 ? "—" : ((latest.points.value-before.points.value)/Math.abs(before.points.value)*100);
             const mainDeltaText = mainDelta==="—"?"—":(mainDelta>0?"+":"")+Math.round(mainDelta)+" %";
-            const quickStatus = diagnosticsAvailable ? "Attaque "+escapeHtml(offenseDiagnostic)+"<br>Défense "+escapeHtml(defenseDiagnostic) : "Diagnostics V3 indisponibles";
+            const quickStatus = diagnosticsAvailable ? "Attaque "+escapeHtml(offenseDiagnostic)+"<br>Défense "+escapeHtml(defenseDiagnostic) : "Diagnostics équipes indisponibles";
             const quickMetrics = [
               ["Points",before.points,latest.points,false],
               ["xG",before.xg,latest.xg,false],
@@ -2292,7 +2195,7 @@
             }).join("");
             if (hasPreviousPeriod) quickSummaries.push('<article class="match-form-quick-team"><div class="match-form-quick-team-identity"><strong>'+escapeHtml(team.name)+'</strong><span class="match-form-quick-status is-'+mainTone+'">'+quickStatus+'</span></div><div class="match-form-quick-metrics">'+quickMetricHtml+'</div></article>');
             const trendHeader = hasPreviousPeriod
-              ? '<div class="match-form-hero"><div><h5>Attaque '+escapeHtml(offenseDiagnostic)+' · Défense (potentiel buts) '+escapeHtml(defenseDiagnostic)+'</h5><p>'+escapeHtml(diagnosticsAvailable ? formExplanation : "Les diagnostics centralisés du moteur V3 ne sont pas disponibles pour ce match.")+'</p></div><div class="match-form-main-delta"><strong>'+(mainDeltaText==="—"?"→":mainDeltaText.startsWith("-")?"↘":"↗")+' '+mainDeltaText+'</strong><small>(pts/match)</small></div></div>'
+              ? '<div class="match-form-hero"><div><h5>Attaque '+escapeHtml(offenseDiagnostic)+' · Défense (potentiel buts) '+escapeHtml(defenseDiagnostic)+'</h5><p>'+escapeHtml(diagnosticsAvailable ? formExplanation : "Les diagnostics indépendants des équipes ne sont pas disponibles pour ce match.")+'</p></div><div class="match-form-main-delta"><strong>'+(mainDeltaText==="—"?"→":mainDeltaText.startsWith("-")?"↘":"↗")+' '+mainDeltaText+'</strong><small>(pts/match)</small></div></div>'
               : '';
             const trendTableHead = hasPreviousPeriod
               ? '<tr><th>Indicateur</th><th>Période précédente<br>('+previousFive.length+' matchs)</th><th>'+latestFive.length+' derniers matchs</th><th>Écart</th></tr>'
