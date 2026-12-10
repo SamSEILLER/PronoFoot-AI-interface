@@ -134,6 +134,12 @@
       "Aucune tranche de calibration n'a encore un échantillon.");
 
     const limitations = Array.isArray(quality.limitations) ? quality.limitations : [];
+    const alertRows = (Array.isArray(results.alerts) ? results.alerts : []).map((alert) => tr([
+      '<strong class="' + (alert.severity === "warning" ? "ea-alert-warning" : "ea-alert-info") + '">' + esc(alert.severity === "warning" ? "À examiner" : "Information") + "</strong>",
+      esc(marketNames[alert.market] || alert.market || "Global"), esc(engineNames[alert.engine] || alert.engine || "—"),
+      esc(alert.code), esc(alert.message)
+    ]));
+    const alertsTable = table(["Niveau", "Marché", "Moteur", "Signal", "Détail"], alertRows, "Aucune alerte selon les seuils descriptifs configurés.");
     const qualityRows = [
       tr(["Archive spécialisée", esc(date(quality.specialized_archive_generated_at_utc))]),
       tr(["Archive Poisson", esc(date(quality.poisson_archive_generated_at_utc))]),
@@ -152,7 +158,7 @@
     const legacyWarning = (quality.legacy_snapshots_without_criterion_payload || 0) > 0
       ? '<p class="ea-warning">' + esc(quality.legacy_snapshots_without_criterion_payload) + ' snapshots historiques ne conservent pas les critères détaillés. Pour ces matchs, le module ne peut pas attribuer une erreur à la fatigue, à la dynamique ou à la météo.</p>'
       : "";
-    const qualityBody = warning + legacyWarning + table(["Contrôle", "Valeur"], qualityRows) +
+    const qualityBody = warning + legacyWarning + alertsTable + table(["Contrôle", "Valeur"], qualityRows) +
       '<ul class="ea-limitations">' + limitations.map((item) => "<li>" + esc(item) + "</li>").join("") + "</ul>";
 
     root.innerHTML = html +
