@@ -3,7 +3,7 @@
   "engine": "BTTS V1",
   "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
   "market": "team_to_score",
-  "generated_at_utc": "2026-12-10T06:42:11.221981Z",
+  "generated_at_utc": "2026-12-10T07:17:52.804624Z",
   "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
   "selection_parameters": {
     "minimum_frequency_pct": 70.0,
@@ -1420,43 +1420,6 @@
       "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
       "history_sample_limit": 10
     },
-    "m_19qggZ": {
-      "match_id": "m_19qggZ",
-      "competition_slug": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-09T19:00:00Z",
-      "home_team": "Rayo Vallecano",
-      "away_team": "Athletic Club",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 5,
-          "matches_count": 7,
-          "sample_limit": 10,
-          "frequency_pct": 71.43
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 4,
-          "matches_count": 6,
-          "sample_limit": 10,
-          "frequency_pct": 66.67
-        },
-        "combined_mean_pct": 69.05
-      },
-      "selection_threshold_pct": 70.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_verdict": "neutral",
-      "selection_reason": "Les conditions du seuil BTTS de 70 % ou de l'exception >90 % / >=60 % ne sont pas réunies.",
-      "selection_rule": "threshold_and_exception_not_met",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-09T19:00:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
     "m_2431vy": {
       "match_id": "m_2431vy",
       "competition_slug": "es-la-liga",
@@ -1697,19 +1660,19 @@
         },
         "away_team_away": {
           "venue": "away",
-          "team_scored_count": 4,
-          "matches_count": 6,
+          "team_scored_count": 5,
+          "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 66.67
+          "frequency_pct": 71.43
         },
-        "combined_mean_pct": 76.19
+        "combined_mean_pct": 78.57
       },
       "selection_threshold_pct": 70.0,
       "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_verdict": "neutral",
-      "selection_reason": "Les conditions du seuil BTTS de 70 % ou de l'exception >90 % / >=60 % ne sont pas réunies.",
-      "selection_rule": "threshold_and_exception_not_met",
+      "selection_status": "candidate",
+      "selection_verdict": "yes",
+      "selection_reason": "Les deux fréquences historiques BTTS atteignent le seuil de 70 %.",
+      "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-13T15:15:00Z",
@@ -1987,9 +1950,9 @@
         "home_team_home": {
           "venue": "home",
           "team_scored_count": 5,
-          "matches_count": 7,
+          "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 71.43
+          "frequency_pct": 62.5
         },
         "away_team_away": {
           "venue": "away",
@@ -1998,7 +1961,7 @@
           "sample_limit": 10,
           "frequency_pct": 50.0
         },
-        "combined_mean_pct": 60.72
+        "combined_mean_pct": 56.25
       },
       "selection_threshold_pct": 70.0,
       "minimum_matches_per_side": 2,
@@ -5046,339 +5009,6 @@
       "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
       "history_sample_limit": 10
     },
-    "m_1bwCon": {
-      "match_id": "m_1bwCon",
-      "competition_slug": "uefa-champions-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-09T17:45:00Z",
-      "home_team": "Slovan Bratislava",
-      "away_team": "Shakhtar Donetsk",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 0,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 0.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 1,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 50.0
-        },
-        "combined_mean_pct": 25.0
-      },
-      "selection_threshold_pct": 70.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_verdict": "neutral",
-      "selection_reason": "Les conditions du seuil BTTS de 70 % ou de l'exception >90 % / >=60 % ne sont pas réunies.",
-      "selection_rule": "threshold_and_exception_not_met",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-09T17:45:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
-    "m_2Hvwlr": {
-      "match_id": "m_2Hvwlr",
-      "competition_slug": "uefa-champions-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-09T17:45:00Z",
-      "home_team": "Real Betis",
-      "away_team": "Como",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 2,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 2,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "combined_mean_pct": 100.0
-      },
-      "selection_threshold_pct": 70.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "candidate",
-      "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques BTTS atteignent le seuil de 70 %.",
-      "selection_rule": "both_sides_at_threshold",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-09T17:45:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
-    "m_1NrXcr": {
-      "match_id": "m_1NrXcr",
-      "competition_slug": "uefa-champions-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-09T20:00:00Z",
-      "home_team": "VfB Stuttgart",
-      "away_team": "Lille",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 2,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 0,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 0.0
-        },
-        "combined_mean_pct": 50.0
-      },
-      "selection_threshold_pct": 70.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_verdict": "neutral",
-      "selection_reason": "Les conditions du seuil BTTS de 70 % ou de l'exception >90 % / >=60 % ne sont pas réunies.",
-      "selection_rule": "threshold_and_exception_not_met",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-09T20:00:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
-    "m_2fFtXy": {
-      "match_id": "m_2fFtXy",
-      "competition_slug": "uefa-champions-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-09T20:00:00Z",
-      "home_team": "PSV Eindhoven",
-      "away_team": "Atlético Madrid",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 2,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 2,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "combined_mean_pct": 100.0
-      },
-      "selection_threshold_pct": 70.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "candidate",
-      "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques BTTS atteignent le seuil de 70 %.",
-      "selection_rule": "both_sides_at_threshold",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-09T20:00:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
-    "m_2ATpSk": {
-      "match_id": "m_2ATpSk",
-      "competition_slug": "uefa-champions-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-09T20:00:00Z",
-      "home_team": "Arsenal",
-      "away_team": "Real Madrid",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 2,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 2,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "combined_mean_pct": 100.0
-      },
-      "selection_threshold_pct": 70.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "candidate",
-      "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques BTTS atteignent le seuil de 70 %.",
-      "selection_rule": "both_sides_at_threshold",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-09T20:00:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
-    "m_3tud4E": {
-      "match_id": "m_3tud4E",
-      "competition_slug": "uefa-champions-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-09T20:00:00Z",
-      "home_team": "Borussia Dortmund",
-      "away_team": "Inter",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 2,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 2,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "combined_mean_pct": 100.0
-      },
-      "selection_threshold_pct": 70.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "candidate",
-      "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques BTTS atteignent le seuil de 70 %.",
-      "selection_rule": "both_sides_at_threshold",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-09T20:00:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
-    "m_20P8vs": {
-      "match_id": "m_20P8vs",
-      "competition_slug": "uefa-champions-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-09T20:00:00Z",
-      "home_team": "LASK",
-      "away_team": "Fenerbahçe",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 2,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 1,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 50.0
-        },
-        "combined_mean_pct": 75.0
-      },
-      "selection_threshold_pct": 70.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_verdict": "neutral",
-      "selection_reason": "Les conditions du seuil BTTS de 70 % ou de l'exception >90 % / >=60 % ne sont pas réunies.",
-      "selection_rule": "threshold_and_exception_not_met",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-09T20:00:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
-    "m_3iox8a": {
-      "match_id": "m_3iox8a",
-      "competition_slug": "uefa-champions-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-09T20:00:00Z",
-      "home_team": "Lens",
-      "away_team": "Bodø/Glimt",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 1,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 50.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 1,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 50.0
-        },
-        "combined_mean_pct": 50.0
-      },
-      "selection_threshold_pct": 70.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_verdict": "neutral",
-      "selection_reason": "Les conditions du seuil BTTS de 70 % ou de l'exception >90 % / >=60 % ne sont pas réunies.",
-      "selection_rule": "threshold_and_exception_not_met",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-09T20:00:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
-    "m_2zlOGw": {
-      "match_id": "m_2zlOGw",
-      "competition_slug": "uefa-champions-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-09T20:00:00Z",
-      "home_team": "Liverpool",
-      "away_team": "FC Porto",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 2,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 2,
-          "matches_count": 2,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "combined_mean_pct": 100.0
-      },
-      "selection_threshold_pct": 70.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "candidate",
-      "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques BTTS atteignent le seuil de 70 %.",
-      "selection_rule": "both_sides_at_threshold",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-09T20:00:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
     "m_090OP5": {
       "match_id": "m_090OP5",
       "competition_slug": "uefa-europa-league",
@@ -6861,17 +6491,17 @@
     }
   },
   "quality": {
-    "fixtures_received": 185,
-    "fixtures_evaluated": 185,
-    "selection_candidates": 83,
-    "below_threshold": 101,
+    "fixtures_received": 175,
+    "fixtures_evaluated": 175,
+    "selection_candidates": 79,
+    "below_threshold": 95,
     "insufficient_history": 1,
     "invalid_fixtures": 0
   },
   "history_quality": {
     "files_read": 12,
-    "records_scanned": 9723,
-    "finished_valid_matches": 9719,
+    "records_scanned": 9733,
+    "finished_valid_matches": 9729,
     "invalid_or_unfinished": 4,
     "duplicates": 0,
     "files_missing": 0
