@@ -144,9 +144,12 @@
       tr(["Snapshots anciens sans critères détaillés", esc(quality.legacy_snapshots_without_criterion_payload)])
     ];
     const warning = (quality.evaluated || 0) < 30
-      ? '<p class="ea-warning">Échantillon global inférieur à 30 matchs évalués : les résultats sont exploratoires et ne permettent pas de conclure à une supériorité stable.</p>'
+      ? '<p class="ea-warning">Échantillon global inférieur à 30 évaluations : les résultats sont exploratoires et ne permettent pas de conclure à une supériorité stable.</p>'
       : '<p class="ea-note">Les effectifs par marché et moteur doivent également être vérifiés avant toute conclusion.</p>';
-    const qualityBody = warning + table(["Contrôle", "Valeur"], qualityRows) +
+    const legacyWarning = (quality.legacy_snapshots_without_criterion_payload || 0) > 0
+      ? '<p class="ea-warning">' + esc(quality.legacy_snapshots_without_criterion_payload) + ' snapshots historiques ne conservent pas les critères détaillés. Pour ces matchs, le module ne peut pas attribuer une erreur à la fatigue, à la dynamique ou à la météo.</p>'
+      : "";
+    const qualityBody = warning + legacyWarning + table(["Contrôle", "Valeur"], qualityRows) +
       '<ul class="ea-limitations">' + limitations.map((item) => "<li>" + esc(item) + "</li>").join("") + "</ul>";
 
     root.innerHTML = html +
