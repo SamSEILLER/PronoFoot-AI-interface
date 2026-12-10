@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-10T07:24:41.369068Z",
+  "generated_at_utc": "2026-12-10T07:41:09.311547Z",
   "method": "first_pre_kickoff_snapshot_per_engine_market_match; V1 decisions use both venue frequencies, preserve OUI exceptions, and apply a no-exception NON complement rule; new specialized variants retain their own engine decisions; final_scores_from_finished_match_archive",
   "records": [
     {
@@ -19705,9 +19705,9 @@
         "metric_type": "historical_frequency_not_prediction_probability",
         "window_matches_per_side": 10,
         "home": {
-          "frequency_pct": 75.0,
-          "successes": 6,
-          "sample_size": 8
+          "frequency_pct": 71.43,
+          "successes": 5,
+          "sample_size": 7
         },
         "away": {
           "frequency_pct": 37.5,
@@ -19742,9 +19742,9 @@
         "metric_type": "historical_frequency_not_prediction_probability",
         "window_matches_per_side": 10,
         "home": {
-          "frequency_pct": 75.0,
-          "successes": 6,
-          "sample_size": 8
+          "frequency_pct": 71.43,
+          "successes": 5,
+          "sample_size": 7
         },
         "away": {
           "frequency_pct": 37.5,
@@ -19963,9 +19963,9 @@
         "metric_type": "historical_frequency_not_prediction_probability",
         "window_matches_per_side": 10,
         "home": {
-          "frequency_pct": 87.5,
-          "successes": 7,
-          "sample_size": 8
+          "frequency_pct": 85.71,
+          "successes": 6,
+          "sample_size": 7
         },
         "away": {
           "frequency_pct": 75.0,
@@ -20002,9 +20002,9 @@
         "metric_type": "historical_frequency_not_prediction_probability",
         "window_matches_per_side": 10,
         "home": {
-          "frequency_pct": 87.5,
-          "successes": 7,
-          "sample_size": 8
+          "frequency_pct": 85.71,
+          "successes": 6,
+          "sample_size": 7
         },
         "away": {
           "frequency_pct": 75.0,
@@ -20196,9 +20196,9 @@
         "metric_type": "historical_frequency_not_prediction_probability",
         "window_matches_per_side": 10,
         "home": {
-          "frequency_pct": 50.0,
+          "frequency_pct": 57.14,
           "successes": 4,
-          "sample_size": 8
+          "sample_size": 7
         },
         "away": {
           "frequency_pct": 50.0,
@@ -20233,9 +20233,9 @@
         "metric_type": "historical_frequency_not_prediction_probability",
         "window_matches_per_side": 10,
         "home": {
-          "frequency_pct": 50.0,
+          "frequency_pct": 57.14,
           "successes": 4,
-          "sample_size": 8
+          "sample_size": 7
         },
         "away": {
           "frequency_pct": 50.0,
@@ -68018,9 +68018,9 @@
           "sample_size": 7
         },
         "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
+          "frequency_pct": 33.33,
+          "successes": 2,
+          "sample_size": 6
         }
       },
       "no_threshold_pct": 70.0,
@@ -68055,9 +68055,9 @@
           "sample_size": 7
         },
         "away": {
-          "frequency_pct": 42.86,
-          "successes": 3,
-          "sample_size": 7
+          "frequency_pct": 33.33,
+          "successes": 2,
+          "sample_size": 6
         }
       },
       "no_threshold_pct": 70.0,
@@ -68310,9 +68310,9 @@
           "sample_size": 7
         },
         "away": {
-          "frequency_pct": 85.71,
-          "successes": 6,
-          "sample_size": 7
+          "frequency_pct": 83.33,
+          "successes": 5,
+          "sample_size": 6
         }
       },
       "no_threshold_pct": 70.0,
@@ -68349,9 +68349,9 @@
           "sample_size": 7
         },
         "away": {
-          "frequency_pct": 85.71,
-          "successes": 6,
-          "sample_size": 7
+          "frequency_pct": 83.33,
+          "successes": 5,
+          "sample_size": 6
         }
       },
       "no_threshold_pct": 70.0,
@@ -68561,9 +68561,9 @@
           "sample_size": 7
         },
         "away": {
-          "frequency_pct": 42.86,
+          "frequency_pct": 50.0,
           "successes": 3,
-          "sample_size": 7
+          "sample_size": 6
         }
       },
       "no_threshold_pct": 70.0,
@@ -68598,9 +68598,9 @@
           "sample_size": 7
         },
         "away": {
-          "frequency_pct": 42.86,
+          "frequency_pct": 50.0,
           "successes": 3,
-          "sample_size": 7
+          "sample_size": 6
         }
       },
       "no_threshold_pct": 70.0,
@@ -133699,7 +133699,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -133743,7 +133764,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -133787,7 +133829,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -133831,7 +133894,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -133878,7 +133962,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -133906,7 +134011,28 @@
         "diagnostic": "prévision horaire absente",
         "signals": {}
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -133950,7 +134076,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134005,7 +134152,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134060,7 +134228,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134115,7 +134304,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134170,7 +134380,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134225,7 +134456,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134280,7 +134532,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134335,7 +134608,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134355,7 +134649,28 @@
         "away_score": 1,
         "yes": false
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134375,7 +134690,28 @@
         "away_score": 1,
         "yes": false
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134395,7 +134731,28 @@
         "away_score": 4,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134415,7 +134772,28 @@
         "away_score": 1,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134435,7 +134813,28 @@
         "away_score": 2,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134455,7 +134854,28 @@
         "away_score": 0,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134475,7 +134895,28 @@
         "away_score": 2,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134495,7 +134936,28 @@
         "away_score": 1,
         "yes": false
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134515,7 +134977,28 @@
         "away_score": 1,
         "yes": false
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134535,7 +135018,28 @@
         "away_score": 4,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134555,7 +135059,28 @@
         "away_score": 1,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134575,7 +135100,28 @@
         "away_score": 2,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134595,7 +135141,28 @@
         "away_score": 0,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -134615,7 +135182,28 @@
         "away_score": 2,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -135280,7 +135868,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135324,7 +135933,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135368,7 +135998,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135412,7 +136063,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135459,7 +136131,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135487,7 +136180,28 @@
         "diagnostic": "prévision horaire absente",
         "signals": {}
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135531,7 +136245,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135586,7 +136321,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135641,7 +136397,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135696,7 +136473,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135751,7 +136549,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135806,7 +136625,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135861,7 +136701,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135916,7 +136777,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135939,7 +136821,28 @@
       "correct": false,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
-      "adjustment_snapshot_version": "legacy_without_team_dynamics"
+      "adjustment_snapshot_version": "legacy_without_team_dynamics",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135962,7 +136865,28 @@
       "correct": true,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
-      "adjustment_snapshot_version": "legacy_without_team_dynamics"
+      "adjustment_snapshot_version": "legacy_without_team_dynamics",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -135985,7 +136909,28 @@
       "correct": true,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
-      "adjustment_snapshot_version": "legacy_without_team_dynamics"
+      "adjustment_snapshot_version": "legacy_without_team_dynamics",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -136008,7 +136953,28 @@
       "correct": true,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
-      "adjustment_snapshot_version": "legacy_without_team_dynamics"
+      "adjustment_snapshot_version": "legacy_without_team_dynamics",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -136031,7 +136997,28 @@
       "correct": true,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
-      "adjustment_snapshot_version": "legacy_without_team_dynamics"
+      "adjustment_snapshot_version": "legacy_without_team_dynamics",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -136054,7 +137041,28 @@
       "correct": true,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
-      "adjustment_snapshot_version": "legacy_without_team_dynamics"
+      "adjustment_snapshot_version": "legacy_without_team_dynamics",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -136077,7 +137085,28 @@
       "correct": true,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
-      "adjustment_snapshot_version": "legacy_without_team_dynamics"
+      "adjustment_snapshot_version": "legacy_without_team_dynamics",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -136099,7 +137128,28 @@
       },
       "correct": false,
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -136121,7 +137171,28 @@
       },
       "correct": true,
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -136143,7 +137214,28 @@
       },
       "correct": true,
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -136165,7 +137257,28 @@
       },
       "correct": true,
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -136187,7 +137300,28 @@
       },
       "correct": true,
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -136209,7 +137343,28 @@
       },
       "correct": true,
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -136231,7 +137386,28 @@
       },
       "correct": true,
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -136599,7 +137775,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -136643,7 +137840,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -136687,7 +137905,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -136731,7 +137970,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -136778,7 +138038,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -136806,7 +138087,28 @@
         "diagnostic": "prévision horaire absente",
         "signals": {}
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -136850,7 +138152,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -136905,7 +138228,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -136960,7 +138304,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137015,7 +138380,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137070,7 +138456,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137125,7 +138532,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137180,7 +138608,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137235,7 +138684,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137255,7 +138725,28 @@
         "away_score": 1,
         "yes": false
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137275,7 +138766,28 @@
         "away_score": 1,
         "yes": true
       },
-      "correct": false
+      "correct": false,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137295,7 +138807,28 @@
         "away_score": 4,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137315,7 +138848,28 @@
         "away_score": 1,
         "yes": true
       },
-      "correct": false
+      "correct": false,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137335,7 +138889,28 @@
         "away_score": 2,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137355,7 +138930,28 @@
         "away_score": 0,
         "yes": false
       },
-      "correct": false
+      "correct": false,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137375,7 +138971,28 @@
         "away_score": 2,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137395,7 +139012,28 @@
         "away_score": 1,
         "yes": false
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137415,7 +139053,28 @@
         "away_score": 1,
         "yes": true
       },
-      "correct": false
+      "correct": false,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137435,7 +139094,28 @@
         "away_score": 4,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137455,7 +139135,28 @@
         "away_score": 1,
         "yes": true
       },
-      "correct": false
+      "correct": false,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137475,7 +139176,28 @@
         "away_score": 2,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137495,7 +139217,28 @@
         "away_score": 0,
         "yes": false
       },
-      "correct": false
+      "correct": false,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137515,7 +139258,28 @@
         "away_score": 2,
         "yes": true
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -137881,7 +139645,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 71.43,
+          "successes": 5,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 33.33,
+          "successes": 2,
+          "sample_size": 6
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -137936,7 +139721,28 @@
         },
         "status": "available"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 71.43,
+          "successes": 5,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 33.33,
+          "successes": 2,
+          "sample_size": 6
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -137956,7 +139762,28 @@
         "away_score": 5,
         "yes": true
       },
-      "correct": false
+      "correct": false,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 71.43,
+          "successes": 5,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 33.33,
+          "successes": 2,
+          "sample_size": 6
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -137976,7 +139803,28 @@
         "away_score": 5,
         "yes": true
       },
-      "correct": false
+      "correct": false,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 71.43,
+          "successes": 5,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 33.33,
+          "successes": 2,
+          "sample_size": 6
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -138110,7 +139958,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 85.71,
+          "successes": 6,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 83.33,
+          "successes": 5,
+          "sample_size": 6
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -138165,7 +140034,28 @@
         },
         "status": "available"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 85.71,
+          "successes": 6,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 83.33,
+          "successes": 5,
+          "sample_size": 6
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -138188,7 +140078,28 @@
       "correct": true,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
-      "adjustment_snapshot_version": "legacy_without_team_dynamics"
+      "adjustment_snapshot_version": "legacy_without_team_dynamics",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 85.71,
+          "successes": 6,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 83.33,
+          "successes": 5,
+          "sample_size": 6
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -138210,7 +140121,28 @@
       },
       "correct": true,
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 85.71,
+          "successes": 6,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 83.33,
+          "successes": 5,
+          "sample_size": 6
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -138300,7 +140232,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 3,
+          "sample_size": 6
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -138355,7 +140308,28 @@
         },
         "status": "available"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 3,
+          "sample_size": 6
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -138375,7 +140349,28 @@
         "away_score": 5,
         "yes": false
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 3,
+          "sample_size": 6
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -138395,7 +140390,28 @@
         "away_score": 5,
         "yes": false
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 57.14,
+          "successes": 4,
+          "sample_size": 7
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 3,
+          "sample_size": 6
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -138487,7 +140503,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -138531,7 +140568,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -138586,7 +140644,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -138641,7 +140720,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -138661,7 +140761,28 @@
         "away_score": 3,
         "yes": true
       },
-      "correct": false
+      "correct": false,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -138681,7 +140802,28 @@
         "away_score": 0,
         "yes": false
       },
-      "correct": false
+      "correct": false,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -138701,7 +140843,28 @@
         "away_score": 3,
         "yes": true
       },
-      "correct": false
+      "correct": false,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -138721,7 +140884,28 @@
         "away_score": 0,
         "yes": false
       },
-      "correct": false
+      "correct": false,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_2_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o25",
@@ -138949,7 +141133,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -138993,7 +141198,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -139048,7 +141274,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -139103,7 +141350,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -139126,7 +141394,28 @@
       "correct": true,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
-      "adjustment_snapshot_version": "legacy_without_team_dynamics"
+      "adjustment_snapshot_version": "legacy_without_team_dynamics",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -139149,7 +141438,28 @@
       "correct": false,
       "selection_threshold_pct": 65,
       "selection_status": "yes",
-      "adjustment_snapshot_version": "legacy_without_team_dynamics"
+      "adjustment_snapshot_version": "legacy_without_team_dynamics",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -139171,7 +141481,28 @@
       },
       "correct": true,
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -139193,7 +141524,28 @@
       },
       "correct": false,
       "selection_threshold_pct": 65,
-      "selection_status": "yes"
+      "selection_status": "yes",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "over_1_5",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "o15",
@@ -139331,7 +141683,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -139375,7 +141748,28 @@
         "location_source": "stadium",
         "provider": "Open-Meteo"
       },
-      "adjustment_snapshot_version": "weather_diagnostic_only_v1"
+      "adjustment_snapshot_version": "weather_diagnostic_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -139430,7 +141824,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -139485,7 +141900,28 @@
         },
         "status": "insufficient"
       },
-      "adjustment_snapshot_version": "team_dynamics_only_v1"
+      "adjustment_snapshot_version": "team_dynamics_only_v1",
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -139505,7 +141941,28 @@
         "away_score": 3,
         "yes": false
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -139525,7 +141982,28 @@
         "away_score": 0,
         "yes": false
       },
-      "correct": false
+      "correct": false,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -139545,7 +142023,28 @@
         "away_score": 3,
         "yes": false
       },
-      "correct": true
+      "correct": true,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 0.0,
+          "successes": 0,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -139565,7 +142064,28 @@
         "away_score": 0,
         "yes": false
       },
-      "correct": false
+      "correct": false,
+      "historical_frequencies": {
+        "status": "available",
+        "market": "btts",
+        "metric_type": "historical_frequency_not_prediction_probability",
+        "window_matches_per_side": 10,
+        "home": {
+          "frequency_pct": 50.0,
+          "successes": 1,
+          "sample_size": 2
+        },
+        "away": {
+          "frequency_pct": 100.0,
+          "successes": 2,
+          "sample_size": 2
+        }
+      },
+      "no_threshold_pct": 70.0,
+      "no_rule": "NON sans exception : probabilité NON strictement supérieure à 70 % ; sinon NEUTRE si le OUI n’est pas validé.",
+      "selection_rule": "oui_probability_threshold_then_probability_no_strictly_gt_70",
+      "frequency_gate_status": "not_used_for_no_verdict",
+      "frequency_snapshot_backfilled_pre_kickoff": true
     },
     {
       "market": "btts",
@@ -147968,7 +150488,7 @@
       ],
       "matches_type": "dict",
       "matches_read": 175,
-      "generated_at_utc": "2026-12-10T07:24:37.479465Z",
+      "generated_at_utc": "2026-12-10T07:41:06.146134Z",
       "generated_at_parsed": true,
       "kickoff_valid": 175,
       "kickoff_missing_or_invalid": 0,
@@ -147996,7 +150516,7 @@
       ],
       "matches_type": "dict",
       "matches_read": 175,
-      "generated_at_utc": "2026-12-10T07:23:57.119942Z",
+      "generated_at_utc": "2026-12-10T07:41:07.016445Z",
       "generated_at_parsed": true,
       "kickoff_valid": 175,
       "kickoff_missing_or_invalid": 0,
@@ -148024,7 +150544,7 @@
       ],
       "matches_type": "dict",
       "matches_read": 175,
-      "generated_at_utc": "2026-12-10T07:23:57.474394Z",
+      "generated_at_utc": "2026-12-10T07:41:07.974213Z",
       "generated_at_parsed": true,
       "kickoff_valid": 174,
       "kickoff_missing_or_invalid": 1,
@@ -148055,16 +150575,15 @@
         "threshold"
       ],
       "matches_type": "dict",
-      "matches_read": 185,
-      "generated_at_utc": "2026-12-10T06:41:29.826507Z",
+      "matches_read": 175,
+      "generated_at_utc": "2026-12-10T07:41:08.148333Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 184,
+      "kickoff_valid": 174,
       "kickoff_missing_or_invalid": 1,
       "snapshot_before_kickoff": 174,
-      "snapshot_not_before_kickoff": 10,
+      "snapshot_not_before_kickoff": 0,
       "snapshots_added": 0,
       "rejections": {
-        "snapshot_at_or_after_kickoff": 10,
         "kickoff_missing_or_invalid": 1
       }
     },
@@ -148086,16 +150605,15 @@
         "weather_method"
       ],
       "matches_type": "dict",
-      "matches_read": 185,
-      "generated_at_utc": "2026-12-10T06:41:29.982102Z",
+      "matches_read": 175,
+      "generated_at_utc": "2026-12-10T07:41:08.195332Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 184,
+      "kickoff_valid": 174,
       "kickoff_missing_or_invalid": 1,
       "snapshot_before_kickoff": 174,
-      "snapshot_not_before_kickoff": 10,
+      "snapshot_not_before_kickoff": 0,
       "snapshots_added": 0,
       "rejections": {
-        "snapshot_at_or_after_kickoff": 10,
         "kickoff_missing_or_invalid": 1
       }
     },
@@ -148119,7 +150637,7 @@
       ],
       "matches_type": "dict",
       "matches_read": 175,
-      "generated_at_utc": "2026-12-10T07:24:37.832001Z",
+      "generated_at_utc": "2026-12-10T07:41:06.524004Z",
       "generated_at_parsed": true,
       "kickoff_valid": 175,
       "kickoff_missing_or_invalid": 0,
@@ -148147,7 +150665,7 @@
       ],
       "matches_type": "dict",
       "matches_read": 175,
-      "generated_at_utc": "2026-12-10T07:24:38.376108Z",
+      "generated_at_utc": "2026-12-10T07:41:08.350191Z",
       "generated_at_parsed": true,
       "kickoff_valid": 175,
       "kickoff_missing_or_invalid": 0,
@@ -148175,7 +150693,7 @@
       ],
       "matches_type": "dict",
       "matches_read": 175,
-      "generated_at_utc": "2026-12-10T07:24:38.758198Z",
+      "generated_at_utc": "2026-12-10T07:41:08.021755Z",
       "generated_at_parsed": true,
       "kickoff_valid": 174,
       "kickoff_missing_or_invalid": 1,
@@ -148207,7 +150725,7 @@
       ],
       "matches_type": "dict",
       "matches_read": 175,
-      "generated_at_utc": "2026-12-10T07:22:29.350894Z",
+      "generated_at_utc": "2026-12-10T07:41:08.915378Z",
       "generated_at_parsed": true,
       "kickoff_valid": 174,
       "kickoff_missing_or_invalid": 1,
@@ -148237,7 +150755,7 @@
       ],
       "matches_type": "dict",
       "matches_read": 175,
-      "generated_at_utc": "2026-12-10T07:22:29.402608Z",
+      "generated_at_utc": "2026-12-10T07:41:08.964985Z",
       "generated_at_parsed": true,
       "kickoff_valid": 174,
       "kickoff_missing_or_invalid": 1,
@@ -148268,7 +150786,7 @@
       ],
       "matches_type": "dict",
       "matches_read": 175,
-      "generated_at_utc": "2026-12-10T07:24:39.413521Z",
+      "generated_at_utc": "2026-12-10T07:41:06.833856Z",
       "generated_at_parsed": true,
       "kickoff_valid": 175,
       "kickoff_missing_or_invalid": 0,
@@ -148296,7 +150814,7 @@
       ],
       "matches_type": "dict",
       "matches_read": 175,
-      "generated_at_utc": "2026-12-10T07:24:39.927959Z",
+      "generated_at_utc": "2026-12-10T07:41:09.122677Z",
       "generated_at_parsed": true,
       "kickoff_valid": 175,
       "kickoff_missing_or_invalid": 0,
@@ -148324,7 +150842,7 @@
       ],
       "matches_type": "dict",
       "matches_read": 175,
-      "generated_at_utc": "2026-12-10T07:24:40.291772Z",
+      "generated_at_utc": "2026-12-10T07:41:08.084901Z",
       "generated_at_parsed": true,
       "kickoff_valid": 174,
       "kickoff_missing_or_invalid": 1,
@@ -148355,16 +150873,15 @@
         "threshold"
       ],
       "matches_type": "dict",
-      "matches_read": 185,
-      "generated_at_utc": "2026-12-10T06:42:11.563830Z",
+      "matches_read": 175,
+      "generated_at_utc": "2026-12-10T07:41:09.170869Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 184,
+      "kickoff_valid": 174,
       "kickoff_missing_or_invalid": 1,
       "snapshot_before_kickoff": 174,
-      "snapshot_not_before_kickoff": 10,
+      "snapshot_not_before_kickoff": 0,
       "snapshots_added": 0,
       "rejections": {
-        "snapshot_at_or_after_kickoff": 10,
         "kickoff_missing_or_invalid": 1
       }
     },
@@ -148386,16 +150903,15 @@
         "weather_method"
       ],
       "matches_type": "dict",
-      "matches_read": 185,
-      "generated_at_utc": "2026-12-10T06:42:11.629712Z",
+      "matches_read": 175,
+      "generated_at_utc": "2026-12-10T07:41:09.225653Z",
       "generated_at_parsed": true,
-      "kickoff_valid": 184,
+      "kickoff_valid": 174,
       "kickoff_missing_or_invalid": 1,
       "snapshot_before_kickoff": 174,
-      "snapshot_not_before_kickoff": 10,
+      "snapshot_not_before_kickoff": 0,
       "snapshots_added": 0,
       "rejections": {
-        "snapshot_at_or_after_kickoff": 10,
         "kickoff_missing_or_invalid": 1
       }
     }
