@@ -1546,7 +1546,6 @@
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
-        pronostics?.insertAdjacentHTML("beforeend", );
         renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
         const renderO15AdjustedEngine = (index, engineLabel, includeDynamics) => {
           const record = index.get(selectedPredictionKey);
@@ -1643,7 +1642,6 @@
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
-        pronosticsOver25?.insertAdjacentHTML("beforeend", );
         renderO25V2Poisson(pronosticsOver25, o25V2Index, selectedPredictionKey);
         renderO25V21(pronosticsOver25, o25V21Index, selectedPredictionKey);
         const renderO25Variant = (index, engineLabel, includeDynamics) => {
@@ -1750,7 +1748,6 @@
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
-        pronosticsBtts?.insertAdjacentHTML("beforeend", );
         renderBttsV2Poisson(pronosticsBtts, bttsV2Index, selectedPredictionKey);
         renderBttsV21(pronosticsBtts, bttsV21Index, selectedPredictionKey);
         renderBttsVariant(pronosticsBtts,bttsV22Index,"BTTS V2.2",true);
