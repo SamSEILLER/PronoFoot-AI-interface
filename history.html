@@ -637,59 +637,6 @@ thead th.group-start{border-left:1px solid #ffffff35}
    }else record.correct=null;
   }
   // O25 V1 spécialisé : seuil 65 % ; exception inclusive >=75 % / >=60 %.
-  for(const record of archive.records||[]){
-   if(record.market!=="o25"||record.engine!=="v1"||!record.historical_frequency)continue;
-   const frequency=record.historical_frequency;
-   const home=frequency.home_team_home||{};
-   const away=frequency.away_team_away||{};
-   const minimum=Number(record.minimum_matches_per_side||2);
-   const enough=Number(home.matches_count||0)>=minimum&&Number(away.matches_count||0)>=minimum
-    &&Number.isFinite(home.frequency_pct)&&Number.isFinite(away.frequency_pct);
-   record.selection_threshold_pct=65;
-   if(!enough){
-    record.forecast=null;
-    record.selection_status="insufficient_history";
-    record.selection_rule="insufficient_history";
-    record.selection_reason="Historique domicile ou extérieur insuffisant.";
-   }else{
-    const homePct=home.frequency_pct,awayPct=away.frequency_pct;
-    const normal=homePct>=65&&awayPct>=65;
-    const exception=(homePct>=75&&awayPct>=60)||(awayPct>=75&&homePct>=60);
-    record.forecast=normal||exception?"yes":home.frequency_pct<=30&&away.frequency_pct<=30?"no":"neutral";
-    record.selection_status=normal||exception?"candidate":record.forecast==="no"?"no":"neutral";
-    record.selection_rule=normal?"both_sides_at_threshold":exception?"one_side_at_least_75_other_at_least_60":record.forecast==="no"?"both_side_frequencies_lte_30_no_exception":"neutral_if_yes_not_validated";
-    record.selection_reason=normal
-     ?"Les deux fréquences historiques atteignent le seuil de 65 %."
-     :exception
-      ?"Exception : une fréquence atteint au moins 75 % et l'autre reste au moins à 60 %."
-      :"Les deux fréquences n'atteignent pas 65 % et l'exception >=75 % / >=60 % n'est pas réunie.";
-   }
-   if(Number.isInteger(record.actual?.home_score)&&Number.isInteger(record.actual?.away_score)&&["yes","no"].includes(record.forecast)){
-    record.correct=["yes","no"].includes(record.forecast)&&record.forecast===(record.actual.home_score+record.actual.away_score>=3?"yes":"no");
-   }else record.correct=null;
-  }
-  // BTTS V1 : seuil normal 70 % / exception stricte >90 % et 60 %.
-  // Les fréquences historiques ne sont pas des probabilités prédictives.
-  for(const record of archive.records||[]){
-   if(record.market!=="btts"||record.engine!=="v1"||!record.historical_frequency)continue;
-   const home=record.historical_frequency.home_team_home||{};
-   const away=record.historical_frequency.away_team_away||{};
-   const minimum=Number(record.minimum_matches_per_side||2);
-   const enough=Number(home.matches_count||0)>=minimum&&Number(away.matches_count||0)>=minimum
-    &&Number.isFinite(home.frequency_pct)&&Number.isFinite(away.frequency_pct);
-   record.selection_threshold_pct=70;
-   if(!enough){record.forecast=null;record.selection_status="insufficient_history";record.selection_rule="insufficient_history";}
-   else{
-    const normal=home.frequency_pct>=70&&away.frequency_pct>=70;
-    const exception=(home.frequency_pct>90&&away.frequency_pct>=60)||(away.frequency_pct>90&&home.frequency_pct>=60);
-    record.forecast=normal||exception?"yes":home.frequency_pct<=30&&away.frequency_pct<=30?"no":"neutral";
-    record.selection_status=normal||exception?"candidate":record.forecast==="no"?"no":"neutral";
-    record.selection_rule=normal?"both_sides_at_threshold":exception?"one_side_over_90_other_at_least_60":record.forecast==="no"?"both_side_frequencies_lte_30_no_exception":"neutral_if_yes_not_validated";
-   }
-   if(Number.isInteger(record.actual?.home_score)&&Number.isInteger(record.actual?.away_score)&&["yes","no"].includes(record.forecast)){
-    record.correct=["yes","no"].includes(record.forecast)&&record.forecast===(record.actual.home_score>0&&record.actual.away_score>0?"yes":"no");
-   }else record.correct=null;
-  }
   const groups=new Map();
   for(const record of archive.records||[]){
    if(!record.match_id||!record.kickoff_utc)continue;
@@ -731,8 +678,10 @@ thead th.group-start{border-left:1px solid #ffffff35}
     const existing=match.byKey[market+":v1"];
     if(existing){
      const index=match.records.indexOf(existing);if(index>=0)match.records[index]=record;
-     match.byKey[market+":v1"]=record;
+    }else{
+     match.records.push(record);
     }
+    match.byKey[market+":v1"]=record;
    }
   }
   const now=new Date();
