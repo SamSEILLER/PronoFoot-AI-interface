@@ -507,7 +507,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   const home=frequency.home_team_home||{},away=frequency.away_team_away||{};
   const fmt=value=>Number.isFinite(value)?Number(value).toLocaleString("fr-FR",{maximumFractionDigits:2})+" %":"indisponible";
   const threshold=Number.isFinite(record.selection_threshold_pct)?fmt(record.selection_threshold_pct):"non renseigné";
-  return "Fréquence domicile : "+fmt(home.frequency_pct)+" ("+(home.matches_count??"—")+" matchs) · fréquence extérieur : "+fmt(away.frequency_pct)+" ("+(away.matches_count??"—")+" matchs) · moyenne : "+fmt(frequency.combined_mean_pct)+" · seuil : "+threshold+" · fréquence historique, pas une probabilité";
+  return "Fréquence domicile : "+fmt(home.frequency_pct)+" ("+(home.matches_count??"—")+" matchs) · fréquence extérieur : "+fmt(away.frequency_pct)+" ("+(away.matches_count??"—")+" matchs) · moyenne : "+fmt(frequency.combined_mean_pct)+" · règle : OUI ≥ 75 % ; NON < 50 % ; sinon NEUTRE · seuil OUI : "+threshold+" · fréquence historique, pas une probabilité";
  }
  function prediction(record,showPercent,isBestO15=false){
   if(!record||!["yes","no","neutral"].includes(record.forecast))return '<span class="prediction na">—</span>';
