@@ -113,11 +113,11 @@
         if (!cal.sample_size) continue;
         calibrationRows.push(tr([
           esc(marketNames[market] || market), esc(engineNames[engine] || engine),
-          esc(cal.sample_size), fmt(cal.brier_score), fmt(cal.log_loss)
+          esc(cal.sample_size), fmt(cal.brier_score), fmt(cal.log_loss), esc(stat.sample_assessment || "—")
         ]));
       }
     }
-    const calibrationTable = table(["Marché", "Moteur", "Échantillon", "Brier (↓)", "Log-loss (↓)"], calibrationRows,
+    const calibrationTable = table(["Marché", "Moteur", "Échantillon", "Brier (↓)", "Log-loss (↓)", "Lecture de l’effectif"], calibrationRows,
       "Aucune probabilité exploitable et évaluée pour le moment.");
     const bins = [];
     for (const [market, engines] of Object.entries(summary)) {
@@ -125,12 +125,12 @@
         for (const bin of stat.calibration?.bins || []) {
           bins.push(tr([
             esc(marketNames[market] || market), esc(engineNames[engine] || engine),
-            esc(bin.range), esc(bin.count), pct(bin.mean_probability_yes), pct(bin.observed_yes_pct), fmt(bin.gap_points, " pts")
+            esc(bin.range), esc(bin.count), pct(bin.mean_probability_yes), pct(bin.observed_yes_pct), fmt(bin.gap_points, " pts"), esc(bin.sample_assessment || "—")
           ]));
         }
       }
     }
-    const binsTable = table(["Marché", "Moteur", "Tranche P(OUI)", "N", "P moyenne", "OUI observé", "Écart"], bins,
+    const binsTable = table(["Marché", "Moteur", "Tranche P(OUI)", "N", "P moyenne", "OUI observé", "Écart", "Effectif"], bins,
       "Aucune tranche de calibration n'a encore un échantillon.");
 
     const limitations = Array.isArray(quality.limitations) ? quality.limitations : [];
@@ -141,7 +141,10 @@
       tr(["Évaluations de snapshots", esc(quality.evaluated)]),
       tr(["Snapshots en attente / sans résultat", esc(quality.pending_or_without_result)]),
       tr(["Horodatages invalides ou absents", esc(quality.invalid_or_missing_snapshot_timestamp)]),
-      tr(["Snapshots anciens sans critères détaillés", esc(quality.legacy_snapshots_without_criterion_payload)])
+      tr(["Snapshots anciens sans critères détaillés", esc(quality.legacy_snapshots_without_criterion_payload)]),
+      tr(["Seuil d’interprétation descriptive", esc(quality.minimum_sample_for_interpretation)]),
+      tr(["Minimum par tranche de calibration", esc(quality.minimum_calibration_bin_sample)]),
+      tr(["Archive Poisson incluse", esc(quality.poisson_archive_included)])
     ];
     const warning = (quality.evaluated || 0) < 30
       ? '<p class="ea-warning">Échantillon global inférieur à 30 évaluations : les résultats sont exploratoires et ne permettent pas de conclure à une supériorité stable.</p>'
