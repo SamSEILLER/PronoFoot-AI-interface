@@ -162,7 +162,7 @@
       '<ul class="ea-limitations">' + limitations.map((item) => "<li>" + esc(item) + "</li>").join("") + "</ul>";
 
     root.innerHTML = html +
-      section("1. Tableau de bord", "ea-dashboard", '<p>Vue globale de l'ensemble des marchés et moteurs analysés.</p>') +
+      section("1. Tableau de bord", "ea-dashboard", "<p>Vue globale de l'ensemble des marchés et moteurs analysés.</p>") +
       section("2. Analyse par marché et moteur", "ea-markets", marketTable) +
       section("3. Faux positifs et faux négatifs", "ea-errors", errorTable + errorNote) +
       section("4. Comparaison entre versions", "ea-comparisons", comparisonTable) +
