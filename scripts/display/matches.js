@@ -1154,10 +1154,10 @@
               accepted: selected
             }));
             const teamCards = v1Teams.map(team =>
-              '<section class="over15-v1-team '+(team.accepted?'is-yes':'is-no')+'">'
+              '<section class="over15-v1-team '+(team.accepted?'is-yes':'is-neutral')+'">'
                 +'<div class="over15-v1-team-label">'+team.sideLabel+'</div>'
-                +'<div class="over15-v1-team-result"><span class="over15-v1-chip">'+(team.pct===null?'INDISPONIBLE':team.accepted?'OUI':'NON')+'</span></div>'
-                +'<small>'+(team.pct===null?'Critère indisponible':team.accepted?'Sélection O15 validée':'Sélection O15 non retenue')+'</small>'
+                +'<div class="over15-v1-team-result"><span class="over15-v1-chip">'+(team.pct===null?'INDISPONIBLE':team.accepted?'OUI':'NEUTRE')+'</span></div>'
+                +'<small>'+(team.pct===null?'Critère indisponible':team.accepted?'Sélection O15 validée':'OUI non validé : NEUTRE')+'</small>'
               +'</section>'
             ).join("");
             const v1Label = !enough ? "INDISPONIBLE" : selected ? "OUI" : "NEUTRE";
@@ -1208,7 +1208,7 @@
               '<section class="over15-v1-team '+(team.accepted?'is-yes':'is-no')+'">'
                 +'<div class="over15-v1-team-label">'+team.sideLabel+'</div>'
                 +'<div class="over15-v1-team-result"><span class="over15-v1-chip">'+(team.pct===null?'INDISPONIBLE':team.accepted?'OUI':'NON')+'</span></div>'
-                +'<small>'+(team.pct===null?'Critère indisponible':team.accepted?'Seuil atteint':'Seuil non atteint')+'</small>'
+                +'<small>'+(team.pct===null?'Critère indisponible':team.accepted?'Seuil atteint':'OUI non validé : NEUTRE')+'</small>'
               +'</section>'
             ).join("");
             const v1Label = !sufficient ? "INDISPONIBLE" : selected ? "OUI" : "NEUTRE";
@@ -1233,19 +1233,19 @@
           const homePct = typeof home.frequency_pct === "number" && Number.isFinite(home.frequency_pct) ? home.frequency_pct : null;
           const awayPct = typeof away.frequency_pct === "number" && Number.isFinite(away.frequency_pct) ? away.frequency_pct : null;
           const combined = typeof frequency.combined_mean_pct === "number" && Number.isFinite(frequency.combined_mean_pct) ? frequency.combined_mean_pct : null;
-          const minimum = Number(record?.minimum_matches_per_side || 5);
+          const minimum = Number(record?.minimum_matches_per_side || 2);
           const enough = Number(home.matches_count || 0) >= minimum && Number(away.matches_count || 0) >= minimum && homePct !== null && awayPct !== null && combined !== null;
           const isO15V1 = engineLabel === "O15 V1";
           const isO25V1 = engineLabel === "O25 V1";
           const isBttsV1 = engineLabel === "BTTS V1";
-          const fixedThreshold = Number(record?.selection_threshold_pct ?? 80);
+          const fixedThreshold = 80;
           const normalSelected = homePct !== null && awayPct !== null && homePct >= fixedThreshold && awayPct >= fixedThreshold;
           const selected = (isO15V1 || isO25V1 || isBttsV1) ? normalSelected : record?.selection_status === "candidate";
           const selectionVerdict = (isO15V1 || isO25V1 || isBttsV1) ? (selected ? "yes" : "neutral") : (record?.selection_verdict || (selected ? "yes" : "neutral"));
           const status = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT"
             : selectionVerdict === "yes" ? "OUI" : selectionVerdict === "no" ? "NON" : "NEUTRE";
           const selectionRule = status === "NEUTRE"
-            ? "Zone intermédiaire : les conditions OUI et NON ne sont pas réunies"
+            ? "OUI non validé : NEUTRE"
             : (isO15V1 || isO25V1 || isBttsV1)
             ? normalSelected ? "Règle unique : les deux côtés atteignent 80 %" : "OUI non validé : NEUTRE"
             : record?.selection_rule === "one_side_at_least_80_other_at_least_60"
@@ -1634,7 +1634,7 @@
           pronostics.appendChild(section);
         };
         renderO15V33Weather();
-        renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 65, "over_2_5_count", [
+        renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 80, "over_2_5_count", [
           "Seuil OUI : 80 % minimum pour chacune des deux équipes.",
           "Aucune exception OUI.",
           "Si le OUI n’est pas validé : NEUTRE. Aucun verdict NON.",
@@ -1642,7 +1642,7 @@
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
-        ], {threshold:75,floor:60,inclusive:true});
+        ]);
         pronosticsOver25?.insertAdjacentHTML("beforeend", );
         renderO25V2Poisson(pronosticsOver25, o25V2Index, selectedPredictionKey);
         renderO25V21(pronosticsOver25, o25V21Index, selectedPredictionKey);
@@ -1749,7 +1749,7 @@
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
-        ], {threshold:90,floor:60,inclusive:false});
+        ]);
         pronosticsBtts?.insertAdjacentHTML("beforeend", );
         renderBttsV2Poisson(pronosticsBtts, bttsV2Index, selectedPredictionKey);
         renderBttsV21(pronosticsBtts, bttsV21Index, selectedPredictionKey);
