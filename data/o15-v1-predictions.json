@@ -3,14 +3,14 @@
   "engine": "O15 V1",
   "model": "historical_same_competition_season_venue_frequency_v1",
   "market": "over_1_5",
-  "generated_at_utc": "2026-12-10T12:45:48.192432Z",
+  "generated_at_utc": "2026-12-10T13:02:15.546610Z",
   "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
   "selection_parameters": {
-    "minimum_frequency_pct": 80,
+    "minimum_frequency_pct": 80.0,
     "minimum_matches_per_team": 2,
     "maximum_matches_per_team": 10,
     "aggregation": "simple_mean_home_venue_and_away_venue_frequencies",
-    "standard_rule": "both_side_frequencies_gte_80",
+    "standard_rule": "both_side_frequencies_gte_threshold",
     "no_rule": "no_non_verdict; neutral_if_yes_not_validated"
   },
   "metric_type": "historical_frequency_not_prediction_probability",
@@ -36,15 +36,15 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -65,7 +65,7 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -76,11 +76,11 @@
         },
         "combined_mean_pct": 91.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -112,11 +112,11 @@
         },
         "combined_mean_pct": 71.43
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -148,11 +148,11 @@
         },
         "combined_mean_pct": 77.38
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -180,15 +180,15 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -220,11 +220,11 @@
         },
         "combined_mean_pct": 77.38
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -245,22 +245,22 @@
           "over_1_5_count": 3,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -292,11 +292,11 @@
         },
         "combined_mean_pct": 69.05
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -317,22 +317,22 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 100
+        "combined_mean_pct": 100.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -364,11 +364,11 @@
         },
         "combined_mean_pct": 76.19
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -389,7 +389,7 @@
           "over_1_5_count": 8,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -400,11 +400,11 @@
         },
         "combined_mean_pct": 91.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -436,11 +436,11 @@
         },
         "combined_mean_pct": 64.28
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -472,11 +472,11 @@
         },
         "combined_mean_pct": 66.97
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -497,7 +497,7 @@
           "over_1_5_count": 6,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 75
+          "frequency_pct": 75.0
         },
         "away_team_away": {
           "venue": "away",
@@ -508,11 +508,11 @@
         },
         "combined_mean_pct": 73.22
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -544,11 +544,11 @@
         },
         "combined_mean_pct": 69.05
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -578,13 +578,13 @@
           "sample_limit": 10,
           "frequency_pct": 71.43
         },
-        "combined_mean_pct": 50
+        "combined_mean_pct": 50.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -616,11 +616,11 @@
         },
         "combined_mean_pct": 85.41
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -641,7 +641,7 @@
           "over_1_5_count": 3,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
@@ -652,11 +652,11 @@
         },
         "combined_mean_pct": 68.75
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -684,15 +684,15 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -713,7 +713,7 @@
           "over_1_5_count": 8,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -724,11 +724,11 @@
         },
         "combined_mean_pct": 83.34
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -749,7 +749,7 @@
           "over_1_5_count": 3,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 60
+          "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
@@ -760,11 +760,11 @@
         },
         "combined_mean_pct": 71.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -796,11 +796,11 @@
         },
         "combined_mean_pct": 66.67
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -821,22 +821,22 @@
           "over_1_5_count": 3,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 60
+          "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 80
+        "combined_mean_pct": 80.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -864,15 +864,15 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -900,15 +900,15 @@
           "over_1_5_count": 5,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -929,7 +929,7 @@
           "over_1_5_count": 3,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 60
+          "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
@@ -940,11 +940,11 @@
         },
         "combined_mean_pct": 71.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -972,15 +972,15 @@
           "over_1_5_count": 3,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 60
+          "frequency_pct": 60.0
         },
         "combined_mean_pct": 71.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1001,7 +1001,7 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -1012,11 +1012,11 @@
         },
         "combined_mean_pct": 83.34
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1037,22 +1037,22 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 100
+        "combined_mean_pct": 100.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1084,11 +1084,11 @@
         },
         "combined_mean_pct": 83.33
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1109,22 +1109,22 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1145,7 +1145,7 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -1156,11 +1156,11 @@
         },
         "combined_mean_pct": 91.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1192,11 +1192,11 @@
         },
         "combined_mean_pct": 84.52
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1228,11 +1228,11 @@
         },
         "combined_mean_pct": 83.33
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1253,7 +1253,7 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -1264,11 +1264,11 @@
         },
         "combined_mean_pct": 66.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1289,7 +1289,7 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -1300,11 +1300,11 @@
         },
         "combined_mean_pct": 85.72
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1336,11 +1336,11 @@
         },
         "combined_mean_pct": 77.38
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1368,15 +1368,15 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 58.34
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1408,11 +1408,11 @@
         },
         "combined_mean_pct": 78.57
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1433,7 +1433,7 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -1444,11 +1444,11 @@
         },
         "combined_mean_pct": 85.72
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1480,11 +1480,11 @@
         },
         "combined_mean_pct": 71.43
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1512,15 +1512,15 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 92.85
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1552,11 +1552,11 @@
         },
         "combined_mean_pct": 64.28
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1588,11 +1588,11 @@
         },
         "combined_mean_pct": 64.28
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1624,11 +1624,11 @@
         },
         "combined_mean_pct": 85.71
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1649,7 +1649,7 @@
           "over_1_5_count": 6,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 75
+          "frequency_pct": 75.0
         },
         "away_team_away": {
           "venue": "away",
@@ -1660,11 +1660,11 @@
         },
         "combined_mean_pct": 66.07
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1692,15 +1692,15 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 92.85
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1732,11 +1732,11 @@
         },
         "combined_mean_pct": 57.14
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1757,7 +1757,7 @@
           "over_1_5_count": 6,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 75
+          "frequency_pct": 75.0
         },
         "away_team_away": {
           "venue": "away",
@@ -1768,11 +1768,11 @@
         },
         "combined_mean_pct": 80.35
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1800,15 +1800,15 @@
           "over_1_5_count": 6,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 75
+          "frequency_pct": 75.0
         },
         "combined_mean_pct": 68.75
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1836,15 +1836,15 @@
           "over_1_5_count": 6,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 75
+          "frequency_pct": 75.0
         },
         "combined_mean_pct": 68.75
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1865,7 +1865,7 @@
           "over_1_5_count": 9,
           "matches_count": 9,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -1876,11 +1876,11 @@
         },
         "combined_mean_pct": 93.75
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1908,15 +1908,15 @@
           "over_1_5_count": 6,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 75
+          "frequency_pct": 75.0
         },
         "combined_mean_pct": 81.25
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1937,7 +1937,7 @@
           "over_1_5_count": 6,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 75
+          "frequency_pct": 75.0
         },
         "away_team_away": {
           "venue": "away",
@@ -1948,11 +1948,11 @@
         },
         "combined_mean_pct": 81.94
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -1973,7 +1973,7 @@
           "over_1_5_count": 6,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 75
+          "frequency_pct": 75.0
         },
         "away_team_away": {
           "venue": "away",
@@ -1984,11 +1984,11 @@
         },
         "combined_mean_pct": 81.25
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2009,7 +2009,7 @@
           "over_1_5_count": 6,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 75
+          "frequency_pct": 75.0
         },
         "away_team_away": {
           "venue": "away",
@@ -2020,11 +2020,11 @@
         },
         "combined_mean_pct": 68.75
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2056,11 +2056,11 @@
         },
         "combined_mean_pct": 87.3
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2081,22 +2081,22 @@
           "over_1_5_count": 6,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 75
+          "frequency_pct": 75.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 75
+          "frequency_pct": 75.0
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2128,11 +2128,11 @@
         },
         "combined_mean_pct": 77.38
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2162,13 +2162,13 @@
           "sample_limit": 10,
           "frequency_pct": 66.67
         },
-        "combined_mean_pct": 50
+        "combined_mean_pct": 50.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2189,22 +2189,22 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 100
+        "combined_mean_pct": 100.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2236,11 +2236,11 @@
         },
         "combined_mean_pct": 61.91
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2272,11 +2272,11 @@
         },
         "combined_mean_pct": 78.57
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2297,7 +2297,7 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -2308,11 +2308,11 @@
         },
         "combined_mean_pct": 92.85
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2344,11 +2344,11 @@
         },
         "combined_mean_pct": 78.57
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2380,11 +2380,11 @@
         },
         "combined_mean_pct": 71.42
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2416,11 +2416,11 @@
         },
         "combined_mean_pct": 84.52
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2441,22 +2441,22 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 100
+        "combined_mean_pct": 100.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2488,11 +2488,11 @@
         },
         "combined_mean_pct": 86.6
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2513,7 +2513,7 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -2524,11 +2524,11 @@
         },
         "combined_mean_pct": 92.85
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2560,11 +2560,11 @@
         },
         "combined_mean_pct": 85.71
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2592,15 +2592,15 @@
           "over_1_5_count": 8,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 92.85
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2621,7 +2621,7 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -2632,11 +2632,11 @@
         },
         "combined_mean_pct": 92.85
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2657,7 +2657,7 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -2668,11 +2668,11 @@
         },
         "combined_mean_pct": 78.57
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2693,22 +2693,22 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 75
+          "frequency_pct": 75.0
         },
         "combined_mean_pct": 87.5
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2729,22 +2729,22 @@
           "over_1_5_count": 6,
           "matches_count": 8,
           "sample_limit": 10,
-          "frequency_pct": 75
+          "frequency_pct": 75.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 87.5
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2776,11 +2776,11 @@
         },
         "combined_mean_pct": 86.6
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2812,11 +2812,11 @@
         },
         "combined_mean_pct": 78.57
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2844,15 +2844,15 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 83.34
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2873,7 +2873,7 @@
           "over_1_5_count": 4,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
@@ -2884,11 +2884,11 @@
         },
         "combined_mean_pct": 56.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2920,11 +2920,11 @@
         },
         "combined_mean_pct": 66.67
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2956,11 +2956,11 @@
         },
         "combined_mean_pct": 78.57
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -2988,15 +2988,15 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 92.85
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3028,11 +3028,11 @@
         },
         "combined_mean_pct": 84.52
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3062,13 +3062,13 @@
           "sample_limit": 10,
           "frequency_pct": 83.33
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3100,11 +3100,11 @@
         },
         "combined_mean_pct": 78.57
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3125,7 +3125,7 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -3136,11 +3136,11 @@
         },
         "combined_mean_pct": 91.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3168,15 +3168,15 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 64.28
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3197,7 +3197,7 @@
           "over_1_5_count": 3,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
@@ -3208,11 +3208,11 @@
         },
         "combined_mean_pct": 66.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3244,11 +3244,11 @@
         },
         "combined_mean_pct": 77.38
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3280,11 +3280,11 @@
         },
         "combined_mean_pct": 84.52
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3305,7 +3305,7 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -3316,11 +3316,11 @@
         },
         "combined_mean_pct": 92.85
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3341,7 +3341,7 @@
           "over_1_5_count": 4,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
@@ -3352,11 +3352,11 @@
         },
         "combined_mean_pct": 73.34
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3377,7 +3377,7 @@
           "over_1_5_count": 3,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
@@ -3388,11 +3388,11 @@
         },
         "combined_mean_pct": 58.34
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3413,7 +3413,7 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -3424,11 +3424,11 @@
         },
         "combined_mean_pct": 83.34
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3449,7 +3449,7 @@
           "over_1_5_count": 3,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 60
+          "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
@@ -3460,11 +3460,11 @@
         },
         "combined_mean_pct": 58.57
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3485,7 +3485,7 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -3496,11 +3496,11 @@
         },
         "combined_mean_pct": 83.34
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3530,13 +3530,13 @@
           "sample_limit": 10,
           "frequency_pct": 83.33
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3568,11 +3568,11 @@
         },
         "combined_mean_pct": 83.33
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3600,15 +3600,15 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3640,11 +3640,11 @@
         },
         "combined_mean_pct": 66.67
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3665,22 +3665,22 @@
           "over_1_5_count": 3,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 50
+        "combined_mean_pct": 50.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3712,11 +3712,11 @@
         },
         "combined_mean_pct": 83.33
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3746,13 +3746,13 @@
           "sample_limit": 10,
           "frequency_pct": 83.33
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3780,15 +3780,15 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 83.34
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3820,11 +3820,11 @@
         },
         "combined_mean_pct": 76.19
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3856,11 +3856,11 @@
         },
         "combined_mean_pct": 76.19
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3892,11 +3892,11 @@
         },
         "combined_mean_pct": 71.43
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3924,15 +3924,15 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 71.43
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -3964,11 +3964,11 @@
         },
         "combined_mean_pct": 71.42
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4000,11 +4000,11 @@
         },
         "combined_mean_pct": 64.28
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4025,7 +4025,7 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -4036,11 +4036,11 @@
         },
         "combined_mean_pct": 85.72
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4072,11 +4072,11 @@
         },
         "combined_mean_pct": 78.57
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4097,7 +4097,7 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -4108,11 +4108,11 @@
         },
         "combined_mean_pct": 92.85
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4140,15 +4140,15 @@
           "over_1_5_count": 3,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "combined_mean_pct": 66.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4169,7 +4169,7 @@
           "over_1_5_count": 3,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 60
+          "frequency_pct": 60.0
         },
         "away_team_away": {
           "venue": "away",
@@ -4180,11 +4180,11 @@
         },
         "combined_mean_pct": 63.34
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4205,22 +4205,22 @@
           "over_1_5_count": 5,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 60
+          "frequency_pct": 60.0
         },
-        "combined_mean_pct": 80
+        "combined_mean_pct": 80.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4241,22 +4241,22 @@
           "over_1_5_count": 3,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4277,7 +4277,7 @@
           "over_1_5_count": 4,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
@@ -4288,11 +4288,11 @@
         },
         "combined_mean_pct": 81.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4324,11 +4324,11 @@
         },
         "combined_mean_pct": 66.67
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4356,15 +4356,15 @@
           "over_1_5_count": 4,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "combined_mean_pct": 73.34
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4385,7 +4385,7 @@
           "over_1_5_count": 5,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
@@ -4396,11 +4396,11 @@
         },
         "combined_mean_pct": 91.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4421,22 +4421,22 @@
           "over_1_5_count": 4,
           "matches_count": 5,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 3,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 65
+        "combined_mean_pct": 65.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4464,15 +4464,15 @@
           "over_1_5_count": 3,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "combined_mean_pct": 60.72
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4493,7 +4493,7 @@
           "over_1_5_count": 3,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
@@ -4504,11 +4504,11 @@
         },
         "combined_mean_pct": 66.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4540,11 +4540,11 @@
         },
         "combined_mean_pct": 71.43
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4572,15 +4572,15 @@
           "over_1_5_count": 6,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 91.66
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4608,15 +4608,15 @@
           "over_1_5_count": 3,
           "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "combined_mean_pct": 60.72
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4644,15 +4644,15 @@
           "over_1_5_count": 7,
           "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "combined_mean_pct": 92.85
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4684,11 +4684,11 @@
         },
         "combined_mean_pct": 76.19
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4720,11 +4720,11 @@
         },
         "combined_mean_pct": 66.67
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4756,11 +4756,11 @@
         },
         "combined_mean_pct": 84.52
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4781,22 +4781,22 @@
           "over_1_5_count": 9,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 90
+          "frequency_pct": 90.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 10,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 95
+        "combined_mean_pct": 95.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4817,22 +4817,22 @@
           "over_1_5_count": 9,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 90
+          "frequency_pct": 90.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 9,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 90
+          "frequency_pct": 90.0
         },
-        "combined_mean_pct": 90
+        "combined_mean_pct": 90.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4864,11 +4864,11 @@
         },
         "combined_mean_pct": null
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "insufficient_history",
       "selection_verdict": null,
-      "selection_reason": "Historique domicile ou extérieur insuffisant.",
+      "selection_reason": "Historique domicile ou extérieur insuffisant dans cette compétition et cette saison.",
       "selection_rule": "insufficient_history",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4889,22 +4889,22 @@
           "over_1_5_count": 0,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 0
+          "frequency_pct": 0.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 25
+        "combined_mean_pct": 25.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4925,22 +4925,22 @@
           "over_1_5_count": 1,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 50
+        "combined_mean_pct": 50.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4961,22 +4961,22 @@
           "over_1_5_count": 1,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -4997,22 +4997,22 @@
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 0,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 0
+          "frequency_pct": 0.0
         },
-        "combined_mean_pct": 50
+        "combined_mean_pct": 50.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5033,22 +5033,22 @@
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 100
+        "combined_mean_pct": 100.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5069,22 +5069,22 @@
           "over_1_5_count": 1,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5105,22 +5105,22 @@
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 100
+        "combined_mean_pct": 100.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5141,22 +5141,22 @@
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 100
+        "combined_mean_pct": 100.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5177,22 +5177,22 @@
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 100
+        "combined_mean_pct": 100.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5213,22 +5213,22 @@
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 100
+        "combined_mean_pct": 100.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5249,22 +5249,22 @@
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 100
+        "combined_mean_pct": 100.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5285,22 +5285,22 @@
           "over_1_5_count": 1,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5321,22 +5321,22 @@
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5357,22 +5357,22 @@
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 100
+        "combined_mean_pct": 100.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5393,22 +5393,22 @@
           "over_1_5_count": 1,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5429,22 +5429,22 @@
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 100
+        "combined_mean_pct": 100.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5465,22 +5465,22 @@
           "over_1_5_count": 2,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5501,22 +5501,22 @@
           "over_1_5_count": 0,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 0
+          "frequency_pct": 0.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 1,
           "matches_count": 2,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 25
+        "combined_mean_pct": 25.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5537,22 +5537,22 @@
           "over_1_5_count": 7,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 70
+          "frequency_pct": 70.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5573,22 +5573,22 @@
           "over_1_5_count": 5,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 50
+        "combined_mean_pct": 50.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5609,22 +5609,22 @@
           "over_1_5_count": 5,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 50
+        "combined_mean_pct": 50.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5645,22 +5645,22 @@
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 65
+        "combined_mean_pct": 65.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5681,22 +5681,22 @@
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 60
+          "frequency_pct": 60.0
         },
-        "combined_mean_pct": 70
+        "combined_mean_pct": 70.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5717,22 +5717,22 @@
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 9,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 90
+          "frequency_pct": 90.0
         },
-        "combined_mean_pct": 85
+        "combined_mean_pct": 85.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5753,22 +5753,22 @@
           "over_1_5_count": 9,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 90
+          "frequency_pct": 90.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 10,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 100
+          "frequency_pct": 100.0
         },
-        "combined_mean_pct": 95
+        "combined_mean_pct": 95.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5789,22 +5789,22 @@
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 9,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 90
+          "frequency_pct": 90.0
         },
-        "combined_mean_pct": 85
+        "combined_mean_pct": 85.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5825,22 +5825,22 @@
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
-        "combined_mean_pct": 80
+        "combined_mean_pct": 80.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5861,22 +5861,22 @@
           "over_1_5_count": 7,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 70
+          "frequency_pct": 70.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5897,22 +5897,22 @@
           "over_1_5_count": 9,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 90
+          "frequency_pct": 90.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
-        "combined_mean_pct": 85
+        "combined_mean_pct": 85.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5933,22 +5933,22 @@
           "over_1_5_count": 5,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 60
+          "frequency_pct": 60.0
         },
-        "combined_mean_pct": 55
+        "combined_mean_pct": 55.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -5969,22 +5969,22 @@
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 9,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 90
+          "frequency_pct": 90.0
         },
-        "combined_mean_pct": 85
+        "combined_mean_pct": 85.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -6005,22 +6005,22 @@
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 9,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 90
+          "frequency_pct": 90.0
         },
-        "combined_mean_pct": 85
+        "combined_mean_pct": 85.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -6041,22 +6041,22 @@
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 70
+          "frequency_pct": 70.0
         },
-        "combined_mean_pct": 75
+        "combined_mean_pct": 75.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -6077,22 +6077,22 @@
           "over_1_5_count": 5,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 9,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 90
+          "frequency_pct": 90.0
         },
-        "combined_mean_pct": 70
+        "combined_mean_pct": 70.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -6113,22 +6113,22 @@
           "over_1_5_count": 9,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 90
+          "frequency_pct": 90.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 7,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 70
+          "frequency_pct": 70.0
         },
-        "combined_mean_pct": 80
+        "combined_mean_pct": 80.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -6149,22 +6149,22 @@
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
-        "combined_mean_pct": 80
+        "combined_mean_pct": 80.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "candidate",
       "selection_verdict": "yes",
-      "selection_reason": "Les deux fréquences historiques atteignent le seuil commun de 80 %.",
+      "selection_reason": "Les deux fréquences historiques atteignent le seuil du marché.",
       "selection_rule": "both_sides_at_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -6185,22 +6185,22 @@
           "over_1_5_count": 9,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 90
+          "frequency_pct": 90.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 5,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 70
+        "combined_mean_pct": 70.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -6221,22 +6221,22 @@
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 60
+          "frequency_pct": 60.0
         },
-        "combined_mean_pct": 70
+        "combined_mean_pct": 70.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -6257,22 +6257,22 @@
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 6,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 60
+          "frequency_pct": 60.0
         },
-        "combined_mean_pct": 70
+        "combined_mean_pct": 70.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
@@ -6293,22 +6293,22 @@
           "over_1_5_count": 5,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 50
+          "frequency_pct": 50.0
         },
         "away_team_away": {
           "venue": "away",
           "over_1_5_count": 8,
           "matches_count": 10,
           "sample_limit": 10,
-          "frequency_pct": 80
+          "frequency_pct": 80.0
         },
-        "combined_mean_pct": 65
+        "combined_mean_pct": 65.0
       },
-      "selection_threshold_pct": 80,
+      "selection_threshold_pct": 80.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
       "selection_verdict": "neutral",
-      "selection_reason": "Le seuil OUI de 80 % n'est pas atteint par les deux équipes ; verdict NEUTRE.",
+      "selection_reason": "Les deux fréquences n'atteignent pas le seuil de 80 %.",
       "selection_rule": "threshold_not_met",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
