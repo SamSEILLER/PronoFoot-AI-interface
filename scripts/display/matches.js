@@ -1541,9 +1541,9 @@
 
         const selectedPredictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
         renderFixedHistoricalEngine(pronostics, o15V1Index, selectedPredictionKey, "O15 V1", "+1,5 buts", 75, "over_1_5_count", [
-          "Seuil OUI : moyenne des deux fréquences ≥ 75 %.",
-          "NON si la moyenne est strictement inférieure à 50 %.",
-          "Sinon NEUTRE si la moyenne est comprise entre 50 % et moins de 75 %.",
+          "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 75 %.",
+          "NON : moyenne arithmétique strictement < 50 %.",
+          "NEUTRE : moyenne ≥ 50 % et < 75 % lorsque le OUI n’est pas validé.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
@@ -1637,10 +1637,9 @@
         };
         renderO15V33Weather();
         renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 75, "over_2_5_count", [
-          "OUI : moyenne arithmétique des deux fréquences historiques ≥ 75 %.",
+          "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 75 %.",
           "NON : moyenne arithmétique strictement < 50 %.",
           "NEUTRE : moyenne ≥ 50 % et < 75 % lorsque le OUI n’est pas validé.",
-          "Aucune exception OUI.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
@@ -1747,7 +1746,6 @@
           "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 75 %.",
           "NON : moyenne arithmétique strictement < 50 %.",
           "NEUTRE : moyenne ≥ 50 % et < 75 % lorsque le OUI n’est pas validé.",
-          "Aucune exception OUI.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
