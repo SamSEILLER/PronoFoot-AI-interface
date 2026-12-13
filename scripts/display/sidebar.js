@@ -126,6 +126,8 @@
   fetch(STATUS_URL + "?v=" + Date.now(), {cache:"no-store"})
     .then(response => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
     .then(data => {
+      const generatedNode = header.querySelector("#statusGeneratedAt");
+      if (generatedNode) generatedNode.textContent = data.generated_at_utc ? "Fichier publié : " + formatDate(data.generated_at_utc) : "Date de publication inconnue";
       const state = ["ok", "warning", "error"].includes(data.status) ? data.status : "warning";
       button.classList.remove("status-loading");
       button.classList.add("status-" + state);
