@@ -3,7 +3,7 @@
   "engine": "O15 V1",
   "model": "historical_same_competition_season_venue_frequency_v1",
   "market": "over_1_5",
-  "generated_at_utc": "2026-12-13T13:25:20.183944Z",
+  "generated_at_utc": "2026-12-13T14:08:33.271652Z",
   "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
   "selection_parameters": {
     "minimum_frequency_pct": 75.0,
@@ -1865,43 +1865,6 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-21T20:00:00Z",
-      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-    },
-    "m_3EPg1d": {
-      "match_id": "m_3EPg1d",
-      "competition_slug": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T11:30:00Z",
-      "home_team": "Lazio",
-      "away_team": "Roma",
-      "market": "over_1_5",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "over_1_5_count": 6,
-          "matches_count": 7,
-          "sample_limit": 10,
-          "frequency_pct": 85.71
-        },
-        "away_team_away": {
-          "venue": "away",
-          "over_1_5_count": 5,
-          "matches_count": 7,
-          "sample_limit": 10,
-          "frequency_pct": 71.43
-        },
-        "combined_mean_pct": 78.57
-      },
-      "selection_threshold_pct": 75.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "candidate",
-      "selection_verdict": "yes",
-      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 75 %.",
-      "selection_rule": "combined_mean_gte_threshold",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-13T11:30:00Z",
       "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_2dl7KK": {
@@ -4274,9 +4237,9 @@
     }
   },
   "quality": {
-    "fixtures_received": 115,
-    "fixtures_evaluated": 115,
-    "selection_candidates": 73,
+    "fixtures_received": 114,
+    "fixtures_evaluated": 114,
+    "selection_candidates": 72,
     "below_threshold": 41,
     "selection_no_verdicts": 0,
     "selection_neutral_verdicts": 41,
@@ -4285,8 +4248,8 @@
   },
   "history_quality": {
     "files_read": 12,
-    "records_scanned": 9805,
-    "finished_valid_matches": 9801,
+    "records_scanned": 9806,
+    "finished_valid_matches": 9802,
     "invalid_or_unfinished": 4,
     "duplicates": 0,
     "files_missing": 0
