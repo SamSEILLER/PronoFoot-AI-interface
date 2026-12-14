@@ -2085,17 +2085,26 @@
             const mainDelta = before.points.value==null||latest.points.value==null||Math.abs(before.points.value)<0.001 ? "—" : ((latest.points.value-before.points.value)/Math.abs(before.points.value)*100);
             const mainDeltaText = mainDelta==="—"?"—":(mainDelta>0?"+":"")+Math.round(mainDelta)+" %";
             const quickStatus = diagnosticsAvailable ? "Attaque "+escapeHtml(offenseDiagnostic)+"<br>Défense "+escapeHtml(defenseDiagnostic) : "Diagnostics équipes indisponibles";
+            const individualState = (oldMetric,newMetric,threshold) => {
+              if(oldMetric.value==null || newMetric.value==null) return "indisponible";
+              const diff=newMetric.value-oldMetric.value;
+              if(diff>=threshold) return "hausse";
+              if(diff<=-threshold) return "baisse";
+              return "neutre";
+            };
             const quickMetrics = [
-              ["Points",before.points,latest.points,false],
-              ["xG",before.xg,latest.xg,false],
-              ["Buts marqués",before.goals,latest.goals,false],
-              ["Buts encaissés",before.conceded,latest.conceded,false]
+              ["Points",before.points,latest.points,0.45],
+              ["xG",before.xg,latest.xg,0.20],
+              ["Buts marqués",before.goals,latest.goals,0.25],
+              ["Buts encaissés",before.conceded,latest.conceded,0.15],
+              ["xGA",before.xga,latest.xga,0.15]
             ];
-            const quickMetricHtml = quickMetrics.map(([label,oldMetric,newMetric,inverse]) => {
-              const tone=compareTone(oldMetric,newMetric,inverse);
-              const pct=comparePct(oldMetric,newMetric,inverse);
-              const arrow=pct==="—"?"→":pct.startsWith("-")?"↘":pct.startsWith("+")?"↗":"→";
-              return '<span class="match-form-quick-metric is-'+tone+'"><b>'+arrow+' '+pct+'</b><small>'+label+'</small></span>';
+            const quickMetricHtml = quickMetrics.map(([label,oldMetric,newMetric,threshold]) => {
+              const state=individualState(oldMetric,newMetric,threshold);
+              const pct=comparePct(oldMetric,newMetric,false);
+              const arrow=state==="hausse"?"↗":state==="baisse"?"↘":"→";
+              const stateLabel=state==="indisponible"?"Indisponible":state.charAt(0).toUpperCase()+state.slice(1);
+              return '<span class="match-form-quick-metric is-'+(state==="hausse"?"up":state==="baisse"?"down":"neutral")+'"><b>'+arrow+' '+pct+'</b><small>'+label+'</small><em>'+stateLabel+'</em></span>';
             }).join("");
             if (hasPreviousPeriod) quickSummaries.push('<article class="match-form-quick-team"><div class="match-form-quick-team-identity"><strong>'+escapeHtml(team.name)+'</strong><span class="match-form-quick-status is-'+mainTone+'">'+quickStatus+'</span></div><div class="match-form-quick-metrics">'+quickMetricHtml+'</div></article>');
             const trendHeader = hasPreviousPeriod
