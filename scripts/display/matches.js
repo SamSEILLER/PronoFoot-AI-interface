@@ -2095,18 +2095,19 @@
               return "neutre";
             };
             const quickMetrics = [
-              ["Points",before.points,latest.points,0.45],
-              ["xG",before.xg,latest.xg,0.20],
-              ["Buts marqués",before.goals,latest.goals,0.25],
-              ["Buts encaissés",before.conceded,latest.conceded,0.15],
-              ["xGA",before.xga,latest.xga,0.15]
+              ["Points",before.points,latest.points,0.45,false],
+              ["xG",before.xg,latest.xg,0.20,false],
+              ["Buts marqués",before.goals,latest.goals,0.25,false],
+              ["Buts encaissés",before.conceded,latest.conceded,0.15,true],
+              ["xGA",before.xga,latest.xga,0.15,true]
             ];
-            const quickMetricHtml = quickMetrics.map(([label,oldMetric,newMetric,threshold]) => {
+            const quickMetricHtml = quickMetrics.map(([label,oldMetric,newMetric,threshold,inverse]) => {
               const state=individualState(oldMetric,newMetric,threshold);
               const pct=comparePct(oldMetric,newMetric,false);
               const arrow=state==="hausse"?"↗":state==="baisse"?"↘":"→";
               const stateLabel=state==="indisponible"?"Indisponible":state.charAt(0).toUpperCase()+state.slice(1);
-              return '<span class="match-form-quick-metric is-'+(state==="hausse"?"up":state==="baisse"?"down":"neutral")+'"><b>'+arrow+' '+pct+'</b><small>'+label+'</small><em>'+stateLabel+'</em></span>';
+              const tone=state==="neutre"||state==="indisponible"?"neutral":((state==="hausse")!==inverse?"good":"bad");
+              return '<span class="match-form-quick-metric is-'+tone+'"><b>'+arrow+' '+pct+'</b><small>'+label+'</small><em>'+stateLabel+'</em></span>';
             }).join("");
             if (hasPreviousPeriod) quickSummaries.push('<article class="match-form-quick-team"><div class="match-form-quick-team-identity"><strong>'+escapeHtml(team.name)+'</strong><span class="match-form-quick-status is-'+mainTone+'">'+quickStatus+'</span></div><div class="match-form-quick-metrics">'+quickMetricHtml+'</div></article>');
             const trendHeader = hasPreviousPeriod
