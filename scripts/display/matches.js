@@ -2086,7 +2086,6 @@
             const mainDelta = before.points.value==null||latest.points.value==null||Math.abs(before.points.value)<0.001 ? "—" : ((latest.points.value-before.points.value)/Math.abs(before.points.value)*100);
             const mainDeltaText = mainDelta==="—"?"—":(mainDelta>0?"+":"")+Math.round(mainDelta)+" %";
             const globalStateLabel = value => value==="favorable" ? "en hausse" : value==="défavorable" ? "en baisse" : "neutre";
-            const quickStatus = diagnosticsAvailable ? "Attaque "+globalStateLabel(offenseDiagnostic)+"<br>Défense "+globalStateLabel(defenseDiagnostic) : "Diagnostics équipes indisponibles";
             const individualState = (oldMetric,newMetric,threshold) => {
               if(oldMetric.value==null || newMetric.value==null) return "indisponible";
               const diff=newMetric.value-oldMetric.value;
@@ -2105,11 +2104,10 @@
               const state=individualState(oldMetric,newMetric,threshold);
               const pct=comparePct(oldMetric,newMetric,false);
               const arrow=state==="hausse"?"↗":state==="baisse"?"↘":"→";
-              const stateLabel=state==="indisponible"?"Indisponible":state.charAt(0).toUpperCase()+state.slice(1);
               const tone=state==="neutre"||state==="indisponible"?"neutral":((state==="hausse")!==inverse?"good":"bad");
-              return '<span class="match-form-quick-metric is-'+tone+'"><b>'+arrow+' '+pct+'</b><small>'+label+'</small><em>'+stateLabel+'</em></span>';
+              return '<span class="match-form-quick-metric is-'+tone+'"><b>'+arrow+' '+pct+'</b><small>'+label+'</small></span>';
             }).join("");
-            if (hasPreviousPeriod) quickSummaries.push('<article class="match-form-quick-team"><div class="match-form-quick-team-identity"><strong>'+escapeHtml(team.name)+'</strong><span class="match-form-quick-status is-'+mainTone+'">'+quickStatus+'</span></div><div class="match-form-quick-metrics">'+quickMetricHtml+'</div></article>');
+            if (hasPreviousPeriod) quickSummaries.push('<article class="match-form-quick-team"><div class="match-form-quick-team-identity"><strong>'+escapeHtml(team.name)+'</strong></div><div class="match-form-quick-metrics">'+quickMetricHtml+'</div></article>');
             const trendHeader = hasPreviousPeriod
               ? '<div class="match-form-hero"><div><h5>Attaque '+globalStateLabel(offenseDiagnostic)+' · Défense '+globalStateLabel(defenseDiagnostic)+'</h5><p>'+escapeHtml(diagnosticsAvailable ? formExplanation : "Les diagnostics indépendants des équipes ne sont pas disponibles pour ce match.")+'</p></div><div class="match-form-main-delta"><strong>'+(mainDeltaText==="—"?"→":mainDeltaText.startsWith("-")?"↘":"↗")+' '+mainDeltaText+'</strong><small>(pts/match)</small></div></div>'
               : '';
