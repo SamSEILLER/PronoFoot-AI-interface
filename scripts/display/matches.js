@@ -2041,7 +2041,8 @@
               ["🏆","Points / match",before.points,latest.points,false],
               ["⚽","Buts marqués / match",before.goals,latest.goals,false],
               ["🛡","Buts encaissés / match",before.conceded,latest.conceded,true],
-              ["◎","xG / match",before.xg,latest.xg,false]
+              ["◎","xG / match",before.xg,latest.xg,false],
+              ["◉","xGA / match",before.xga,latest.xga,false]
             ];
             const compareTone = (oldMetric,newMetric,inverse=false) => {
               if(oldMetric.value==null || newMetric.value==null) return "neutral";
@@ -2073,8 +2074,8 @@
               return '<svg viewBox="0 0 120 32" aria-hidden="true"><polyline class="is-'+tone+'" points="'+pts+'" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
             };
             const miniCards = [
-              ["xG",xgValues,false],["Buts encaissés",goalAgainstByMatch,false],
-              ["Tirs",metricByMatch.map(m=>m.get("Tirs") ?? null),false],
+              ["xG",xgValues,false],["xGA",xgaValues,false],
+              ["Buts encaissés",goalAgainstByMatch,false],
               ["Buts marqués",goalForByMatch,false]
             ].map(([label,values,inverse]) => {
               const oldAvg=meanOf(values.slice(0,Math.max(0,values.length-5)));
@@ -2084,7 +2085,8 @@
             const mainTone = formTone==="positive"?"positive":formTone==="negative"?"negative":(formTone==="warning"||formTone==="info")?"warning":"neutral";
             const mainDelta = before.points.value==null||latest.points.value==null||Math.abs(before.points.value)<0.001 ? "—" : ((latest.points.value-before.points.value)/Math.abs(before.points.value)*100);
             const mainDeltaText = mainDelta==="—"?"—":(mainDelta>0?"+":"")+Math.round(mainDelta)+" %";
-            const quickStatus = diagnosticsAvailable ? "Attaque "+escapeHtml(offenseDiagnostic)+"<br>Défense "+escapeHtml(defenseDiagnostic) : "Diagnostics équipes indisponibles";
+            const globalStateLabel = value => value==="favorable" ? "en hausse" : value==="défavorable" ? "en baisse" : "neutre";
+            const quickStatus = diagnosticsAvailable ? "Attaque "+globalStateLabel(offenseDiagnostic)+"<br>Défense "+globalStateLabel(defenseDiagnostic) : "Diagnostics équipes indisponibles";
             const individualState = (oldMetric,newMetric,threshold) => {
               if(oldMetric.value==null || newMetric.value==null) return "indisponible";
               const diff=newMetric.value-oldMetric.value;
