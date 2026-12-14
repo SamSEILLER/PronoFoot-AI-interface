@@ -1890,6 +1890,7 @@
             const rows = [];
             const labels = [], xgValues = [], xgaValues = [];
             const metricByMatch = [];
+            const boxShotMetricsByMatch = [];
             const goalForByMatch = [], goalAgainstByMatch = [];
             recent.forEach((item, index) => {
               const side = String(item.home_team_id) === team.id ? "home" : "away";
@@ -1914,8 +1915,15 @@
                 if (match && Number.isFinite(Number(stat.value))) currentMetrics.set(match[1], Number(stat.value));
               });
               metricByMatch.push(currentMetrics);
-              const shots = (item.shots?.periods || []).flatMap((period) => period.shots || []);
+              const shotPeriods = item.shots?.periods;
+              const shotsAvailable = Array.isArray(shotPeriods);
+              const shots = (shotPeriods || []).flatMap((period) => period.shots || []);
               const ownShots = shots.filter((shot) => String(shot.team_id || "") === team.id);
+              const boxShots = ownShots.filter((shot) => shot.is_inside_box === true);
+              const boxShotsOnTarget = boxShots.filter((shot) => shot.is_on_target === true);
+              const boxXgValues = boxShots.map(shot => Number(shot.expected_goals)).filter(Number.isFinite);
+              const boxXgotValues = boxShotsOnTarget.map(shot => Number(shot.expected_goals_on_target)).filter(Number.isFinite);
+              boxShotMetricsByMatch.push({available:shotsAvailable,boxShots:shotsAvailable?boxShots.length:null,boxShotsOnTarget:shotsAvailable?boxShotsOnTarget.length:null,boxXgSum:boxXgValues.reduce((sum,value)=>sum+value,0),boxXgCount:boxXgValues.length,boxXgot:shotsAvailable?(boxShotsOnTarget.length?(boxXgotValues.length?boxXgotValues.reduce((sum,value)=>sum+value,0):null):0):null});
               const opponentShots = shots.filter((shot) => String(shot.team_id || "") !== team.id);
               const opponentKnown = opponentShots.filter((shot) => shot.expected_goals != null && Number.isFinite(Number(shot.expected_goals)));
               if (opponentShots.length && opponentKnown.length) {
@@ -1942,6 +1950,13 @@
               return { value: selected.length ? selected.reduce((sum,value)=>sum+Number(value),0)/selected.length : null, count:selected.length };
             };
             const formatAverage = (result, digits=2, suffix="") => result.value === null ? "—" : result.value.toLocaleString("fr-FR",{minimumFractionDigits:digits,maximumFractionDigits:digits})+suffix;
+            const availableBoxRows = boxShotMetricsByMatch.filter(row=>row.available);
+            const boxCountMean = key => { const values=availableBoxRows.map(row=>row[key]).filter(value=>value!==null&&Number.isFinite(value)); return {value:values.length?values.reduce((sum,value)=>sum+value,0)/values.length:null,count:values.length}; };
+            const boxXgCount=availableBoxRows.reduce((sum,row)=>sum+row.boxXgCount,0);
+            const boxXgSum=availableBoxRows.reduce((sum,row)=>sum+row.boxXgSum,0);
+            const boxXgotRows=availableBoxRows.map(row=>row.boxXgot).filter(value=>value!==null&&Number.isFinite(value));
+            const boxIndicatorCards=[["Box Shots / match",boxCountMean("boxShots"),2],["Box Shots cadrés / match",boxCountMean("boxShotsOnTarget"),2],["Box xG / tir",{value:boxXgCount?boxXgSum/boxXgCount:null,count:boxXgCount},3],["Box xGOT / match",{value:boxXgotRows.length?boxXgotRows.reduce((sum,value)=>sum+value,0)/boxXgotRows.length:null,count:boxXgotRows.length},2]].map(([label,result,digits])=>'<div class="match-form-box-shot-card"><small>'+label+'</small><strong>'+(result.value===null?"—":result.value.toLocaleString("fr-FR",{minimumFractionDigits:digits,maximumFractionDigits:digits}))+'</strong><span>'+(label==="Box xG / tir"?result.count+" tirs avec xG":result.count+"/"+availableBoxRows.length+" matchs dispo.")+'</span></div>').join("");
+            const boxShotSection='<section class="match-form-box-shot-section"><h5>Qualité des tirs dans la surface · 10 derniers matchs</h5><div class="match-form-box-shot-grid">'+boxIndicatorCards+'</div><p>Valeurs moyennes par match, sauf Box xG / tir (moyenne par tentative). Couverture tirs : '+availableBoxRows.length+'/'+recent.length+' matchs.</p></section>';
             const metricDefinitions = [
               ["Tirs / match", metricByMatch.map(item=>item.get("Tirs") ?? null), "stats"],
               ["Tirs cadrés / match", metricByMatch.map(item=>item.get("Tirs cadrés") ?? null), "stats"],
@@ -2124,7 +2139,7 @@
             const statsAvailable = recent.filter(item=>item.stats_status==="available").length;
             const shotsAvailable = recent.filter(item=>item.shots_status==="available").length;
             const coverageDenominator = Math.min(10, Math.max(recent.length, Number(entry?.season_matches_count) || 0));
-            return '<section class="match-analytics-team"><header class="match-analytics-team-heading"><div class="match-analytics-team-header-main"><h4>'+escapeHtml(team.name)+'</h4><span>'+recent.length+(recent.length===10?' / 10':'')+' matchs</span></div>'+trendHeader+'</header>'+trendCard+'<div class="match-analytics-chart-title">Évolution xG / xG Adverse · 10 derniers matchs</div><div class="match-analytics-chart"><canvas id="'+chartId+'" aria-label="Évolution xG et xG Adverse de '+escapeHtml(team.name)+' sur les '+recent.length+' matchs disponibles (maximum 10)"></canvas></div><details class="match-analytics-recent-accordion"><summary class="match-analytics-recent-list-title">10 derniers matchs ('+recent.length+' disponibles)</summary><div class="match-analytics-recent-list">'+rows.join("")+'</div></details><p class="match-analytics-team-coverage">Stats disponibles : '+statsAvailable+'/'+coverageDenominator+' · tirs/xG adverse disponibles : '+shotsAvailable+'/'+coverageDenominator+'</p></section>';
+            return '<section class="match-analytics-team"><header class="match-analytics-team-heading"><div class="match-analytics-team-header-main"><h4>'+escapeHtml(team.name)+'</h4><span>'+recent.length+(recent.length===10?' / 10':'')+' matchs</span></div>'+trendHeader+'</header>'+trendCard+boxShotSection+'<div class="match-analytics-chart-title">Évolution xG / xG Adverse · 10 derniers matchs</div><div class="match-analytics-chart"><canvas id="'+chartId+'" aria-label="Évolution xG et xG Adverse de '+escapeHtml(team.name)+' sur les '+recent.length+' matchs disponibles (maximum 10)"></canvas></div><details class="match-analytics-recent-accordion"><summary class="match-analytics-recent-list-title">10 derniers matchs ('+recent.length+' disponibles)</summary><div class="match-analytics-recent-list">'+rows.join("")+'</div></details><p class="match-analytics-team-coverage">Stats disponibles : '+statsAvailable+'/'+coverageDenominator+' · tirs/xG adverse disponibles : '+shotsAvailable+'/'+coverageDenominator+'</p></section>';
           });
           const periodDescription = comparisonPeriods.map(period=>escapeHtml(period.name)+' : '+period.previous+' précédent(s) / '+period.latest+' récent(s)').join(' ; ');
           const html = '<aside class="match-form-quick-read"><div>'+quickSummaries.join("")+'</div></aside><div class="match-analytics-grid">'+cards.join("")+'</div><p class="match-analytics-note">Matchs terminés de la saison en cours et de la même compétition, antérieurs au coup d’envoi. Périodes comparées — '+periodDescription+'. Chaque moyenne utilise uniquement les matchs disponibles. xG adverse peut être partiel.</p>';
