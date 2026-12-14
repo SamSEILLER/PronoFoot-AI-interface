@@ -2108,7 +2108,21 @@
             const trendNote = hasPreviousPeriod
               ? 'Comparaison calculée sur '+previousFive.length+' match(s) précédents et '+latestFive.length+' match(s) récents réellement disponibles. Chaque moyenne utilise uniquement les matchs de sa période ; les indicateurs manquants restent exclus.'
               : 'Aucune période précédente disponible. Les valeurs affichées portent sur '+latestFive.length+' match(s) récent(s) réellement disponibles.';
-            const trendCard = '<section class="match-form-diagnostic is-'+mainTone+'"><div class="match-form-table-wrap"><table class="match-form-table"><thead>'+trendTableHead+'</thead><tbody>'+tableRows+'</tbody></table></div>'+trendMiniCards+'<p class="match-form-caveat">'+trendNote+'</p></section>';
+            const periodDetailTable = (period, periodName) => {
+              const detailRows = period.map(match => {
+                const index = recent.indexOf(match);
+                const side = String(match.home_team_id) === team.id ? "home" : "away";
+                const points = pointsFor(match);
+                const date = match.kickoff_utc ? new Date(match.kickoff_utc).toLocaleDateString("fr-FR",{day:"2-digit",month:"2-digit"}) : "—";
+                const opponent = side === "home" ? match.away_team : match.home_team;
+                return '<tr><td>'+escapeHtml(date)+' · '+escapeHtml(opponent || "Adversaire")+'</td><td>'+(points == null ? "—" : points)+'</td><td>'+fmt(xgValues[index])+'</td><td>'+fmt(goalForByMatch[index],0)+'</td><td>'+fmt(goalAgainstByMatch[index],0)+'</td></tr>';
+              }).join("");
+              return '<div class="match-form-period-detail"><h6>'+periodName+' ('+period.length+' matchs)</h6><div class="match-form-table-wrap"><table class="match-form-table"><thead><tr><th>Match</th><th>Pts</th><th>xG</th><th>BP</th><th>BC</th></tr></thead><tbody>'+detailRows+'</tbody></table></div></div>';
+            };
+            const periodDetails = hasPreviousPeriod
+              ? '<div class="match-form-period-details">'+periodDetailTable(previousFive,"5 matchs précédents")+periodDetailTable(latestFive,"5 matchs récents")+'</div>'
+              : '';
+            const trendCard = '<section class="match-form-diagnostic is-'+mainTone+'"><div class="match-form-table-wrap"><table class="match-form-table"><thead>'+trendTableHead+'</thead><tbody>'+tableRows+'</tbody></table></div>'+trendMiniCards+periodDetails+'<p class="match-form-caveat">'+trendNote+'</p></section>';
             const chartId = "match-team-chart-"+teamIndex;
             chartPayloads.push({id:chartId,labels,xg:xgValues,xga:xgaValues});
             const statsAvailable = recent.filter(item=>item.stats_status==="available").length;
