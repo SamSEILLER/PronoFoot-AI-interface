@@ -2002,6 +2002,23 @@
             };
             const before = periodMetrics(previousFive);
             const latest = periodMetrics(latestFive);
+            const periodBoxMetrics = (period) => {
+              const indexes=period.map(match=>recent.indexOf(match));
+              const rows=indexes.map(index=>boxShotMetricsByMatch[index]).filter(row=>row && row.available);
+              const mean=(values)=>values.length?values.reduce((sum,value)=>sum+value,0)/values.length:null;
+              const countValues=(key)=>rows.map(row=>row[key]).filter(value=>value!==null&&Number.isFinite(value));
+              const xgCount=rows.reduce((sum,row)=>sum+row.boxXgCount,0);
+              const xgSum=rows.reduce((sum,row)=>sum+row.boxXgSum,0);
+              const xgotValues=rows.map(row=>row.boxXgot).filter(value=>value!==null&&Number.isFinite(value));
+              return {
+                boxShots:{value:mean(countValues("boxShots")),count:countValues("boxShots").length,coverage:rows.length},
+                boxShotsOnTarget:{value:mean(countValues("boxShotsOnTarget")),count:countValues("boxShotsOnTarget").length,coverage:rows.length},
+                boxXgPerShot:{value:xgCount?xgSum/xgCount:null,count:xgCount,coverage:rows.length},
+                boxXgot:{value:mean(xgotValues),count:xgotValues.length,coverage:rows.length}
+              };
+            };
+            const beforeBox=periodBoxMetrics(previousFive);
+            const latestBox=periodBoxMetrics(latestFive);
             const fmt = (value,digits=2) => value == null ? "—" : value.toLocaleString("fr-FR",{minimumFractionDigits:digits,maximumFractionDigits:digits});
             const delta = (current,reference) => current.value == null || reference.value == null ? null : current.value-reference.value;
             const resultDelta = delta(latest.points,before.points);
@@ -2057,7 +2074,11 @@
               ["⚽","Buts marqués / match",before.goals,latest.goals,false],
               ["🛡","Buts encaissés / match",before.conceded,latest.conceded,true],
               ["◎","xG / match",before.xg,latest.xg,false],
-              ["◉","xGA / match",before.xga,latest.xga,false]
+              ["◉","xGA / match",before.xga,latest.xga,false],
+              ["📦","Box Shots / match",beforeBox.boxShots,latestBox.boxShots,false],
+              ["🎯","Box Shots cadrés / match",beforeBox.boxShotsOnTarget,latestBox.boxShotsOnTarget,false],
+              ["◎","Box xG / tir",beforeBox.boxXgPerShot,latestBox.boxXgPerShot,false],
+              ["◉","Box xGOT / match",beforeBox.boxXgot,latestBox.boxXgot,false]
             ];
             const compareTone = (oldMetric,newMetric,inverse=false) => {
               if(oldMetric.value==null || newMetric.value==null) return "neutral";
@@ -2075,7 +2096,8 @@
                 return '<tr><th><span class="match-form-row-icon">'+icon+'</span>'+label+'</th><td>'+fmt(newMetric.value)+'</td></tr>';
               }
               const tone=compareTone(oldMetric,newMetric,inverse);
-              return '<tr><th><span class="match-form-row-icon">'+icon+'</span>'+label+'</th><td>'+fmt(oldMetric.value)+'</td><td>'+fmt(newMetric.value)+'</td><td><span class="match-form-change is-'+tone+'">'+comparePct(oldMetric,newMetric,inverse)+'</span></td></tr>';
+              const coverageNote = label.startsWith("Box ") ? '<small class="match-form-coverage">'+(oldMetric.coverage||0)+'/'+previousFive.length+' · '+(newMetric.coverage||0)+'/'+latestFive.length+' matchs</small>' : '';
+              return '<tr><th><span class="match-form-row-icon">'+icon+'</span>'+label+coverageNote+'</th><td>'+fmt(oldMetric.value)+'</td><td>'+fmt(newMetric.value)+'</td><td><span class="match-form-change is-'+tone+'">'+comparePct(oldMetric,newMetric,inverse)+'</span></td></tr>';
             }).join("");
             const sparkline = (values,inverse=false) => {
               const nums=values.map(v=>v==null?null:Number(v));
