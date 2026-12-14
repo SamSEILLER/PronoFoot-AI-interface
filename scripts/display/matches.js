@@ -2096,8 +2096,7 @@
                 return '<tr><th><span class="match-form-row-icon">'+icon+'</span>'+label+'</th><td>'+fmt(newMetric.value)+'</td></tr>';
               }
               const tone=compareTone(oldMetric,newMetric,inverse);
-              const coverageNote = label.startsWith("Box ") ? ' <small class="match-form-coverage">('+ (oldMetric.coverage||0)+'/'+previousFive.length+' · '+(newMetric.coverage||0)+'/'+latestFive.length+')</small>' : '';
-              return '<tr><th><span class="match-form-row-icon">'+icon+'</span>'+label+coverageNote+'</th><td>'+fmt(oldMetric.value)+'</td><td>'+fmt(newMetric.value)+'</td><td><span class="match-form-change is-'+tone+'">'+comparePct(oldMetric,newMetric,inverse)+'</span></td></tr>';
+              return '<tr><th><span class="match-form-row-icon">'+icon+'</span>'+label+'</th><td>'+fmt(oldMetric.value)+'</td><td>'+fmt(newMetric.value)+'</td><td><span class="match-form-change is-'+tone+'">'+comparePct(oldMetric,newMetric,inverse)+'</span></td></tr>';
             }).join("");
             const sparkline = (values,inverse=false) => {
               const nums=values.map(v=>v==null?null:Number(v));
@@ -2149,7 +2148,7 @@
               ? '<div class="match-form-hero"><div><h5>Attaque '+globalStateLabel(offenseDiagnostic)+' · Défense '+globalStateLabel(defenseDiagnostic)+'</h5><p>'+escapeHtml(diagnosticsAvailable ? formExplanation : "Les diagnostics indépendants des équipes ne sont pas disponibles pour ce match.")+'</p></div><div class="match-form-main-delta"><strong>'+(mainDeltaText==="—"?"→":mainDeltaText.startsWith("-")?"↘":"↗")+' '+mainDeltaText+'</strong><small>(pts/match)</small></div></div>'
               : '';
             const trendTableHead = hasPreviousPeriod
-              ? '<tr><th>Indicateur</th><th>Période précédente<br>('+previousFive.length+' matchs)</th><th>'+latestFive.length+' derniers matchs</th><th>Écart</th></tr>'
+              ? '<tr><th>Indicateur</th><th>Période précédente<br>('+previousFive.length+' matchs)<small class="match-form-coverage">Tirs : '+beforeBox.boxShots.coverage+'/'+previousFive.length+' matchs</small></th><th>'+latestFive.length+' derniers matchs<small class="match-form-coverage">Tirs : '+latestBox.boxShots.coverage+'/'+latestFive.length+' matchs</small></th><th>Écart</th></tr>'
               : '<tr><th>Indicateur</th><th>'+latestFive.length+' derniers matchs</th></tr>';
             const trendMiniCards = hasPreviousPeriod ? '<div class="match-form-mini-grid">'+miniCards+'</div>' : '';
             const trendNote = hasPreviousPeriod
