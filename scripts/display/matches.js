@@ -2096,7 +2096,7 @@
                 return '<tr><th><span class="match-form-row-icon">'+icon+'</span>'+label+'</th><td>'+fmt(newMetric.value)+'</td></tr>';
               }
               const tone=compareTone(oldMetric,newMetric,inverse);
-              const coverageNote = label.startsWith("Box ") ? '<small class="match-form-coverage">'+(oldMetric.coverage||0)+'/'+previousFive.length+' · '+(newMetric.coverage||0)+'/'+latestFive.length+' matchs</small>' : '';
+              const coverageNote = label.startsWith("Box ") ? ' <small class="match-form-coverage">('+ (oldMetric.coverage||0)+'/'+previousFive.length+' · '+(newMetric.coverage||0)+'/'+latestFive.length+')</small>' : '';
               return '<tr><th><span class="match-form-row-icon">'+icon+'</span>'+label+coverageNote+'</th><td>'+fmt(oldMetric.value)+'</td><td>'+fmt(newMetric.value)+'</td><td><span class="match-form-change is-'+tone+'">'+comparePct(oldMetric,newMetric,inverse)+'</span></td></tr>';
             }).join("");
             const sparkline = (values,inverse=false) => {
