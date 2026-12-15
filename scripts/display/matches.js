@@ -1422,7 +1422,7 @@
           const no = Number(record.probability_no);
           const home = record.fatigue?.home || {};
           const away = record.fatigue?.away || {};
-          const threshold = 65;
+          const threshold = 70;
           const decision = record.selection || "INDISPONIBLE";
           const teamRow = (name, data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
           section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+escapeHtml(decision)+'</span></strong><span>Repos et fatigue · +2,5 buts</span></header>'
@@ -1462,7 +1462,7 @@
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const fmtPct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const yes = Number(record.probability_yes), no = Number(record.probability_no);
-          const threshold = 65;
+          const threshold = 70;
           const decision = record.selection || "INDISPONIBLE";
           const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
           const teamRow = (name, data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
