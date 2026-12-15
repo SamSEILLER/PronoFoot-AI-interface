@@ -1352,8 +1352,8 @@
             + '<li>Historique de la même compétition et de la même saison, strictement avant le coup d’envoi.</li>'
             + '<li>Recevant : statistiques à domicile ; visiteur : statistiques à l’extérieur. Aucun repli sur les statistiques générales.</li>'
             + '<li>Minimum 2 matchs à domicile pour le recevant et 2 matchs à l’extérieur pour le visiteur.</li>'
-            + '<li>Maximum 10 matchs par équipe : les 10 plus récents dans le contexte domicile/extérieur correspondant.</li>'
-            + '<li>Moyennes de compétition calculées sur tous les matchs admissibles disponibles ; aucun minimum de 5 matchs imposé.</li>'
+            + '<li>Maximum 4 matchs par équipe : les 4 plus récents dans le contexte domicile/extérieur correspondant, recherchés sur toute la saison.</li>'
+            + '<li>Moyennes de compétition calculées sur les 80 derniers matchs admissibles ; minimum de 30 matchs pour rendre le calcul disponible.</li>'
             + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
             + '<li>Seuil OUI : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ce seuil.</li>'
              + frequencyRuleHtml(record, fmt)
@@ -1405,8 +1405,8 @@
             + '<li>Historique de la même compétition et de la même saison, strictement avant le coup d’envoi.</li>'
             + '<li>Recevant : statistiques à domicile ; visiteur : statistiques à l’extérieur. Aucun repli sur les statistiques générales.</li>'
             + '<li>Minimum 2 matchs à domicile pour le recevant et 2 matchs à l’extérieur pour le visiteur.</li>'
-            + '<li>Maximum 10 matchs par équipe : les 10 plus récents dans le contexte domicile/extérieur correspondant.</li>'
-            + '<li>Moyennes de compétition calculées sur tous les matchs admissibles disponibles ; aucun minimum de 5 matchs imposé.</li>'
+            + '<li>Maximum 4 matchs par équipe : les 4 plus récents dans le contexte domicile/extérieur correspondant, recherchés sur toute la saison.</li>'
+            + '<li>Moyennes de compétition calculées sur les 80 derniers matchs admissibles ; minimum de 30 matchs pour rendre le calcul disponible.</li>'
             + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
             + '<li>Seuil OUI : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li>'
              + frequencyRuleHtml(record, fmt)
@@ -1535,8 +1535,8 @@
             + '<li>Historique de la même compétition et de la même saison, strictement avant le coup d’envoi.</li>'
             + '<li>Recevant : statistiques à domicile ; visiteur : statistiques à l’extérieur. Aucun repli sur les statistiques générales.</li>'
             + '<li>Minimum 2 matchs à domicile pour le recevant et 2 matchs à l’extérieur pour le visiteur.</li>'
-            + '<li>Maximum 10 matchs par équipe : les 10 plus récents dans le contexte domicile/extérieur correspondant.</li>'
-            + '<li>Moyennes de compétition calculées sur tous les matchs admissibles disponibles ; aucun minimum de 5 matchs imposé.</li>'
+            + '<li>Maximum 4 matchs par équipe : les 4 plus récents dans le contexte domicile/extérieur correspondant, recherchés sur toute la saison.</li>'
+            + '<li>Moyennes de compétition calculées sur les 80 derniers matchs admissibles ; minimum de 30 matchs pour rendre le calcul disponible.</li>'
             + '<li>BTTS = les deux équipes marquent au moins un but ; calcul par Poisson indépendant.</li>'
             + '<li>Seuil OUI : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li>'
              + frequencyRuleHtml(record, fmt)
@@ -2368,10 +2368,10 @@
         const lambdaHistory = lambdaSeasonHistory.slice(0,80);
         const lambdaHomeHistory = lambdaSeasonHistory
           .filter(item => String(item.home_team_id || "") === String(match.home_team_id || ""))
-          .slice(0,5);
+          .slice(0,4);
         const lambdaAwayHistory = lambdaSeasonHistory
           .filter(item => String(item.away_team_id || "") === String(match.away_team_id || ""))
-          .slice(0,5);
+          .slice(0,4);
         const leagueHomeGoals = lambdaHistory.reduce((sum,item) => sum + Number(item.home_score),0);
         const leagueAwayGoals = lambdaHistory.reduce((sum,item) => sum + Number(item.away_score),0);
         const leagueHomeAverage = lambdaHistory.length ? leagueHomeGoals / lambdaHistory.length : NaN;
@@ -2388,7 +2388,7 @@
         const awayDefence = smoothFactor(awayConceded, lambdaAwayHistory.length, leagueHomeAverage);
         const awayAttack = smoothFactor(awayScored, lambdaAwayHistory.length, leagueAwayAverage);
         const homeDefence = smoothFactor(homeConceded, lambdaHomeHistory.length, leagueAwayAverage);
-        const hasExpectedGoals = lambdaHomeHistory.length >= 3 && lambdaAwayHistory.length >= 3
+        const hasExpectedGoals = lambdaHomeHistory.length >= 2 && lambdaAwayHistory.length >= 2
           && lambdaHistory.length >= 30 && leagueHomeAverage > 0 && leagueAwayAverage > 0
           && [homeAttack, awayDefence, awayAttack, homeDefence].every(Number.isFinite);
         const lambdaHome = hasExpectedGoals ? leagueHomeAverage * homeAttack * awayDefence : NaN;
@@ -2425,7 +2425,7 @@
                   <div style="min-width:0"><div style="font-size:.75rem;color:var(--text-secondary,#64748b);margin-bottom:3px">Extérieur</div><div style="font-size:1.35rem;font-weight:700;line-height:1.2;white-space:nowrap">λ ${xgAway}</div></div>
                   <div style="min-width:0"><div style="font-size:.75rem;color:var(--text-secondary,#64748b);margin-bottom:3px">Total</div><div style="font-size:1.35rem;font-weight:700;line-height:1.2;color:var(--accent-color,#2563eb);white-space:nowrap">λ ${xgTotal}</div></div>
                 </div>
-                <div style="display:block;width:100%;margin-top:9px;text-align:center;font-size:.72rem;line-height:1.4;color:var(--text-secondary,#64748b)">Échantillon : ${Number(xgSamples.home_venue || 0)} matchs domicile · ${Number(xgSamples.away_venue || 0)} matchs extérieur</div>
+                <div style="display:block;width:100%;margin-top:9px;text-align:center;font-size:.72rem;line-height:1.4;color:var(--text-secondary,#64748b)">Échantillon : ${Number(xgSamples.home_venue || 0)}/4 matchs domicile · ${Number(xgSamples.away_venue || 0)}/4 matchs extérieur · compétition : ${xgCompetitionMatches}/80</div>
                 <style>.lambda-calculation-toggle{background:none!important}.lambda-calculation-details .lambda-calculation-toggle::before{content:"+"}.lambda-calculation-details[open] .lambda-calculation-toggle::before{content:"−"}</style>
                 <details class="lambda-calculation-details" style="margin:12px 10px 0;padding:0;border:1px solid #d7e3ef;border-radius:11px;background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);color:#334b63;overflow:hidden">
                   <summary style="display:flex;align-items:center;gap:8px;padding:12px 13px;cursor:pointer;list-style:none;font-size:.82rem;font-weight:750;color:#234e78">
@@ -2467,12 +2467,12 @@
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px;margin-top:6px">
                       <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
                         <span style="display:block;color:#71849a;font-size:.67rem">RECEVANT · À DOMICILE</span>
-                        <b style="font-size:1.05rem;color:#294c6d">${lambdaHomeHistory.length} / 5</b>
+                        <b style="font-size:1.05rem;color:#294c6d">${lambdaHomeHistory.length} / 4</b>
                         <span style="display:block;color:#71849a;font-size:.68rem">Matchs retenus, les plus récents</span>
                       </div>
                       <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
                         <span style="display:block;color:#71849a;font-size:.67rem">VISITEUR · À L’EXTÉRIEUR</span>
-                        <b style="font-size:1.05rem;color:#294c6d">${lambdaAwayHistory.length} / 5</b>
+                        <b style="font-size:1.05rem;color:#294c6d">${lambdaAwayHistory.length} / 4</b>
                         <span style="display:block;color:#71849a;font-size:.68rem">Matchs retenus, les plus récents</span>
                       </div>
                     </div>
@@ -2505,7 +2505,7 @@
                       <b style="color:#48627b">Périmètre du calcul</b><br>
                       • Matchs de la même compétition et de la même saison.<br>
                       • Matchs terminés avant le coup d’envoi du match analysé.<br>
-                      • Équipes : 5 derniers matchs maximum dans le lieu correspondant ; minimum de 3 matchs chacune.<br>
+                      • Équipes : 4 derniers matchs maximum dans le lieu correspondant, recherchés sur toute la saison ; minimum de 2 matchs chacune.<br>
                       • Compétition : 80 derniers matchs terminés maximum, même saison ; minimum absolu de 30. De 30 à 49 : référence limitée ; de 50 à 79 : référence correcte ; 80 : fenêtre complète.<br>
                       • Calcul autonome de l’interface à partir des scores historiques.<br>
                       • Modèle expérimental, non calibré.
