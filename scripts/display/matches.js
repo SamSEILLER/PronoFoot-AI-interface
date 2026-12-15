@@ -2432,7 +2432,7 @@
                   <div style="min-width:0"><div style="font-size:.75rem;color:var(--text-secondary,#64748b);margin-bottom:3px">Total</div><div style="font-size:1.35rem;font-weight:700;line-height:1.2;color:var(--accent-color,#2563eb);white-space:nowrap">λ ${xgTotal}</div></div>
                 </div>
                 <div style="display:block;width:100%;margin-top:9px;text-align:center;font-size:.72rem;line-height:1.4;color:var(--text-secondary,#64748b)">Échantillon : ${Number(xgSamples.home_venue || 0)} matchs domicile · ${Number(xgSamples.away_venue || 0)} matchs extérieur</div>
-                <style>.lambda-calculation-details .lambda-calculation-toggle::before{content:"+"}.lambda-calculation-details[open] .lambda-calculation-toggle::before{content:"−"}</style>
+                <style>.lambda-calculation-toggle{background:none!important}.lambda-calculation-details .lambda-calculation-toggle::before{content:"+"}.lambda-calculation-details[open] .lambda-calculation-toggle::before{content:"−"}</style>
                 <details class="lambda-calculation-details" style="margin:12px 10px 0;padding:0;border:1px solid #d7e3ef;border-radius:11px;background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);color:#334b63;overflow:hidden">
                   <summary style="display:flex;align-items:center;gap:8px;padding:12px 13px;cursor:pointer;list-style:none;font-size:.82rem;font-weight:750;color:#234e78">
                     <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:7px;background:#e5eff9;color:#285985;font-size:.9rem">ƒ</span>
