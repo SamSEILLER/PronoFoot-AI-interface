@@ -2357,21 +2357,21 @@
         const analyticsForLambda = matchAnalyticsIndex.get(String(match.competition_slug || ""));
         const kickoffMsForLambda = Date.parse(match.kickoff_utc || "");
         const seasonForLambda = String(match.season || "");
-        const lambdaHistory = (analyticsForLambda ? [...analyticsForLambda.matchesById.values()] : [])
+        const lambdaSeasonHistory = (analyticsForLambda ? [...analyticsForLambda.matchesById.values()] : [])
           .filter(item => String(item.season || "") === seasonForLambda
             && Number.isFinite(Date.parse(item.kickoff_utc || ""))
             && Date.parse(item.kickoff_utc) < kickoffMsForLambda
             && item.home_score != null && item.away_score != null
             && Number.isFinite(Number(item.home_score))
             && Number.isFinite(Number(item.away_score)))
-          .sort((a,b) => Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc))
-          .slice(0,80);
-        const lambdaHomeHistory = lambdaHistory
+          .sort((a,b) => Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc));
+        const lambdaHistory = lambdaSeasonHistory.slice(0,80);
+        const lambdaHomeHistory = lambdaSeasonHistory
           .filter(item => String(item.home_team_id || "") === String(match.home_team_id || ""))
-          .sort((a,b) => Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc)).slice(0,5);
-        const lambdaAwayHistory = lambdaHistory
+          .slice(0,5);
+        const lambdaAwayHistory = lambdaSeasonHistory
           .filter(item => String(item.away_team_id || "") === String(match.away_team_id || ""))
-          .sort((a,b) => Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc)).slice(0,5);
+          .slice(0,5);
         const leagueHomeGoals = lambdaHistory.reduce((sum,item) => sum + Number(item.home_score),0);
         const leagueAwayGoals = lambdaHistory.reduce((sum,item) => sum + Number(item.away_score),0);
         const leagueHomeAverage = lambdaHistory.length ? leagueHomeGoals / lambdaHistory.length : NaN;
