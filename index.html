@@ -2955,6 +2955,17 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
   .match-shots-team>.match-analytics-team-heading-clean>span{font-size:9px!important;padding:4px 7px!important}
 }
 
+.rest-adjustment-detail{margin:10px 0;padding:10px 11px;border:1px solid #d8e5f2;border-radius:8px;background:#f8fbff;color:#425b76}
+.rest-adjustment-table-wrap{overflow-x:auto}
+.rest-adjustment-table{width:100%;border-collapse:collapse;font-size:10px;white-space:nowrap}
+.rest-adjustment-table th,.rest-adjustment-table td{padding:6px 5px;border-bottom:1px solid #e3ebf4;text-align:left}
+.rest-adjustment-table thead th{color:#315d86;font-weight:850;background:#edf5fd}
+.rest-adjustment-table tbody th{color:#173f68;font-weight:800}
+.rest-adjustment-totals{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px;font-size:10px}
+.rest-adjustment-totals b,.rest-adjustment-formula b{color:#087747}
+.rest-adjustment-formula{margin:7px 0 0;font-size:11px;color:#29486f;font-weight:650}
+.rest-adjustment-method{margin:6px 0 0;color:#718096;font-size:9px;line-height:1.45}
+.rest-adjustment-unavailable{margin:8px 0;padding:8px 10px;border:1px dashed #cbd5e1;border-radius:7px;color:#64748b;font-size:10px}
 </style>
 <style>
 /* Icônes homogènes des panneaux météo et composition */
@@ -3015,7 +3026,7 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
   <div class="match-detail-empty">
     <div class="match-detail-ball" aria-hidden="true">⚽</div>
     <h2>Sélectionnez un match</h2>
-    <p>Les informations disponibles sur la rencontre s'afficheront ici.</p>
+    <p>Les informations disponibles sur la rencontre s'afficheront ici, dont le détail du repos et de l'ajustement des probabilités V2 lorsqu'il est disponible.</p>
   </div>
 </aside>
 </div>
@@ -3064,7 +3075,7 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
 
 <script src="./scripts/display/sidebar.js?v=20261213-status-refresh-2" defer></script>
 <script src="./assets/chartjs-loader.js" defer></script>
-<script src="./scripts/display/matches.js?v=20261215-o15-single-source-final" defer></script>
+<script src="./scripts/display/matches.js?v=20261215-rest-adjustment-details" defer></script>
 
 <style>
 /* Accordéons de la fiche match : en-têtes bleus et chevrons centrés */
