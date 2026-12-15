@@ -2385,7 +2385,7 @@
             ? "Référence correcte · 50 à 79 matchs"
             : xgCompetitionMatches >= 30
               ? "Référence limitée · 30 à 49 matchs"
-              : "Référence insuffisante · moins de 30 matchs";
+              : "Historique disponible utilisé";
         detailPanel.innerHTML = `
           <div class="match-detail-content">
             <div class="match-detail-top">
