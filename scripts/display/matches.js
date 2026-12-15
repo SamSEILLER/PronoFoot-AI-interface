@@ -2411,17 +2411,87 @@
                   <div style="min-width:0"><div style="font-size:.75rem;color:var(--text-secondary,#64748b);margin-bottom:3px">Total</div><div style="font-size:1.35rem;font-weight:700;line-height:1.2;color:var(--accent-color,#2563eb);white-space:nowrap">λ ${xgTotal}</div></div>
                 </div>
                 <div style="display:block;width:100%;margin-top:9px;text-align:center;font-size:.72rem;line-height:1.4;color:var(--text-secondary,#64748b)">Échantillon : ${Number(xgSamples.home_venue || 0)} matchs domicile · ${Number(xgSamples.away_venue || 0)} matchs extérieur</div>
-                <details style="margin:12px 10px 0;padding:10px 12px;border:1px solid #dbe7f3;border-radius:9px;background:#f8fbff;color:#425b76">
-                  <summary style="cursor:pointer;font-size:.78rem;font-weight:700;color:#315d86">Détail des calculs des λ équipes</summary>
-                  <div style="font-size:.76rem;line-height:1.65;margin-top:8px">
-                    <div><b>λ domicile</b> = moyenne domicile compétition (${formatLambda(leagueHomeAverage)}) × force offensive lissée du recevant (${formatLambda(homeAttack)}) × faiblesse défensive lissée du visiteur (${formatLambda(awayDefence)}) = <b>${xgHome}</b></div>
-                    <div><b>λ extérieur</b> = moyenne extérieur compétition (${formatLambda(leagueAwayAverage)}) × force offensive lissée du visiteur (${formatLambda(awayAttack)}) × faiblesse défensive lissée du recevant (${formatLambda(homeDefence)}) = <b>${xgAway}</b></div>
-                    <div><b>λ total</b> = λ domicile + λ extérieur = <b>${xgTotal}</b></div>
-                    <div style="margin-top:7px"><b>Échantillons des équipes</b></div>
-                    <div>Recevant : ${lambdaHomeHistory.length} matchs à domicile retenus (10 maximum, les plus récents). Visiteur : ${lambdaAwayHistory.length} matchs à l’extérieur retenus (10 maximum, les plus récents).</div>
-                    <div><b>Référence compétition</b> : ${xgCompetitionMatches} matchs terminés de la même compétition et de la même saison, antérieurs au coup d’envoi ; moyenne domicile = ${formatLambda(leagueHomeAverage)} but et moyenne extérieur = ${formatLambda(leagueAwayAverage)} but par match.</div>
-                    <div><b>Lissage</b> : moyenne de référence pondérée par un a priori de 5 matchs. Pour chaque taux : (buts observés + 5 × moyenne de référence) ÷ (nombre de matchs retenus + 5), puis division par la moyenne de référence pour obtenir le coefficient.</div>
-                    <div style="margin-top:5px;color:#64748b">Calcul autonome de l’interface à partir des scores historiques. Aucun taux ni λ n’est repris du moteur O15 V2. Minimum requis : 2 matchs à domicile pour le recevant et 2 matchs à l’extérieur pour le visiteur. Aucun repli sur les statistiques générales. Modèle expérimental, non calibré.</div>
+                <details style="margin:12px 10px 0;padding:0;border:1px solid #d7e3ef;border-radius:11px;background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);color:#334b63;overflow:hidden">
+                  <summary style="display:flex;align-items:center;gap:8px;padding:12px 13px;cursor:pointer;list-style:none;font-size:.82rem;font-weight:750;color:#234e78">
+                    <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:7px;background:#e5eff9;color:#285985;font-size:.9rem">ƒ</span>
+                    <span style="flex:1">Comprendre le calcul des λ</span>
+                    <span style="font-size:.68rem;font-weight:650;padding:4px 7px;border-radius:20px;background:#e8f2fb;color:#315f87">Calcul interface</span>
+                    <span aria-hidden="true" style="font-size:.9rem;color:#66809a">⌄</span>
+                  </summary>
+                  <div style="padding:0 12px 13px;font-size:.76rem;line-height:1.5">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px;margin-top:2px">
+                      <div style="padding:11px;border:1px solid #dce8f3;border-radius:9px;background:#fff">
+                        <div style="font-size:.7rem;font-weight:750;color:#315f87;margin-bottom:8px">⚽ λ DOMICILE</div>
+                        <div style="display:grid;gap:6px">
+                          <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts domicile compétition</span><b style="font-size:1rem;color:#243f5b">${formatLambda(leagueHomeAverage)}</b></div>
+                          <div style="color:#9aabba;font-weight:700">×</div>
+                          <div><span style="display:block;color:#71849a;font-size:.67rem">Force offensive lissée du recevant</span><b style="font-size:1rem;color:#243f5b">${formatLambda(homeAttack)}</b></div>
+                          <div style="color:#9aabba;font-weight:700">×</div>
+                          <div><span style="display:block;color:#71849a;font-size:.67rem">Faiblesse défensive lissée du visiteur</span><b style="font-size:1rem;color:#243f5b">${formatLambda(awayDefence)}</b></div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #e8eef5"><b style="color:#315f87">Résultat λ domicile</b><b style="font-size:1.15rem;color:#183f68">${xgHome}</b></div>
+                      </div>
+                      <div style="padding:11px;border:1px solid #dce8f3;border-radius:9px;background:#fff">
+                        <div style="font-size:.7rem;font-weight:750;color:#28715e;margin-bottom:8px">⚽ λ EXTÉRIEUR</div>
+                        <div style="display:grid;gap:6px">
+                          <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts extérieur compétition</span><b style="font-size:1rem;color:#243f5b">${formatLambda(leagueAwayAverage)}</b></div>
+                          <div style="color:#9aabba;font-weight:700">×</div>
+                          <div><span style="display:block;color:#71849a;font-size:.67rem">Force offensive lissée du visiteur</span><b style="font-size:1rem;color:#243f5b">${formatLambda(awayAttack)}</b></div>
+                          <div style="color:#9aabba;font-weight:700">×</div>
+                          <div><span style="display:block;color:#71849a;font-size:.67rem">Faiblesse défensive lissée du recevant</span><b style="font-size:1rem;color:#243f5b">${formatLambda(homeDefence)}</b></div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #e8eef5"><b style="color:#28715e">Résultat λ extérieur</b><b style="font-size:1.15rem;color:#1c6b56">${xgAway}</b></div>
+                      </div>
+                    </div>
+                    <div style="margin-top:10px;padding:10px 11px;border-radius:9px;background:#edf4fb;display:flex;justify-content:space-between;align-items:center;gap:10px">
+                      <span><b style="display:block;color:#315477">λ total</b><span style="font-size:.69rem;color:#6b8196">λ domicile + λ extérieur</span></span>
+                      <b style="font-size:1.25rem;color:#245b91">${xgTotal}</b>
+                    </div>
+                    <div style="margin-top:12px;font-weight:750;font-size:.75rem;color:#315477">Échantillons des équipes</div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px;margin-top:6px">
+                      <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
+                        <span style="display:block;color:#71849a;font-size:.67rem">RECEVANT · À DOMICILE</span>
+                        <b style="font-size:1.05rem;color:#294c6d">${lambdaHomeHistory.length} / 10</b>
+                        <span style="display:block;color:#71849a;font-size:.68rem">Matchs retenus, les plus récents</span>
+                      </div>
+                      <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
+                        <span style="display:block;color:#71849a;font-size:.67rem">VISITEUR · À L’EXTÉRIEUR</span>
+                        <b style="font-size:1.05rem;color:#294c6d">${lambdaAwayHistory.length} / 10</b>
+                        <span style="display:block;color:#71849a;font-size:.68rem">Matchs retenus, les plus récents</span>
+                      </div>
+                    </div>
+                    <div style="margin-top:12px;font-weight:750;font-size:.75rem;color:#315477">Référence de la compétition</div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px;margin-top:6px">
+                      <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
+                        <span style="display:block;color:#71849a;font-size:.67rem">MATCHS TERMINÉS RETENUS</span>
+                        <b style="font-size:1.05rem;color:#294c6d">${xgCompetitionMatches}</b>
+                        <span style="display:block;color:#71849a;font-size:.68rem">Même compétition et même saison</span>
+                      </div>
+                      <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
+                        <span style="display:block;color:#71849a;font-size:.67rem">MOYENNE DOMICILE</span>
+                        <b style="font-size:1.05rem;color:#294c6d">${formatLambda(leagueHomeAverage)}</b>
+                        <span style="display:block;color:#71849a;font-size:.68rem">Buts par match</span>
+                      </div>
+                      <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
+                        <span style="display:block;color:#71849a;font-size:.67rem">MOYENNE EXTÉRIEUR</span>
+                        <b style="font-size:1.05rem;color:#294c6d">${formatLambda(leagueAwayAverage)}</b>
+                        <span style="display:block;color:#71849a;font-size:.68rem">Buts par match</span>
+                      </div>
+                    </div>
+                    <div style="margin-top:12px;padding:10px 11px;border:1px solid #e1eaf2;border-radius:9px;background:#fff">
+                      <div style="font-weight:750;color:#315477;margin-bottom:5px">Méthode de lissage</div>
+                      <div>Chaque taux est rapproché de la moyenne de la compétition avec un a priori de <b>5 matchs</b> :</div>
+                      <div style="margin:7px 0;padding:8px;border-radius:7px;background:#f3f7fb;text-align:center;font-weight:700;color:#294c6d">(buts observés + 5 × moyenne de référence) ÷ (matchs retenus + 5)</div>
+                      <div>Le résultat est ensuite divisé par la moyenne de référence pour obtenir le coefficient offensif ou défensif.</div>
+                    </div>
+                    <div style="margin-top:9px;padding:9px 10px;border-radius:8px;background:#f1f5f9;color:#60758a;font-size:.69rem;line-height:1.55">
+                      <b style="color:#48627b">Périmètre du calcul</b><br>
+                      • Matchs de la même compétition et de la même saison.<br>
+                      • Matchs terminés avant le coup d’envoi du match analysé.<br>
+                      • 10 matchs maximum par équipe, dans le lieu correspondant ; minimum de 2 matchs pour chaque équipe.<br>
+                      • Calcul autonome de l’interface à partir des scores historiques : aucun taux ni λ repris du moteur O15 V2. Aucun repli sur les statistiques générales.<br>
+                      • Modèle expérimental, non calibré.
+                    </div>
                   </div>
                 </details>
               ` : `
