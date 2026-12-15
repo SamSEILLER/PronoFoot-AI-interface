@@ -2363,13 +2363,13 @@
         const xgSamples = baseSamples;
         const xgCompetitionMatches = Number(baseSamples.competition || 0);
         const competitionBaselines = baseExpectedGoals.competition_baselines || {};
-        const strengths = baseExpectedGoals.strengths || {};
+        const strengths = baseExpectedGoals.team_rates || {};
         const leagueHomeAverage = Number(competitionBaselines.home_goals_per_match);
         const leagueAwayAverage = Number(competitionBaselines.away_goals_per_match);
-        const homeAttack = Number(strengths.home_attack);
-        const awayDefence = Number(strengths.away_defence);
-        const awayAttack = Number(strengths.away_attack);
-        const homeDefence = Number(strengths.home_defence);
+        const homeAttack = Number(strengths.home_scored_per_match);
+        const awayDefence = Number(strengths.away_conceded_per_match);
+        const awayAttack = Number(strengths.away_scored_per_match);
+        const homeDefence = Number(strengths.home_conceded_per_match);
         const hasStrengths = [homeAttack, awayDefence, awayAttack, homeDefence].every(Number.isFinite);
         const lambdaHome = Number(baseExpectedGoals.lambda_home);
         const lambdaAway = Number(baseExpectedGoals.lambda_away);
@@ -2411,7 +2411,7 @@
                   <summary style="display:flex;align-items:center;gap:8px;padding:12px 13px;cursor:pointer;list-style:none;font-size:.82rem;font-weight:750;color:#234e78">
                     <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:7px;background:#e5eff9;color:#285985;font-size:.9rem">ƒ</span>
                     <span style="flex:1">Comprendre le calcul des λ</span>
-                    <span style="font-size:.68rem;font-weight:650;padding:4px 7px;border-radius:20px;background:#e8f2fb;color:#315f87">Source O15 V2</span>
+                    <span style="font-size:.68rem;font-weight:650;padding:4px 7px;border-radius:20px;background:#e8f2fb;color:#315f87">Calcul central V2</span>
                     <span class="lambda-calculation-toggle" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#e8f0f8;color:#315f87;font-size:1.15rem;font-weight:700;line-height:1"></span>
                   </summary>
                   <div style="padding:0 12px 13px;font-size:.76rem;line-height:1.5">
@@ -2421,9 +2421,9 @@
                         <div style="display:grid;gap:6px">
                           <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts domicile compétition</span><b style="font-size:1rem;color:#243f5b">${formatLambda(leagueHomeAverage)}</b></div>
                           <div style="color:#9aabba;font-weight:700">×</div>
-                          <div><span style="display:block;color:#71849a;font-size:.67rem">Force offensive lissée du recevant</span><b style="font-size:1rem;color:#243f5b">${formatLambda(homeAttack)}</b></div>
+                          <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués du recevant</span><b style="font-size:1rem;color:#243f5b">${formatLambda(homeAttack)}</b></div>
                           <div style="color:#9aabba;font-weight:700">×</div>
-                          <div><span style="display:block;color:#71849a;font-size:.67rem">Faiblesse défensive lissée du visiteur</span><b style="font-size:1rem;color:#243f5b">${formatLambda(awayDefence)}</b></div>
+                          <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés du visiteur</span><b style="font-size:1rem;color:#243f5b">${formatLambda(awayDefence)}</b></div>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #e8eef5"><b style="color:#315f87">Résultat λ domicile</b><b style="font-size:1.15rem;color:#183f68">${xgHome}</b></div>
                       </div>
@@ -2432,9 +2432,9 @@
                         <div style="display:grid;gap:6px">
                           <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts extérieur compétition</span><b style="font-size:1rem;color:#243f5b">${formatLambda(leagueAwayAverage)}</b></div>
                           <div style="color:#9aabba;font-weight:700">×</div>
-                          <div><span style="display:block;color:#71849a;font-size:.67rem">Force offensive lissée du visiteur</span><b style="font-size:1rem;color:#243f5b">${formatLambda(awayAttack)}</b></div>
+                          <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués du visiteur</span><b style="font-size:1rem;color:#243f5b">${formatLambda(awayAttack)}</b></div>
                           <div style="color:#9aabba;font-weight:700">×</div>
-                          <div><span style="display:block;color:#71849a;font-size:.67rem">Faiblesse défensive lissée du recevant</span><b style="font-size:1rem;color:#243f5b">${formatLambda(homeDefence)}</b></div>
+                          <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés du recevant</span><b style="font-size:1rem;color:#243f5b">${formatLambda(homeDefence)}</b></div>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #e8eef5"><b style="color:#28715e">Résultat λ extérieur</b><b style="font-size:1.15rem;color:#1c6b56">${xgAway}</b></div>
                       </div>
