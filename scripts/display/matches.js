@@ -1349,15 +1349,9 @@
             + '<div class="over15-poisson-lambda-note">Les λ domicile et extérieur sont repris du calcul de base de l’interface.</div>'
             + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
             + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
-            + '<li>Historique de la même compétition et de la même saison, strictement avant le coup d’envoi.</li>'
-            + '<li>Recevant : statistiques à domicile ; visiteur : statistiques à l’extérieur. Aucun repli sur les statistiques générales.</li>'
-            + '<li>Minimum 2 matchs à domicile pour le recevant et 2 matchs à l’extérieur pour le visiteur.</li>'
-            + '<li>Maximum 4 matchs par équipe : les 4 plus récents dans le contexte domicile/extérieur correspondant, recherchés sur toute la saison.</li>'
-            + '<li>Moyennes de compétition calculées sur les 80 derniers matchs admissibles ; minimum de 30 matchs pour rendre le calcul disponible.</li>'
-            + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
+                                                                        + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
             + '<li>Seuil OUI : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ce seuil.</li>'
-             + frequencyRuleHtml(record, fmt)
-            + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
+                         + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></details>';
           target.appendChild(section);
         };
@@ -1375,13 +1369,13 @@
             const reason = record?.reason || expected.reason || "prediction_unavailable";
             section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · +2,5 buts</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(reason.replaceAll("_", " ")) + '.</p>'
-              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 70 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
+              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 65 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
             target.appendChild(section);
             return;
           }
           const yes = Number(record.probability_yes);
           const no = Number(record.probability_no);
-          const threshold = 70;
+          const threshold = 65;
           const decision = record.selection || "INDISPONIBLE";
           const isYes = decision === "OUI";
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
@@ -1402,15 +1396,9 @@
             + '<div class="over15-poisson-lambda-note">Les λ domicile et extérieur sont repris du calcul de base de l’interface.</div>'
             + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
             + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
-            + '<li>Historique de la même compétition et de la même saison, strictement avant le coup d’envoi.</li>'
-            + '<li>Recevant : statistiques à domicile ; visiteur : statistiques à l’extérieur. Aucun repli sur les statistiques générales.</li>'
-            + '<li>Minimum 2 matchs à domicile pour le recevant et 2 matchs à l’extérieur pour le visiteur.</li>'
-            + '<li>Maximum 10 matchs par équipe : les 10 plus récents dans le contexte domicile/extérieur correspondant.</li>'
-            + '<li>Moyennes de compétition calculées sur tous les matchs admissibles disponibles ; aucun minimum de 5 matchs imposé.</li>'
-            + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
+                                                                        + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
             + '<li>Seuil OUI : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li>'
-             + frequencyRuleHtml(record, fmt)
-            + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
+                         + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></div></details>';
           target.appendChild(section);
         };
@@ -1434,7 +1422,7 @@
           const no = Number(record.probability_no);
           const home = record.fatigue?.home || {};
           const away = record.fatigue?.away || {};
-          const threshold = 70;
+          const threshold = 65;
           const decision = record.selection || "INDISPONIBLE";
           const teamRow = (name, data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
           section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2.1 · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+escapeHtml(decision)+'</span></strong><span>Repos et fatigue · +2,5 buts</span></header>'
@@ -1474,7 +1462,7 @@
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const fmtPct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const yes = Number(record.probability_yes), no = Number(record.probability_no);
-          const threshold = 70;
+          const threshold = 65;
           const decision = record.selection || "INDISPONIBLE";
           const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
           const teamRow = (name, data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+escapeHtml(data.category || "indisponible")+'</td><td>'+(data.rest_days == null ? "—" : fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points || 0)+' pt</td></tr>';
@@ -1511,10 +1499,10 @@
             const reason = record?.reason || expected.reason || "prediction_unavailable";
             section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · les deux équipes marquent</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(String(reason).replaceAll("_", " ")) + '.</p>'
-              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>70 %</b></span><span>Modèle indépendant · non calibré</span></footer>';
+              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>65 %</b></span><span>Modèle indépendant · non calibré</span></footer>';
             target.appendChild(section); return;
           }
-          const threshold = 70;
+          const threshold = 65;
           const decision = record.selection || "INDISPONIBLE";
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
@@ -1532,15 +1520,9 @@
             + '<div class="over15-poisson-lambda-note">Les λ domicile et extérieur sont repris du calcul de base de l’interface.</div>'
             + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
             + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
-            + '<li>Historique de la même compétition et de la même saison, strictement avant le coup d’envoi.</li>'
-            + '<li>Recevant : statistiques à domicile ; visiteur : statistiques à l’extérieur. Aucun repli sur les statistiques générales.</li>'
-            + '<li>Minimum 2 matchs à domicile pour le recevant et 2 matchs à l’extérieur pour le visiteur.</li>'
-            + '<li>Maximum 10 matchs par équipe : les 10 plus récents dans le contexte domicile/extérieur correspondant.</li>'
-            + '<li>Moyennes de compétition calculées sur tous les matchs admissibles disponibles ; aucun minimum de 5 matchs imposé.</li>'
-            + '<li>BTTS = les deux équipes marquent au moins un but ; calcul par Poisson indépendant.</li>'
+                                                                        + '<li>BTTS = les deux équipes marquent au moins un but ; calcul par Poisson indépendant.</li>'
             + '<li>Seuil OUI : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li>'
-             + frequencyRuleHtml(record, fmt)
-            + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
+                         + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></div></details>';
           target.appendChild(section);
         };
@@ -1868,7 +1850,7 @@
               + '<header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 BTTS · <span style="color:'+color+'">'+verdict+'</span></strong><span>Poisson · BTTS</span></header>'
               + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmtPct(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmtPct(no)+' %</b></div></div>'
               + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+(market.threshold || engine.threshold || 70)+' %</b></span><span>'+lambdaText+' · non calibré</span></footer></section>';
+              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+(market.threshold || engine.threshold || 65)+' %</b></span><span>'+lambdaText+' · non calibré</span></footer></section>';
           })();
           experimentBtts.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique de buts marqués</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+poissonV2Html+'</div></section>';
         };
