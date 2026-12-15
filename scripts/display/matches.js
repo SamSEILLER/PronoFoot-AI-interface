@@ -2370,6 +2370,7 @@
         const awayDefence = Number(strengths.away_defence);
         const awayAttack = Number(strengths.away_attack);
         const homeDefence = Number(strengths.home_defence);
+        const hasStrengths = [homeAttack, awayDefence, awayAttack, homeDefence].every(Number.isFinite);
         const lambdaHome = Number(baseExpectedGoals.lambda_home);
         const lambdaAway = Number(baseExpectedGoals.lambda_away);
         const lambdaTotal = Number(baseExpectedGoals.lambda_total);
@@ -2474,6 +2475,7 @@
                         <span style="display:block;color:#71849a;font-size:.68rem">Buts par match</span>
                       </div>
                     </div>
+                    ${hasStrengths ? "" : '<div style="margin-top:10px;padding:9px 10px;border-radius:8px;background:#fff7e6;color:#805b16;font-size:.7rem">Les coefficients détaillés seront affichés après le prochain recalcul des données O15 V2. Les λ affichés proviennent déjà du JSON du moteur.</div>'}
                     <div style="margin-top:12px;padding:10px 11px;border:1px solid #e1eaf2;border-radius:9px;background:#fff">
                       <div style="font-weight:750;color:#315477;margin-bottom:5px">Méthode de lissage</div>
                       <div>Chaque taux est rapproché de la moyenne de la compétition avec un a priori de <b>5 matchs</b> :</div>
