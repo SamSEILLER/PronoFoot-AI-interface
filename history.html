@@ -520,13 +520,15 @@ thead th.group-start{border-left:1px solid #ffffff35}
   const rest=record?.rest_adjustment;
   if(record?.engine!=="v2"||!rest||rest.status!=="available")return "";
   const teams=rest.teams||{};
-  const fmt=value=>Number.isFinite(Number(value))?Number(value).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1}):"—";
-  const signed=value=>(Number(value)>0?"+":Number(value)<0?"−":"")+fmt(Math.abs(Number(value)||0));
-  const row=(name,data)=>'<tr><th>'+esc(name)+'</th><td>'+(data?.rest_hours==null?"—":fmt(data.rest_hours)+" h")+'</td><td>'+(data?.adjustment_pct==null?"—":signed(data.adjustment_pct)+" %")+'</td></tr>';
+  const fmtHours=value=>Number.isFinite(Number(value))?Number(value).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1}):"—";
+  const fmtPct=value=>Number.isFinite(Number(value))?Number(value).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}):"—";
+  const fmtAdjustment=value=>Number.isFinite(Number(value))?Number(value).toLocaleString("fr-FR",{maximumFractionDigits:0}):"—";
+  const signed=value=>(Number(value)>0?"+":Number(value)<0?"−":"")+fmtAdjustment(Math.abs(Number(value)||0));
+  const row=(name,data)=>'<tr><th>'+esc(name)+'</th><td>'+(data?.rest_hours==null?"—":fmtHours(data.rest_hours)+" h")+'</td><td>'+(data?.adjustment_pct==null?"—":signed(data.adjustment_pct)+" %")+'</td></tr>';
   const before=record.probability_yes_before_rest_adjustment;
   const applied=rest.applied_adjustment_pct;
   const after=record.probability_yes;
-  return '<details class="rest-history-details"><summary>Repos / ajustement</summary><div class="rest-history-body"><table><thead><tr><th>Équipe</th><th>Repos</th><th>Ajust.</th></tr></thead><tbody>'+row(record.home_team,teams.home||{})+row(record.away_team,teams.away||{})+'</tbody></table><p>Brut : '+signed(rest.raw_total_adjustment_pct)+' % · appliqué : '+signed(applied)+' %.</p>'+(Number.isFinite(Number(before))?'<p>Base : '+fmt(before)+' % → ajustée : '+fmt(after)+' %.</p>':'')+'<p>Plafond cumulé : −12 % à +5 %. Repos mesuré entre deux coups d’envoi.</p></div></details>';
+  return '<details class="rest-history-details"><summary>Repos / ajustement</summary><div class="rest-history-body"><table><thead><tr><th>Équipe</th><th>Repos</th><th>Ajust.</th></tr></thead><tbody>'+row(record.home_team,teams.home||{})+row(record.away_team,teams.away||{})+'</tbody></table><p>Brut : '+signed(rest.raw_total_adjustment_pct)+' % · appliqué : '+signed(applied)+' %.</p>'+(Number.isFinite(Number(before))?'<p>Base : '+fmtPct(before)+' % → ajustée : '+fmtPct(after)+' %.</p>':'')+'<p>Plafond cumulé : −12 % à +5 %. Repos mesuré entre deux coups d’envoi.</p></div></details>';
  }
  function prediction(record,showPercent,isBestO15=false){
   if(!record||!["yes","no","neutral"].includes(record.forecast))return '<span class="prediction na">—</span>';
