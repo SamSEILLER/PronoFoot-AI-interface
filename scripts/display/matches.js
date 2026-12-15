@@ -278,11 +278,32 @@
       if (!manifestResponse.ok) throw new Error("Manifest HTTP " + manifestResponse.status);
       const manifest = await manifestResponse.json();
       const chunkRefs = (manifest.partitions || []).flatMap((partition) => partition.files || []);
-      const chunks = await Promise.all(chunkRefs.map(async (file) => {
-        const response = await fetch("./data/match-analytics/" + file.path + cacheBust, { cache: "no-store" });
-        if (!response.ok) throw new Error("Chunk HTTP " + response.status + " : " + file.path);
-        return response.json();
-      }));
+      const loadChunkWithRetry = async (file) => {
+        let lastError;
+        for (let attempt = 1; attempt <= 4; attempt += 1) {
+          try {
+            const response = await fetch("./data/match-analytics/" + file.path + cacheBust, { cache: "no-store" });
+            if (!response.ok) throw new Error("Chunk HTTP " + response.status + " : " + file.path);
+            return await response.json();
+          } catch (error) {
+            lastError = error;
+            if (attempt < 4) {
+              const retryable = !error.message || /HTTP (429|500|502|503|504)/.test(error.message)
+                || /Failed to fetch|NetworkError|Load failed/i.test(error.message);
+              if (!retryable) throw error;
+              await new Promise(resolve => setTimeout(resolve, 400 * (2 ** (attempt - 1))));
+            }
+          }
+        }
+        throw lastError || new Error("Échec du chargement du chunk : " + file.path);
+      };
+      const chunks = [];
+      const chunkBatchSize = 6;
+      for (let offset = 0; offset < chunkRefs.length; offset += chunkBatchSize) {
+        const batch = chunkRefs.slice(offset, offset + chunkBatchSize);
+        const loadedBatch = await Promise.all(batch.map(loadChunkWithRetry));
+        chunks.push(...loadedBatch);
+      }
       const competitions = new Map();
       chunks.forEach((chunk) => {
         const comp = chunk.competition || {};
