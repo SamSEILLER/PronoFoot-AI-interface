@@ -2473,12 +2473,12 @@
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px;margin-top:6px">
                       <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
                         <span style="display:block;color:#71849a;font-size:.67rem">RECEVANT · À DOMICILE</span>
-                        <b style="font-size:1.05rem;color:#294c6d">${lambdaHomeHistory.length} / 10</b>
+                        <b style="font-size:1.05rem;color:#294c6d">${lambdaHomeHistory.length} / 5</b>
                         <span style="display:block;color:#71849a;font-size:.68rem">Matchs retenus, les plus récents</span>
                       </div>
                       <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
                         <span style="display:block;color:#71849a;font-size:.67rem">VISITEUR · À L’EXTÉRIEUR</span>
-                        <b style="font-size:1.05rem;color:#294c6d">${lambdaAwayHistory.length} / 10</b>
+                        <b style="font-size:1.05rem;color:#294c6d">${lambdaAwayHistory.length} / 5</b>
                         <span style="display:block;color:#71849a;font-size:.68rem">Matchs retenus, les plus récents</span>
                       </div>
                     </div>
