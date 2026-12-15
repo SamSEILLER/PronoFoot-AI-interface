@@ -1338,7 +1338,7 @@
           section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · +1,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/' + Number(samples.away_venue || 0) + ' matchs équipe</span>'
+            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/4 · ' + Number(samples.away_venue || 0) + '/4 matchs équipe · compétition ' + Number(samples.competition || 0) + '/80</span>'
             + '<span>λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>'
             + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary>'
             + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — O15 V2</div>'
@@ -1391,7 +1391,7 @@
           section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · +2,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/' + Number(samples.away_venue || 0) + ' matchs équipe</span>'
+            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/4 · ' + Number(samples.away_venue || 0) + '/4 matchs équipe · compétition ' + Number(samples.competition || 0) + '/80</span>'
             + '<span>λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>'
             + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation">'
             + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — O25 V2</div>'
@@ -1522,7 +1522,7 @@
           section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · les deux équipes marquent</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="BTTS OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/' + Number(samples.away_venue || 0) + ' matchs équipe</span><span>λ dom. : ' + fmt(lh) + ' · λ ext. : ' + fmt(la) + ' · Poisson indépendant · non calibré</span></footer>'
+            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/4 · ' + Number(samples.away_venue || 0) + '/4 matchs équipe · compétition ' + Number(samples.competition || 0) + '/80</span><span>λ dom. : ' + fmt(lh) + ' · λ ext. : ' + fmt(la) + ' · Poisson indépendant · non calibré</span></footer>'
             + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation">'
             + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — BTTS V2</div>'
             + '<div class="over15-poisson-formula">P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)</div>'
@@ -2361,6 +2361,7 @@
           .filter(item => String(item.season || "") === seasonForLambda
             && Number.isFinite(Date.parse(item.kickoff_utc || ""))
             && Date.parse(item.kickoff_utc) < kickoffMsForLambda
+            && ["finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed"].includes(String(item.status || "").trim().toLowerCase())
             && item.home_score != null && item.away_score != null
             && Number.isFinite(Number(item.home_score))
             && Number.isFinite(Number(item.away_score)))
@@ -2505,7 +2506,7 @@
                       <b style="color:#48627b">Périmètre du calcul</b><br>
                       • Matchs de la même compétition et de la même saison.<br>
                       • Matchs terminés avant le coup d’envoi du match analysé.<br>
-                      • Équipes : 4 derniers matchs maximum dans le lieu correspondant, recherchés sur toute la saison ; minimum de 2 matchs chacune.<br>
+                      • Équipes : 4 derniers matchs maximum dans le lieu correspondant, recherchés sur toute la saison, indépendamment de la fenêtre des 80 ; minimum de 2 matchs chacune.<br>
                       • Compétition : 80 derniers matchs terminés maximum, même saison ; minimum absolu de 30. De 30 à 49 : référence limitée ; de 50 à 79 : référence correcte ; 80 : fenêtre complète.<br>
                       • Calcul autonome de l’interface à partir des scores historiques.<br>
                       • Modèle expérimental, non calibré.
