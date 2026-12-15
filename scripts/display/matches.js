@@ -1340,7 +1340,7 @@
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/' + Number(samples.away_venue || 0) + ' matchs équipe</span>'
             + '<span>λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>'
-            + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation">'
+            + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary>'
             + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — O15 V2</div>'
             + '<div class="over15-poisson-formula">P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)</div>'
             + '<div class="over15-poisson-caption">λtotal = λ domicile + λ extérieur = ' + fmt(lambdaHome) + ' + ' + fmt(lambdaAway) + ' = ' + fmt(lambdaHome + lambdaAway) + '</div>'
@@ -1358,7 +1358,7 @@
             + '<li>Seuil OUI : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ce seuil.</li>'
              + frequencyRuleHtml(record, fmt)
             + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
-            + '</ul></div></details>';
+            + '</ul></details>';
           target.appendChild(section);
         };
         const renderO25V2Poisson = (target, index, matchId) => {
