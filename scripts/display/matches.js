@@ -2381,10 +2381,10 @@
             && Number.isFinite(Number(item.away_score)));
         const lambdaHomeHistory = lambdaHistory
           .filter(item => String(item.home_team_id || "") === String(match.home_team_id || ""))
-          .sort((a,b) => Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc)).slice(0,10);
+          .sort((a,b) => Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc)).slice(0,5);
         const lambdaAwayHistory = lambdaHistory
           .filter(item => String(item.away_team_id || "") === String(match.away_team_id || ""))
-          .sort((a,b) => Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc)).slice(0,10);
+          .sort((a,b) => Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc)).slice(0,5);
         const leagueHomeGoals = lambdaHistory.reduce((sum,item) => sum + Number(item.home_score),0);
         const leagueAwayGoals = lambdaHistory.reduce((sum,item) => sum + Number(item.away_score),0);
         const leagueHomeAverage = lambdaHistory.length ? leagueHomeGoals / lambdaHistory.length : NaN;
@@ -2401,8 +2401,8 @@
         const awayDefence = smoothFactor(awayConceded, lambdaAwayHistory.length, leagueHomeAverage);
         const awayAttack = smoothFactor(awayScored, lambdaAwayHistory.length, leagueAwayAverage);
         const homeDefence = smoothFactor(homeConceded, lambdaHomeHistory.length, leagueAwayAverage);
-        const hasExpectedGoals = lambdaHomeHistory.length >= 2 && lambdaAwayHistory.length >= 2
-          && lambdaHistory.length > 0 && leagueHomeAverage > 0 && leagueAwayAverage > 0
+        const hasExpectedGoals = lambdaHomeHistory.length >= 3 && lambdaAwayHistory.length >= 3
+          && lambdaHistory.length >= 30 && leagueHomeAverage > 0 && leagueAwayAverage > 0
           && [homeAttack, awayDefence, awayAttack, homeDefence].every(Number.isFinite);
         const lambdaHome = hasExpectedGoals ? leagueHomeAverage * homeAttack * awayDefence : NaN;
         const lambdaAway = hasExpectedGoals ? leagueAwayAverage * awayAttack * homeDefence : NaN;
@@ -2510,7 +2510,7 @@
                       <b style="color:#48627b">Périmètre du calcul</b><br>
                       • Matchs de la même compétition et de la même saison.<br>
                       • Matchs terminés avant le coup d’envoi du match analysé.<br>
-                      • 10 matchs maximum par équipe, dans le lieu correspondant ; minimum de 2 matchs pour chaque équipe.<br>
+                      • 5 matchs maximum par équipe, dans le lieu correspondant ; minimum de 3 matchs pour chaque équipe. Minimum de 30 matchs pour la référence compétition.<br>
                       • Calcul autonome de l’interface à partir des scores historiques.<br>
                       • Modèle expérimental, non calibré.
                     </div>
