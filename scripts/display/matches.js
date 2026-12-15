@@ -2476,12 +2476,6 @@
                       </div>
                     </div>
                     ${hasStrengths ? "" : '<div style="margin-top:10px;padding:9px 10px;border-radius:8px;background:#fff7e6;color:#805b16;font-size:.7rem">Les coefficients détaillés seront affichés après le prochain recalcul des données O15 V2. Les λ affichés proviennent déjà du JSON du moteur.</div>'}
-                    <div style="margin-top:12px;padding:10px 11px;border:1px solid #e1eaf2;border-radius:9px;background:#fff">
-                      <div style="font-weight:750;color:#315477;margin-bottom:5px">Méthode de lissage</div>
-                      <div>Chaque taux est rapproché de la moyenne de la compétition avec un a priori de <b>5 matchs</b> :</div>
-                      <div style="margin:7px 0;padding:8px;border-radius:7px;background:#f3f7fb;text-align:center;font-weight:700;color:#294c6d">(buts observés + 5 × moyenne de référence) ÷ (matchs retenus + 5)</div>
-                      <div>Le résultat est ensuite divisé par la moyenne de référence pour obtenir le coefficient offensif ou défensif.</div>
-                    </div>
                     <div style="margin-top:9px;padding:9px 10px;border-radius:8px;background:#f1f5f9;color:#60758a;font-size:.69rem;line-height:1.55">
                       <b style="color:#48627b">Périmètre du calcul</b><br>
                       • Matchs de la même compétition et de la même saison.<br>
