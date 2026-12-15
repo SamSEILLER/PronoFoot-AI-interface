@@ -3,7 +3,7 @@
   "engine": "BTTS V1",
   "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
   "market": "team_to_score",
-  "generated_at_utc": "2026-12-15T10:05:45.831362Z",
+  "generated_at_utc": "2026-12-15T10:42:02.017243Z",
   "source": "data/processed/matches/*.json + data/processed/goal-predictions.json",
   "selection_parameters": {
     "minimum_frequency_pct": 75.0,
@@ -17,6 +17,44 @@
   },
   "metric_type": "historical_frequency_not_prediction_probability",
   "matches": {
+    "m_1AVQBI": {
+      "match_id": "m_1AVQBI",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-14T20:00:00Z",
+      "home_team": "Hull City",
+      "away_team": "Tottenham Hotspur",
+      "market": "team_to_score",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "team_scored_count": 6,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 85.71
+        },
+        "away_team_away": {
+          "venue": "away",
+          "team_scored_count": 3,
+          "matches_count": 6,
+          "sample_limit": 10,
+          "frequency_pct": 50.0
+        },
+        "combined_mean_pct": 67.85
+      },
+      "selection_threshold_pct": 75.0,
+      "selection_no_threshold_pct": 50.0,
+      "minimum_matches_per_side": 2,
+      "selection_status": "below_threshold",
+      "selection_verdict": "neutral",
+      "selection_reason": "La moyenne est comprise entre 50 % inclus et 75 % exclu : NEUTRE.",
+      "selection_rule": "combined_mean_between_thresholds_neutral",
+      "metric_type": "historical_frequency_not_prediction_probability",
+      "calibration_status": "not_applicable_no_probability_model",
+      "history_cutoff_exclusive_utc": "2026-12-14T20:00:00Z",
+      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
+      "history_sample_limit": 10
+    },
     "m_19J23x": {
       "match_id": "m_19J23x",
       "competition_slug": "gb-premier-league",
@@ -188,19 +226,19 @@
         "away_team_away": {
           "venue": "away",
           "team_scored_count": 3,
-          "matches_count": 7,
+          "matches_count": 6,
           "sample_limit": 10,
-          "frequency_pct": 42.86
+          "frequency_pct": 50.0
         },
-        "combined_mean_pct": 46.43
+        "combined_mean_pct": 50.0
       },
       "selection_threshold_pct": 75.0,
       "selection_no_threshold_pct": 50.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
-      "selection_verdict": "no",
-      "selection_reason": "La moyenne des deux fréquences historiques est strictement inférieure au seuil NON de 50 %.",
-      "selection_rule": "combined_mean_lt_no_threshold",
+      "selection_verdict": "neutral",
+      "selection_reason": "La moyenne est comprise entre 50 % inclus et 75 % exclu : NEUTRE.",
+      "selection_rule": "combined_mean_between_thresholds_neutral",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-19T17:30:00Z",
@@ -598,10 +636,10 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "team_scored_count": 7,
-          "matches_count": 8,
+          "team_scored_count": 6,
+          "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 87.5
+          "frequency_pct": 85.71
         },
         "away_team_away": {
           "venue": "away",
@@ -610,7 +648,7 @@
           "sample_limit": 10,
           "frequency_pct": 85.71
         },
-        "combined_mean_pct": 86.6
+        "combined_mean_pct": 85.71
       },
       "selection_threshold_pct": 75.0,
       "selection_no_threshold_pct": 50.0,
@@ -1119,6 +1157,44 @@
       "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
       "history_sample_limit": 10
     },
+    "m_0c0TBD": {
+      "match_id": "m_0c0TBD",
+      "competition_slug": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-14T20:00:00Z",
+      "home_team": "Espanyol",
+      "away_team": "Celta Vigo",
+      "market": "team_to_score",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "team_scored_count": 4,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 57.14
+        },
+        "away_team_away": {
+          "venue": "away",
+          "team_scored_count": 3,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 42.86
+        },
+        "combined_mean_pct": 50.0
+      },
+      "selection_threshold_pct": 75.0,
+      "selection_no_threshold_pct": 50.0,
+      "minimum_matches_per_side": 2,
+      "selection_status": "below_threshold",
+      "selection_verdict": "neutral",
+      "selection_reason": "La moyenne est comprise entre 50 % inclus et 75 % exclu : NEUTRE.",
+      "selection_rule": "combined_mean_between_thresholds_neutral",
+      "metric_type": "historical_frequency_not_prediction_probability",
+      "calibration_status": "not_applicable_no_probability_model",
+      "history_cutoff_exclusive_utc": "2026-12-14T20:00:00Z",
+      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
+      "history_sample_limit": 10
+    },
     "m_2xcToL": {
       "match_id": "m_2xcToL",
       "competition_slug": "es-la-liga",
@@ -1499,6 +1575,82 @@
       "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
       "history_sample_limit": 10
     },
+    "m_32GhsV": {
+      "match_id": "m_32GhsV",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-14T17:30:00Z",
+      "home_team": "Atalanta",
+      "away_team": "Genoa",
+      "market": "team_to_score",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "team_scored_count": 6,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 85.71
+        },
+        "away_team_away": {
+          "venue": "away",
+          "team_scored_count": 3,
+          "matches_count": 6,
+          "sample_limit": 10,
+          "frequency_pct": 50.0
+        },
+        "combined_mean_pct": 67.85
+      },
+      "selection_threshold_pct": 75.0,
+      "selection_no_threshold_pct": 50.0,
+      "minimum_matches_per_side": 2,
+      "selection_status": "below_threshold",
+      "selection_verdict": "neutral",
+      "selection_reason": "La moyenne est comprise entre 50 % inclus et 75 % exclu : NEUTRE.",
+      "selection_rule": "combined_mean_between_thresholds_neutral",
+      "metric_type": "historical_frequency_not_prediction_probability",
+      "calibration_status": "not_applicable_no_probability_model",
+      "history_cutoff_exclusive_utc": "2026-12-14T17:30:00Z",
+      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
+      "history_sample_limit": 10
+    },
+    "m_3cM3xk": {
+      "match_id": "m_3cM3xk",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-14T19:45:00Z",
+      "home_team": "Juventus",
+      "away_team": "Monza",
+      "market": "team_to_score",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "team_scored_count": 6,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 85.71
+        },
+        "away_team_away": {
+          "venue": "away",
+          "team_scored_count": 6,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 85.71
+        },
+        "combined_mean_pct": 85.71
+      },
+      "selection_threshold_pct": 75.0,
+      "selection_no_threshold_pct": 50.0,
+      "minimum_matches_per_side": 2,
+      "selection_status": "candidate",
+      "selection_verdict": "yes",
+      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 75 %.",
+      "selection_rule": "combined_mean_gte_threshold",
+      "metric_type": "historical_frequency_not_prediction_probability",
+      "calibration_status": "not_applicable_no_probability_model",
+      "history_cutoff_exclusive_utc": "2026-12-14T19:45:00Z",
+      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
+      "history_sample_limit": 10
+    },
     "m_3g9kon": {
       "match_id": "m_3g9kon",
       "competition_slug": "it-serie-a",
@@ -1783,12 +1935,12 @@
         },
         "away_team_away": {
           "venue": "away",
-          "team_scored_count": 7,
-          "matches_count": 8,
+          "team_scored_count": 6,
+          "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 87.5
+          "frequency_pct": 85.71
         },
-        "combined_mean_pct": 68.75
+        "combined_mean_pct": 67.85
       },
       "selection_threshold_pct": 75.0,
       "selection_no_threshold_pct": 50.0,
@@ -1852,10 +2004,10 @@
       "historical_frequency": {
         "home_team_home": {
           "venue": "home",
-          "team_scored_count": 7,
-          "matches_count": 8,
+          "team_scored_count": 6,
+          "matches_count": 7,
           "sample_limit": 10,
-          "frequency_pct": 87.5
+          "frequency_pct": 85.71
         },
         "away_team_away": {
           "venue": "away",
@@ -1864,7 +2016,7 @@
           "sample_limit": 10,
           "frequency_pct": 57.14
         },
-        "combined_mean_pct": 72.32
+        "combined_mean_pct": 71.42
       },
       "selection_threshold_pct": 75.0,
       "selection_no_threshold_pct": 50.0,
@@ -1876,6 +2028,44 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-20T19:45:00Z",
+      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
+      "history_sample_limit": 10
+    },
+    "m_0ZTtrP": {
+      "match_id": "m_0ZTtrP",
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-14T19:45:00Z",
+      "home_team": "Sochaux",
+      "away_team": "Montpellier",
+      "market": "team_to_score",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "team_scored_count": 5,
+          "matches_count": 5,
+          "sample_limit": 10,
+          "frequency_pct": 100.0
+        },
+        "away_team_away": {
+          "venue": "away",
+          "team_scored_count": 6,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 85.71
+        },
+        "combined_mean_pct": 92.85
+      },
+      "selection_threshold_pct": 75.0,
+      "selection_no_threshold_pct": 50.0,
+      "minimum_matches_per_side": 2,
+      "selection_status": "candidate",
+      "selection_verdict": "yes",
+      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 75 %.",
+      "selection_rule": "combined_mean_gte_threshold",
+      "metric_type": "historical_frequency_not_prediction_probability",
+      "calibration_status": "not_applicable_no_probability_model",
+      "history_cutoff_exclusive_utc": "2026-12-14T19:45:00Z",
       "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
       "history_sample_limit": 10
     },
@@ -2563,6 +2753,44 @@
       "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
       "history_sample_limit": 10
     },
+    "m_3aTcYX": {
+      "match_id": "m_3aTcYX",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-14T20:15:00Z",
+      "home_team": "Benfica",
+      "away_team": "Braga",
+      "market": "team_to_score",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "team_scored_count": 5,
+          "matches_count": 5,
+          "sample_limit": 10,
+          "frequency_pct": 100.0
+        },
+        "away_team_away": {
+          "venue": "away",
+          "team_scored_count": 4,
+          "matches_count": 6,
+          "sample_limit": 10,
+          "frequency_pct": 66.67
+        },
+        "combined_mean_pct": 83.34
+      },
+      "selection_threshold_pct": 75.0,
+      "selection_no_threshold_pct": 50.0,
+      "minimum_matches_per_side": 2,
+      "selection_status": "candidate",
+      "selection_verdict": "yes",
+      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 75 %.",
+      "selection_rule": "combined_mean_gte_threshold",
+      "metric_type": "historical_frequency_not_prediction_probability",
+      "calibration_status": "not_applicable_no_probability_model",
+      "history_cutoff_exclusive_utc": "2026-12-14T20:15:00Z",
+      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
+      "history_sample_limit": 10
+    },
     "m_31AIgJ": {
       "match_id": "m_31AIgJ",
       "competition_slug": "pt-primeira-liga",
@@ -2940,120 +3168,6 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2026-12-27T15:30:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
-    "m_0oevgs": {
-      "match_id": "m_0oevgs",
-      "competition_slug": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-28T18:00:00Z",
-      "home_team": "Marítimo",
-      "away_team": "Braga",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 4,
-          "matches_count": 6,
-          "sample_limit": 10,
-          "frequency_pct": 66.67
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 5,
-          "matches_count": 7,
-          "sample_limit": 10,
-          "frequency_pct": 71.43
-        },
-        "combined_mean_pct": 69.05
-      },
-      "selection_threshold_pct": 75.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_verdict": "neutral",
-      "selection_reason": "La moyenne est comprise entre 50 % inclus et 75 % exclu : NEUTRE.",
-      "selection_rule": "combined_mean_between_thresholds_neutral",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-28T18:00:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
-    "m_0F69wg": {
-      "match_id": "m_0F69wg",
-      "competition_slug": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-28T18:45:00Z",
-      "home_team": "Gil Vicente",
-      "away_team": "Arouca",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 3,
-          "matches_count": 7,
-          "sample_limit": 10,
-          "frequency_pct": 42.86
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 4,
-          "matches_count": 7,
-          "sample_limit": 10,
-          "frequency_pct": 57.14
-        },
-        "combined_mean_pct": 50.0
-      },
-      "selection_threshold_pct": 75.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_verdict": "neutral",
-      "selection_reason": "La moyenne est comprise entre 50 % inclus et 75 % exclu : NEUTRE.",
-      "selection_rule": "combined_mean_between_thresholds_neutral",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-28T18:45:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
-    "m_4ev6zi": {
-      "match_id": "m_4ev6zi",
-      "competition_slug": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-28T20:45:00Z",
-      "home_team": "FC Porto",
-      "away_team": "Nacional",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 6,
-          "matches_count": 6,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 4,
-          "matches_count": 7,
-          "sample_limit": 10,
-          "frequency_pct": 57.14
-        },
-        "combined_mean_pct": 78.57
-      },
-      "selection_threshold_pct": 75.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "candidate",
-      "selection_verdict": "yes",
-      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 75 %.",
-      "selection_rule": "combined_mean_gte_threshold",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-28T20:45:00Z",
       "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
       "history_sample_limit": 10
     },
@@ -3553,19 +3667,19 @@
     }
   },
   "quality": {
-    "fixtures_received": 93,
-    "fixtures_evaluated": 93,
-    "selection_candidates": 56,
-    "below_threshold": 37,
-    "selection_no_verdicts": 5,
-    "selection_neutral_verdicts": 32,
+    "fixtures_received": 96,
+    "fixtures_evaluated": 96,
+    "selection_candidates": 58,
+    "below_threshold": 38,
+    "selection_no_verdicts": 4,
+    "selection_neutral_verdicts": 34,
     "insufficient_history": 0,
     "invalid_fixtures": 0
   },
   "history_quality": {
     "files_read": 12,
-    "records_scanned": 9838,
-    "finished_valid_matches": 9834,
+    "records_scanned": 9832,
+    "finished_valid_matches": 9828,
     "invalid_or_unfinished": 4,
     "duplicates": 0,
     "files_missing": 0
