@@ -1313,12 +1313,14 @@
             return '<div class="rest-adjustment-unavailable">Détail repos/fatigue non disponible dans ce snapshot.</div>';
           }
           const teams = rest.teams || {};
-          const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(1).replace(".", ",") : "—";
-          const signed = value => (Number(value) > 0 ? "+" : Number(value) < 0 ? "−" : "") + fmt(Math.abs(Number(value) || 0));
+          const fmtHours = value => Number.isFinite(Number(value)) ? Number(value).toFixed(1).replace(".", ",") : "—";
+          const fmtPct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
+          const fmtAdjustment = value => Number.isFinite(Number(value)) ? Number(value).toFixed(0).replace(".", ",") : "—";
+          const signed = value => (Number(value) > 0 ? "+" : Number(value) < 0 ? "−" : "") + fmtAdjustment(Math.abs(Number(value) || 0));
           const teamRow = (label, data) => {
             const state = data?.status || "unavailable";
             const stateLabel = state === "available" ? "Disponible" : state === "partial" ? "Partiel" : "Indisponible";
-            const hours = data?.rest_hours == null ? "—" : fmt(data.rest_hours) + " h";
+            const hours = data?.rest_hours == null ? "—" : fmtHours(data.rest_hours) + " h";
             const adjustment = data?.adjustment_pct == null ? "—" : signed(data.adjustment_pct) + " %";
             return '<tr><th scope="row">' + escapeHtml(label) + '</th><td>' + hours + '</td><td>' + adjustment + '</td><td>' + stateLabel + '</td></tr>';
           };
@@ -1327,7 +1329,7 @@
           const raw = Number(rest.raw_total_adjustment_pct);
           const applied = Number(rest.applied_adjustment_pct);
           const formula = Number.isFinite(before) && Number.isFinite(after)
-            ? '<p class="rest-adjustment-formula">P ajustée = ' + fmt(before) + ' % × (1 + ' + signed(applied) + ' / 100) = <b>' + fmt(after) + ' %</b></p>' : '';
+            ? '<p class="rest-adjustment-formula">P ajustée = ' + fmtPct(before) + ' % × (1 + ' + signed(applied) + ' / 100) = <b>' + fmtPct(after) + ' %</b></p>' : '';
           return '<section class="rest-adjustment-detail"><div class="over15-poisson-title">REPOS ET AJUSTEMENT PAR ÉQUIPE</div>'
             + '<div class="rest-adjustment-table-wrap"><table class="rest-adjustment-table"><thead><tr><th>Équipe</th><th>Repos</th><th>Ajustement</th><th>État</th></tr></thead><tbody>'
             + teamRow(record.home_team, teams.home || {}) + teamRow(record.away_team, teams.away || {})
