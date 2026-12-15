@@ -2355,6 +2355,7 @@
           .filter(item => String(item.season || "") === seasonForLambda
             && Number.isFinite(Date.parse(item.kickoff_utc || ""))
             && Date.parse(item.kickoff_utc) < kickoffMsForLambda
+            && item.home_score != null && item.away_score != null
             && Number.isFinite(Number(item.home_score))
             && Number.isFinite(Number(item.away_score)));
         const lambdaHomeHistory = lambdaHistory
