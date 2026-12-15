@@ -49,6 +49,13 @@ tbody td.match{text-align:left;font-weight:750;color:#172e4b;min-width:270px}
 .prediction.neutral{background:#fff5d9;color:#946200}
 .prediction.na{background:#eef2f6;color:#748296;font-weight:650}
 .probability{font-weight:750;color:#172d49;font-variant-numeric:tabular-nums}
+.rest-history-details{display:block;margin:4px auto 0;max-width:250px;white-space:normal;text-align:left;font-size:10px}
+.rest-history-details summary{cursor:pointer;color:#245b8c;font-weight:800;line-height:1.3}
+.rest-history-details .rest-history-body{margin-top:5px;padding:7px 8px;border:1px solid #d8e5f2;border-radius:7px;background:#f8fbff;color:#425b76;line-height:1.4}
+.rest-history-details table{width:100%;min-width:0;border-collapse:collapse;font-size:9px}
+.rest-history-details th,.rest-history-details td{padding:3px 4px;border-bottom:1px solid #e3ebf4;text-align:left;white-space:normal}
+.rest-history-details th{color:#315d86}
+.rest-history-details p{margin:4px 0 0;color:#647b92;font-size:9px}
 .status-pill{display:inline-block;padding:5px 11px;border-radius:18px;font-size:12px;font-weight:800}
 .status-pill.finished{background:#1eaf60;color:white}
 .status-pill.pending{background:#fff0c8;color:#805600}
@@ -509,6 +516,18 @@ thead th.group-start{border-left:1px solid #ffffff35}
   const threshold=Number.isFinite(record.selection_threshold_pct)?fmt(record.selection_threshold_pct):"non renseigné";
   return "Fréquence domicile : "+fmt(home.frequency_pct)+" ("+(home.matches_count??"—")+" matchs) · fréquence extérieur : "+fmt(away.frequency_pct)+" ("+(away.matches_count??"—")+" matchs) · moyenne : "+fmt(frequency.combined_mean_pct)+" · règle : OUI ≥ 75 % ; NON < 50 % ; sinon NEUTRE · seuil OUI : "+threshold+" · fréquence historique, pas une probabilité";
  }
+ function restHistoryDetails(record){
+  const rest=record?.rest_adjustment;
+  if(record?.engine!=="v2"||!rest||rest.status!=="available")return "";
+  const teams=rest.teams||{};
+  const fmt=value=>Number.isFinite(Number(value))?Number(value).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1}):"—";
+  const signed=value=>(Number(value)>0?"+":Number(value)<0?"−":"")+fmt(Math.abs(Number(value)||0));
+  const row=(name,data)=>'<tr><th>'+esc(name)+'</th><td>'+(data?.rest_hours==null?"—":fmt(data.rest_hours)+" h")+'</td><td>'+(data?.adjustment_pct==null?"—":signed(data.adjustment_pct)+" %")+'</td></tr>';
+  const before=record.probability_yes_before_rest_adjustment;
+  const applied=rest.applied_adjustment_pct;
+  const after=record.probability_yes;
+  return '<details class="rest-history-details"><summary>Repos / ajustement</summary><div class="rest-history-body"><table><thead><tr><th>Équipe</th><th>Repos</th><th>Ajust.</th></tr></thead><tbody>'+row(record.home_team,teams.home||{})+row(record.away_team,teams.away||{})+'</tbody></table><p>Brut : '+signed(rest.raw_total_adjustment_pct)+' % · appliqué : '+signed(applied)+' %.</p>'+(Number.isFinite(Number(before))?'<p>Base : '+fmt(before)+' % → ajustée : '+fmt(after)+' %.</p>':'')+'<p>Plafond cumulé : −12 % à +5 %. Repos mesuré entre deux coups d’envoi.</p></div></details>';
+ }
  function prediction(record,showPercent,isBestO15=false){
   if(!record||!["yes","no","neutral"].includes(record.forecast))return '<span class="prediction na">—</span>';
   const yes=record.forecast==="yes";
@@ -521,7 +540,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   }
   const verdict='<span class="prediction '+(neutral?"neutral":yes?"yes":"no")+'">'+(neutral?"Neutre":yes?"Oui":"Non")+'</span>';
   if(!showPercent)return verdict;
-  return verdict+' <span class="probability"'+(title?' title="'+esc(title)+'"':'')+'>'+esc(probabilityLabel(record)+pct)+'</span>';
+  return verdict+' <span class="probability"'+(title?' title="'+esc(title)+'"':'')+'>'+esc(probabilityLabel(record)+pct)+'</span>'+restHistoryDetails(record);
  }
  function selectedColumns(){
   return {markets:state.market,engines:state.engine};
