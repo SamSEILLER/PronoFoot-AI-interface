@@ -1307,6 +1307,36 @@
           return '<li>NON sans exception : probabilité NON = 100 % − probabilité OUI ; NON uniquement si elle est strictement supérieure à 70 % (' + pct(record?.probability_no) + ') ; sinon NEUTRE si le OUI n’est pas validé.</li>'
             + '<li>Fréquence recevant à domicile : ' + pct(home.frequency_pct) + sample(home.sample_size) + ' ; fréquence visiteur à l’extérieur : ' + pct(away.frequency_pct) + sample(away.sample_size) + '.</li>';
         };
+        const renderRestAdjustmentDetails = (record) => {
+          const rest = record?.rest_adjustment;
+          if (!rest || rest.status !== "available") {
+            return '<div class="rest-adjustment-unavailable">Détail repos/fatigue non disponible dans ce snapshot.</div>';
+          }
+          const teams = rest.teams || {};
+          const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(1).replace(".", ",") : "—";
+          const signed = value => (Number(value) > 0 ? "+" : Number(value) < 0 ? "−" : "") + fmt(Math.abs(Number(value) || 0));
+          const teamRow = (label, data) => {
+            const state = data?.status || "unavailable";
+            const stateLabel = state === "available" ? "Disponible" : state === "partial" ? "Partiel" : "Indisponible";
+            const hours = data?.rest_hours == null ? "—" : fmt(data.rest_hours) + " h";
+            const adjustment = data?.adjustment_pct == null ? "—" : signed(data.adjustment_pct) + " %";
+            return '<tr><th scope="row">' + escapeHtml(label) + '</th><td>' + hours + '</td><td>' + adjustment + '</td><td>' + stateLabel + '</td></tr>';
+          };
+          const before = Number(record.probability_yes_before_rest_adjustment);
+          const after = Number(record.probability_yes);
+          const raw = Number(rest.raw_total_adjustment_pct);
+          const applied = Number(rest.applied_adjustment_pct);
+          const formula = Number.isFinite(before) && Number.isFinite(after)
+            ? '<p class="rest-adjustment-formula">P ajustée = ' + fmt(before) + ' % × (1 + ' + signed(applied) + ' / 100) = <b>' + fmt(after) + ' %</b></p>' : '';
+          return '<section class="rest-adjustment-detail"><div class="over15-poisson-title">REPOS ET AJUSTEMENT PAR ÉQUIPE</div>'
+            + '<div class="rest-adjustment-table-wrap"><table class="rest-adjustment-table"><thead><tr><th>Équipe</th><th>Repos</th><th>Ajustement</th><th>État</th></tr></thead><tbody>'
+            + teamRow(record.home_team, teams.home || {}) + teamRow(record.away_team, teams.away || {})
+            + '</tbody></table></div>'
+            + '<div class="rest-adjustment-totals"><span>Ajustement brut : <b>' + (Number.isFinite(raw) ? signed(raw) + ' %' : '—') + '</b></span><span>Ajustement appliqué : <b>' + (Number.isFinite(applied) ? signed(applied) + ' %' : '—') + '</b></span></div>'
+            + formula
+            + '<p class="rest-adjustment-method">Barème par équipe : &lt;24 h −8 % · 24 à &lt;48 h −5 % · 48 à &lt;72 h −2 % · 72 à &lt;96 h 0 % · 96 à &lt;120 h +1 % · 120 à 144 h +2 % · &gt;144 h +3 %. Cumul plafonné entre −12 % et +5 %.</p>'
+            + '<p class="rest-adjustment-method">Repos mesuré entre les coups d’envoi précédents et le coup d’envoi cible (proxy, faute d’heure réelle de fin de match).</p></section>';
+        };
         const renderO15V2Poisson = (target, index, matchId) => {
           if (!target) return;
           const record = index.get(matchId);
@@ -1347,6 +1377,9 @@
             + '<div class="over15-poisson-substitution">P(T ≥ 2) = 1 − e<sup>−' + fmt(lambdaHome + lambdaAway) + '</sup> × (1 + ' + fmt(lambdaHome + lambdaAway) + ')</div>'
             + '<div class="over15-poisson-result">Probabilité calculée : <b>' + fmt(yes) + ' %</b></div>'
             + '<div class="over15-poisson-lambda-note">Les λ domicile et extérieur sont repris du calcul de base de l’interface.</div>'
+            + renderRestAdjustmentDetails(record)
+            + renderRestAdjustmentDetails(record)
+            + renderRestAdjustmentDetails(record)
             + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
             + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
                                                                         + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
