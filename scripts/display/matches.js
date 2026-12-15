@@ -2378,7 +2378,9 @@
             && Date.parse(item.kickoff_utc) < kickoffMsForLambda
             && item.home_score != null && item.away_score != null
             && Number.isFinite(Number(item.home_score))
-            && Number.isFinite(Number(item.away_score)));
+            && Number.isFinite(Number(item.away_score)))
+          .sort((a,b) => Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc))
+          .slice(0,80);
         const lambdaHomeHistory = lambdaHistory
           .filter(item => String(item.home_team_id || "") === String(match.home_team_id || ""))
           .sort((a,b) => Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc)).slice(0,5);
@@ -2412,6 +2414,13 @@
         const xgTotal = hasExpectedGoals ? formatLambda(lambdaTotal) : "Indisponible";
         const xgSamples = { home_venue: lambdaHomeHistory.length, away_venue: lambdaAwayHistory.length };
         const xgCompetitionMatches = lambdaHistory.length;
+        const lambdaCompetitionQuality = xgCompetitionMatches >= 80
+          ? "Référence complète · 80 matchs"
+          : xgCompetitionMatches >= 50
+            ? "Référence correcte · 50 à 79 matchs"
+            : xgCompetitionMatches >= 30
+              ? "Référence limitée · 30 à 49 matchs"
+              : "Référence insuffisante · moins de 30 matchs";
         detailPanel.innerHTML = `
           <div class="match-detail-content">
             <div class="match-detail-top">
@@ -2487,7 +2496,8 @@
                       <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
                         <span style="display:block;color:#71849a;font-size:.67rem">MATCHS TERMINÉS RETENUS</span>
                         <b style="font-size:1.05rem;color:#294c6d">${xgCompetitionMatches}</b>
-                        <span style="display:block;color:#71849a;font-size:.68rem">Même compétition et même saison</span>
+                        <span style="display:block;color:#71849a;font-size:.68rem">80 derniers matchs maximum · même saison</span>
+                        <span style="display:block;margin-top:4px;font-size:.68rem;font-weight:700;color:${xgCompetitionMatches >= 50 ? "#28715e" : "#b7791f"}">${lambdaCompetitionQuality}</span>
                       </div>
                       <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
                         <span style="display:block;color:#71849a;font-size:.67rem">MOYENNE DOMICILE</span>
@@ -2510,7 +2520,8 @@
                       <b style="color:#48627b">Périmètre du calcul</b><br>
                       • Matchs de la même compétition et de la même saison.<br>
                       • Matchs terminés avant le coup d’envoi du match analysé.<br>
-                      • 5 matchs maximum par équipe, dans le lieu correspondant ; minimum de 3 matchs pour chaque équipe. Minimum de 30 matchs pour la référence compétition.<br>
+                      • Équipes : 5 derniers matchs maximum dans le lieu correspondant ; minimum de 3 matchs chacune.<br>
+                      • Compétition : 80 derniers matchs terminés maximum, même saison ; minimum absolu de 30. De 30 à 49 : référence limitée ; de 50 à 79 : référence correcte ; 80 : fenêtre complète.<br>
                       • Calcul autonome de l’interface à partir des scores historiques.<br>
                       • Modèle expérimental, non calibré.
                     </div>
