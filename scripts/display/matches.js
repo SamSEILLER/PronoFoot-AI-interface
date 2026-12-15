@@ -1338,7 +1338,7 @@
           section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · +1,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/4 · ' + Number(samples.away_venue || 0) + '/4 matchs équipe · compétition ' + Number(samples.competition || 0) + '/80</span>'
+            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · ' + Number(samples.home_venue || 0) + '/5 · ' + Number(samples.away_venue || 0) + '/5 matchs équipe · compétition ' + Number(samples.competition || 0) + '/80</span>'
             + '<span>λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>'
             + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary>'
             + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — O15 V2</div>'
@@ -2405,7 +2405,7 @@
                   <div style="min-width:0"><div style="font-size:.75rem;color:var(--text-secondary,#64748b);margin-bottom:3px">Extérieur</div><div style="font-size:1.35rem;font-weight:700;line-height:1.2;white-space:nowrap">λ ${xgAway}</div></div>
                   <div style="min-width:0"><div style="font-size:.75rem;color:var(--text-secondary,#64748b);margin-bottom:3px">Total</div><div style="font-size:1.35rem;font-weight:700;line-height:1.2;color:var(--accent-color,#2563eb);white-space:nowrap">λ ${xgTotal}</div></div>
                 </div>
-                <div style="display:block;width:100%;margin-top:9px;text-align:center;font-size:.72rem;line-height:1.4;color:var(--text-secondary,#64748b)">Échantillon : ${Number(xgSamples.home_venue || 0)}/4 matchs domicile · ${Number(xgSamples.away_venue || 0)}/4 matchs extérieur · compétition : ${xgCompetitionMatches}/80</div>
+                <div style="display:block;width:100%;margin-top:9px;text-align:center;font-size:.72rem;line-height:1.4;color:var(--text-secondary,#64748b)">Échantillon : ${Number(xgSamples.home_venue || 0)}/5 matchs domicile · ${Number(xgSamples.away_venue || 0)}/5 matchs extérieur · compétition : ${xgCompetitionMatches}/80</div>
                 <style>.lambda-calculation-toggle{background:none!important}.lambda-calculation-details .lambda-calculation-toggle::before{content:"+"}.lambda-calculation-details[open] .lambda-calculation-toggle::before{content:"−"}</style>
                 <details class="lambda-calculation-details" style="margin:12px 10px 0;padding:0;border:1px solid #d7e3ef;border-radius:11px;background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);color:#334b63;overflow:hidden">
                   <summary style="display:flex;align-items:center;gap:8px;padding:12px 13px;cursor:pointer;list-style:none;font-size:.82rem;font-weight:750;color:#234e78">
@@ -2447,12 +2447,12 @@
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px;margin-top:6px">
                       <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
                         <span style="display:block;color:#71849a;font-size:.67rem">RECEVANT · À DOMICILE</span>
-                        <b style="font-size:1.05rem;color:#294c6d">${homeVenueCount} / 4</b>
+                        <b style="font-size:1.05rem;color:#294c6d">${homeVenueCount} / 5</b>
                         <span style="display:block;color:#71849a;font-size:.68rem">Matchs retenus, les plus récents</span>
                       </div>
                       <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
                         <span style="display:block;color:#71849a;font-size:.67rem">VISITEUR · À L’EXTÉRIEUR</span>
-                        <b style="font-size:1.05rem;color:#294c6d">${awayVenueCount} / 4</b>
+                        <b style="font-size:1.05rem;color:#294c6d">${awayVenueCount} / 5</b>
                         <span style="display:block;color:#71849a;font-size:.68rem">Matchs retenus, les plus récents</span>
                       </div>
                     </div>
@@ -2486,7 +2486,7 @@
                       <b style="color:#48627b">Périmètre du calcul</b><br>
                       • Matchs de la même compétition et de la même saison.<br>
                       • Matchs terminés avant le coup d’envoi du match analysé.<br>
-                      • Équipes : 4 derniers matchs maximum dans le lieu correspondant, recherchés sur toute la saison, indépendamment de la fenêtre des 80 ; minimum de 2 matchs chacune.<br>
+                      • Équipes : 5 derniers matchs maximum dans le lieu correspondant, recherchés sur toute la saison, indépendamment de la fenêtre des 80 ; minimum de 2 matchs chacune.<br>
                       • Compétition : 80 derniers matchs terminés maximum, même saison ; minimum absolu de 30. De 30 à 49 : référence limitée ; de 50 à 79 : référence correcte ; 80 : fenêtre complète.<br>
                       • Calcul autonome de l’interface à partir des scores historiques.<br>
                       • Modèle expérimental, non calibré.
