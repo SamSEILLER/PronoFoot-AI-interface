@@ -2354,52 +2354,30 @@
         const escape = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
         const predictionKey = String(match.match_id || match.provider_match_id || match.id || "");
         const formatLambda = (value) => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
-        const analyticsForLambda = matchAnalyticsIndex.get(String(match.competition_slug || ""));
-        const kickoffMsForLambda = Date.parse(match.kickoff_utc || "");
-        const seasonForLambda = String(match.season || "");
-        const lambdaSeasonHistory = (analyticsForLambda ? [...analyticsForLambda.matchesById.values()] : [])
-          .filter(item => String(item.season || "") === seasonForLambda
-            && Number.isFinite(Date.parse(item.kickoff_utc || ""))
-            && Date.parse(item.kickoff_utc) < kickoffMsForLambda
-            && ["finished", "ft", "full_time", "full-time", "fulltime", "ended", "completed"].includes(String(item.status || "").trim().toLowerCase())
-            && item.home_score != null && item.away_score != null
-            && Number.isFinite(Number(item.home_score))
-            && Number.isFinite(Number(item.away_score)))
-          .sort((a,b) => Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc));
-        const lambdaHistory = lambdaSeasonHistory.slice(0,80);
-        const lambdaHomeHistory = lambdaSeasonHistory
-          .filter(item => String(item.home_team_id || "") === String(match.home_team_id || ""))
-          .slice(0,4);
-        const lambdaAwayHistory = lambdaSeasonHistory
-          .filter(item => String(item.away_team_id || "") === String(match.away_team_id || ""))
-          .slice(0,4);
-        const leagueHomeGoals = lambdaHistory.reduce((sum,item) => sum + Number(item.home_score),0);
-        const leagueAwayGoals = lambdaHistory.reduce((sum,item) => sum + Number(item.away_score),0);
-        const leagueHomeAverage = lambdaHistory.length ? leagueHomeGoals / lambdaHistory.length : NaN;
-        const leagueAwayAverage = lambdaHistory.length ? leagueAwayGoals / lambdaHistory.length : NaN;
-        const priorMatches = 5;
-        const smoothFactor = (goals, count, leagueAverage) => count >= 2 && leagueAverage > 0
-          ? ((goals + priorMatches * leagueAverage) / (count + priorMatches)) / leagueAverage
-          : NaN;
-        const homeScored = lambdaHomeHistory.reduce((sum,item) => sum + Number(item.home_score),0);
-        const homeConceded = lambdaHomeHistory.reduce((sum,item) => sum + Number(item.away_score),0);
-        const awayScored = lambdaAwayHistory.reduce((sum,item) => sum + Number(item.away_score),0);
-        const awayConceded = lambdaAwayHistory.reduce((sum,item) => sum + Number(item.home_score),0);
-        const homeAttack = smoothFactor(homeScored, lambdaHomeHistory.length, leagueHomeAverage);
-        const awayDefence = smoothFactor(awayConceded, lambdaAwayHistory.length, leagueHomeAverage);
-        const awayAttack = smoothFactor(awayScored, lambdaAwayHistory.length, leagueAwayAverage);
-        const homeDefence = smoothFactor(homeConceded, lambdaHomeHistory.length, leagueAwayAverage);
-        const hasExpectedGoals = lambdaHomeHistory.length >= 2 && lambdaAwayHistory.length >= 2
-          && lambdaHistory.length >= 30 && leagueHomeAverage > 0 && leagueAwayAverage > 0
-          && [homeAttack, awayDefence, awayAttack, homeDefence].every(Number.isFinite);
-        const lambdaHome = hasExpectedGoals ? leagueHomeAverage * homeAttack * awayDefence : NaN;
-        const lambdaAway = hasExpectedGoals ? leagueAwayAverage * awayAttack * homeDefence : NaN;
-        const lambdaTotal = lambdaHome + lambdaAway;
+        // Source unique : les lambdas et leurs échantillons proviennent du JSON O15 V2.
+        // On évite un second calcul côté navigateur, potentiellement basé sur un historique différent.
+        const baseExpectedGoals = o15V2Index.get(predictionKey)?.expected_goals || {};
+        const baseSamples = baseExpectedGoals.samples || {};
+        const homeVenueCount = Number(baseSamples.home_venue || 0);
+        const awayVenueCount = Number(baseSamples.away_venue || 0);
+        const xgSamples = baseSamples;
+        const xgCompetitionMatches = Number(baseSamples.competition || 0);
+        const competitionBaselines = baseExpectedGoals.competition_baselines || {};
+        const strengths = baseExpectedGoals.strengths || {};
+        const leagueHomeAverage = Number(competitionBaselines.home_goals_per_match);
+        const leagueAwayAverage = Number(competitionBaselines.away_goals_per_match);
+        const homeAttack = Number(strengths.home_attack);
+        const awayDefence = Number(strengths.away_defence);
+        const awayAttack = Number(strengths.away_attack);
+        const homeDefence = Number(strengths.home_defence);
+        const lambdaHome = Number(baseExpectedGoals.lambda_home);
+        const lambdaAway = Number(baseExpectedGoals.lambda_away);
+        const lambdaTotal = Number(baseExpectedGoals.lambda_total);
+        const hasExpectedGoals = baseExpectedGoals.status === "estimated"
+          && [lambdaHome, lambdaAway, lambdaTotal, leagueHomeAverage, leagueAwayAverage].every(Number.isFinite);
         const xgHome = hasExpectedGoals ? formatLambda(lambdaHome) : "Indisponible";
         const xgAway = hasExpectedGoals ? formatLambda(lambdaAway) : "Indisponible";
         const xgTotal = hasExpectedGoals ? formatLambda(lambdaTotal) : "Indisponible";
-        const xgSamples = { home_venue: lambdaHomeHistory.length, away_venue: lambdaAwayHistory.length };
-        const xgCompetitionMatches = lambdaHistory.length;
         const lambdaCompetitionQuality = xgCompetitionMatches >= 80
           ? "Référence complète · 80 matchs"
           : xgCompetitionMatches >= 50
@@ -2432,7 +2410,7 @@
                   <summary style="display:flex;align-items:center;gap:8px;padding:12px 13px;cursor:pointer;list-style:none;font-size:.82rem;font-weight:750;color:#234e78">
                     <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:7px;background:#e5eff9;color:#285985;font-size:.9rem">ƒ</span>
                     <span style="flex:1">Comprendre le calcul des λ</span>
-                    <span style="font-size:.68rem;font-weight:650;padding:4px 7px;border-radius:20px;background:#e8f2fb;color:#315f87">Calcul interface</span>
+                    <span style="font-size:.68rem;font-weight:650;padding:4px 7px;border-radius:20px;background:#e8f2fb;color:#315f87">Source O15 V2</span>
                     <span class="lambda-calculation-toggle" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#e8f0f8;color:#315f87;font-size:1.15rem;font-weight:700;line-height:1"></span>
                   </summary>
                   <div style="padding:0 12px 13px;font-size:.76rem;line-height:1.5">
@@ -2468,12 +2446,12 @@
                     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px;margin-top:6px">
                       <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
                         <span style="display:block;color:#71849a;font-size:.67rem">RECEVANT · À DOMICILE</span>
-                        <b style="font-size:1.05rem;color:#294c6d">${lambdaHomeHistory.length} / 4</b>
+                        <b style="font-size:1.05rem;color:#294c6d">${homeVenueCount} / 4</b>
                         <span style="display:block;color:#71849a;font-size:.68rem">Matchs retenus, les plus récents</span>
                       </div>
                       <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
                         <span style="display:block;color:#71849a;font-size:.67rem">VISITEUR · À L’EXTÉRIEUR</span>
-                        <b style="font-size:1.05rem;color:#294c6d">${lambdaAwayHistory.length} / 4</b>
+                        <b style="font-size:1.05rem;color:#294c6d">${awayVenueCount} / 4</b>
                         <span style="display:block;color:#71849a;font-size:.68rem">Matchs retenus, les plus récents</span>
                       </div>
                     </div>
