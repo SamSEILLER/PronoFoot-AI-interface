@@ -2347,22 +2347,49 @@
         const awayLogo = safeLogoUrl(match.provider_record?.away_team?.image_url);
         const escape = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
         const predictionKey = String(match.match_id || match.provider_match_id || match.id || "");
-        const o15V2Record = o15V2Index.get(predictionKey);
-        const expectedGoals = o15V2Record?.expected_goals;
-        const hasExpectedGoals = expectedGoals?.status === "estimated"
-          && Number.isFinite(Number(expectedGoals.lambda_home))
-          && Number.isFinite(Number(expectedGoals.lambda_away));
-        const formatLambda = (value) => Number(value).toFixed(2);
-        const xgHome = hasExpectedGoals ? formatLambda(expectedGoals.lambda_home) : "Indisponible";
-        const xgAway = hasExpectedGoals ? formatLambda(expectedGoals.lambda_away) : "Indisponible";
-        const xgTotal = hasExpectedGoals ? formatLambda(expectedGoals.lambda_total) : "Indisponible";
-        const xgSamples = expectedGoals?.samples || {};
-        const xgHomeAttackRate = "taux offensif lissé";
-        const xgAwayDefenceRate = "taux défensif lissé";
-        const xgAwayAttackRate = "taux offensif lissé";
-        const xgHomeDefenceRate = "taux défensif lissé";
-        const xgSourceHome = "O15 V2 — 10 derniers matchs à domicile";
-        const xgSourceAway = "O15 V2 — 10 derniers matchs à l’extérieur";
+        const formatLambda = (value) => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
+        const analyticsForLambda = matchAnalyticsIndex.get(String(match.competition_slug || ""));
+        const kickoffMsForLambda = Date.parse(match.kickoff_utc || "");
+        const seasonForLambda = String(match.season || "");
+        const lambdaHistory = (analyticsForLambda ? [...analyticsForLambda.matchesById.values()] : [])
+          .filter(item => String(item.season || "") === seasonForLambda
+            && Number.isFinite(Date.parse(item.kickoff_utc || ""))
+            && Date.parse(item.kickoff_utc) < kickoffMsForLambda
+            && Number.isFinite(Number(item.home_score))
+            && Number.isFinite(Number(item.away_score)));
+        const lambdaHomeHistory = lambdaHistory
+          .filter(item => String(item.home_team_id || "") === String(match.home_team_id || ""))
+          .sort((a,b) => Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc)).slice(0,10);
+        const lambdaAwayHistory = lambdaHistory
+          .filter(item => String(item.away_team_id || "") === String(match.away_team_id || ""))
+          .sort((a,b) => Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc)).slice(0,10);
+        const leagueHomeGoals = lambdaHistory.reduce((sum,item) => sum + Number(item.home_score),0);
+        const leagueAwayGoals = lambdaHistory.reduce((sum,item) => sum + Number(item.away_score),0);
+        const leagueHomeAverage = lambdaHistory.length ? leagueHomeGoals / lambdaHistory.length : NaN;
+        const leagueAwayAverage = lambdaHistory.length ? leagueAwayGoals / lambdaHistory.length : NaN;
+        const priorMatches = 5;
+        const smoothFactor = (goals, count, leagueAverage) => count >= 2 && leagueAverage > 0
+          ? ((goals + priorMatches * leagueAverage) / (count + priorMatches)) / leagueAverage
+          : NaN;
+        const homeScored = lambdaHomeHistory.reduce((sum,item) => sum + Number(item.home_score),0);
+        const homeConceded = lambdaHomeHistory.reduce((sum,item) => sum + Number(item.away_score),0);
+        const awayScored = lambdaAwayHistory.reduce((sum,item) => sum + Number(item.away_score),0);
+        const awayConceded = lambdaAwayHistory.reduce((sum,item) => sum + Number(item.home_score),0);
+        const homeAttack = smoothFactor(homeScored, lambdaHomeHistory.length, leagueHomeAverage);
+        const awayDefence = smoothFactor(awayConceded, lambdaAwayHistory.length, leagueHomeAverage);
+        const awayAttack = smoothFactor(awayScored, lambdaAwayHistory.length, leagueAwayAverage);
+        const homeDefence = smoothFactor(homeConceded, lambdaHomeHistory.length, leagueAwayAverage);
+        const hasExpectedGoals = lambdaHomeHistory.length >= 2 && lambdaAwayHistory.length >= 2
+          && lambdaHistory.length > 0 && leagueHomeAverage > 0 && leagueAwayAverage > 0
+          && [homeAttack, awayDefence, awayAttack, homeDefence].every(Number.isFinite);
+        const lambdaHome = hasExpectedGoals ? leagueHomeAverage * homeAttack * awayDefence : NaN;
+        const lambdaAway = hasExpectedGoals ? leagueAwayAverage * awayAttack * homeDefence : NaN;
+        const lambdaTotal = lambdaHome + lambdaAway;
+        const xgHome = hasExpectedGoals ? formatLambda(lambdaHome) : "Indisponible";
+        const xgAway = hasExpectedGoals ? formatLambda(lambdaAway) : "Indisponible";
+        const xgTotal = hasExpectedGoals ? formatLambda(lambdaTotal) : "Indisponible";
+        const xgSamples = { home_venue: lambdaHomeHistory.length, away_venue: lambdaAwayHistory.length };
+        const xgCompetitionMatches = lambdaHistory.length;
         detailPanel.innerHTML = `
           <div class="match-detail-content">
             <div class="match-detail-top">
@@ -2386,10 +2413,14 @@
                 <details style="margin:12px 10px 0;padding:10px 12px;border:1px solid #dbe7f3;border-radius:9px;background:#f8fbff;color:#425b76">
                   <summary style="cursor:pointer;font-size:.78rem;font-weight:700;color:#315d86">Détail des calculs des λ équipes</summary>
                   <div style="font-size:.76rem;line-height:1.65;margin-top:8px">
-                    <div><b>λ domicile</b> = moyenne de buts domicile compétition × force offensive lissée du recevant × faiblesse défensive lissée du visiteur = <b>${xgHome}</b></div>
-                    <div><b>λ extérieur</b> = moyenne de buts extérieur compétition × force offensive lissée du visiteur × faiblesse défensive lissée du recevant = <b>${xgAway}</b></div>
+                    <div><b>λ domicile</b> = moyenne domicile compétition (${formatLambda(leagueHomeAverage)}) × force offensive lissée du recevant (${formatLambda(homeAttack)}) × faiblesse défensive lissée du visiteur (${formatLambda(awayDefence)}) = <b>${xgHome}</b></div>
+                    <div><b>λ extérieur</b> = moyenne extérieur compétition (${formatLambda(leagueAwayAverage)}) × force offensive lissée du visiteur (${formatLambda(awayAttack)}) × faiblesse défensive lissée du recevant (${formatLambda(homeDefence)}) = <b>${xgAway}</b></div>
                     <div><b>λ total</b> = λ domicile + λ extérieur = <b>${xgTotal}</b></div>
-                    <div style="margin-top:5px;color:#64748b">Sources des taux : ${escape(xgSourceHome)} · ${escape(xgSourceAway)}. Statistiques pré-match de la même compétition et saison, matchs antérieurs uniquement. Modèle expérimental, non calibré.</div>
+                    <div style="margin-top:7px"><b>Échantillons des équipes</b></div>
+                    <div>Recevant : ${lambdaHomeHistory.length} matchs à domicile retenus (10 maximum, les plus récents). Visiteur : ${lambdaAwayHistory.length} matchs à l’extérieur retenus (10 maximum, les plus récents).</div>
+                    <div><b>Référence compétition</b> : ${xgCompetitionMatches} matchs terminés de la même compétition et de la même saison, antérieurs au coup d’envoi ; moyenne domicile = ${formatLambda(leagueHomeAverage)} but et moyenne extérieur = ${formatLambda(leagueAwayAverage)} but par match.</div>
+                    <div><b>Lissage</b> : moyenne de référence pondérée par un a priori de 5 matchs. Pour chaque taux : (buts observés + 5 × moyenne de référence) ÷ (nombre de matchs retenus + 5), puis division par la moyenne de référence pour obtenir le coefficient.</div>
+                    <div style="margin-top:5px;color:#64748b">Calcul autonome de l’interface à partir des scores historiques. Aucun taux ni λ n’est repris du moteur O15 V2. Minimum requis : 2 matchs à domicile pour le recevant et 2 matchs à l’extérieur pour le visiteur. Aucun repli sur les statistiques générales. Modèle expérimental, non calibré.</div>
                   </div>
                 </details>
               ` : `
