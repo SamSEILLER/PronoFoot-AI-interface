@@ -1351,7 +1351,6 @@
           const section = document.createElement("section");
           section.className = "over15-v2-design";
           const expected = record?.expected_goals || {};
-          const weighted = record?.expected_goals_opponent_weighted || {};
           const samples = expected.samples || {};
           const available = record?.status === "available"
             && Number.isFinite(Number(record.probability_yes))
@@ -1374,15 +1373,12 @@
           const fmtPct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lambdaHome = Number(expected.lambda_home);
           const lambdaAway = Number(expected.lambda_away);
-          const weightedLambdaPanel = weighted.status === "estimated"
-            ? '<div class="opponent-weighted-lambda"><strong>λ pondérés — force des adversaires (informatif)</strong><span>Domicile : λ ' + fmt(weighted.lambda_home) + ' · Extérieur : λ ' + fmt(weighted.lambda_away) + ' · Total : λ ' + fmt(weighted.lambda_total) + '</span><small>Barème : ×0,75 à ×1,25 · Classement général et points par match avant chaque rencontre · ' + Number(weighted.samples?.home_venue || 0) + '/5 matchs domicile, ' + Number(weighted.samples?.away_venue || 0) + '/5 extérieur' + (weighted.unranked_matches_neutral ? ' · ' + weighted.unranked_matches_neutral + ' adversaires non classés traités à ×1' : '') + '</small><small class="informational-only">Informatif uniquement — non utilisé dans les probabilités ni les sélections.</small></div>'
-            : '<div class="opponent-weighted-lambda"><strong>λ pondérés — force des adversaires (informatif)</strong><small>Indisponible : classement pré-match ou historique insuffisant.</small><small class="informational-only">Aucun impact sur les calculs actuels.</small></div>';
+
           section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · +1,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · Domicile : ' + Number(samples.home_venue || 0) + '/5 · Extérieur : ' + Number(samples.away_venue || 0) + '/5 · Compétition : ' + Number(samples.competition || 0) + '/80</span>'
             + '<span>λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>'
-            + weightedLambdaPanel
             + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary>'
             + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — O15 V2</div>'
             + '<div class="over15-poisson-formula">P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)</div>'
@@ -1413,7 +1409,6 @@
           const section = document.createElement("section");
           section.className = "over15-v2-design";
           const expected = record?.expected_goals || {};
-          const weighted = record?.expected_goals_opponent_weighted || {};
           const samples = expected.samples || {};
           const available = record?.status === "available"
             && Number.isFinite(Number(record.probability_yes))
@@ -1435,15 +1430,12 @@
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lambdaHome = Number(expected.lambda_home);
           const lambdaAway = Number(expected.lambda_away);
-          const weightedLambdaPanel = weighted.status === "estimated"
-            ? '<div class="opponent-weighted-lambda"><strong>λ pondérés — force des adversaires (informatif)</strong><span>Domicile : λ ' + fmt(weighted.lambda_home) + ' · Extérieur : λ ' + fmt(weighted.lambda_away) + ' · Total : λ ' + fmt(weighted.lambda_total) + '</span><small>Barème : ×0,75 à ×1,25 · Classement général et points par match avant chaque rencontre · ' + Number(weighted.samples?.home_venue || 0) + '/5 matchs domicile, ' + Number(weighted.samples?.away_venue || 0) + '/5 extérieur' + (weighted.unranked_matches_neutral ? ' · ' + weighted.unranked_matches_neutral + ' adversaires non classés traités à ×1' : '') + '</small><small class="informational-only">Informatif uniquement — non utilisé dans les probabilités ni les sélections.</small></div>'
-            : '<div class="opponent-weighted-lambda"><strong>λ pondérés — force des adversaires (informatif)</strong><small>Indisponible : classement pré-match ou historique insuffisant.</small><small class="informational-only">Aucun impact sur les calculs actuels.</small></div>';
+
           section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · +2,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · Domicile : ' + Number(samples.home_venue || 0) + '/5 · Extérieur : ' + Number(samples.away_venue || 0) + '/5 · Compétition : ' + Number(samples.competition || 0) + '/80</span>'
             + '<span>λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>'
-            + weightedLambdaPanel
             + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary>'
             + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — O25 V2</div>'
             + '<div class="over15-poisson-formula">P(T ≥ 3) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)</div>'
@@ -1472,7 +1464,6 @@
           if (!target) return;
           const record = index.get(matchId);
           const expected = record?.expected_goals || {};
-          const weighted = record?.expected_goals_opponent_weighted || {};
           const samples = expected.samples || {};
           const yes = Number(record?.probability_yes), no = Number(record?.probability_no);
           const available = record?.status === "available" && Number.isFinite(yes) && Number.isFinite(no);
@@ -1490,14 +1481,11 @@
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lh = Number(expected.lambda_home), la = Number(expected.lambda_away);
-          const weightedLambdaPanel = weighted.status === "estimated"
-            ? '<div class="opponent-weighted-lambda"><strong>λ pondérés — force des adversaires (informatif)</strong><span>Domicile : λ ' + fmt(weighted.lambda_home) + ' · Extérieur : λ ' + fmt(weighted.lambda_away) + ' · Total : λ ' + fmt(weighted.lambda_total) + '</span><small>Barème : ×0,75 à ×1,25 · Classement général et points par match avant chaque rencontre · ' + Number(weighted.samples?.home_venue || 0) + '/5 matchs domicile, ' + Number(weighted.samples?.away_venue || 0) + '/5 extérieur' + (weighted.unranked_matches_neutral ? ' · ' + weighted.unranked_matches_neutral + ' adversaires non classés traités à ×1' : '') + '</small><small class="informational-only">Informatif uniquement — non utilisé dans les probabilités ni les sélections.</small></div>'
-            : '<div class="opponent-weighted-lambda"><strong>λ pondérés — force des adversaires (informatif)</strong><small>Indisponible : classement pré-match ou historique insuffisant.</small><small class="informational-only">Aucun impact sur les calculs actuels.</small></div>';
+
           section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · les deux équipes marquent</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="BTTS OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · Domicile : ' + Number(samples.home_venue || 0) + '/5 · Extérieur : ' + Number(samples.away_venue || 0) + '/5 · Compétition : ' + Number(samples.competition || 0) + '/80</span><span>λ dom. : ' + fmt(lh) + ' · λ ext. : ' + fmt(la) + ' · Poisson indépendant · non calibré</span></footer>'
-            + weightedLambdaPanel
             + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary>'
             + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — BTTS V2</div>'
             + '<div class="over15-poisson-formula">P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)</div>'
@@ -2219,6 +2207,10 @@
         const xgHome = hasExpectedGoals ? formatLambda(lambdaHome) : "Indisponible";
         const xgAway = hasExpectedGoals ? formatLambda(lambdaAway) : "Indisponible";
         const xgTotal = hasExpectedGoals ? formatLambda(lambdaTotal) : "Indisponible";
+        const opponentWeighted = o15V2Index.get(predictionKey)?.expected_goals_opponent_weighted || {};
+        const opponentWeightedPanel = opponentWeighted.status === "estimated"
+          ? '<div class="opponent-weighted-lambda"><strong>Force des adversaires — calcul informatif</strong><span>Domicile : λ ' + formatLambda(opponentWeighted.lambda_home) + ' · Extérieur : λ ' + formatLambda(opponentWeighted.lambda_away) + ' · Total : λ ' + formatLambda(opponentWeighted.lambda_total) + '</span><small>Coefficient appliqué match par match au score de chaque adversaire · classement général et points par match avant chaque rencontre · ' + Number(opponentWeighted.samples?.home_venue || 0) + '/5 matchs domicile · ' + Number(opponentWeighted.samples?.away_venue || 0) + '/5 matchs extérieur' + (opponentWeighted.unranked_matches_neutral ? ' · ' + opponentWeighted.unranked_matches_neutral + ' adversaires non classés traités à ×1' : '') + '</small><small class="informational-only">Informatif uniquement — aucun impact sur les moteurs, probabilités ou sélections.</small></div>'
+          : '<div class="opponent-weighted-lambda"><strong>Force des adversaires — calcul informatif</strong><small>Indisponible : classement pré-match ou historique insuffisant.</small><small class="informational-only">Aucun impact sur les moteurs, probabilités ou sélections.</small></div>';
         const lambdaCompetitionQuality = xgCompetitionMatches >= 80
           ? "Référence complète · 80 matchs"
           : xgCompetitionMatches >= 50
@@ -2315,7 +2307,6 @@
                         <span style="display:block;color:#71849a;font-size:.68rem">Buts par match</span>
                       </div>
                     </div>
-                    ${hasStrengths ? "" : '<div style="margin-top:10px;padding:9px 10px;border-radius:8px;background:#fff7e6;color:#805b16;font-size:.7rem">Les coefficients détaillés seront affichés après le prochain recalcul des données O15 V2. Les λ affichés proviennent déjà du JSON du moteur.</div>'}
                     <div style="margin-top:9px;padding:9px 10px;border-radius:8px;background:#f1f5f9;color:#60758a;font-size:.69rem;line-height:1.55">
                       <b style="color:#48627b">Périmètre du calcul</b><br>
                       • Matchs de la même compétition et de la même saison.<br>
@@ -2330,7 +2321,9 @@
               ` : `
                 <div style="font-size:.9rem;color:var(--text-secondary,#64748b)">Estimation indisponible — historique pré-match insuffisant.</div>
               `}
-            </div>            <div class="match-detail-accordions" aria-label="Données détaillées du match">
+              ${opponentWeightedPanel}
+            </div>
+            <div class="match-detail-accordions" aria-label="Données détaillées du match">
               <details class="match-detail-accordion" name="match-detail">
                 <summary><span class="match-detail-accordion-icon">${detailTabs[0].icon}</span><span>Vue d'ensemble</span><span class="match-detail-accordion-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="match-detail-accordion-body" data-detail-panel="overview">Chargement des données…</div>
