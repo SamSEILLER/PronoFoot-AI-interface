@@ -332,10 +332,6 @@
     fetch(O15_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O15 V2 Poisson indisponibles.", error); return null; }),
-      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Données O15 V2.2 dynamique indisponibles.", error); return null; }),
-      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Données O15 V2.3 météo indisponibles.", error); return null; }),
     fetch(O25_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O25 V2 Poisson indisponibles.", error); return null; }),
