@@ -1438,7 +1438,7 @@
             + '<div class="over15-poisson-formula">P(T ≥ 3) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)</div>'
             + '<div class="over15-poisson-caption">λtotal = λ domicile + λ extérieur = ' + fmt(lambdaHome) + ' + ' + fmt(lambdaAway) + ' = ' + fmt(lambdaHome + lambdaAway) + '</div>'
             + '<div class="over15-poisson-substitution">P(T ≥ 3) = 1 − e<sup>−' + fmt(lambdaHome + lambdaAway) + '</sup> × (1 + ' + fmt(lambdaHome + lambdaAway) + ' + (' + fmt(lambdaHome + lambdaAway) + '² / 2))</div>'
-            + '<div class="over15-poisson-result">Probabilité calculée : <b>' + fmt(yes) + ' %</b></div>'
+            + '<div class="over15-poisson-result">Probabilité calculée avant ajustement repos : <b>' + fmt(Number(record.probability_yes_before_rest_adjustment)) + ' %</b></div>'
             + '<div class="over15-poisson-lambda-note">Les λ domicile et extérieur sont repris du calcul de base de l’interface.</div>'
             + renderRestAdjustmentDetails(record)
             + '<div class="weather-adjustment-slot"><p class="match-detail-empty">Chargement des données météo…</p></div>'
@@ -1487,7 +1487,7 @@
             + '<div class="over15-poisson-formula">P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)</div>'
             + '<div class="over15-poisson-caption">λ domicile = ' + fmt(lh) + ' · λ extérieur = ' + fmt(la) + '</div>'
             + '<div class="over15-poisson-substitution">P(BTTS) = (1 − e<sup>−' + fmt(lh) + '</sup>) × (1 − e<sup>−' + fmt(la) + '</sup>)</div>'
-            + '<div class="over15-poisson-result">Probabilité calculée : <b>' + fmt(yes) + ' %</b></div>'
+            + '<div class="over15-poisson-result">Probabilité calculée avant ajustement repos : <b>' + fmt(Number(record.probability_yes_before_rest_adjustment)) + ' %</b></div>'
             + '<div class="over15-poisson-lambda-note">Les λ domicile et extérieur sont repris du calcul de base de l’interface.</div>'
             + renderRestAdjustmentDetails(record)
             + '<div class="weather-adjustment-slot"><p class="match-detail-empty">Chargement des données météo…</p></div>'
