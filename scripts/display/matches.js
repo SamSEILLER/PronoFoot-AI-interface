@@ -1288,7 +1288,8 @@
             return '<tr><th scope="row">' + escapeHtml(label) + '</th><td>' + hours + '</td><td>' + adjustment + '</td><td>' + stateLabel + '</td></tr>';
           };
           const before = Number(record.probability_yes_before_rest_adjustment);
-          const after = Number(record.probability_yes);
+          // Le panneau repos doit s'arrêter avant la météo : le moteur conserve cette valeur intermédiaire.
+          const after = Number(record.probability_yes_before_weather_adjustment ?? record.probability_yes);
           const raw = Number(rest.raw_total_adjustment_pct);
           const applied = Number(rest.applied_adjustment_pct);
           const formula = Number.isFinite(before) && Number.isFinite(after)
