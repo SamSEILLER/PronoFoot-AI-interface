@@ -1305,28 +1305,45 @@
         };
         const renderWeatherAdjustmentDetails = (record, matchId, records) => {
           const weather = records?.[String(matchId)];
-          if (!weather || typeof weather !== "object" || !weather.forecast_hour) {
-            return '<section class="weather-adjustment-detail"><div class="over15-poisson-title">MÉTÉO ET AJUSTEMENT</div><p class="rest-adjustment-unavailable">Prévision météo non disponible pour ce match. Aucun ajustement météo n’est appliqué.</p></section>';
-          }
-          const hour = weather.forecast_hour;
+          const adjustment = record?.weather_adjustment || {};
+          const hour = weather?.forecast_hour || {};
           const fmt = (value, suffix = "", decimals = 1) => value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(decimals).replace(".", ",") + suffix;
-          const before = Number(record?.probability_yes);
-          const stage = weather.collection_stage || "Échéance inconnue";
-          const retrieved = weather.retrieved_at_utc ? new Date(weather.retrieved_at_utc).toLocaleString("fr-FR", {dateStyle:"short",timeStyle:"short",timeZone:"Europe/Paris"}) : "Indisponible";
+          const pct = value => fmt(value, " %", 2);
+          const before = Number(record?.probability_yes_before_weather_adjustment);
+          const after = Number(record?.probability_yes);
+          const applied = Number(adjustment.applied_adjustment_pct || 0);
+          const raw = Number(adjustment.raw_total_adjustment_pct || 0);
+          const stage = weather?.collection_stage || adjustment.collection_stage || "Échéance inconnue";
+          const retrievedValue = weather?.retrieved_at_utc || weather?.updated_at_utc || adjustment.retrieved_at_utc;
+          const retrieved = retrievedValue ? new Date(retrievedValue).toLocaleString("fr-FR", {dateStyle:"short",timeStyle:"short",timeZone:"Europe/Paris"}) : "Indisponible";
           const row = (label, value) => '<tr><th scope="row">' + label + '</th><td>' + value + '</td></tr>';
-          return '<section class="weather-adjustment-detail"><div class="over15-poisson-title">MÉTÉO ET AJUSTEMENT</div>'
-            + '<div class="weather-adjustment-meta">Prévision ' + escapeHtml(stage) + ' · relevée le ' + escapeHtml(retrieved) + ' · Open-Meteo</div>'
+          const factors = Array.isArray(adjustment.factors) ? adjustment.factors : [];
+          const factorLabels = {precipitation:"Pluie",wind:"Vent (signal le plus fort)",temperature:"Température extrême"};
+          const factorRows = factors.length
+            ? factors.map(item => row(factorLabels[item.criterion] || item.criterion, fmt(item.value, item.criterion === "temperature" ? " °C" : item.criterion === "precipitation" ? " mm/h" : " km/h", 1) + " · " + fmt(item.adjustment_pct, " %", 1))).join("")
+            : row("Facteurs pénalisants", adjustment.status === "unevaluated" ? "Non évalués" : "Aucun seuil météo déclenché");
+          const statusLabel = adjustment.status === "available" ? "Évalué" : adjustment.status === "partial" ? "Partiel" : "Non évalué";
+          const beforeLabel = Number.isFinite(before) ? pct(before) : "—";
+          const afterLabel = Number.isFinite(after) ? pct(after) : beforeLabel;
+          const appliedLabel = Number.isFinite(applied) ? fmt(applied, " %", 2) : "0,00 %";
+          const rawLabel = Number.isFinite(raw) ? fmt(raw, " %", 2) : "0,00 %";
+          const unavailableNote = adjustment.status === "unevaluated"
+            ? '<p class="rest-adjustment-unavailable">Aucun malus appliqué : prévision horaire ou localisation vérifiée indisponible.</p>' : "";
+          return '<section class="weather-adjustment-detail"><div class="over15-poisson-title">MÉTÉO ET AJUSTEMENT EXPÉRIMENTAL</div>'
+            + '<div class="weather-adjustment-meta">Prévision ' + escapeHtml(stage) + ' · relevée le ' + escapeHtml(retrieved) + ' · Open-Meteo · ' + statusLabel + '</div>'
             + '<div class="rest-adjustment-table-wrap"><table class="rest-adjustment-table"><tbody>'
             + row("Probabilité de précipitations", fmt(hour.precipitation_probability, " %", 0))
-            + row("Précipitations prévues", fmt(hour.precipitation, " mm", 1))
+            + row("Précipitations prévues", fmt(hour.precipitation, " mm/h", 1))
             + row("Vent moyen", fmt(hour.wind_speed_10m, " km/h", 1))
             + row("Rafales", fmt(hour.wind_gusts_10m, " km/h", 1))
             + row("Température", fmt(hour.temperature_2m, " °C", 1))
+            + factorRows
             + '</tbody></table></div>'
-            + '<div class="weather-adjustment-totals"><span>Ajustement météo appliqué : <b>0,00 %</b></span><span><b>En calibration</b></span></div>'
-            + '<p class="weather-adjustment-result">Probabilité après repos, avant météo : <b>' + fmt(before, " %", 2) + '</b></p>'
-            + '<p class="weather-adjustment-result">Probabilité après météo : <b>' + fmt(before, " %", 2) + '</b></p>'
-            + '<p class="rest-adjustment-method">Aucun bonus ou malus météo n’est activé à ce stade. Le barème sera défini après validation sur les prévisions archivées et les scores réels.</p></section>';
+            + '<div class="weather-adjustment-totals"><span>Ajustement brut : <b>' + rawLabel + '</b></span><span>Ajustement appliqué : <b>' + appliedLabel + '</b></span></div>'
+            + '<p class="weather-adjustment-result">Probabilité après repos, avant météo : <b>' + beforeLabel + '</b></p>'
+            + '<p class="weather-adjustment-result">Probabilité finale après météo : <b>' + afterLabel + '</b></p>'
+            + unavailableNote
+            + '<p class="rest-adjustment-method">Barème expérimental : pluie ≥2 mm/h avec probabilité ≥60 % (−0,5 à −1 %) ; vent (vent moyen ou rafales, sans cumul) −0,5 à −1 % ; température &lt;0 °C ou &gt;32 °C (−0,5 %). Pénalité totale plafonnée à −2 %. Aucun bonus météo. Calibration à venir.</p></section>';
         };
         const renderO15V2Poisson = (target, index, matchId) => {
           if (!target) return;
