@@ -1513,7 +1513,7 @@
             + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">FORMULE '+engineLabel.toUpperCase()+'</div><div class="over15-poisson-formula">'+formula+'</div><div class="over15-poisson-result">Probabilité calculée : <b>'+fmt(yes)+' %</b></div>'+details+'</div></details>';
           pronostics.appendChild(section);
         };
-        renderO15AdjustedEngine(o15V22Index, "O15 V2.2", true);
+        // V2.2 retiré de l’affichage public ; V1 et V2 restent actifs.
         const renderO15V33Weather = () => {
           const record = o15V33Index.get(selectedPredictionKey);
           const section = document.createElement("section");
@@ -1558,7 +1558,7 @@
             + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et le critère météo</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">FORMULE O15 V2.3</div><div class="over15-poisson-formula">P(O15 V2.3) = P(O15 V2) + Météo</div><div class="over15-poisson-result">Probabilité conservée : <b>'+fmtPct(yes)+' %</b></div>'+detail+'</div></details>';
           pronostics.appendChild(section);
         };
-        renderO15V33Weather();
+        // V2.3 retiré de l’affichage public.
         renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 75, "over_2_5_count", [
           "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 75 %.",
           "NON : moyenne arithmétique strictement < 50 %.",
@@ -1614,8 +1614,8 @@
             + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">FORMULE '+engineLabel.toUpperCase()+'</div><div class="over15-poisson-formula">'+formula+'</div><div class="over15-poisson-result">'+(includeDynamics?'Probabilité calculée':'Probabilité conservée')+' : <b>'+fmt(yes)+' %</b></div>'+details+'</div></details>';
           pronosticsOver25.appendChild(section);
         };
-        renderO25Variant(o25V22Index,"O25 V2.2",true);
-        renderO25Variant(o25V23Index,"O25 V2.3",false);
+        // V2.2 retiré de l’affichage public.
+        // V2.3 retiré de l’affichage public.
         const renderBttsVariant = (target, index, engineLabel, includeDynamics) => {
           const record = index.get(selectedPredictionKey);
           const section = document.createElement("section");
@@ -1674,8 +1674,8 @@
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         renderBttsV2Poisson(pronosticsBtts, bttsV2Index, selectedPredictionKey);
-        renderBttsVariant(pronosticsBtts,bttsV22Index,"BTTS V2.2",true);
-        renderBttsVariant(pronosticsBtts,bttsV23Index,"BTTS V2.3",false);
+        // V2.2 retiré de l’affichage public.
+        // V2.3 retiré de l’affichage public.
         const renderOverUnderV2 = (panel, marketKey, label) => {
           if (!panel) return;
           const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
