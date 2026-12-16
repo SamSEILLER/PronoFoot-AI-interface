@@ -1490,6 +1490,7 @@
             + '<div class="over15-poisson-result">Probabilité calculée : <b>' + fmt(yes) + ' %</b></div>'
             + '<div class="over15-poisson-lambda-note">Les λ domicile et extérieur sont repris du calcul de base de l’interface.</div>'
             + renderRestAdjustmentDetails(record)
+            + '<div class="weather-adjustment-slot"><p class="match-detail-empty">Chargement des données météo…</p></div>'
             + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
             + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
                                                                         + '<li>BTTS = les deux équipes marquent au moins un but ; calcul par Poisson indépendant.</li>'
