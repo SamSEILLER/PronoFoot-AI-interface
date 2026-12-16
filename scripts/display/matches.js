@@ -1299,6 +1299,7 @@
             + '</tbody></table></div>'
             + '<div class="rest-adjustment-totals"><span>Ajustement brut : <b>' + (Number.isFinite(raw) ? signed(raw) + ' %' : '—') + '</b></span><span>Ajustement appliqué : <b>' + (Number.isFinite(applied) ? signed(applied) + ' %' : '—') + '</b></span></div>'
             + formula
+            + '<p class="rest-adjustment-result">Nouvelle probabilité calculée après ajustement : <b>' + fmtPct(after) + ' %</b></p>'
             + '<p class="rest-adjustment-method">Barème par équipe : &lt;24 h −8 % · 24 à &lt;48 h −5 % · 48 à &lt;72 h −2 % · 72 à &lt;96 h 0 % · 96 à &lt;120 h +1 % · 120 à 144 h +2 % · &gt;144 h +3 %. Cumul plafonné entre −12 % et +5 %.</p>'
             + '<p class="rest-adjustment-method">Repos mesuré entre les coups d’envoi précédents et le coup d’envoi cible (proxy, faute d’heure réelle de fin de match).</p></section>';
         };
@@ -1340,7 +1341,7 @@
             + '<div class="over15-poisson-formula">P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)</div>'
             + '<div class="over15-poisson-caption">λtotal = λ domicile + λ extérieur = ' + fmt(lambdaHome) + ' + ' + fmt(lambdaAway) + ' = ' + fmt(lambdaHome + lambdaAway) + '</div>'
             + '<div class="over15-poisson-substitution">P(T ≥ 2) = 1 − e<sup>−' + fmt(lambdaHome + lambdaAway) + '</sup> × (1 + ' + fmt(lambdaHome + lambdaAway) + ')</div>'
-            + '<div class="over15-poisson-result">Probabilité calculée : <b>' + fmt(yes) + ' %</b></div>'
+            + '<div class="over15-poisson-result">Probabilité calculée avant ajustement repos : <b>' + fmt(Number(record.probability_yes_before_rest_adjustment)) + ' %</b></div>'
             + '<div class="over15-poisson-lambda-note">Les λ domicile et extérieur sont repris du calcul de base de l’interface.</div>'
             + renderRestAdjustmentDetails(record)
             + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
