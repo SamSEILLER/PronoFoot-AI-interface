@@ -1376,7 +1376,7 @@
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · Domicile : ' + Number(samples.home_venue || 0) + '/5 · Extérieur : ' + Number(samples.away_venue || 0) + '/5 · Compétition : ' + Number(samples.competition || 0) + '/80</span>'
-            + '<span>λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>
+            + '<span>λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>'
             + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary>'
             + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — O15 V2</div>'
             + '<div class="over15-poisson-formula">P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)</div>'
