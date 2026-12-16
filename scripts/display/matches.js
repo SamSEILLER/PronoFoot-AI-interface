@@ -10,16 +10,10 @@
   const OVER_UNDER_V2_URL = "./data/over-under-v2-predictions.json";
   const O15_V1_URL = "./data/o15-v1-predictions.json";
   const O15_V2_URL = "./data/o15-v2-predictions.json";
-  const O15_V22_URL = "./data/o15-v2-2-predictions.json";
-  const O15_V23_URL = "./data/o15-v2-3-predictions.json";
   const O25_V2_URL = "./data/o25-v2-predictions.json";
-  const O25_V22_URL = "./data/o25-v2-2-predictions.json";
-  const O25_V23_URL = "./data/o25-v2-3-predictions.json";
   const O25_V1_URL = "./data/o25-v1-predictions.json";
   const BTTS_V1_URL = "./data/btts-v1-predictions.json";
   const BTTS_V2_URL = "./data/btts-v2-predictions.json";
-  const BTTS_V22_URL = "./data/btts-v2-2-predictions.json";
-  const BTTS_V23_URL = "./data/btts-v2-3-predictions.json";
 
   // Codes d'affichage uniques des 12 compétitions suivies.
   // Les identifiants PitchAPI et les slugs de données restent inchangés.
@@ -338,17 +332,9 @@
     fetch(O15_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O15 V2 Poisson indisponibles.", error); return null; }),
-    fetch(O15_V22_URL + "?v=" + Date.now(), { cache: "no-store" })
-      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Données O15 V2.2 dynamique indisponibles.", error); return null; }),
-    fetch(O15_V23_URL + "?v=" + Date.now(), { cache: "no-store" })
-      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Données O15 V2.3 météo indisponibles.", error); return null; }),
     fetch(O25_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O25 V2 Poisson indisponibles.", error); return null; }),
-    fetch(O25_V22_URL + "?v=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP "+r.status); return r.json(); }).catch(e => { console.warn("Données O25 V2.2 indisponibles.",e); return null; }),
-    fetch(O25_V23_URL + "?v=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP "+r.status); return r.json(); }).catch(e => { console.warn("Données O25 V2.3 indisponibles.",e); return null; }),
     fetch(O15_V1_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O15 V1 indisponibles.", error); return null; }),
@@ -361,8 +347,6 @@
     fetch(BTTS_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données BTTS V2 indisponibles.", error); return null; }),
-    fetch(BTTS_V22_URL + "?v=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP "+r.status); return r.json(); }).catch(e => { console.warn("Données BTTS V2.2 indisponibles.",e); return null; }),
-    fetch(BTTS_V23_URL + "?v=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP "+r.status); return r.json(); }).catch(e => { console.warn("Données BTTS V2.3 indisponibles.",e); return null; }),
     fetch("./data/prediction-engine-results.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Résultats pré-calculés V1/V2 indisponibles.", error); return null; }),
@@ -374,7 +358,7 @@
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
   ])
-     .then(([matches, standings, goalPredictions, overUnderV2, o15V2Data, o15V22Data, o15V33Data, o25V2Data, o25V22Data, o25V23Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, bttsV22Data, bttsV23Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
+     .then(([matches, standings, goalPredictions, overUnderV2, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -382,17 +366,11 @@
       const goalPredictionsIndex = buildGoalPredictionsIndex(goalPredictions);
       const overUnderV2Index = buildOverUnderV2Index(overUnderV2);
       const o15V2Index = new Map(Object.entries(o15V2Data?.matches && typeof o15V2Data.matches === "object" ? o15V2Data.matches : {}));
-      const o15V22Index = new Map(Object.entries(o15V22Data?.matches && typeof o15V22Data.matches === "object" ? o15V22Data.matches : {}));
-      const o15V33Index = new Map(Object.entries(o15V33Data?.matches && typeof o15V33Data.matches === "object" ? o15V33Data.matches : {}));
       const o25V2Index = new Map(Object.entries(o25V2Data?.matches && typeof o25V2Data.matches === "object" ? o25V2Data.matches : {}));
-       const o25V22Index = new Map(Object.entries(o25V22Data?.matches && typeof o25V22Data.matches === "object" ? o25V22Data.matches : {}));
-       const o25V23Index = new Map(Object.entries(o25V23Data?.matches && typeof o25V23Data.matches === "object" ? o25V23Data.matches : {}));
       const o15V1Index = new Map(Object.entries(o15V1Data?.matches && typeof o15V1Data.matches === "object" ? o15V1Data.matches : {}));
       const o25V1Index = new Map(Object.entries(o25V1Data?.matches && typeof o25V1Data.matches === "object" ? o25V1Data.matches : {}));
       const bttsV1Index = new Map(Object.entries(bttsV1Data?.matches && typeof bttsV1Data.matches === "object" ? bttsV1Data.matches : {}));
       const bttsV2Index = new Map(Object.entries(bttsV2Data?.matches && typeof bttsV2Data.matches === "object" ? bttsV2Data.matches : {}));
-       const bttsV22Index = new Map(Object.entries(bttsV22Data?.matches && typeof bttsV22Data.matches === "object" ? bttsV22Data.matches : {}));
-       const bttsV23Index = new Map(Object.entries(bttsV23Data?.matches && typeof bttsV23Data.matches === "object" ? bttsV23Data.matches : {}));
       const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
         .map(record => [String(record.match_id || ""), record]));
       const teamDiagnosticsIndex = new Map(Object.entries(
@@ -1514,51 +1492,6 @@
           pronostics.appendChild(section);
         };
         // V2.2 retiré de l’affichage public ; V1 et V2 restent actifs.
-        const renderO15V33Weather = () => {
-          const record = o15V33Index.get(selectedPredictionKey);
-          const section = document.createElement("section");
-          section.className = "over15-v2-design";
-          const wx = record?.weather || {};
-          const signals = wx.signals || {};
-          const fmt = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1).replace(".", ",");
-          const fmtPct = value => Number(value).toFixed(2).replace(".", ",");
-          const weatherStatus = wx.status === "available" ? "ÉVALUÉE" : wx.status === "partial" ? "PARTIELLE" : "NON ÉVALUÉE";
-          const adverse = Array.isArray(wx.adverse_signals) ? wx.adverse_signals : [];
-          const labels = [
-            ["temperature_2m","Température"," °C"],
-            ["precipitation_probability","Probabilité de pluie"," %"],
-            ["precipitation","Précipitations"," mm"],
-            ["snowfall","Neige"," cm"],
-            ["wind_speed_10m","Vent"," km/h"],
-            ["wind_gusts_10m","Rafales"," km/h"],
-            ["weather_code","Code météo WMO",""]
-          ];
-          const weatherRows = labels.map(([key,label,unit]) => '<tr><td>'+label+'</td><td><b>'+fmt(signals[key])+unit+'</b></td></tr>').join("");
-          if (!record || record.status !== "available") {
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2.3 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Météo uniquement · +1,5 buts</span></header><p class="match-detail-empty">Données O15 V2.3 indisponibles pour ce match.</p>';
-            pronostics.appendChild(section);
-            return;
-          }
-          const yes = Number(record.probability_yes);
-          const no = Number(record.probability_no);
-          const threshold = Number(record.threshold_pct || 65);
-          const decision = record.selection || "INDISPONIBLE";
-          const adverseHtml = adverse.length
-            ? '<ul style="margin:6px 0;padding-left:20px">'+adverse.map(item => '<li>'+escapeHtml(item)+'</li>').join("")+'</ul>'
-            : '<p style="margin:6px 0">Aucun signal météo sévère détecté.</p>';
-          const detail = '<div class="over15-poisson-title">CRITÈRE MÉTÉO · '+weatherStatus+'</div>'
-            + '<div style="overflow-x:auto"><table style="width:100%;font-size:11px;border-collapse:collapse"><tbody>'+weatherRows+'</tbody></table></div>'
-            + adverseHtml
-            + '<p style="margin:6px 0;color:#718096;font-size:10px">Prévision horaire : '+escapeHtml(wx.forecast_time_utc || "indisponible")+' · Collecte : '+escapeHtml(wx.retrieved_at_utc || "indisponible")+' · Horizon : '+escapeHtml(wx.forecast_horizon || "indisponible")+'</p>'
-            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>O15 V2.3 reprend la probabilité de base O15 V2 sans modification.</li><li>La météo est un contrôle qualitatif ; aucun point n&#39;est ajouté ni retiré.</li><li>Seuil OUI : '+fmt(threshold)+' % ; modèle non calibré.</li>'+frequencyRuleHtml(record,fmt)+'<li>Les seuils météo sont exploratoires et ne constituent pas une relation prédictive validée.</li></ul>';
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2.3 · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+decision+'</span></strong><span>Météo uniquement · +1,5 buts</span></header>'
-            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmtPct(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmtPct(no)+' %</b></div></div>'
-            + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Base O15 V2 : <b>'+fmtPct(record.base_probability_yes)+' %</b> · Météo : <b>'+weatherStatus+'</b></span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer>'
-            + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et le critère météo</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">FORMULE O15 V2.3</div><div class="over15-poisson-formula">P(O15 V2.3) = P(O15 V2) + Météo</div><div class="over15-poisson-result">Probabilité conservée : <b>'+fmtPct(yes)+' %</b></div>'+detail+'</div></details>';
-          pronostics.appendChild(section);
-        };
-        // V2.3 retiré de l’affichage public.
         renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 75, "over_2_5_count", [
           "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 75 %.",
           "NON : moyenne arithmétique strictement < 50 %.",
@@ -1569,98 +1502,8 @@
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         renderO25V2Poisson(pronosticsOver25, o25V2Index, selectedPredictionKey);
-        const renderO25Variant = (index, engineLabel, includeDynamics) => {
-          const record = index.get(selectedPredictionKey);
-          const section = document.createElement("section");
-          section.className = "over15-v2-design";
-          const criterionLabel = includeDynamics ? "Dynamique des équipes" : "Météo uniquement";
-          if (!record || record.status !== "available") {
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:#64748b">INDISPONIBLE</span></strong><span>'+criterionLabel+' · +2,5 buts</span></header><p class="match-detail-empty">Données '+engineLabel+' indisponibles pour ce match.</p>';
-            pronosticsOver25.appendChild(section); return;
-          }
-          const fmt = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(2).replace(".", ",");
-          const fmtWeather = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1).replace(".", ",");
-          const yes = Number(record.probability_yes), no = Number(record.probability_no);
-          const threshold = Number(record.threshold_pct || 70), decision = record.selection || "INDISPONIBLE";
-          let details = "", footer = 'Base O25 V2 : <b>'+fmt(record.base_probability_yes)+' %</b>', formula = "";
-          if (includeDynamics) {
-            const dynamics = record.team_dynamics || {}, teams = dynamics.teams || {};
-            const homeD = teams.home || {}, awayD = teams.away || {};
-            const signed = n => (Number(n)>0?"+":Number(n)<0?"−":"")+fmt(Math.abs(Number(n)||0));
-            const signal = value => !value || value.applied !== true ? '<span style="color:#94a3b8">indisponible</span>' : escapeHtml(value.diagnostic || "neutre")+' · '+signed(value.points)+' pt';
-            const row = (name,data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+signal(data.offense)+'</td><td>'+signal(data.defense)+'</td></tr>';
-            const dp = Number(record.team_dynamics_adjustment_points ?? dynamics.points ?? 0);
-            footer += ' · Dynamique : <b>'+signed(dp)+' pt</b>';
-            formula = 'P(O25 V2.2) = P(O25 V2) + dynamique des équipes';
-            details += '<div class="over15-poisson-title">DYNAMIQUE DES ÉQUIPES</div><div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Offensif</th><th>Défensif</th></tr></thead><tbody>'+row(record.home_team,homeD)+row(record.away_team,awayD)+'</tbody></table></div><p style="margin:5px 0;color:#718096;font-size:10px">Ajustement dynamique total : <b>'+signed(dp)+' pt</b>. Favorable +2 ; neutre 0 ; défavorable −2 par signal.</p>';
-            details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité O25 V2 inchangée.</li><li>Dynamique : diagnostic offensif et défensif ; favorable +2 points, neutre 0, défavorable −2 points par signal. Les diagnostics partagés comparent les 5 derniers matchs aux 5 précédents dans la même compétition et saison.</li><li>Signal dynamique indisponible : 0 point pour le signal concerné.</li><li>Seuil OUI : '+fmt(threshold)+' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li>'+frequencyRuleHtml(record,fmt)+'<li>Modèle exploratoire non calibré.</li></ul>';
-          } else {
-            const wx = record.weather || {}, signals = wx.signals || {};
-            const weatherStatus = wx.status === "available" ? "ÉVALUÉE" : wx.status === "partial" ? "PARTIELLE" : "NON ÉVALUÉE";
-            const adverse = Array.isArray(wx.adverse_signals) ? wx.adverse_signals : [];
-            const labels = [["temperature_2m","Température"," °C"],["precipitation_probability","Probabilité de pluie"," %"],["precipitation","Précipitations"," mm"],["snowfall","Neige"," cm"],["wind_speed_10m","Vent"," km/h"],["wind_gusts_10m","Rafales"," km/h"],["weather_code","Code météo WMO",""]];
-            const weatherRows = labels.map(([key,label,unit]) => '<tr><td>'+label+'</td><td><b>'+fmtWeather(signals[key])+unit+'</b></td></tr>').join("");
-            const adverseHtml = adverse.length ? '<ul style="margin:6px 0;padding-left:20px">'+adverse.map(item=>'<li>'+escapeHtml(item)+'</li>').join("")+'</ul>' : '<p style="margin:6px 0">Aucun signal météo sévère détecté.</p>';
-            footer += ' · Météo : <b>'+weatherStatus+'</b>';
-            formula = 'P(O25 V2.3) = P(O25 V2) + Météo';
-            details += '<div class="over15-poisson-title">CRITÈRE MÉTÉO · '+weatherStatus+'</div><div style="overflow-x:auto"><table style="width:100%;font-size:11px;border-collapse:collapse"><tbody>'+weatherRows+'</tbody></table></div>'+adverseHtml;
-            details += '<p style="margin:6px 0;color:#718096;font-size:10px">Prévision horaire : '+escapeHtml(wx.forecast_time_utc || "indisponible")+' · Collecte : '+escapeHtml(wx.retrieved_at_utc || "indisponible")+' · Horizon : '+escapeHtml(wx.forecast_horizon || "indisponible")+'</p>';
-            details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité O25 V2 inchangée.</li><li>La météo est un contrôle qualitatif ; aucun point n’est ajouté ni retiré.</li><li>Créneau météo à 90 minutes maximum du coup d’envoi ; données absentes ou partielles signalées.</li><li>Seuil OUI : '+fmt(threshold)+' % ; modèle non calibré.</li>'+frequencyRuleHtml(record,fmt)+'<li>Les seuils météo sont exploratoires et ne constituent pas une relation prédictive validée.</li></ul>';
-          }
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>'+criterionLabel+' · +2,5 buts</span></header>'
-            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
-            + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>'+footer+'</span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer>'
-            + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">FORMULE '+engineLabel.toUpperCase()+'</div><div class="over15-poisson-formula">'+formula+'</div><div class="over15-poisson-result">'+(includeDynamics?'Probabilité calculée':'Probabilité conservée')+' : <b>'+fmt(yes)+' %</b></div>'+details+'</div></details>';
-          pronosticsOver25.appendChild(section);
-        };
         // V2.2 retiré de l’affichage public.
         // V2.3 retiré de l’affichage public.
-        const renderBttsVariant = (target, index, engineLabel, includeDynamics) => {
-          const record = index.get(selectedPredictionKey);
-          const section = document.createElement("section");
-          section.className = "over15-v2-design";
-          const criterionLabel = includeDynamics ? "Dynamique des équipes" : "Météo uniquement";
-          if (!record || record.status !== "available") {
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:#64748b">INDISPONIBLE</span></strong><span>'+criterionLabel+' · les deux équipes marquent</span></header><p class="match-detail-empty">Données '+engineLabel+' indisponibles pour ce match.</p>';
-            target.appendChild(section); return;
-          }
-          const fmt = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(2).replace(".", ",");
-          const fmtWeather = value => value == null || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(1).replace(".", ",");
-          const yes = Number(record.probability_yes), no = Number(record.probability_no);
-          const threshold = Number(record.threshold_pct || 70), decision = record.selection || "INDISPONIBLE";
-          let details = "", footer = 'Base BTTS V2 : <b>'+fmt(record.base_probability_yes)+' %</b>', formula = "";
-          if (includeDynamics) {
-            const dynamics = record.team_dynamics || {}, teams = dynamics.teams || {};
-            const homeD = teams.home || {}, awayD = teams.away || {};
-            const signed = n => (Number(n)>0?"+":Number(n)<0?"−":"")+fmt(Math.abs(Number(n)||0));
-            const signal = value => !value || value.applied !== true ? '<span style="color:#94a3b8">indisponible</span>' : escapeHtml(value.diagnostic || "neutre")+' · '+signed(value.points)+' pt';
-            const row = (name,data) => '<tr><td>'+escapeHtml(name || "Équipe inconnue")+'</td><td>'+signal(data.offense)+'</td><td>'+signal(data.defense)+'</td></tr>';
-            const dp = Number(record.team_dynamics_adjustment_points ?? dynamics.points ?? 0);
-            footer += ' · Dynamique : <b>'+signed(dp)+' pt</b>';
-            formula = 'P(BTTS V2.2) = P(BTTS V2) + dynamique des équipes';
-            details += '<div class="over15-poisson-title">DYNAMIQUE DES ÉQUIPES</div><div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Offensif</th><th>Défensif</th></tr></thead><tbody>'+row(record.home_team,homeD)+row(record.away_team,awayD)+'</tbody></table></div><p style="margin:5px 0;color:#718096;font-size:10px">Ajustement dynamique total : <b>'+signed(dp)+' pt</b>. Favorable +2 ; neutre 0 ; défavorable −2 par signal.</p>';
-            details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité BTTS V2 inchangée.</li><li>Dynamique : diagnostic offensif et défensif ; favorable +2 points, neutre 0, défavorable −2 points par signal. Les diagnostics partagés comparent les 5 derniers matchs aux 5 précédents dans la même compétition et saison.</li><li>Signal dynamique indisponible : 0 point pour le signal concerné.</li><li>Seuil OUI : '+fmt(threshold)+' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li>'+frequencyRuleHtml(record,fmt)+'<li>Modèle exploratoire non calibré.</li></ul>';
-          } else {
-            const wx = record.weather || {}, signals = wx.signals || {};
-            const weatherStatus = wx.status === "available" ? "ÉVALUÉE" : wx.status === "partial" ? "PARTIELLE" : "NON ÉVALUÉE";
-            const adverse = Array.isArray(wx.adverse_signals) ? wx.adverse_signals : [];
-            const labels = [["temperature_2m","Température"," °C"],["precipitation_probability","Probabilité de pluie"," %"],["precipitation","Précipitations"," mm"],["snowfall","Neige"," cm"],["wind_speed_10m","Vent"," km/h"],["wind_gusts_10m","Rafales"," km/h"],["weather_code","Code météo WMO",""]];
-            const weatherRows = labels.map(([key,label,unit]) => '<tr><td>'+label+'</td><td><b>'+fmtWeather(signals[key])+unit+'</b></td></tr>').join("");
-            const adverseHtml = adverse.length ? '<ul style="margin:6px 0;padding-left:20px">'+adverse.map(item=>'<li>'+escapeHtml(item)+'</li>').join("")+'</ul>' : '<p style="margin:6px 0">Aucun signal météo sévère détecté.</p>';
-            footer += ' · Météo : <b>'+weatherStatus+'</b>';
-            formula = 'P(BTTS V2.3) = P(BTTS V2) + Météo';
-            details += '<div class="over15-poisson-title">CRITÈRE MÉTÉO · '+weatherStatus+'</div><div style="overflow-x:auto"><table style="width:100%;font-size:11px;border-collapse:collapse"><tbody>'+weatherRows+'</tbody></table></div>'+adverseHtml;
-            details += '<p style="margin:6px 0;color:#718096;font-size:10px">Prévision horaire : '+escapeHtml(wx.forecast_time_utc || "indisponible")+' · Collecte : '+escapeHtml(wx.retrieved_at_utc || "indisponible")+' · Horizon : '+escapeHtml(wx.forecast_horizon || "indisponible")+'</p>';
-            details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité BTTS V2 inchangée.</li><li>La météo est un contrôle qualitatif ; aucun point n’est ajouté ni retiré.</li><li>Créneau météo à 90 minutes maximum du coup d’envoi ; données absentes ou partielles signalées.</li><li>Seuil OUI : '+fmt(threshold)+' % ; modèle non calibré.</li>'+frequencyRuleHtml(record,fmt)+'<li>Les seuils météo sont exploratoires et ne constituent pas une relation prédictive validée.</li></ul>';
-          }
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+(decision==="OUI"?"#15803d":"#b91c1c")+'">'+decision+'</span></strong><span>'+criterionLabel+' · les deux équipes marquent</span></header>'
-            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
-            + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>'+footer+'</span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer>'
-            + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">FORMULE '+engineLabel.toUpperCase()+'</div><div class="over15-poisson-formula">'+formula+'</div><div class="over15-poisson-result">'+(includeDynamics?'Probabilité calculée':'Probabilité conservée')+' : <b>'+fmt(yes)+' %</b></div>'+details+'</div></details>';
-          target.appendChild(section);
-        };
         renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 75, "team_scored_count", [
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
