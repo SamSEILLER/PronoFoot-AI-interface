@@ -1340,8 +1340,7 @@
             + factorRows
             + '</tbody></table></div>'
             + '<div class="weather-adjustment-totals"><span>Ajustement brut : <b>' + rawLabel + '</b></span><span>Ajustement appliqué : <b>' + appliedLabel + '</b></span></div>'
-            + '<p class="weather-adjustment-result">Probabilité après repos, avant météo : <b>' + beforeLabel + '</b></p>'
-            + '<p class="weather-adjustment-result">Probabilité finale après météo : <b>' + afterLabel + '</b></p>'
+            + '<p class="rest-adjustment-result">Nouvelle probabilité calculée après repos et ajustement : <b>' + afterLabel + '</b></p>'
             + unavailableNote
             + '<p class="rest-adjustment-method">Barème expérimental : pluie ≥2 mm/h avec probabilité ≥60 % (−0,5 à −1 %) ; vent (vent moyen ou rafales, sans cumul) −0,5 à −1 % ; température &lt;0 °C ou &gt;32 °C (−0,5 %). Pénalité totale plafonnée à −2 %. Aucun bonus météo. Calibration à venir.</p></section>';
         };
