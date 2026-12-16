@@ -1433,7 +1433,7 @@
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · Domicile : ' + Number(samples.home_venue || 0) + '/5 · Extérieur : ' + Number(samples.away_venue || 0) + '/5 · Compétition : ' + Number(samples.competition || 0) + '/80</span>'
             + '<span>λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>
-            + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation">'
+            + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary>'
             + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — O25 V2</div>'
             + '<div class="over15-poisson-formula">P(T ≥ 3) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)</div>'
             + '<div class="over15-poisson-caption">λtotal = λ domicile + λ extérieur = ' + fmt(lambdaHome) + ' + ' + fmt(lambdaAway) + ' = ' + fmt(lambdaHome + lambdaAway) + '</div>'
@@ -1447,7 +1447,7 @@
                                                                         + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
             + '<li>OUI si P(OUI) ≥ 65 % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et 65 % exclu.</li>'
                          + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
-            + '</ul></div></details>';
+            + '</ul></details>';
           target.appendChild(section);
           const weatherSlot = section.querySelector(".weather-adjustment-slot");
           if (weatherSlot) {
@@ -1482,7 +1482,7 @@
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="BTTS OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · Domicile : ' + Number(samples.home_venue || 0) + '/5 · Extérieur : ' + Number(samples.away_venue || 0) + '/5 · Compétition : ' + Number(samples.competition || 0) + '/80</span><span>λ dom. : ' + fmt(lh) + ' · λ ext. : ' + fmt(la) + ' · Poisson indépendant · non calibré</span></footer>
-            + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation">'
+            + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary>'
             + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — BTTS V2</div>'
             + '<div class="over15-poisson-formula">P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)</div>'
             + '<div class="over15-poisson-caption">λ domicile = ' + fmt(lh) + ' · λ extérieur = ' + fmt(la) + '</div>'
@@ -1496,7 +1496,7 @@
                                                                         + '<li>BTTS = les deux équipes marquent au moins un but ; calcul par Poisson indépendant.</li>'
             + '<li>Seuil OUI : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li>'
                          + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
-            + '</ul></div></details>';
+            + '</ul></details>';
           target.appendChild(section);
           const weatherSlot = section.querySelector(".weather-adjustment-slot");
           if (weatherSlot) {
