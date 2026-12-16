@@ -1303,6 +1303,31 @@
             + '<p class="rest-adjustment-method">Barème par équipe : &lt;24 h −8 % · 24 à &lt;48 h −5 % · 48 à &lt;72 h −2 % · 72 à &lt;96 h 0 % · 96 à &lt;120 h +1 % · 120 à 144 h +2 % · &gt;144 h +3 %. Cumul plafonné entre −12 % et +5 %.</p>'
             + '<p class="rest-adjustment-method">Repos mesuré entre les coups d’envoi précédents et le coup d’envoi cible (proxy, faute d’heure réelle de fin de match).</p></section>';
         };
+        const renderWeatherAdjustmentDetails = (record, matchId, records) => {
+          const weather = records?.[String(matchId)];
+          if (!weather || typeof weather !== "object" || !weather.forecast_hour) {
+            return '<section class="weather-adjustment-detail"><div class="over15-poisson-title">MÉTÉO ET AJUSTEMENT</div><p class="rest-adjustment-unavailable">Prévision météo non disponible pour ce match. Aucun ajustement météo n’est appliqué.</p></section>';
+          }
+          const hour = weather.forecast_hour;
+          const fmt = (value, suffix = "", decimals = 1) => value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(decimals).replace(".", ",") + suffix;
+          const before = Number(record?.probability_yes);
+          const stage = weather.collection_stage || "Échéance inconnue";
+          const retrieved = weather.retrieved_at_utc ? new Date(weather.retrieved_at_utc).toLocaleString("fr-FR", {dateStyle:"short",timeStyle:"short",timeZone:"Europe/Paris"}) : "Indisponible";
+          const row = (label, value) => '<tr><th scope="row">' + label + '</th><td>' + value + '</td></tr>';
+          return '<section class="weather-adjustment-detail"><div class="over15-poisson-title">MÉTÉO ET AJUSTEMENT</div>'
+            + '<div class="weather-adjustment-meta">Prévision ' + escapeHtml(stage) + ' · relevée le ' + escapeHtml(retrieved) + ' · Open-Meteo</div>'
+            + '<div class="rest-adjustment-table-wrap"><table class="rest-adjustment-table"><tbody>'
+            + row("Probabilité de précipitations", fmt(hour.precipitation_probability, " %", 0))
+            + row("Précipitations prévues", fmt(hour.precipitation, " mm", 1))
+            + row("Vent moyen", fmt(hour.wind_speed_10m, " km/h", 1))
+            + row("Rafales", fmt(hour.wind_gusts_10m, " km/h", 1))
+            + row("Température", fmt(hour.temperature_2m, " °C", 1))
+            + '</tbody></table></div>'
+            + '<div class="weather-adjustment-totals"><span>Ajustement météo appliqué : <b>0,00 %</b></span><span><b>En calibration</b></span></div>'
+            + '<p class="weather-adjustment-result">Probabilité après repos, avant météo : <b>' + fmt(before, " %", 2) + '</b></p>'
+            + '<p class="weather-adjustment-result">Probabilité après météo : <b>' + fmt(before, " %", 2) + '</b></p>'
+            + '<p class="rest-adjustment-method">Aucun bonus ou malus météo n’est activé à ce stade. Le barème sera défini après validation sur les prévisions archivées et les scores réels.</p></section>';
+        };
         const renderO15V2Poisson = (target, index, matchId) => {
           if (!target) return;
           const record = index.get(matchId);
@@ -1344,6 +1369,7 @@
             + '<div class="over15-poisson-result">Probabilité calculée avant ajustement repos : <b>' + fmt(Number(record.probability_yes_before_rest_adjustment)) + ' %</b></div>'
             + '<div class="over15-poisson-lambda-note">Les λ domicile et extérieur sont repris du calcul de base de l’interface.</div>'
             + renderRestAdjustmentDetails(record)
+            + '<div class="weather-adjustment-slot"><p class="match-detail-empty">Chargement des données météo…</p></div>'
             + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
             + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
                                                                         + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
@@ -1351,6 +1377,13 @@
                          + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></details>';
           target.appendChild(section);
+          const weatherSlot = section.querySelector(".weather-adjustment-slot");
+          if (weatherSlot) {
+            weatherDataPromise.then(records => {
+              if (!weatherSlot.isConnected) return;
+              weatherSlot.outerHTML = renderWeatherAdjustmentDetails(record, matchId, records);
+            });
+          }
         };
         const renderO25V2Poisson = (target, index, matchId) => {
           if (!target) return;
