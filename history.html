@@ -590,13 +590,21 @@ thead th.group-start{border-left:1px solid #ffffff35}
  $("season-filter").addEventListener("change",e=>{state.season=e.target.value;state.page=1;render();});
  pageSize.addEventListener("change",e=>{state.pageSize=Number(e.target.value);state.page=1;render();});
  try{
-  const [response,v1Response]=await Promise.all([
+  const [response,v1Response,o15V1Response,o25V1Response,bttsV1Response]=await Promise.all([
    fetch("./data/specialized-engine-history.json",{cache:"no-store"}),
-   fetch("./data/prediction-engine-results.json",{cache:"no-store"})
+   fetch("./data/prediction-engine-results.json",{cache:"no-store"}),
+   fetch("./data/o15-v1-predictions.json",{cache:"no-store"}),
+   fetch("./data/o25-v1-predictions.json",{cache:"no-store"}),
+   fetch("./data/btts-v1-predictions.json",{cache:"no-store"})
   ]);
   if(!response.ok)throw new Error("Impossible de charger les archives.");
-  if(!v1Response.ok)throw new Error("Impossible de charger les calculs V1.");
-  const [archive,v1Archive]=await Promise.all([response.json(),v1Response.json()]);
+  if(!v1Response.ok)throw new Error("Impossible de charger les calculs V1 historiques.");
+  for(const [label,result] of [["O15 V1",o15V1Response],["O25 V1",o25V1Response],["BTTS V1",bttsV1Response]]){
+   if(!result.ok)throw new Error("Impossible de charger les prédictions "+label+".");
+  }
+  const [archive,v1Archive,o15V1Archive,o25V1Archive,bttsV1Archive]=await Promise.all([
+   response.json(),v1Response.json(),o15V1Response.json(),o25V1Response.json(),bttsV1Response.json()
+  ]);
   // Les probabilités et verdicts V2 sont lus tels qu'archivés.
   // Aucun recalcul côté interface : la source archive fait foi.
   // O25 V1 spécialisé : seuil 65 % ; exception inclusive >=75 % / >=60 %.
@@ -641,6 +649,52 @@ thead th.group-start{border-left:1px solid #ffffff35}
      match.records.push(record);
     }
     match.byKey[market+":v1"]=record;
+   }
+  }
+  // Les sorties V1 spécialisées sont la source de référence pour les matchs
+  // futurs. prediction-engine-results.json conserve le rôle d’archive historique.
+  const currentV1Sources=[
+   ["over_1_5","o15",o15V1Archive],
+   ["over_2_5","o25",o25V1Archive],
+   ["team_to_score","btts",bttsV1Archive]
+  ];
+  for(const [sourceMarket,market,payload] of currentV1Sources){
+   for(const [matchId,item] of Object.entries(payload.matches||{})){
+    if(!item||!item.kickoff_utc||!item.home_team||!item.away_team)continue;
+    const frequency=item.historical_frequency||{};
+    const home=frequency.home_team_home||{},away=frequency.away_team_away||{};
+    const forecast=["yes","no","neutral"].includes(item.selection_verdict)?item.selection_verdict:null;
+    const record={
+     market,engine:"v1",match_id:String(item.match_id||matchId),
+     competition:item.competition_slug,season:item.season,
+     home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,
+     snapshot_at_utc:payload.generated_at_utc||payload.generated_at||null,
+     forecast,probability_yes:null,snapshot_status:forecast?"available":"unavailable",
+     actual:null,correct:null,selection_status:item.selection_status||forecast,
+     selection_threshold_pct:item.selection_threshold_pct,
+     selection_no_threshold_pct:item.selection_no_threshold_pct,
+     selection_rule:item.selection_rule||null,
+     historical_frequency:{
+      home_team_home:{frequency_pct:home.frequency_pct,matches_count:home.matches_count},
+      away_team_away:{frequency_pct:away.frequency_pct,matches_count:away.matches_count},
+      combined_mean_pct:frequency.combined_mean_pct
+     },
+     metric_type:"historical_frequency_not_prediction_probability"
+    };
+    if(!groups.has(record.match_id))groups.set(record.match_id,{
+     id:record.match_id,kickoff:record.kickoff_utc,home:record.home_team,
+     away:record.away_team,season:record.season||"Non renseignée",records:[],byKey:{}
+    });
+    const match=groups.get(record.match_id);
+    const key=market+":v1",existing=match.byKey[key];
+    if(existing){
+     const index=match.records.indexOf(existing);
+     if(index>=0)match.records[index]=record;
+    }else{
+     match.records.push(record);
+    }
+    match.byKey[key]=record;
+    if(Date.parse(record.kickoff_utc)>Date.parse(match.kickoff))match.kickoff=record.kickoff_utc;
    }
   }
   const now=new Date();
