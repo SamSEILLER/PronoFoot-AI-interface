@@ -2196,6 +2196,19 @@
         const xgTotal = hasExpectedGoals ? formatLambda(lambdaTotal) : "Indisponible";
         const opponentStrength = opponentStrengthIndex.get(predictionKey) || {};
         const correctedAverage = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
+        const correctedHomeAttack = Number(opponentStrength.home?.goals_scored_corrected_per_match);
+        const correctedAwayDefence = Number(opponentStrength.away?.goals_conceded_corrected_per_match);
+        const correctedAwayAttack = Number(opponentStrength.away?.goals_scored_corrected_per_match);
+        const correctedHomeDefence = Number(opponentStrength.home?.goals_conceded_corrected_per_match);
+        const hasCorrectedRates = opponentStrength.status === "estimated"
+          && [correctedHomeAttack, correctedAwayDefence, correctedAwayAttack, correctedHomeDefence, leagueHomeAverage, leagueAwayAverage].every(Number.isFinite)
+          && leagueHomeAverage > 0 && leagueAwayAverage > 0;
+        const correctedLambdaHome = hasCorrectedRates ? correctedHomeAttack * correctedAwayDefence / leagueHomeAverage : NaN;
+        const correctedLambdaAway = hasCorrectedRates ? correctedAwayAttack * correctedHomeDefence / leagueAwayAverage : NaN;
+        const correctedLambdaTotal = hasCorrectedRates ? correctedLambdaHome + correctedLambdaAway : NaN;
+        const correctedXgHome = Number.isFinite(correctedLambdaHome) ? formatLambda(correctedLambdaHome) : "Indisponible";
+        const correctedXgAway = Number.isFinite(correctedLambdaAway) ? formatLambda(correctedLambdaAway) : "Indisponible";
+        const correctedXgTotal = Number.isFinite(correctedLambdaTotal) ? formatLambda(correctedLambdaTotal) : "Indisponible";
         const opponentWarnings = Array.isArray(opponentStrength.warnings) ? opponentStrength.warnings : [];
         const renderLowSampleOpponents = (teamData, teamName) => {
           const lowSample = Array.isArray(teamData?.low_sample_opponents) ? teamData.low_sample_opponents : [];
@@ -2215,18 +2228,43 @@
           '<details class="lambda-calculation-details opponent-strength-calculation" style="margin:12px 10px 0;padding:0;border:1px solid #d7e3ef;border-radius:11px;background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);color:#334b63;overflow:hidden">' +
           '<summary style="display:flex;align-items:center;gap:8px;padding:12px 13px;cursor:pointer;list-style:none;font-size:.82rem;font-weight:750;color:#234e78">' +
           '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:7px;background:#e5eff9;color:#285985;font-size:.9rem">ƒ</span>' +
-          '<span style="flex:1">Comprendre le calcul de la force des adversaires</span>' +
+          '<span style="flex:1">λ corrigés selon la force des adversaires</span>' +
           '<span style="font-size:.68rem;font-weight:650;padding:4px 7px;border-radius:20px;background:#e8f2fb;color:#315f87">Calcul indépendant</span>' +
           '<span class="opponent-strength-calculation-toggle" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#e8f0f8;color:#315f87;font-size:1.15rem;font-weight:700;line-height:1"></span></summary>' +
           '<div style="padding:0 12px 13px;font-size:.76rem;line-height:1.5">' +
+          (hasCorrectedRates ? '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px;margin-top:2px">' +
+            '<div style="padding:11px;border:1px solid #dce8f3;border-radius:9px;background:#fff">' +
+              '<div style="font-size:.7rem;font-weight:750;color:#315f87;margin-bottom:8px">⚽ λ DOMICILE</div>' +
+              '<div style="display:grid;gap:6px">' +
+                '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués corrigée du recevant</span><b style="font-size:1rem;color:#243f5b">' + formatLambda(correctedHomeAttack) + '</b></div>' +
+                '<div style="color:#9aabba;font-weight:700">×</div>' +
+                '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés corrigée du visiteur</span><b style="font-size:1rem;color:#243f5b">' + formatLambda(correctedAwayDefence) + '</b></div>' +
+                '<div style="color:#9aabba;font-weight:700">÷</div>' +
+                '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts domicile compétition</span><b style="font-size:1rem;color:#243f5b">' + formatLambda(leagueHomeAverage) + '</b></div>' +
+              '</div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #e8eef5"><b style="color:#315f87">Résultat λ domicile</b><b style="font-size:1.15rem;color:#183f68">' + correctedXgHome + '</b></div>' +
+            '</div>' +
+            '<div style="padding:11px;border:1px solid #dce8f3;border-radius:9px;background:#fff">' +
+              '<div style="font-size:.7rem;font-weight:750;color:#28715e;margin-bottom:8px">⚽ λ EXTÉRIEUR</div>' +
+              '<div style="display:grid;gap:6px">' +
+                '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués corrigée du visiteur</span><b style="font-size:1rem;color:#243f5b">' + formatLambda(correctedAwayAttack) + '</b></div>' +
+                '<div style="color:#9aabba;font-weight:700">×</div>' +
+                '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés corrigée du recevant</span><b style="font-size:1rem;color:#243f5b">' + formatLambda(correctedHomeDefence) + '</b></div>' +
+                '<div style="color:#9aabba;font-weight:700">÷</div>' +
+                '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts extérieur compétition</span><b style="font-size:1rem;color:#243f5b">' + formatLambda(leagueAwayAverage) + '</b></div>' +
+              '</div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #e8eef5"><b style="color:#28715e">Résultat λ extérieur</b><b style="font-size:1.15rem;color:#1c6b56">' + correctedXgAway + '</b></div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="margin-top:10px;padding:10px 11px;border-radius:9px;background:#edf4fb;display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b style="display:block;color:#315477">λ total corrigé</b><span style="font-size:.69rem;color:#6b8196">λ domicile + λ extérieur</span></span><b style="font-size:1.25rem;color:#245b91">' + correctedXgTotal + '</b></div>' : '<div style="margin-top:9px;padding:9px 10px;border-radius:8px;background:#f1f5f9;color:#60758a;font-size:.72rem">λ corrigés indisponibles : moyennes corrigées ou références de compétition manquantes.</div>') +
+          opponentWarningHtml +
           '<div style="margin-top:9px;padding:9px 10px;border-radius:8px;background:#f1f5f9;color:#60758a;font-size:.69rem;line-height:1.55">' +
           '<b style="color:#48627b">Périmètre du calcul</b><br>' +
           '• Matchs de la même compétition et de la même saison.<br>' +
           '• Matchs terminés avant le coup d’envoi du match analysé.<br>' +
-          '• Équipes : jusqu’aux 5 derniers matchs dans le lieu correspondant (domicile pour le recevant, extérieur pour le visiteur), recherchés sur toute la saison ; les matchs disponibles sont utilisés si l’équipe en a moins de 5.<br>' +
-          '• Pour chaque ancien match : PPM des deux équipes calculés avec les résultats antérieurs à ce coup d’envoi ; les matchs au même coup d’envoi ne se comptent pas entre eux.<br>' +
-          '• PPM calculés avec tout l’historique éligible antérieur à chaque rencontre ; correction appliquée aux 5 matchs retenus, puis moyenne des buts corrigés.<br>' +
-          '• Moins de 3 matchs déjà joués par l’adversaire à cette date : avertissement uniquement, sans changement du PPM ni du barème.<br>' +
+          '• Jusqu’aux 5 derniers matchs dans le lieu correspondant (domicile pour le recevant, extérieur pour le visiteur).<br>' +
+          '• Les buts marqués et encaissés sont corrigés selon le PPM de chaque adversaire, puis moyennés.<br>' +
+          '• Les références moyennes de la compétition restent celles du calcul λ de base.<br>' +
           '• Calcul indépendant ; résultats non utilisés par les moteurs O15, O25 et BTTS.<br>' +
           '• Modèle expérimental, non calibré.</div></div></details>';
         const lambdaCompetitionQuality = xgCompetitionMatches >= 80
