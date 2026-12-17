@@ -2254,7 +2254,7 @@
           '</div>' +
           '<div style="margin-top:10px;padding:10px 11px;border-radius:9px;background:#edf4fb;display:flex;justify-content:space-between;align-items:center;gap:10px"><span><b style="display:block;color:#315477">λ total corrigé</b><span style="font-size:.69rem;color:#6b8196">λ domicile + λ extérieur</span></span><b style="font-size:1.25rem;color:#245b91">' + correctedXgTotal + '</b></div>' : '<div style="margin-top:9px;padding:9px 10px;border-radius:8px;background:#f1f5f9;color:#60758a;font-size:.72rem">λ corrigés indisponibles : moyennes corrigées ou références de compétition manquantes.</div>') +
           opponentWarningHtml +
-          '<div style="margin-top:3px">' +
+          '<div style="margin-top:12px">' +
             '<div style="font-size:.76rem;font-weight:750;color:#315477;margin:0 0 7px">Échantillons des équipes</div>' +
             '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px">' +
               '<div style="padding:10px;border:1px solid #dce5ed;border-radius:9px;background:#fff">' +
