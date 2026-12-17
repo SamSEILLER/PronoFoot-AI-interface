@@ -6,8 +6,6 @@
   const DATA_URL = "./data/matches_future.json";
   const NOW = Date.now();
   const STANDINGS_URL = "./data/standings.json";
-  const GOAL_PREDICTIONS_URL = "./data/goal-predictions.json";
-  const OVER_UNDER_V2_URL = "./data/over-under-v2-predictions.json";
   const O15_V1_URL = "./data/o15-v1-predictions.json";
   const O15_V2_URL = "./data/o15-v2-predictions.json";
   const O25_V2_URL = "./data/o25-v2-predictions.json";
@@ -145,15 +143,6 @@
       if (teams.size) index.set(String(competition.id), { season: competition.season || data.season, teams });
     });
     return index;
-  };
-
-  const buildGoalPredictionsIndex = (data) => {
-    const source = data?.matches && typeof data.matches === "object" ? data.matches : {};
-    return new Map(Object.entries(source).map(([key, value]) => [String(key), value]));
-  };
-  const buildOverUnderV2Index = (data) => {
-    const source = data?.matches && typeof data.matches === "object" ? data.matches : {};
-    return new Map(Object.entries(source).map(([key, value]) => [String(key), value]));
   };
 
   const competitionCountryFlags = {
@@ -323,12 +312,6 @@
     fetch(STANDINGS_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Classements indisponibles : numéros de classement et de journée masqués.", error); return null; }),
-    fetch(GOAL_PREDICTIONS_URL + "?v=" + Date.now(), { cache: "no-store" })
-      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Estimations de buts attendus indisponibles.", error); return null; }),
-    fetch(OVER_UNDER_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
-      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Pronostics V2 Over/Under indisponibles.", error); return null; }),
     fetch(O15_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O15 V2 Poisson indisponibles.", error); return null; }),
@@ -358,13 +341,11 @@
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
   ])
-     .then(([matches, standings, goalPredictions, overUnderV2, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
+     .then(([matches, standings, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
       const standingsIndex = buildStandingsIndex(standings);
-      const goalPredictionsIndex = buildGoalPredictionsIndex(goalPredictions);
-      const overUnderV2Index = buildOverUnderV2Index(overUnderV2);
       const o15V2Index = new Map(Object.entries(o15V2Data?.matches && typeof o15V2Data.matches === "object" ? o15V2Data.matches : {}));
       const o25V2Index = new Map(Object.entries(o25V2Data?.matches && typeof o25V2Data.matches === "object" ? o25V2Data.matches : {}));
       const o15V1Index = new Map(Object.entries(o15V1Data?.matches && typeof o15V1Data.matches === "object" ? o15V1Data.matches : {}));
