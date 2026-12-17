@@ -2230,18 +2230,28 @@
               '<div style="margin-top:7px"><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés corrigée</span><b style="font-size:1rem;color:#243f5b">' + correctedAverage(opponentStrength.away?.goals_conceded_corrected_per_match) + '</b></div>' +
               '<div style="margin-top:7px"><span style="display:block;color:#71849a;font-size:.67rem">PPM actuel · matchs joués</span><b style="font-size:1rem;color:#243f5b">' + correctedAverage(opponentStrength.current_ppm?.away?.ppm) + ' · ' + Number(opponentStrength.away?.played || 0) + ' matchs</b></div></div></div>' +
               '<div style="margin-top:10px;padding:10px 11px;border-radius:9px;background:#edf4fb"><b style="display:block;color:#315477">Principe de correction</b><span style="font-size:.69rem;color:#6b8196">Écart de PPM = PPM de l’adversaire − PPM de l’équipe étudiée. Chaque match est corrigé individuellement, puis les buts corrigés sont moyennés sur la saison.</span></div>' +
-              '<div style="margin-top:12px;font-weight:750;font-size:.75rem;color:#315477">Coefficients appliqués</div>' +
-              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;margin-top:6px">' +
-              [['Très faible','0,80','1,20'],['Faible','0,90','1,10'],['Équivalent','1,00','1,00'],['Fort','1,10','0,90'],['Très fort','1,20','0,80']].map(row => '<div style="padding:8px 9px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="display:block;color:#294c6d">' + row[0] + '</b><span style="display:block;color:#71849a;font-size:.67rem">Marqués × ' + row[1] + '</span><span style="display:block;color:#71849a;font-size:.67rem">Encaissés × ' + row[2] + '</span></div>').join("") +
-              '</div>' + opponentWarningHtml
+              '<div style="margin-top:12px;font-weight:750;font-size:.75rem;color:#315477">Barème : comment la force de l’adversaire corrige les buts</div>' +
+              '<div style="margin-top:6px;padding:10px 11px;border:1px solid #e1eaf2;border-radius:8px;background:#fff;color:#60758a;font-size:.69rem;line-height:1.55">' +
+              '<b style="display:block;color:#294c6d;margin-bottom:4px">On compare les points par match (PPM)</b>' +
+              'Écart = PPM de l’adversaire − PPM de l’équipe étudiée.<br>' +
+              'Un écart négatif signifie que l’adversaire est plus faible ; un écart positif signifie qu’il est plus fort.' +
+              '</div>' +
+              '<div style="display:grid;gap:6px;margin-top:7px">' +
+              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire très faible · écart ≤ −0,50</b><span style="display:block;color:#71849a;font-size:.69rem">On réduit de 20 % les buts marqués contre lui et on augmente de 20 % les buts encaissés.</span></div>' +
+              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire faible · écart de −0,49 à −0,20</b><span style="display:block;color:#71849a;font-size:.69rem">On réduit de 10 % les buts marqués et on augmente de 10 % les buts encaissés.</span></div>' +
+              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire équivalent · écart de −0,19 à +0,19</b><span style="display:block;color:#71849a;font-size:.69rem">Aucune correction : les buts gardent leur valeur initiale.</span></div>' +
+              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire fort · écart de +0,20 à +0,49</b><span style="display:block;color:#71849a;font-size:.69rem">On augmente de 10 % les buts marqués et on réduit de 10 % les buts encaissés.</span></div>' +
+              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire très fort · écart ≥ +0,50</b><span style="display:block;color:#71849a;font-size:.69rem">On augmente de 20 % les buts marqués et on réduit de 20 % les buts encaissés.</span></div>' +
+              '</div>' +              '</div>' + opponentWarningHtml
             : '<div class="opponent-weighted-lambda-unavailable" style="margin-top:8px">Indisponible : historique de saison insuffisant.</div>') +
           '<div style="margin-top:9px;padding:9px 10px;border-radius:8px;background:#f1f5f9;color:#60758a;font-size:.69rem;line-height:1.55">' +
           '<b style="color:#48627b">Périmètre du calcul</b><br>' +
           '• Matchs de la même compétition et de la même saison.<br>' +
           '• Matchs terminés avant le coup d’envoi du match analysé.<br>' +
-          '• Équipes : tous les matchs éligibles de la saison, sans limite aux 5 derniers matchs ni à la fenêtre de référence de la compétition.<br>' +
-          '• Force de chaque adversaire déterminée uniquement par son PPM avant la rencontre ; correction appliquée match par match avant la moyenne de saison.<br>' +
-          '• Moins de 3 matchs joués par un adversaire : avertissement de fiabilité uniquement, sans modification des coefficients.<br>' +
+          '• Équipes : tous les matchs terminés disponibles de la saison, sans limite aux 5 derniers matchs ni à une fenêtre de 80 matchs.<br>' +
+          '• Pour chaque ancien match : PPM des deux équipes calculés avec les résultats antérieurs à ce coup d’envoi ; les matchs au même coup d’envoi ne se comptent pas entre eux.<br>' +
+          '• Écart de PPM et barème appliqués séparément à chaque match ; les buts corrigés sont ensuite moyennés sur l’ensemble des matchs retenus.<br>' +
+          '• Moins de 3 matchs déjà joués par l’adversaire à cette date : avertissement uniquement, sans changement du PPM ni du barème.<br>' +
           '• Calcul indépendant ; résultats non utilisés par les moteurs O15, O25 et BTTS.<br>' +
           '• Modèle expérimental, non calibré.</div></div></details>';
         const lambdaCompetitionQuality = xgCompetitionMatches >= 80
