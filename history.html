@@ -502,7 +502,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   }
   const verdict='<span class="prediction '+(neutral?"neutral":yes?"yes":"no")+'">'+(neutral?"Neutre":yes?"Oui":"Non")+'</span>';
   if(!showPercent)return verdict;
-  return verdict+' <span class="probability"'+(title?' title="'+esc(title)+'"':'')+'>'+esc(probabilityLabel(record)+pct)+'</span>'+restHistoryDetails(record);
+  return verdict+' <span class="probability"'+(title?' title="'+esc(title)+'"':'')+'>'+esc(probabilityLabel(record)+pct)+'</span>';
  }
  function selectedColumns(){
   return {markets:state.market,engines:state.engine};
