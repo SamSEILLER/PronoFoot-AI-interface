@@ -2194,6 +2194,25 @@
         const xgHome = hasExpectedGoals ? formatLambda(lambdaHome) : "Indisponible";
         const xgAway = hasExpectedGoals ? formatLambda(lambdaAway) : "Indisponible";
         const xgTotal = hasExpectedGoals ? formatLambda(lambdaTotal) : "Indisponible";
+        const poissonTail = (lambda, minimumGoals) => {
+          if (!Number.isFinite(lambda) || lambda < 0) return NaN;
+          const base = Math.exp(-lambda);
+          let cumulative = 0;
+          let term = 1;
+          for (let goals = 0; goals < minimumGoals; goals += 1) {
+            if (goals > 0) term *= lambda / goals;
+            cumulative += base * term;
+          }
+          return Math.max(0, Math.min(1, 1 - cumulative));
+        };
+        const basePoissonProbabilities = hasExpectedGoals ? {
+          o15: poissonTail(lambdaTotal, 2),
+          o25: poissonTail(lambdaTotal, 3),
+          btts: (1 - Math.exp(-lambdaHome)) * (1 - Math.exp(-lambdaAway))
+        } : null;
+        const formatBasePoissonPct = value => Number.isFinite(value)
+          ? (value * 100).toFixed(2).replace(".", ",") + " %"
+          : "Indisponible";
         const opponentStrength = opponentStrengthIndex.get(predictionKey) || {};
         const correctedAverage = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
         const correctedHomeAttack = Number(opponentStrength.home?.goals_scored_corrected_per_match);
@@ -2437,6 +2456,23 @@
               `}
               ${opponentStrengthPanel}
             </div>
+              <section class="base-v2-poisson-panel" style="margin:14px 0 4px;padding:13px;border:1px solid #cfe0f1;border-radius:12px;background:linear-gradient(180deg,#f3f8fe,#fff);">
+                <header style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+                  <strong style="font-size:.9rem;color:#173f68">V2 λ base · Poisson pur</strong>
+                  <span style="font-size:.68rem;font-weight:700;color:#315f87;background:#e4effa;padding:4px 8px;border-radius:20px">Sans seuil · sans ajustement</span>
+                </header>
+                \${hasExpectedGoals && basePoissonProbabilities ? \`
+                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px">
+                    \${[
+                      ["O1.5",basePoissonProbabilities.o15],
+                      ["O2.5",basePoissonProbabilities.o25],
+                      ["BTTS",basePoissonProbabilities.btts]
+                    ].map(([label,value]) => '<div style="padding:10px;border:1px solid #dce8f3;border-radius:9px;background:#fff;text-align:center"><b style="display:block;color:#315f87;font-size:.75rem;margin-bottom:7px">'+label+'</b><div style="font-size:.72rem;color:#16803c">OUI</div><strong style="display:block;font-size:1.12rem;color:#173f68">'+formatBasePoissonPct(value)+'</strong><div style="font-size:.72rem;color:#b42318;margin-top:5px">NON</div><strong style="display:block;font-size:.95rem;color:#52677f">'+formatBasePoissonPct(1-value)+'</strong></div>').join("")}
+                  </div>
+                  <div style="margin-top:9px;text-align:center;color:#60758a;font-size:.69rem;line-height:1.5">λ domicile : \${xgHome} · λ extérieur : \${xgAway} · λ total : \${xgTotal}<br>Échantillons : \${homeVenueCount}/5 domicile · \${awayVenueCount}/5 extérieur · \${xgCompetitionMatches}/80 compétition.</div>
+                \` : '<p class="match-detail-empty">Probabilités indisponibles : λ de base non calculables pour ce match.</p>'}
+                <p style="margin:8px 0 0;color:#71849a;font-size:.67rem;line-height:1.45">Probabilités issues des λ de base V2 par Poisson indépendant. Aucun verdict, seuil de sélection, correction de force adverse ou ajustement repos/météo. Modèle expérimental non calibré.</p>
+              </section>
             <div class="match-detail-accordions" aria-label="Données détaillées du match">
               <details class="match-detail-accordion" name="match-detail">
                 <summary><span class="match-detail-accordion-icon">${detailTabs[0].icon}</span><span>Vue d'ensemble</span><span class="match-detail-accordion-chevron" aria-hidden="true">⌄</span></summary>
