@@ -2396,10 +2396,12 @@
                     <div style="margin-top:9px;padding:9px 10px;border-radius:8px;background:#f1f5f9;color:#60758a;font-size:.69rem;line-height:1.55">
                       <b style="color:#48627b">Périmètre du calcul</b><br>
                       • Matchs de la même compétition et de la même saison.<br>
-                      • Matchs terminés avant le coup d’envoi du match analysé.<br>
-                      • Équipes : 5 derniers matchs maximum dans le lieu correspondant, recherchés sur toute la saison, indépendamment de la fenêtre des 80 ; minimum de 3 matchs chacune.<br>
-                      • Compétition : 80 derniers matchs terminés maximum, même saison ; minimum absolu de 30. De 30 à 49 : référence limitée ; de 50 à 79 : référence correcte ; 80 : fenêtre complète.<br>
-                      • Calcul autonome de l’interface à partir des scores historiques.<br>
+                      • Matchs terminés strictement avant le coup d’envoi du match analysé.<br>
+                      • Équipes : jusqu’aux 5 derniers matchs dans le lieu correspondant, recherchés sur toute la saison, indépendamment de la fenêtre des 80.<br>
+                      • Compétition : jusqu’aux 80 derniers matchs terminés de la même saison.<br>
+                      • Échantillons utilisés tels que disponibles : aucun minimum fixe de matchs par équipe ou pour la compétition.<br>
+                      • Calcul effectué par le moteur Python V2 à partir des scores historiques.<br>
+                      • Modèle expérimental, non calibré.<br>
                       • Modèle expérimental, non calibré.
                     </div>
                   </div>
