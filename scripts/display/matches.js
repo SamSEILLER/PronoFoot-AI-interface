@@ -2351,9 +2351,7 @@
                         <div style="font-size:.7rem;font-weight:750;color:#28715e;margin-bottom:8px">⚽ λ EXTÉRIEUR</div>
                         <div style="display:grid;gap:6px">
                           <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués du visiteur</span><div style="display:flex;align-items:center;gap:7px"><b style="font-size:1rem;color:#243f5b">${formatLambda(awayAttack)}</b><b style="font-size:.9rem;color:#9aabba">×</b></div></div>
-                          <div style="color:#9aabba;font-weight:700">×</div>
                           <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés du recevant</span><div style="display:flex;align-items:center;gap:7px"><b style="font-size:1rem;color:#243f5b">${formatLambda(homeDefence)}</b><b style="font-size:.9rem;color:#9aabba">÷</b></div></div>
-                          <div style="color:#9aabba;font-weight:700">÷</div>
                           <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts extérieur compétition</span><b style="font-size:1rem;color:#243f5b">${formatLambda(leagueAwayAverage)}</b></div>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #e8eef5"><b style="color:#28715e">Résultat λ extérieur</b><b style="font-size:1.15rem;color:#1c6b56">${xgAway}</b></div>
