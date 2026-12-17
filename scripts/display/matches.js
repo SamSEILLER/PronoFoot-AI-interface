@@ -2197,12 +2197,53 @@
         const opponentStrength = opponentStrengthIndex.get(predictionKey) || {};
         const correctedAverage = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
         const opponentWarnings = Array.isArray(opponentStrength.warnings) ? opponentStrength.warnings : [];
-        const opponentWarningHtml = opponentStrength.low_sample_warning
-          ? '<div class="opponent-weighted-lambda-warning">' + opponentWarnings.map(item => escape(item.message || (item.team + " : moins de 3 matchs joués."))).join(" ") + '</div>'
-          : "";
-        const opponentStrengthPanel = opponentStrength.status === "estimated"
-          ? '<div class="opponent-weighted-lambda"><div class="opponent-weighted-lambda-head"><strong>Force des adversaires</strong><span>Calcul indépendant</span></div><div class="opponent-weighted-lambda-values opponent-strength-values"><div><small>' + escape(match.home_team || "Domicile") + ' · buts marqués</small><b>' + correctedAverage(opponentStrength.home?.goals_scored_corrected_per_match) + '</b></div><div><small>' + escape(match.home_team || "Domicile") + ' · buts encaissés</small><b>' + correctedAverage(opponentStrength.home?.goals_conceded_corrected_per_match) + '</b></div><div><small>' + escape(match.away_team || "Extérieur") + ' · buts marqués</small><b>' + correctedAverage(opponentStrength.away?.goals_scored_corrected_per_match) + '</b></div><div><small>' + escape(match.away_team || "Extérieur") + ' · buts encaissés</small><b>' + correctedAverage(opponentStrength.away?.goals_conceded_corrected_per_match) + '</b></div></div><div class="opponent-weighted-lambda-samples"><span>Matchs pris en compte :</span><strong>' + Number(opponentStrength.home?.played || 0) + ' matchs ' + escape(match.home_team || 'domicile') + ' · ' + Number(opponentStrength.away?.played || 0) + ' matchs ' + escape(match.away_team || 'extérieur') + '</strong></div>' + opponentWarningHtml + '<div class="opponent-weighted-lambda-description">Buts corrigés match par match selon l’écart de PPM des adversaires, puis moyennés sur la saison. Les avertissements sous 3 matchs ne modifient pas les coefficients.</div></div>'
-          : '<div class="opponent-weighted-lambda"><div class="opponent-weighted-lambda-head"><strong>Force des adversaires</strong><span>Calcul indépendant</span></div><div class="opponent-weighted-lambda-unavailable">Indisponible : historique de saison insuffisant.</div>' + opponentWarningHtml + '</div>';
+        const renderLowSampleOpponents = (teamData, teamName) => {
+          const lowSample = Array.isArray(teamData?.low_sample_opponents) ? teamData.low_sample_opponents : [];
+          if (!lowSample.length) return "";
+          return '<div style="margin-top:8px;padding:9px 10px;border-radius:8px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:.69rem;line-height:1.5"><b style="display:block;margin-bottom:4px">Adversaires avec moins de 3 matchs joués avant la rencontre :</b>' +
+            lowSample.map(item => escape(item.opponent || "Adversaire inconnu") + " (" + Number(item.opponent_matches_before_match || 0) + " match(s) joué(s))").join(" · ") +
+            '<br>Signalement uniquement : aucun changement de coefficient.</div>';
+        };
+        const opponentWarningHtml = [
+          renderLowSampleOpponents(opponentStrength.home, match.home_team || "Domicile"),
+          renderLowSampleOpponents(opponentStrength.away, match.away_team || "Extérieur"),
+          opponentStrength.low_sample_warning
+            ? '<div class="opponent-weighted-lambda-warning">' + opponentWarnings.map(item => escape(item.message || (item.team + " : moins de 3 matchs joués."))).join(" ") + '</div>'
+            : ""
+        ].filter(Boolean).join("");
+        const opponentStrengthPanel = '<style>.opponent-strength-calculation-toggle::before{content:"+"}.opponent-strength-calculation[open] .opponent-strength-calculation-toggle::before{content:"−"}</style>' +
+          '<details class="lambda-calculation-details opponent-strength-calculation" style="margin:12px 10px 0;padding:0;border:1px solid #d7e3ef;border-radius:11px;background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);color:#334b63;overflow:hidden">' +
+          '<summary style="display:flex;align-items:center;gap:8px;padding:12px 13px;cursor:pointer;list-style:none;font-size:.82rem;font-weight:750;color:#234e78">' +
+          '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:7px;background:#e5eff9;color:#285985;font-size:.9rem">ƒ</span>' +
+          '<span style="flex:1">Comprendre le calcul de la force des adversaires</span>' +
+          '<span style="font-size:.68rem;font-weight:650;padding:4px 7px;border-radius:20px;background:#e8f2fb;color:#315f87">Calcul indépendant</span>' +
+          '<span class="opponent-strength-calculation-toggle" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#e8f0f8;color:#315f87;font-size:1.15rem;font-weight:700;line-height:1"></span></summary>' +
+          '<div style="padding:0 12px 13px;font-size:.76rem;line-height:1.5">' +
+          (opponentStrength.status === "estimated"
+            ? '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px;margin-top:2px">' +
+              '<div style="padding:11px;border:1px solid #dce8f3;border-radius:9px;background:#fff"><div style="font-size:.7rem;font-weight:750;color:#315f87;margin-bottom:8px">⚽ ' + escape(match.home_team || "DOMICILE") + '</div>' +
+              '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués corrigée</span><b style="font-size:1rem;color:#243f5b">' + correctedAverage(opponentStrength.home?.goals_scored_corrected_per_match) + '</b></div>' +
+              '<div style="margin-top:7px"><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés corrigée</span><b style="font-size:1rem;color:#243f5b">' + correctedAverage(opponentStrength.home?.goals_conceded_corrected_per_match) + '</b></div>' +
+              '<div style="margin-top:7px"><span style="display:block;color:#71849a;font-size:.67rem">PPM actuel · matchs joués</span><b style="font-size:1rem;color:#243f5b">' + correctedAverage(opponentStrength.current_ppm?.home?.ppm) + ' · ' + Number(opponentStrength.home?.played || 0) + ' matchs</b></div></div>' +
+              '<div style="padding:11px;border:1px solid #dce8f3;border-radius:9px;background:#fff"><div style="font-size:.7rem;font-weight:750;color:#28715e;margin-bottom:8px">⚽ ' + escape(match.away_team || "EXTÉRIEUR") + '</div>' +
+              '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués corrigée</span><b style="font-size:1rem;color:#243f5b">' + correctedAverage(opponentStrength.away?.goals_scored_corrected_per_match) + '</b></div>' +
+              '<div style="margin-top:7px"><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés corrigée</span><b style="font-size:1rem;color:#243f5b">' + correctedAverage(opponentStrength.away?.goals_conceded_corrected_per_match) + '</b></div>' +
+              '<div style="margin-top:7px"><span style="display:block;color:#71849a;font-size:.67rem">PPM actuel · matchs joués</span><b style="font-size:1rem;color:#243f5b">' + correctedAverage(opponentStrength.current_ppm?.away?.ppm) + ' · ' + Number(opponentStrength.away?.played || 0) + ' matchs</b></div></div></div>' +
+              '<div style="margin-top:10px;padding:10px 11px;border-radius:9px;background:#edf4fb"><b style="display:block;color:#315477">Principe de correction</b><span style="font-size:.69rem;color:#6b8196">Écart de PPM = PPM de l’adversaire − PPM de l’équipe étudiée. Chaque match est corrigé individuellement, puis les buts corrigés sont moyennés sur la saison.</span></div>' +
+              '<div style="margin-top:12px;font-weight:750;font-size:.75rem;color:#315477">Coefficients appliqués</div>' +
+              '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;margin-top:6px">' +
+              [['Très faible','0,80','1,20'],['Faible','0,90','1,10'],['Équivalent','1,00','1,00'],['Fort','1,10','0,90'],['Très fort','1,20','0,80']].map(row => '<div style="padding:8px 9px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="display:block;color:#294c6d">' + row[0] + '</b><span style="display:block;color:#71849a;font-size:.67rem">Marqués × ' + row[1] + '</span><span style="display:block;color:#71849a;font-size:.67rem">Encaissés × ' + row[2] + '</span></div>').join("") +
+              '</div>' + opponentWarningHtml
+            : '<div class="opponent-weighted-lambda-unavailable" style="margin-top:8px">Indisponible : historique de saison insuffisant.</div>') +
+          '<div style="margin-top:9px;padding:9px 10px;border-radius:8px;background:#f1f5f9;color:#60758a;font-size:.69rem;line-height:1.55">' +
+          '<b style="color:#48627b">Périmètre du calcul</b><br>' +
+          '• Matchs de la même compétition et de la même saison.<br>' +
+          '• Matchs terminés avant le coup d’envoi du match analysé.<br>' +
+          '• Équipes : tous les matchs éligibles de la saison, sans limite aux 5 derniers matchs ni à la fenêtre de référence de la compétition.<br>' +
+          '• Force de chaque adversaire déterminée uniquement par son PPM avant la rencontre ; correction appliquée match par match avant la moyenne de saison.<br>' +
+          '• Moins de 3 matchs joués par un adversaire : avertissement de fiabilité uniquement, sans modification des coefficients.<br>' +
+          '• Calcul indépendant ; résultats non utilisés par les moteurs O15, O25 et BTTS.<br>' +
+          '• Modèle expérimental, non calibré.</div></div></details>';
         const lambdaCompetitionQuality = xgCompetitionMatches >= 80
           ? "Référence complète · 80 matchs"
           : xgCompetitionMatches >= 50
@@ -2235,7 +2276,7 @@
                   <summary style="display:flex;align-items:center;gap:8px;padding:12px 13px;cursor:pointer;list-style:none;font-size:.82rem;font-weight:750;color:#234e78">
                     <span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:7px;background:#e5eff9;color:#285985;font-size:.9rem">ƒ</span>
                     <span style="flex:1">Comprendre le calcul des λ</span>
-                    <span style="font-size:.68rem;font-weight:650;padding:4px 7px;border-radius:20px;background:#e8f2fb;color:#315f87">Calcul central V2</span>
+                    <span style="font-size:.68rem;font-weight:650;padding:4px 7px;border-radius:20px;background:#e8f2fb;color:#315f87">Calcul central de base</span>
                     <span class="lambda-calculation-toggle" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#e8f0f8;color:#315f87;font-size:1.15rem;font-weight:700;line-height:1"></span>
                   </summary>
                   <div style="padding:0 12px 13px;font-size:.76rem;line-height:1.5">
@@ -2303,7 +2344,7 @@
                       <b style="color:#48627b">Périmètre du calcul</b><br>
                       • Matchs de la même compétition et de la même saison.<br>
                       • Matchs terminés avant le coup d’envoi du match analysé.<br>
-                      • Équipes : 5 derniers matchs maximum dans le lieu correspondant, recherchés sur toute la saison, indépendamment de la fenêtre des 80 ; minimum de 2 matchs chacune.<br>
+                      • Équipes : 5 derniers matchs maximum dans le lieu correspondant, recherchés sur toute la saison, indépendamment de la fenêtre des 80 ; minimum de 3 matchs chacune.<br>
                       • Compétition : 80 derniers matchs terminés maximum, même saison ; minimum absolu de 30. De 30 à 49 : référence limitée ; de 50 à 79 : référence correcte ; 80 : fenêtre complète.<br>
                       • Calcul autonome de l’interface à partir des scores historiques.<br>
                       • Modèle expérimental, non calibré.
