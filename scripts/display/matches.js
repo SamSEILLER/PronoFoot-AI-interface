@@ -2248,9 +2248,9 @@
           '<b style="color:#48627b">Périmètre du calcul</b><br>' +
           '• Matchs de la même compétition et de la même saison.<br>' +
           '• Matchs terminés avant le coup d’envoi du match analysé.<br>' +
-          '• Équipes : tous les matchs terminés disponibles de la saison, sans limite aux 5 derniers matchs ni à une fenêtre de 80 matchs.<br>' +
+          '• Équipes : 5 derniers matchs maximum dans le lieu correspondant (domicile pour le recevant, extérieur pour le visiteur), recherchés sur toute la saison ; minimum de 3 matchs chacune.<br>' +
           '• Pour chaque ancien match : PPM des deux équipes calculés avec les résultats antérieurs à ce coup d’envoi ; les matchs au même coup d’envoi ne se comptent pas entre eux.<br>' +
-          '• Écart de PPM et barème appliqués séparément à chaque match ; les buts corrigés sont ensuite moyennés sur l’ensemble des matchs retenus.<br>' +
+          '• PPM calculés avec tout l’historique éligible antérieur à chaque rencontre ; correction appliquée aux 5 matchs retenus, puis moyenne des buts corrigés.<br>' +
           '• Moins de 3 matchs déjà joués par l’adversaire à cette date : avertissement uniquement, sans changement du PPM ni du barème.<br>' +
           '• Calcul indépendant ; résultats non utilisés par les moteurs O15, O25 et BTTS.<br>' +
           '• Modèle expérimental, non calibré.</div></div></details>';
