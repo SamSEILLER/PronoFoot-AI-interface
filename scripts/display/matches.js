@@ -2339,10 +2339,10 @@
                       <div style="padding:11px;border:1px solid #dce8f3;border-radius:9px;background:#fff">
                         <div style="font-size:.7rem;font-weight:750;color:#315f87;margin-bottom:8px">⚽ λ DOMICILE</div>
                         <div style="display:grid;gap:6px">
-                          <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués du recevant</span><b style="font-size:1rem;color:#243f5b">${formatLambda(homeAttack)}</b></div>
-                          <div style="color:#9aabba;font-weight:700">×</div>
-                          <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés du visiteur</span><b style="font-size:1rem;color:#243f5b">${formatLambda(awayDefence)}</b></div>
-                          <div style="color:#9aabba;font-weight:700">÷</div>
+                          <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués du recevant</span><div style="display:flex;align-items:center;gap:7px"><b style="font-size:1rem;color:#243f5b">${formatLambda(homeAttack)}</b><b style="font-size:.9rem;color:#9aabba">×</b></div></div>
+                          
+                          <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés du visiteur</span><div style="display:flex;align-items:center;gap:7px"><b style="font-size:1rem;color:#243f5b">${formatLambda(awayDefence)}</b><b style="font-size:.9rem;color:#9aabba">÷</b></div></div>
+                          
                           <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts domicile compétition</span><b style="font-size:1rem;color:#243f5b">${formatLambda(leagueHomeAverage)}</b></div>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #e8eef5"><b style="color:#315f87">Résultat λ domicile</b><b style="font-size:1.15rem;color:#183f68">${xgHome}</b></div>
@@ -2350,9 +2350,9 @@
                       <div style="padding:11px;border:1px solid #dce8f3;border-radius:9px;background:#fff">
                         <div style="font-size:.7rem;font-weight:750;color:#28715e;margin-bottom:8px">⚽ λ EXTÉRIEUR</div>
                         <div style="display:grid;gap:6px">
-                          <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués du visiteur</span><b style="font-size:1rem;color:#243f5b">${formatLambda(awayAttack)}</b></div>
+                          <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués du visiteur</span><div style="display:flex;align-items:center;gap:7px"><b style="font-size:1rem;color:#243f5b">${formatLambda(awayAttack)}</b><b style="font-size:.9rem;color:#9aabba">×</b></div></div>
                           <div style="color:#9aabba;font-weight:700">×</div>
-                          <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés du recevant</span><b style="font-size:1rem;color:#243f5b">${formatLambda(homeDefence)}</b></div>
+                          <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés du recevant</span><div style="display:flex;align-items:center;gap:7px"><b style="font-size:1rem;color:#243f5b">${formatLambda(homeDefence)}</b><b style="font-size:.9rem;color:#9aabba">÷</b></div></div>
                           <div style="color:#9aabba;font-weight:700">÷</div>
                           <div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts extérieur compétition</span><b style="font-size:1rem;color:#243f5b">${formatLambda(leagueAwayAverage)}</b></div>
                         </div>
