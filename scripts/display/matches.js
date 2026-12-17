@@ -2270,7 +2270,7 @@
           '</div>' +
           (hasCorrectedRates ? '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px;margin-top:2px">' +
             '<div style="padding:11px;border:1px solid #dce8f3;border-radius:9px;background:#fff">' +
-              '<div style="display:flex;align-items:center;justify-content:space-between;font-size:.7rem;font-weight:750;color:#315f87;margin-bottom:8px"><span>⚽ λ DOMICILE</span><span style="letter-spacing:5px;font-size:.9rem">× ÷</span></div>' +
+              '<div style="display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:750;color:#315f87;margin-bottom:8px"><span>⚽ λ DOMICILE</span><span style="font-size:.9rem;letter-spacing:2px">× ÷</span></div>' +
               '<div style="display:grid;gap:6px">' +
                 '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués corrigée du recevant</span><b style="font-size:1rem;color:#243f5b">' + formatLambda(correctedHomeAttack) + '</b></div>' +
                 '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés corrigée du visiteur</span><b style="font-size:1rem;color:#243f5b">' + formatLambda(correctedAwayDefence) + '</b></div>' +
@@ -2279,12 +2279,10 @@
               '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #e8eef5"><b style="color:#315f87">Résultat λ domicile</b><b style="font-size:1.15rem;color:#183f68">' + correctedXgHome + '</b></div>' +
             '</div>' +
             '<div style="padding:11px;border:1px solid #dce8f3;border-radius:9px;background:#fff">' +
-              '<div style="display:flex;align-items:center;justify-content:space-between;font-size:.7rem;font-weight:750;color:#28715e;margin-bottom:8px"><span>⚽ λ EXTÉRIEUR</span><span style="letter-spacing:5px;font-size:.9rem">× ÷</span></div>' +
+              '<div style="display:flex;align-items:center;gap:9px;font-size:.7rem;font-weight:750;color:#28715e;margin-bottom:8px"><span>⚽ λ EXTÉRIEUR</span><span style="font-size:.9rem;letter-spacing:2px">× ÷</span></div>' +
               '<div style="display:grid;gap:6px">' +
                 '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués corrigée du visiteur</span><b style="font-size:1rem;color:#243f5b">' + formatLambda(correctedAwayAttack) + '</b></div>' +
-                '<div style="color:#9aabba;font-weight:700">×</div>' +
                 '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés corrigée du recevant</span><b style="font-size:1rem;color:#243f5b">' + formatLambda(correctedHomeDefence) + '</b></div>' +
-                '<div style="color:#9aabba;font-weight:700">÷</div>' +
                 '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts extérieur compétition</span><b style="font-size:1rem;color:#243f5b">' + formatLambda(leagueAwayAverage) + '</b></div>' +
               '</div>' +
               '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #e8eef5"><b style="color:#28715e">Résultat λ extérieur</b><b style="font-size:1.15rem;color:#1c6b56">' + correctedXgAway + '</b></div>' +
