@@ -2238,11 +2238,11 @@
               '</div>' +
               '<div style="display:grid;gap:6px;margin-top:7px">' +
               '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire très faible · écart ≤ −0,50</b><span style="display:block;color:#71849a;font-size:.69rem">On réduit de 20 % les buts marqués contre lui et on augmente de 20 % les buts encaissés.</span></div>' +
-              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire faible · écart de −0,49 à −0,20</b><span style="display:block;color:#71849a;font-size:.69rem">On réduit de 10 % les buts marqués et on augmente de 10 % les buts encaissés.</span></div>' +
-              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire équivalent · écart de −0,19 à +0,19</b><span style="display:block;color:#71849a;font-size:.69rem">Aucune correction : les buts gardent leur valeur initiale.</span></div>' +
-              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire fort · écart de +0,20 à +0,49</b><span style="display:block;color:#71849a;font-size:.69rem">On augmente de 10 % les buts marqués et on réduit de 10 % les buts encaissés.</span></div>' +
+              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire faible · −0,50 < écart ≤ −0,20</b><span style="display:block;color:#71849a;font-size:.69rem">On réduit de 10 % les buts marqués et on augmente de 10 % les buts encaissés.</span></div>' +
+              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire équivalent · −0,20 < écart < +0,20</b><span style="display:block;color:#71849a;font-size:.69rem">Aucune correction : les buts gardent leur valeur initiale.</span></div>' +
+              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire fort · +0,20 ≤ écart < +0,50</b><span style="display:block;color:#71849a;font-size:.69rem">On augmente de 10 % les buts marqués et on réduit de 10 % les buts encaissés.</span></div>' +
               '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire très fort · écart ≥ +0,50</b><span style="display:block;color:#71849a;font-size:.69rem">On augmente de 20 % les buts marqués et on réduit de 20 % les buts encaissés.</span></div>' +
-              '</div>' +              '</div>' + opponentWarningHtml
+              '</div>' + opponentWarningHtml
             : '<div class="opponent-weighted-lambda-unavailable" style="margin-top:8px">Indisponible : historique de saison insuffisant.</div>') +
           '<div style="margin-top:9px;padding:9px 10px;border-radius:8px;background:#f1f5f9;color:#60758a;font-size:.69rem;line-height:1.55">' +
           '<b style="color:#48627b">Périmètre du calcul</b><br>' +
