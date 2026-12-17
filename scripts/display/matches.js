@@ -1332,6 +1332,31 @@
             + unavailableNote
             + '<p class="rest-adjustment-method">Barème expérimental : pluie ≥2 mm/h avec probabilité ≥60 % (−0,5 à −1 %) ; vent (vent moyen ou rafales, sans cumul) −0,5 à −1 % ; température &lt;0 °C ou &gt;32 °C (−0,5 %). Pénalité totale plafonnée à −2 %. Aucun bonus météo. Calibration à venir.</p></section>';
         };
+        const renderBasePoissonMarketBlock = (expected, market) => {
+          const lambdaHome = Number(expected?.lambda_home);
+          const lambdaAway = Number(expected?.lambda_away);
+          const valid = Number.isFinite(lambdaHome) && lambdaHome >= 0 && Number.isFinite(lambdaAway) && lambdaAway >= 0;
+          const fmt = value => Number.isFinite(value) ? (value * 100).toFixed(2).replace(".", ",") + " %" : "Indisponible";
+          if (!valid) return '<div class="base-v2-poisson-market" style="margin:10px 0;padding:10px;border:1px solid #dce8f3;border-radius:9px;background:#f5f9fe"><b style="color:#315f87">V2 λ base · Poisson pur</b><p class="match-detail-empty">Probabilité indisponible : λ de base non calculables.</p></div>';
+          const total = lambdaHome + lambdaAway;
+          const tail = minimum => {
+            const base = Math.exp(-total);
+            let cumulative = 0, term = 1;
+            for (let goals = 0; goals < minimum; goals += 1) {
+              if (goals > 0) term *= total / goals;
+              cumulative += base * term;
+            }
+            return Math.max(0, Math.min(1, 1 - cumulative));
+          };
+          const probability = market === "o15" ? tail(2) : market === "o25" ? tail(3) : (1 - Math.exp(-lambdaHome)) * (1 - Math.exp(-lambdaAway));
+          const label = market === "o15" ? "O1.5" : market === "o25" ? "O2.5" : "BTTS";
+          return '<div class="base-v2-poisson-market" style="margin:10px 0;padding:10px;border:1px solid #cfe0f1;border-radius:9px;background:#f5f9fe">'
+            + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="color:#315f87">V2 λ base · Poisson pur</b><span style="font-size:.68rem;color:#315f87">Sans seuil · sans ajustement</span></div>'
+            + '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;text-align:center">'
+            + '<div><span style="font-size:.72rem;color:#16803c">OUI · ' + label + '</span><b style="display:block;font-size:1.05rem;color:#173f68">' + fmt(probability) + '</b></div>'
+            + '<div><span style="font-size:.72rem;color:#b42318">NON · ' + label + '</span><b style="display:block;font-size:1.05rem;color:#52677f">' + fmt(1 - probability) + '</b></div></div>'
+            + '<div style="margin-top:7px;text-align:center;font-size:.68rem;color:#71849a">λ domicile : ' + lambdaHome.toFixed(2).replace(".", ",") + ' · λ extérieur : ' + lambdaAway.toFixed(2).replace(".", ",") + ' · λ total : ' + total.toFixed(2).replace(".", ",") + '</div></div>';
+        };
         const renderO15V2Poisson = (target, index, matchId) => {
           if (!target) return;
           const record = index.get(matchId);
@@ -1347,6 +1372,7 @@
             section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · +1,5 buts</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(reason.replaceAll("_", " ")) + '.</p>'
               + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 65 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
+            section.innerHTML += renderBasePoissonMarketBlock(expected, "o15");
             target.appendChild(section);
             return;
           }
@@ -1381,6 +1407,7 @@
             + '<li>OUI si P(OUI) ≥ 65 % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et 65 % exclu.</li>'
                          + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></details>';
+          section.innerHTML += renderBasePoissonMarketBlock(expected, "o15");
           target.appendChild(section);
           const weatherSlot = section.querySelector(".weather-adjustment-slot");
           if (weatherSlot) {
@@ -1405,6 +1432,7 @@
             section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · +2,5 buts</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(reason.replaceAll("_", " ")) + '.</p>'
               + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 65 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
+            section.innerHTML += renderBasePoissonMarketBlock(expected, "o25");
             target.appendChild(section);
             return;
           }
@@ -1438,6 +1466,7 @@
             + '<li>OUI si P(OUI) ≥ 65 % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et 65 % exclu.</li>'
                          + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></details>';
+          section.innerHTML += renderBasePoissonMarketBlock(expected, "o25");
           target.appendChild(section);
           const weatherSlot = section.querySelector(".weather-adjustment-slot");
           if (weatherSlot) {
@@ -1461,6 +1490,7 @@
             section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · les deux équipes marquent</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(String(reason).replaceAll("_", " ")) + '.</p>'
               + '<footer class="over15-v2-design-foot"><span>Seuil : <b>65 %</b></span><span>Modèle indépendant · non calibré</span></footer>';
+            section.innerHTML += renderBasePoissonMarketBlock(expected, "btts");
             target.appendChild(section); return;
           }
           const threshold = 65;
@@ -1488,6 +1518,7 @@
             + '<li>Seuil OUI : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li>'
                          + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></details>';
+          section.innerHTML += renderBasePoissonMarketBlock(expected, "btts");
           target.appendChild(section);
           const weatherSlot = section.querySelector(".weather-adjustment-slot");
           if (weatherSlot) {
@@ -2456,23 +2487,7 @@
               `}
               ${opponentStrengthPanel}
             </div>
-              <section class="base-v2-poisson-panel" style="margin:14px 0 4px;padding:13px;border:1px solid #cfe0f1;border-radius:12px;background:linear-gradient(180deg,#f3f8fe,#fff);">
-                <header style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-                  <strong style="font-size:.9rem;color:#173f68">V2 λ base · Poisson pur</strong>
-                  <span style="font-size:.68rem;font-weight:700;color:#315f87;background:#e4effa;padding:4px 8px;border-radius:20px">Sans seuil · sans ajustement</span>
-                </header>
-                \${hasExpectedGoals && basePoissonProbabilities ? \`
-                  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px">
-                    \${[
-                      ["O1.5",basePoissonProbabilities.o15],
-                      ["O2.5",basePoissonProbabilities.o25],
-                      ["BTTS",basePoissonProbabilities.btts]
-                    ].map(([label,value]) => '<div style="padding:10px;border:1px solid #dce8f3;border-radius:9px;background:#fff;text-align:center"><b style="display:block;color:#315f87;font-size:.75rem;margin-bottom:7px">'+label+'</b><div style="font-size:.72rem;color:#16803c">OUI</div><strong style="display:block;font-size:1.12rem;color:#173f68">'+formatBasePoissonPct(value)+'</strong><div style="font-size:.72rem;color:#b42318;margin-top:5px">NON</div><strong style="display:block;font-size:.95rem;color:#52677f">'+formatBasePoissonPct(1-value)+'</strong></div>').join("")}
-                  </div>
-                  <div style="margin-top:9px;text-align:center;color:#60758a;font-size:.69rem;line-height:1.5">λ domicile : \${xgHome} · λ extérieur : \${xgAway} · λ total : \${xgTotal}<br>Échantillons : \${homeVenueCount}/5 domicile · \${awayVenueCount}/5 extérieur · \${xgCompetitionMatches}/80 compétition.</div>
-                \` : '<p class="match-detail-empty">Probabilités indisponibles : λ de base non calculables pour ce match.</p>'}
-                <p style="margin:8px 0 0;color:#71849a;font-size:.67rem;line-height:1.45">Probabilités issues des λ de base V2 par Poisson indépendant. Aucun verdict, seuil de sélection, correction de force adverse ou ajustement repos/météo. Modèle expérimental non calibré.</p>
-              </section>
+    </section>
             <div class="match-detail-accordions" aria-label="Données détaillées du match">
               <details class="match-detail-accordion" name="match-detail">
                 <summary><span class="match-detail-accordion-icon">${detailTabs[0].icon}</span><span>Vue d'ensemble</span><span class="match-detail-accordion-chevron" aria-hidden="true">⌄</span></summary>
