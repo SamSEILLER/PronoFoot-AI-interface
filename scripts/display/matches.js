@@ -2382,7 +2382,7 @@
                         <span style="display:block;color:#71849a;font-size:.67rem">MATCHS TERMINÉS RETENUS</span>
                         <b style="font-size:1.05rem;color:#294c6d">${xgCompetitionMatches}</b>
                         <span style="display:block;color:#71849a;font-size:.68rem">80 derniers matchs maximum · même saison</span>
-                        <span style="display:block;margin-top:4px;font-size:.68rem;font-weight:700;color:${xgCompetitionMatches >= 50 ? "#28715e" : "#b7791f"}">${lambdaCompetitionQuality}</span>
+                        <span style="display:block;margin-top:4px;font-size:.68rem;font-weight:700;color:${overallLambdaQualityRank >= 3 ? "#28715e" : "#b7791f"}">${lambdaCompetitionQuality}</span>
                       </div>
                       <div style="padding:9px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff">
                         <span style="display:block;color:#71849a;font-size:.67rem">MOYENNE DOMICILE</span>
