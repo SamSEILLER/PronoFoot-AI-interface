@@ -1128,7 +1128,7 @@
               +'</section>'
             ).join("");
             const v1Label = verdict === "unavailable" ? "INDISPONIBLE" : verdict.toUpperCase();
-            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Moyenne ≥ 75 % : OUI · moyenne < 50 % : NON · sinon NEUTRE</span></header><div class="over15-v1-team-grid">'+teamCards+'</div><div class="over15-v1-mean" style="margin-top:12px;padding:12px;border-radius:10px;background:#f1f5f9;text-align:center"><span style="display:block;font-size:12px;color:#475569">Moyenne des deux fréquences</span><strong style="display:block;font-size:22px;color:#0f172a">'+(mean===null?'INDISPONIBLE':mean.toFixed(2).replace(".",",")+' %')+'</strong></div></section>';
+            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Moyenne ≥ 75 % : OUI · moyenne < 50 % : NON · sinon NEUTRE</span></header><div class="over15-v1-team-grid">'+teamCards+'</div></section>';
           })();
           
           const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
@@ -1182,7 +1182,7 @@
               +'</section>'
             ).join("");
             const v1Label = verdict === "unavailable" ? "INDISPONIBLE" : verdict.toUpperCase();
-            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>OUI : moyenne ≥ 75 % · NON : moyenne < 50 % · sinon NEUTRE</span></header><div class="over15-v1-mean" style="margin-top:12px;padding:12px;border-radius:10px;background:#f1f5f9;text-align:center"><span style="display:block;font-size:12px;color:#475569">Moyenne des deux fréquences</span><strong style="display:block;font-size:22px;color:#0f172a">'+(sufficient?((homePct+awayPct)/2).toFixed(2).replace(".",",")+" %":"INDISPONIBLE")+'</strong></div></section>';
+            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>OUI : moyenne ≥ 75 % · NON : moyenne < 50 % · sinon NEUTRE</span></header></section>';
           })();
           
           const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
@@ -1238,6 +1238,7 @@
             + (enough
               ? '<div class="over15-v2-design-probs fixed-team-columns"><div class="team-home"><strong>'+escapeHtml(selectedDetailMatch.home_team || "Équipe domicile")+'</strong><b>'+fmt(homePct)+'</b><span class="fixed-team-progress" role="img" aria-label="Progression '+fmt(homePct)+'"><i style="width:'+Math.max(0,Math.min(100,homePct))+'%"></i></span><small class="over15-historical-samples">'+homeHits+' / '+homeMatches+' matchs à domicile</small></div><div class="team-away"><strong>'+escapeHtml(selectedDetailMatch.away_team || "Équipe extérieure")+'</strong><b>'+fmt(awayPct)+'</b><span class="fixed-team-progress" role="img" aria-label="Progression '+fmt(awayPct)+'"><i style="width:'+Math.max(0,Math.min(100,awayPct))+'%"></i></span><small class="over15-historical-samples">'+awayHits+' / '+awayMatches+' matchs à l’extérieur</small></div></div>'
               : '<p class="match-detail-empty">Fréquences historiques par équipe indisponibles : échantillon insuffisant ou données manquantes.</p>')
+            + '<div class="over15-v1-mean" style="margin-top:12px;padding:12px;border-radius:10px;background:#f1f5f9;text-align:center"><span style="display:block;font-size:12px;color:#475569">Moyenne des deux fréquences historiques</span><strong style="display:block;font-size:22px;color:#0f172a">'+fmt(combined)+'</strong></div>'
             + (Array.isArray(infoText) && infoText.length
               ? '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style: disclosure-closed">Comprendre le moteur</summary><div class="o15-v1-rules-title">CRITÈRES ET CONDITIONS</div><ul class="o15-v1-rules-note">'+infoText.map(item => '<li>'+escapeHtml(item)+'</li>').join('')+'</ul></details>'
               : '<footer class="over15-v2-design-foot fixed-team-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b></span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>');
@@ -1650,7 +1651,7 @@
               +'</section>'
             ).join("");
             const labelV1 = precomputedMarket?.status==="yes" ? "OUI" : precomputedMarket?.status==="no" ? "NON" : "INDISPONIBLE";
-            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(labelV1==='OUI'?'#15803d':labelV1==='NON'?'#b91c1c':'#64748b')+'">'+labelV1+'</span></strong><span>Équipe marque ≥ 70 %</span></header><div class="over15-v1-mean" style="margin-top:12px;padding:12px;border-radius:10px;background:#f1f5f9;text-align:center"><span style="display:block;font-size:12px;color:#475569">Moyenne des deux fréquences</span><strong style="display:block;font-size:22px;color:#0f172a">'+(sufficient?((teamStats[0].pct+teamStats[1].pct)/2).toFixed(2).replace(".",",")+" %":"INDISPONIBLE")+'</strong></div></section>';
+            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(labelV1==='OUI'?'#15803d':labelV1==='NON'?'#b91c1c':'#64748b')+'">'+labelV1+'</span></strong><span>Équipe marque ≥ 70 %</span></header></section>';
           })();
           
           const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
