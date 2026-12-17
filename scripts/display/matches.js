@@ -2308,9 +2308,9 @@
           '<thead><tr style="color:#48627b"><th style="padding:4px;text-align:left">Force adverse</th><th style="padding:4px">Écart de PPM</th><th style="padding:4px">Buts marqués</th><th style="padding:4px">Buts encaissés</th></tr></thead>' +
           '<tbody>' +
           '<tr><td style="padding:4px;text-align:left">Très faible</td><td>≤ −0,50</td><td>× 0,80</td><td>× 1,20</td></tr>' +
-          '<tr><td style="padding:4px;text-align:left">Faible</td><td>−0,50 à −0,20</td><td>× 0,90</td><td>× 1,10</td></tr>' +
-          '<tr><td style="padding:4px;text-align:left">Moyenne</td><td>−0,20 à +0,20</td><td>× 1,00</td><td>× 1,00</td></tr>' +
-          '<tr><td style="padding:4px;text-align:left">Forte</td><td>+0,20 à +0,50</td><td>× 1,10</td><td>× 0,90</td></tr>' +
+          '<tr><td style="padding:4px;text-align:left">Faible</td><td>−0,50 < Δ ≤ −0,20</td><td>× 0,90</td><td>× 1,10</td></tr>' +
+          '<tr><td style="padding:4px;text-align:left">Moyenne</td><td>−0,20 < Δ < +0,20</td><td>× 1,00</td><td>× 1,00</td></tr>' +
+          '<tr><td style="padding:4px;text-align:left">Forte</td><td>+0,20 ≤ Δ < +0,50</td><td>× 1,10</td><td>× 0,90</td></tr>' +
           '<tr><td style="padding:4px;text-align:left">Très forte</td><td>≥ +0,50</td><td>× 1,20</td><td>× 0,80</td></tr>' +
           '</tbody></table></div>' +
           '<b style="display:block;color:#48627b;margin-top:8px">Formules des moyennes corrigées</b>' +
