@@ -2301,7 +2301,27 @@
           '• Les références moyennes de la compétition restent celles du calcul λ de base.<br>' +
           '• Interface : fiabilité globale déterminée par le plus faible des trois échantillons (recevant à domicile, visiteur à l’extérieur, compétition).<br>' +
           '• Calcul indépendant ; résultats non utilisés par les moteurs O15, O25 et BTTS.<br>' +
-          '• Modèle expérimental, non calibré.</div></div></details>';
+          '• Modèle expérimental, non calibré.<br>' +
+          '<b style="display:block;color:#48627b;margin-top:8px">Barème des corrections selon l’écart de PPM</b>' +
+          '<span>Écart = PPM de l’adversaire − PPM de l’équipe étudiée.</span>' +
+          '<div style="overflow-x:auto;margin-top:5px"><table style="width:100%;border-collapse:collapse;font-size:.66rem;text-align:center">' +
+          '<thead><tr style="color:#48627b"><th style="padding:4px;text-align:left">Force adverse</th><th style="padding:4px">Écart de PPM</th><th style="padding:4px">Buts marqués</th><th style="padding:4px">Buts encaissés</th></tr></thead>' +
+          '<tbody>' +
+          '<tr><td style="padding:4px;text-align:left">Très faible</td><td>≤ −0,50</td><td>× 0,80</td><td>× 1,20</td></tr>' +
+          '<tr><td style="padding:4px;text-align:left">Faible</td><td>−0,50 à −0,20</td><td>× 0,90</td><td>× 1,10</td></tr>' +
+          '<tr><td style="padding:4px;text-align:left">Moyenne</td><td>−0,20 à +0,20</td><td>× 1,00</td><td>× 1,00</td></tr>' +
+          '<tr><td style="padding:4px;text-align:left">Forte</td><td>+0,20 à +0,50</td><td>× 1,10</td><td>× 0,90</td></tr>' +
+          '<tr><td style="padding:4px;text-align:left">Très forte</td><td>≥ +0,50</td><td>× 1,20</td><td>× 0,80</td></tr>' +
+          '</tbody></table></div>' +
+          '<b style="display:block;color:#48627b;margin-top:8px">Formules des moyennes corrigées</b>' +
+          '<div style="padding:6px 8px;background:#fff;border:1px solid #dce5ed;border-radius:6px;margin-top:4px">' +
+          'Buts marqués corrigés = Σ (buts marqués × coefficient marqué) ÷ nombre de matchs retenus.<br>' +
+          'Buts encaissés corrigés = Σ (buts encaissés × coefficient encaissé) ÷ nombre de matchs retenus.</div>' +
+          '<b style="display:block;color:#48627b;margin-top:8px">Formules des λ corrigés</b>' +
+          '<div style="padding:6px 8px;background:#fff;border:1px solid #dce5ed;border-radius:6px;margin-top:4px">' +
+          'λ domicile corrigé = (attaque corrigée du recevant × défense corrigée du visiteur) ÷ moyenne buts domicile de la compétition.<br>' +
+          'λ extérieur corrigé = (attaque corrigée du visiteur × défense corrigée du recevant) ÷ moyenne buts extérieur de la compétition.<br>' +
+          'λ total corrigé = λ domicile corrigé + λ extérieur corrigé.</div></div></div></details>';
         const teamQualityRank = count => count >= 5 ? 3 : count >= 3 ? 2 : count >= 2 ? 1 : 0;
         const competitionQualityRank = count => count >= 80 ? 4 : count >= 50 ? 3 : count >= 30 ? 2 : count >= 10 ? 1 : 0;
         const overallLambdaQualityRank = Math.min(
