@@ -2213,8 +2213,8 @@
         const renderLowSampleOpponents = (teamData, teamName) => {
           const lowSample = Array.isArray(teamData?.low_sample_opponents) ? teamData.low_sample_opponents : [];
           if (!lowSample.length) return "";
-          return '<div style="margin-top:8px;padding:9px 10px;border-radius:8px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:.69rem;line-height:1.5"><b style="display:block;margin-bottom:4px">Adversaires avec moins de 3 matchs joués avant la rencontre :</b>' +
-            lowSample.map(item => escape(item.opponent || "Adversaire inconnu") + " (" + Number(item.opponent_matches_before_match || 0) + " match(s) joué(s))").join(" · ") +
+          return '<div style="margin-top:8px;padding:9px 10px;border-radius:8px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:.69rem;line-height:1.5"><b style="display:block;margin-bottom:4px">Historique pré-match inférieur à 3 matchs :</b>' +
+            lowSample.map(item => escape(item.team || teamName || "Équipe") + " : " + Number(item.team_matches_before_match || 0) + " match(s) · adversaire " + escape(item.opponent || "inconnu") + " : " + Number(item.opponent_matches_before_match || 0) + " match(s)").join(" · ") +
             '<br>Signalement uniquement : aucun changement de coefficient.</div>';
         };
         const opponentWarningHtml = [
@@ -2322,7 +2322,7 @@
           'λ domicile corrigé = (attaque corrigée du recevant × défense corrigée du visiteur) ÷ moyenne buts domicile de la compétition.<br>' +
           'λ extérieur corrigé = (attaque corrigée du visiteur × défense corrigée du recevant) ÷ moyenne buts extérieur de la compétition.<br>' +
           'λ total corrigé = λ domicile corrigé + λ extérieur corrigé.</div></div></div></details>';
-        const teamQualityRank = count => count >= 5 ? 3 : count >= 3 ? 2 : count >= 2 ? 1 : 0;
+        const teamQualityRank = count => count >= 5 ? 4 : count >= 3 ? 3 : count >= 2 ? 2 : count >= 1 ? 1 : 0;
         const competitionQualityRank = count => count >= 80 ? 4 : count >= 50 ? 3 : count >= 30 ? 2 : count >= 10 ? 1 : 0;
         const overallLambdaQualityRank = Math.min(
           teamQualityRank(homeVenueCount),
