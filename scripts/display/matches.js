@@ -6,6 +6,7 @@
   const DATA_URL = "./data/matches_future.json";
   const NOW = Date.now();
   const STANDINGS_URL = "./data/standings.json";
+  const OPPONENT_STRENGTH_URL = "./data/opponent-strength-predictions.json";
   const O15_V1_URL = "./data/o15-v1-predictions.json";
   const O15_V2_URL = "./data/o15-v2-predictions.json";
   const O25_V2_URL = "./data/o25-v2-predictions.json";
@@ -312,6 +313,9 @@
     fetch(STANDINGS_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Classements indisponibles : numéros de classement et de journée masqués.", error); return null; }),
+    fetch(OPPONENT_STRENGTH_URL + "?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("Force des adversaires indépendante indisponible.", error); return null; }),
     fetch(O15_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O15 V2 Poisson indisponibles.", error); return null; }),
@@ -341,11 +345,12 @@
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
   ])
-     .then(([matches, standings, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
+     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
       const standingsIndex = buildStandingsIndex(standings);
+      const opponentStrengthIndex = new Map(Object.entries(opponentStrengthData?.matches && typeof opponentStrengthData.matches === "object" ? opponentStrengthData.matches : {}));
       const o15V2Index = new Map(Object.entries(o15V2Data?.matches && typeof o15V2Data.matches === "object" ? o15V2Data.matches : {}));
       const o25V2Index = new Map(Object.entries(o25V2Data?.matches && typeof o25V2Data.matches === "object" ? o25V2Data.matches : {}));
       const o15V1Index = new Map(Object.entries(o15V1Data?.matches && typeof o15V1Data.matches === "object" ? o15V1Data.matches : {}));
@@ -2189,10 +2194,15 @@
         const xgHome = hasExpectedGoals ? formatLambda(lambdaHome) : "Indisponible";
         const xgAway = hasExpectedGoals ? formatLambda(lambdaAway) : "Indisponible";
         const xgTotal = hasExpectedGoals ? formatLambda(lambdaTotal) : "Indisponible";
-        const opponentWeighted = o15V2Index.get(predictionKey)?.expected_goals_opponent_weighted || {};
-        const opponentWeightedPanel = opponentWeighted.status === "estimated"
-          ? '<div class="opponent-weighted-lambda"><div class="opponent-weighted-lambda-head"><strong>Force des adversaires</strong><span>Informatif V2</span></div><div class="opponent-weighted-lambda-values"><div><small>Domicile</small><b>' + formatLambda(opponentWeighted.lambda_home) + '</b></div><div><small>Extérieur</small><b>' + formatLambda(opponentWeighted.lambda_away) + '</b></div><div class="is-total"><small>Total</small><b>' + formatLambda(opponentWeighted.lambda_total) + '</b></div></div><div class="opponent-weighted-lambda-samples"><span>Matchs analysés :</span><strong>' + Number(opponentWeighted.samples?.home_venue || 0) + '/5 domicile · ' + Number(opponentWeighted.samples?.away_venue || 0) + '/5 extérieur</strong></div><div class="opponent-weighted-lambda-description">Coefficient basé sur le classement général et les points par match des adversaires.' + (opponentWeighted.unranked_matches_neutral ? ' ' + opponentWeighted.unranked_matches_neutral + ' adversaires non classés traités à ×1.' : '') + '</div></div>'
-          : '<div class="opponent-weighted-lambda"><div class="opponent-weighted-lambda-head"><strong>Force des adversaires</strong><span>Informatif V2</span></div><div class="opponent-weighted-lambda-unavailable">Indisponible : classement pré-match ou historique insuffisant.</div></div>';
+        const opponentStrength = opponentStrengthIndex.get(predictionKey) || {};
+        const correctedAverage = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
+        const opponentWarnings = Array.isArray(opponentStrength.warnings) ? opponentStrength.warnings : [];
+        const opponentWarningHtml = opponentStrength.low_sample_warning
+          ? '<div class="opponent-weighted-lambda-warning">' + opponentWarnings.map(item => escape(item.message || (item.team + " : moins de 3 matchs joués."))).join(" ") + '</div>'
+          : "";
+        const opponentStrengthPanel = opponentStrength.status === "estimated"
+          ? '<div class="opponent-weighted-lambda"><div class="opponent-weighted-lambda-head"><strong>Force des adversaires</strong><span>Calcul indépendant</span></div><div class="opponent-weighted-lambda-values opponent-strength-values"><div><small>' + escape(match.home_team || "Domicile") + ' · buts marqués</small><b>' + correctedAverage(opponentStrength.home?.goals_scored_corrected_per_match) + '</b></div><div><small>' + escape(match.home_team || "Domicile") + ' · buts encaissés</small><b>' + correctedAverage(opponentStrength.home?.goals_conceded_corrected_per_match) + '</b></div><div><small>' + escape(match.away_team || "Extérieur") + ' · buts marqués</small><b>' + correctedAverage(opponentStrength.away?.goals_scored_corrected_per_match) + '</b></div><div><small>' + escape(match.away_team || "Extérieur") + ' · buts encaissés</small><b>' + correctedAverage(opponentStrength.away?.goals_conceded_corrected_per_match) + '</b></div></div><div class="opponent-weighted-lambda-samples"><span>Matchs pris en compte :</span><strong>' + Number(opponentStrength.home?.played || 0) + ' domicile équipe · ' + Number(opponentStrength.away?.played || 0) + ' extérieur équipe</strong></div>' + opponentWarningHtml + '<div class="opponent-weighted-lambda-description">Buts corrigés match par match selon l’écart de PPM des adversaires, puis moyennés sur la saison. Les avertissements sous 3 matchs ne modifient pas les coefficients.</div></div>'
+          : '<div class="opponent-weighted-lambda"><div class="opponent-weighted-lambda-head"><strong>Force des adversaires</strong><span>Calcul indépendant</span></div><div class="opponent-weighted-lambda-unavailable">Indisponible : historique de saison insuffisant.</div></div>';
         const lambdaCompetitionQuality = xgCompetitionMatches >= 80
           ? "Référence complète · 80 matchs"
           : xgCompetitionMatches >= 50
@@ -2303,7 +2313,7 @@
               ` : `
                 <div style="font-size:.9rem;color:var(--text-secondary,#64748b)">Estimation indisponible — historique pré-match insuffisant.</div>
               `}
-              ${opponentWeightedPanel}
+              ${opponentStrengthPanel}
             </div>
             <div class="match-detail-accordions" aria-label="Données détaillées du match">
               <details class="match-detail-accordion" name="match-detail">
