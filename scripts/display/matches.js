@@ -2232,6 +2232,42 @@
           '<span style="font-size:.68rem;font-weight:650;padding:4px 7px;border-radius:20px;background:#e8f2fb;color:#315f87">Calcul indépendant</span>' +
           '<span class="opponent-strength-calculation-toggle" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#e8f0f8;color:#315f87;font-size:1.15rem;font-weight:700;line-height:1"></span></summary>' +
           '<div style="padding:0 12px 13px;font-size:.76rem;line-height:1.5">' +
+          '<div style="margin-top:3px">' +
+            '<div style="font-size:.76rem;font-weight:750;color:#315477;margin:0 0 7px">Échantillons des équipes</div>' +
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px">' +
+              '<div style="padding:10px;border:1px solid #dce5ed;border-radius:9px;background:#fff">' +
+                '<div style="font-size:.65rem;color:#71849a">RECEVANT · À DOMICILE</div>' +
+                '<b style="display:block;font-size:1.05rem;color:#294660">' + (Number.isFinite(Number(opponentStrength.home?.played)) ? Number(opponentStrength.home.played) : homeVenueCount) + ' / 5</b>' +
+                '<div style="font-size:.67rem;color:#71849a">Matchs retenus, les plus récents</div>' +
+              '</div>' +
+              '<div style="padding:10px;border:1px solid #dce5ed;border-radius:9px;background:#fff">' +
+                '<div style="font-size:.65rem;color:#71849a">VISITEUR · À L’EXTÉRIEUR</div>' +
+                '<b style="display:block;font-size:1.05rem;color:#294660">' + (Number.isFinite(Number(opponentStrength.away?.played)) ? Number(opponentStrength.away.played) : awayVenueCount) + ' / 5</b>' +
+                '<div style="font-size:.67rem;color:#71849a">Matchs retenus, les plus récents</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="margin-top:13px">' +
+            '<div style="font-size:.76rem;font-weight:750;color:#315477;margin:0 0 7px">Référence de la compétition</div>' +
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">' +
+              '<div style="padding:10px;border:1px solid #dce5ed;border-radius:9px;background:#fff">' +
+                '<div style="font-size:.65rem;color:#71849a">MATCHS TERMINÉS RETENUS</div>' +
+                '<b style="display:block;font-size:1.05rem;color:#294660">' + xgCompetitionMatches + '</b>' +
+                '<div style="font-size:.67rem;color:#71849a">80 derniers matchs maximum · même saison</div>' +
+                '<div style="font-size:.65rem;font-weight:700;color:#28715e;margin-top:5px">' + (xgCompetitionMatches >= 80 ? 'Référence complète · 80 matchs' : xgCompetitionMatches >= 50 ? 'Référence correcte · 50 à 79 matchs' : xgCompetitionMatches >= 30 ? 'Référence limitée · 30 à 49 matchs' : 'Historique disponible utilisé') + '</div>' +
+              '</div>' +
+              '<div style="padding:10px;border:1px solid #dce5ed;border-radius:9px;background:#fff">' +
+                '<div style="font-size:.65rem;color:#71849a">MOYENNE DOMICILE</div>' +
+                '<b style="display:block;font-size:1.05rem;color:#294660">' + formatLambda(leagueHomeAverage) + '</b>' +
+                '<div style="font-size:.67rem;color:#71849a">Buts par match</div>' +
+              '</div>' +
+              '<div style="padding:10px;border:1px solid #dce5ed;border-radius:9px;background:#fff">' +
+                '<div style="font-size:.65rem;color:#71849a">MOYENNE EXTÉRIEUR</div>' +
+                '<b style="display:block;font-size:1.05rem;color:#294660">' + formatLambda(leagueAwayAverage) + '</b>' +
+                '<div style="font-size:.67rem;color:#71849a">Buts par match</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
           (hasCorrectedRates ? '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px;margin-top:2px">' +
             '<div style="padding:11px;border:1px solid #dce8f3;border-radius:9px;background:#fff">' +
               '<div style="display:flex;align-items:center;justify-content:space-between;font-size:.7rem;font-weight:750;color:#315f87;margin-bottom:8px"><span>⚽ λ DOMICILE</span><span style="letter-spacing:5px;font-size:.9rem">× ÷</span></div>' +
