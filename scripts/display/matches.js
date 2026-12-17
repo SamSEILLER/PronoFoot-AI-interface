@@ -2292,11 +2292,14 @@
           '</div>' +
           '<div style="margin-top:9px;padding:9px 10px;border-radius:8px;background:#f1f5f9;color:#60758a;font-size:.69rem;line-height:1.55">' +
           '<b style="color:#48627b">Périmètre du calcul</b><br>' +
-          '• Matchs de la même compétition et de la même saison.<br>' +
-          '• Matchs terminés avant le coup d’envoi du match analysé.<br>' +
-          '• Jusqu’aux 5 derniers matchs dans le lieu correspondant (domicile pour le recevant, extérieur pour le visiteur).<br>' +
-          '• Les buts marqués et encaissés sont corrigés selon le PPM de chaque adversaire, puis moyennés.<br>' +
+          '• Moteur Python V2 : minimum requis de 1 match par équipe et de 1 match de compétition.<br>' +
+          '• Cibles conservées : jusqu’aux 5 derniers matchs par équipe (domicile pour le recevant, extérieur pour le visiteur) et aux 80 derniers matchs de compétition.<br>' +
+          '• Matchs de la même compétition et de la même saison, terminés strictement avant le coup d’envoi du match analysé.<br>' +
+          '• Pour chaque match historique, le PPM de l’équipe et celui de son adversaire sont calculés à cette date à partir de tous les matchs antérieurs de la saison.<br>' +
+          '• Les buts marqués et encaissés sont corrigés selon l’écart de PPM, puis moyennés.<br>' +
+          '• Sous 3 matchs antérieurs, un avertissement de fiabilité du PPM est affiché sans modifier les coefficients. Si l’équipe ou son adversaire n’a aucun match antérieur, les coefficients de ce match restent neutres (1,00).<br>' +
           '• Les références moyennes de la compétition restent celles du calcul λ de base.<br>' +
+          '• Interface : fiabilité globale déterminée par le plus faible des trois échantillons (recevant à domicile, visiteur à l’extérieur, compétition).<br>' +
           '• Calcul indépendant ; résultats non utilisés par les moteurs O15, O25 et BTTS.<br>' +
           '• Modèle expérimental, non calibré.</div></div></details>';
         const teamQualityRank = count => count >= 5 ? 3 : count >= 3 ? 2 : count >= 2 ? 1 : 0;
