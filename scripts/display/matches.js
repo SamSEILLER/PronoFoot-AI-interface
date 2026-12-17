@@ -2219,31 +2219,6 @@
           '<span style="font-size:.68rem;font-weight:650;padding:4px 7px;border-radius:20px;background:#e8f2fb;color:#315f87">Calcul indépendant</span>' +
           '<span class="opponent-strength-calculation-toggle" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#e8f0f8;color:#315f87;font-size:1.15rem;font-weight:700;line-height:1"></span></summary>' +
           '<div style="padding:0 12px 13px;font-size:.76rem;line-height:1.5">' +
-          (opponentStrength.status === "estimated"
-            ? '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px;margin-top:2px">' +
-              '<div style="padding:11px;border:1px solid #dce8f3;border-radius:9px;background:#fff"><div style="font-size:.7rem;font-weight:750;color:#315f87;margin-bottom:8px">⚽ ' + escape(match.home_team || "DOMICILE") + '</div>' +
-              '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués corrigée</span><b style="font-size:1rem;color:#243f5b">' + correctedAverage(opponentStrength.home?.goals_scored_corrected_per_match) + '</b></div>' +
-              '<div style="margin-top:7px"><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés corrigée</span><b style="font-size:1rem;color:#243f5b">' + correctedAverage(opponentStrength.home?.goals_conceded_corrected_per_match) + '</b></div>' +
-              '<div style="margin-top:7px"><span style="display:block;color:#71849a;font-size:.67rem">PPM actuel · matchs joués</span><b style="font-size:1rem;color:#243f5b">' + correctedAverage(opponentStrength.current_ppm?.home?.ppm) + ' · ' + Number(opponentStrength.home?.played || 0) + ' matchs</b></div></div>' +
-              '<div style="padding:11px;border:1px solid #dce8f3;border-radius:9px;background:#fff"><div style="font-size:.7rem;font-weight:750;color:#28715e;margin-bottom:8px">⚽ ' + escape(match.away_team || "EXTÉRIEUR") + '</div>' +
-              '<div><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts marqués corrigée</span><b style="font-size:1rem;color:#243f5b">' + correctedAverage(opponentStrength.away?.goals_scored_corrected_per_match) + '</b></div>' +
-              '<div style="margin-top:7px"><span style="display:block;color:#71849a;font-size:.67rem">Moyenne buts encaissés corrigée</span><b style="font-size:1rem;color:#243f5b">' + correctedAverage(opponentStrength.away?.goals_conceded_corrected_per_match) + '</b></div>' +
-              '<div style="margin-top:7px"><span style="display:block;color:#71849a;font-size:.67rem">PPM actuel · matchs joués</span><b style="font-size:1rem;color:#243f5b">' + correctedAverage(opponentStrength.current_ppm?.away?.ppm) + ' · ' + Number(opponentStrength.away?.played || 0) + ' matchs</b></div></div></div>' +
-              '<div style="margin-top:10px;padding:10px 11px;border-radius:9px;background:#edf4fb"><b style="display:block;color:#315477">Principe de correction</b><span style="font-size:.69rem;color:#6b8196">Écart de PPM = PPM de l’adversaire − PPM de l’équipe étudiée. Chaque match est corrigé individuellement, puis les buts corrigés sont moyennés sur la saison.</span></div>' +
-              '<div style="margin-top:12px;font-weight:750;font-size:.75rem;color:#315477">Barème : comment la force de l’adversaire corrige les buts</div>' +
-              '<div style="margin-top:6px;padding:10px 11px;border:1px solid #e1eaf2;border-radius:8px;background:#fff;color:#60758a;font-size:.69rem;line-height:1.55">' +
-              '<b style="display:block;color:#294c6d;margin-bottom:4px">On compare les points par match (PPM)</b>' +
-              'Écart = PPM de l’adversaire − PPM de l’équipe étudiée.<br>' +
-              'Un écart négatif signifie que l’adversaire est plus faible ; un écart positif signifie qu’il est plus fort.' +
-              '</div>' +
-              '<div style="display:grid;gap:6px;margin-top:7px">' +
-              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire très faible · écart ≤ −0,50</b><span style="display:block;color:#71849a;font-size:.69rem">On réduit de 20 % les buts marqués contre lui et on augmente de 20 % les buts encaissés.</span></div>' +
-              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire faible · −0,50 < écart ≤ −0,20</b><span style="display:block;color:#71849a;font-size:.69rem">On réduit de 10 % les buts marqués et on augmente de 10 % les buts encaissés.</span></div>' +
-              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire équivalent · −0,20 < écart < +0,20</b><span style="display:block;color:#71849a;font-size:.69rem">Aucune correction : les buts gardent leur valeur initiale.</span></div>' +
-              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire fort · +0,20 ≤ écart < +0,50</b><span style="display:block;color:#71849a;font-size:.69rem">On augmente de 10 % les buts marqués et on réduit de 10 % les buts encaissés.</span></div>' +
-              '<div style="padding:8px 10px;border:1px solid #e1eaf2;border-radius:8px;background:#fff"><b style="color:#294c6d">Adversaire très fort · écart ≥ +0,50</b><span style="display:block;color:#71849a;font-size:.69rem">On augmente de 20 % les buts marqués et on réduit de 20 % les buts encaissés.</span></div>' +
-              '</div>' + opponentWarningHtml
-            : '<div class="opponent-weighted-lambda-unavailable" style="margin-top:8px">Indisponible : historique de saison insuffisant.</div>') +
           '<div style="margin-top:9px;padding:9px 10px;border-radius:8px;background:#f1f5f9;color:#60758a;font-size:.69rem;line-height:1.55">' +
           '<b style="color:#48627b">Périmètre du calcul</b><br>' +
           '• Matchs de la même compétition et de la même saison.<br>' +
