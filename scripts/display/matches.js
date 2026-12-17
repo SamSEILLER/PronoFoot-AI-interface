@@ -2299,13 +2299,15 @@
           '• Les références moyennes de la compétition restent celles du calcul λ de base.<br>' +
           '• Calcul indépendant ; résultats non utilisés par les moteurs O15, O25 et BTTS.<br>' +
           '• Modèle expérimental, non calibré.</div></div></details>';
-        const lambdaCompetitionQuality = xgCompetitionMatches >= 80
-          ? "Référence complète · 80 matchs"
-          : xgCompetitionMatches >= 50
-            ? "Référence correcte · 50 à 79 matchs"
-            : xgCompetitionMatches >= 30
-              ? "Référence limitée · 30 à 49 matchs"
-              : "Historique disponible utilisé";
+        const teamQualityRank = count => count >= 5 ? 3 : count >= 3 ? 2 : count >= 2 ? 1 : 0;
+        const competitionQualityRank = count => count >= 80 ? 4 : count >= 50 ? 3 : count >= 30 ? 2 : count >= 10 ? 1 : 0;
+        const overallLambdaQualityRank = Math.min(
+          teamQualityRank(homeVenueCount),
+          teamQualityRank(awayVenueCount),
+          competitionQualityRank(xgCompetitionMatches)
+        );
+        const lambdaQualityLabels = ["Très faible", "Faible", "Moyenne", "Bonne", "Référence complète"];
+        const lambdaCompetitionQuality = "Fiabilité globale : " + lambdaQualityLabels[overallLambdaQualityRank];
         detailPanel.innerHTML = `
           <div class="match-detail-content">
             <div class="match-detail-top">
@@ -2399,9 +2401,10 @@
                       • Matchs terminés strictement avant le coup d’envoi du match analysé.<br>
                       • Équipes : jusqu’aux 5 derniers matchs dans le lieu correspondant, recherchés sur toute la saison, indépendamment de la fenêtre des 80.<br>
                       • Compétition : jusqu’aux 80 derniers matchs terminés de la même saison.<br>
-                      • Échantillons utilisés tels que disponibles : aucun minimum fixe de matchs par équipe ou pour la compétition.<br>
+                      • Calcul autorisé dès 1 match disponible pour chaque équipe et 1 match pour la compétition.<br>
+                      • Échantillons cibles : 5 matchs par équipe et 80 matchs de compétition.<br>
+                      • Fiabilité globale déterminée par l'échantillon le plus faible (équipes ou compétition).<br>
                       • Calcul effectué par le moteur Python V2 à partir des scores historiques.<br>
-                      • Modèle expérimental, non calibré.<br>
                       • Modèle expérimental, non calibré.
                     </div>
                   </div>
