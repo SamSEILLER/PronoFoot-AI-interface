@@ -446,14 +446,17 @@ thead th.group-start{border-left:1px solid #ffffff35}
  function statusLabel(status){return status==="finished"?"Terminé":status==="pending"?"Joué · en attente":"À jouer";}
  function selectedSidePct(record){
   if(!record)return null;
-  if(record.engine==="v2base")return Number.isFinite(record.probability_yes)?record.probability_yes:null;
   if(record.engine==="v1"){
    const combined=record.historical_frequency?.combined_mean_pct;
    return Number.isFinite(combined)?combined:null;
   }
-  if(!["yes","no"].includes(record.forecast))return null;
+  if(!["yes","no","neutral"].includes(record.forecast))return null;
   if(!Number.isFinite(record.probability_yes))return null;
-  return record.forecast==="yes"?record.probability_yes:100-record.probability_yes;
+  const yes=record.probability_yes;
+  const no=Number.isFinite(record.probability_no)?record.probability_no:100-yes;
+  if(record.forecast==="yes")return yes;
+  if(record.forecast==="no")return no;
+  return (yes+no)/2;
  }
  function fmtPrecisePct(value){
   return Number(value).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
@@ -468,7 +471,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
  function percentageTitle(record){
   if(record?.engine==="v2base"){
    const samples=record.lambda_samples||{};
-   return "Poisson indépendant sur λ de base V2 · λ domicile : "+(record.lambda_home??"indisponible")+" · λ extérieur : "+(record.lambda_away??"indisponible")+" · échantillons domicile : "+(samples.home_venue??"—")+" · extérieur : "+(samples.away_venue??"—")+" · compétition : "+(samples.competition??"—")+" · aucun seuil de sélection appliqué.";
+   return "Poisson indépendant sur λ de base V2 · λ domicile : "+(record.lambda_home??"indisponible")+" · λ extérieur : "+(record.lambda_away??"indisponible")+" · échantillons domicile : "+(samples.home_venue??"—")+" · extérieur : "+(samples.away_venue??"—")+" · compétition : "+(samples.competition??"—")+" · règle : OUI ≥ 65 % ; NON < 40 % ; sinon NEUTRE.";
   }
   if(record?.engine!=="v1")return "";
   const frequency=record.historical_frequency||{};
@@ -493,9 +496,12 @@ thead th.group-start{border-left:1px solid #ffffff35}
  }
  function prediction(record,showPercent,isBestO15=false){
   if(record?.engine==="v2base"){
-   if(!Number.isFinite(record.probability_yes)||!Number.isFinite(record.probability_no))return '<span class="prediction na" title="'+esc(record.reason||"Calcul λ indisponible")+'">—</span>';
+   if(!Number.isFinite(record.probability_yes)||!Number.isFinite(record.probability_no)||!["yes","no","neutral"].includes(record.forecast))return '<span class="prediction na" title="'+esc(record.reason||"Calcul λ indisponible")+'">—</span>';
    const title=percentageTitle(record);
-   return '<span class="prediction neutral" title="'+esc(title)+'">Poisson</span> <span class="probability" title="'+esc(title)+'">OUI '+esc(fmtPrecisePct(record.probability_yes))+' · NON '+esc(fmtPrecisePct(record.probability_no))+'</span>';
+   const neutral=record.forecast==="neutral",yes=record.forecast==="yes";
+   const verdict=neutral?"Neutre":yes?"Oui":"Non";
+   const pct=pctText(record);
+   return '<span class="prediction '+(neutral?"neutral":yes?"yes":"no")+'" title="'+esc(title)+'">'+verdict+'</span> <span class="probability" title="'+esc(title)+'">'+esc(pct)+'</span>';
   }
   if(!record||!["yes","no","neutral"].includes(record.forecast))return '<span class="prediction na">—</span>';
   const yes=record.forecast==="yes";
