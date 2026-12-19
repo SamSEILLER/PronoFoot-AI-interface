@@ -469,9 +469,9 @@ thead th.group-start{border-left:1px solid #ffffff35}
   return "";
  }
  function percentageTitle(record){
-  if(record?.engine==="v2base"){
+  if(record?.engine==="v2base"||record?.engine==="v3hist"){
    const samples=record.lambda_samples||{};
-   return "Poisson indépendant sur λ de base V2 · λ domicile : "+(record.lambda_home??"indisponible")+" · λ extérieur : "+(record.lambda_away??"indisponible")+" · échantillons domicile : "+(samples.home_venue??"—")+" · extérieur : "+(samples.away_venue??"—")+" · compétition : "+(samples.competition??"—")+" · règle : OUI ≥ 65 % ; NON < 40 % ; sinon NEUTRE.";
+   return (record.engine==="v3hist"?"Poisson indépendant sur λ corrigés par force des adversaires":"Poisson indépendant sur λ de base V2")+" · λ domicile : "+(record.lambda_home??"indisponible")+" · λ extérieur : "+(record.lambda_away??"indisponible")+" · échantillons domicile : "+(samples.home_venue??"—")+" · extérieur : "+(samples.away_venue??"—")+" · compétition : "+(samples.competition??"—")+" · règle : OUI ≥ 65 % ; NON < 40 % ; sinon NEUTRE.";
   }
   if(record?.engine!=="v1")return "";
   const frequency=record.historical_frequency||{};
