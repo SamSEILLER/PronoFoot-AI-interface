@@ -1352,7 +1352,7 @@
           }
           const yes = Number(marketRecord.probability_yes), no = Number(marketRecord.probability_no);
           const decision = yes >= 65 ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
-          const verdictProbability = decision === "OUI" ? yes : decision === "NON" ? no : Math.max(yes, no);
+          const verdictProbability = yes;
           const lambdaHome = Number(record.lambda_home), lambdaAway = Number(record.lambda_away);
           const lambdaTotal = Number(record.lambda_total);
           let formula = "", caption = "", substitution = "";
@@ -1410,7 +1410,7 @@
           const no = Number(record.probability_no);
           const threshold = 65;
           const decision = record.selection || "INDISPONIBLE";
-           const verdictProbability = decision === "OUI" ? yes : decision === "NON" ? no : Math.max(yes, no);
+           const verdictProbability = yes;
           const isYes = decision === "OUI";
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
@@ -1469,7 +1469,7 @@
           const no = Number(record.probability_no);
           const threshold = 65;
           const decision = record.selection || "INDISPONIBLE";
-           const verdictProbability = decision === "OUI" ? yes : decision === "NON" ? no : Math.max(yes, no);
+           const verdictProbability = yes;
           const isYes = decision === "OUI";
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
@@ -1523,7 +1523,7 @@
           }
           const threshold = 65;
           const decision = record.selection || "INDISPONIBLE";
-           const verdictProbability = decision === "OUI" ? yes : decision === "NON" ? no : Math.max(yes, no);
+           const verdictProbability = yes;
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lh = Number(expected.lambda_home), la = Number(expected.lambda_away);
