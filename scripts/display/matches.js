@@ -1453,7 +1453,7 @@
             && Number.isFinite(Number(record.probability_no));
           if (!available) {
             const reason = record?.reason || expected.reason || "prediction_unavailable";
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · +2,5 buts</span></header>'
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · repos · météo · +2,5 buts</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(reason.replaceAll("_", " ")) + '.</p>'
               + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 65 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
             target.appendChild(section);
@@ -1469,7 +1469,7 @@
           const lambdaHome = Number(expected.lambda_home);
           const lambdaAway = Number(expected.lambda_away);
 
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · +2,5 buts</span></header>'
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · repos · météo · +2,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b></span>'
@@ -1508,7 +1508,7 @@
           section.className = "over15-v2-design";
           if (!available) {
             const reason = record?.reason || expected.reason || "prediction_unavailable";
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · les deux équipes marquent</span></header>'
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · repos · météo · les deux équipes marquent</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(String(reason).replaceAll("_", " ")) + '.</p>'
               + '<footer class="over15-v2-design-foot"><span>Seuil : <b>65 %</b></span><span>Modèle indépendant · non calibré</span></footer>';
             target.appendChild(section); return;
@@ -1519,7 +1519,7 @@
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lh = Number(expected.lambda_home), la = Number(expected.lambda_away);
 
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · les deux équipes marquent</span></header>'
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · repos · météo · les deux équipes marquent</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="BTTS OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b></span><span>λ dom. : ' + fmt(lh) + ' · λ ext. : ' + fmt(la) + ' · Poisson indépendant · non calibré</span></footer>'
@@ -1609,8 +1609,8 @@
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
-        renderO25V2Poisson(pronosticsOver25, o25V2Index, selectedPredictionKey);
         renderHistoricalBaseV2(pronosticsOver25, selectedPredictionKey, "o25");
+        renderO25V2Poisson(pronosticsOver25, o25V2Index, selectedPredictionKey);
         // V2.2 retiré de l’affichage public.
         // V2.3 retiré de l’affichage public.
         renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 75, "team_scored_count", [
@@ -1625,8 +1625,8 @@
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
-        renderBttsV2Poisson(pronosticsBtts, bttsV2Index, selectedPredictionKey);
         renderHistoricalBaseV2(pronosticsBtts, selectedPredictionKey, "btts");
+        renderBttsV2Poisson(pronosticsBtts, bttsV2Index, selectedPredictionKey);
         // V2.2 retiré de l’affichage public.
         // V2.3 retiré de l’affichage public.
         const renderOverUnderV2 = (panel, marketKey, label) => {
