@@ -1350,7 +1350,6 @@
             target.appendChild(section); return;
           }
           const yes = Number(marketRecord.probability_yes), no = Number(marketRecord.probability_no);
-          const samples = record.lambda_samples || {};
           const lambdaHome = Number(record.lambda_home), lambdaAway = Number(record.lambda_away);
           const lambdaTotal = Number(record.lambda_total);
           let formula = "", caption = "", substitution = "";
@@ -1367,9 +1366,6 @@
             caption = "λ domicile = " + fmt(lambdaHome) + " · λ extérieur = " + fmt(lambdaAway);
             substitution = "P(BTTS) = (1 − e<sup>−" + fmt(lambdaHome) + "</sup>) × (1 − e<sup>−" + fmt(lambdaAway) + "</sup>)";
           }
-          const criteria = market === "btts"
-            ? '<li>BTTS signifie que les deux équipes marquent au moins un but ; calcul par Poisson indépendant.</li>'
-            : '<li>Le marché porte sur le total de buts : OUI à partir de ' + (market === "o15" ? "2" : "3") + ' buts.</li>';
           section.innerHTML = header
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
