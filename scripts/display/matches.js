@@ -344,8 +344,11 @@
     fetch("./data/prediction-history.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Archive des pronostics expérimentaux indisponible.", error); return null; }),
+    fetch("./data/historical-v2-predictions.json?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("Historique V2 λ base indisponible.", error); return null; }),
   ])
-     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory]) => {
+     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -357,6 +360,7 @@
       const o25V1Index = new Map(Object.entries(o25V1Data?.matches && typeof o25V1Data.matches === "object" ? o25V1Data.matches : {}));
       const bttsV1Index = new Map(Object.entries(bttsV1Data?.matches && typeof bttsV1Data.matches === "object" ? bttsV1Data.matches : {}));
       const bttsV2Index = new Map(Object.entries(bttsV2Data?.matches && typeof bttsV2Data.matches === "object" ? bttsV2Data.matches : {}));
+      const historicalV2Index = new Map(Object.entries(historicalV2Data?.matches && typeof historicalV2Data.matches === "object" ? historicalV2Data.matches : {}));
       const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
         .map(record => [String(record.match_id || ""), record]));
       const teamDiagnosticsIndex = new Map(Object.entries(
@@ -1332,30 +1336,27 @@
             + unavailableNote
             + '<p class="rest-adjustment-method">Barème expérimental : pluie ≥2 mm/h avec probabilité ≥60 % (−0,5 à −1 %) ; vent (vent moyen ou rafales, sans cumul) −0,5 à −1 % ; température &lt;0 °C ou &gt;32 °C (−0,5 %). Pénalité totale plafonnée à −2 %. Aucun bonus météo. Calibration à venir.</p></section>';
         };
-        const renderBasePoissonMarketBlock = (expected, market) => {
-          const lambdaHome = Number(expected?.lambda_home);
-          const lambdaAway = Number(expected?.lambda_away);
-          const valid = Number.isFinite(lambdaHome) && lambdaHome >= 0 && Number.isFinite(lambdaAway) && lambdaAway >= 0;
-          const fmt = value => Number.isFinite(value) ? (value * 100).toFixed(2).replace(".", ",") + " %" : "Indisponible";
-          if (!valid) return '<div class="base-v2-poisson-market" style="margin:10px 0;padding:10px;border:1px solid #dce8f3;border-radius:9px;background:#f5f9fe"><b style="color:#315f87">V2 λ base · Poisson pur</b><p class="match-detail-empty">Probabilité indisponible : λ de base non calculables.</p></div>';
-          const total = lambdaHome + lambdaAway;
-          const tail = minimum => {
-            const base = Math.exp(-total);
-            let cumulative = 0, term = 1;
-            for (let goals = 0; goals < minimum; goals += 1) {
-              if (goals > 0) term *= total / goals;
-              cumulative += base * term;
-            }
-            return Math.max(0, Math.min(1, 1 - cumulative));
-          };
-          const probability = market === "o15" ? tail(2) : market === "o25" ? tail(3) : (1 - Math.exp(-lambdaHome)) * (1 - Math.exp(-lambdaAway));
+        const renderHistoricalBaseV2 = (target, matchId, market) => {
+          if (!target) return;
+          const record = historicalV2Index.get(matchId), marketRecord = record?.markets?.[market];
+          const section = document.createElement("section");
+          section.className = "over15-v2-design";
           const label = market === "o15" ? "O1.5" : market === "o25" ? "O2.5" : "BTTS";
-          return '<div class="base-v2-poisson-market" style="margin:10px 0;padding:10px;border:1px solid #cfe0f1;border-radius:9px;background:#f5f9fe">'
-            + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b style="color:#315f87">V2 λ base · Poisson pur</b><span style="font-size:.68rem;color:#315f87">Sans seuil · sans ajustement</span></div>'
-            + '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;text-align:center">'
-            + '<div><span style="font-size:.72rem;color:#16803c">OUI · ' + label + '</span><b style="display:block;font-size:1.05rem;color:#173f68">' + fmt(probability) + '</b></div>'
-            + '<div><span style="font-size:.72rem;color:#b42318">NON · ' + label + '</span><b style="display:block;font-size:1.05rem;color:#52677f">' + fmt(1 - probability) + '</b></div></div>'
-            + '<div style="margin-top:7px;text-align:center;font-size:.68rem;color:#71849a">λ domicile : ' + lambdaHome.toFixed(2).replace(".", ",") + ' · λ extérieur : ' + lambdaAway.toFixed(2).replace(".", ",") + ' · λ total : ' + total.toFixed(2).replace(".", ",") + '</div></div>';
+          const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
+          const header = '<header class="over15-v2-design-head"><strong>V2 HISTORIQUE · <span style="color:#315f87">λ BASE</span></strong><span>Poisson pur · ' + label + '</span></header>';
+          if (!record || record.status !== "available" || !marketRecord || !Number.isFinite(Number(marketRecord.probability_yes)) || !Number.isFinite(Number(marketRecord.probability_no))) {
+            const reason = record?.reason || "historique_indisponible_pour_ce_match";
+            section.innerHTML = header + '<p class="match-detail-empty">Résultat historique V2 indisponible : ' + escapeHtml(String(reason).replaceAll("_", " ")) + '.</p><footer class="over15-v2-design-foot"><span>Source : historical-v2-predictions.json</span><span>Sans seuil · sans ajustement · non calibré</span></footer>';
+            target.appendChild(section); return;
+          }
+          const yes = Number(marketRecord.probability_yes), no = Number(marketRecord.probability_no);
+          const samples = record.lambda_samples || {};
+          section.innerHTML = header
+            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
+            + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
+            + '<footer class="over15-v2-design-foot"><span>Échantillons : domicile ' + Number(samples.home_venue || 0) + '/5 · extérieur ' + Number(samples.away_venue || 0) + '/5 · compétition ' + Number(samples.competition || 0) + '/80</span><span>λ dom. : ' + fmt(record.lambda_home) + ' · λ ext. : ' + fmt(record.lambda_away) + ' · λ total : ' + fmt(record.lambda_total) + '</span></footer>'
+            + '<footer class="over15-v2-design-foot" style="padding-top:0"><span>Fichier indépendant : historical-v2-predictions.json</span><span>Poisson indépendant · sans seuil · sans ajustement · non calibré</span></footer>';
+          target.appendChild(section);
         };
         const renderO15V2Poisson = (target, index, matchId) => {
           if (!target) return;
@@ -1372,7 +1373,6 @@
             section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · +1,5 buts</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(reason.replaceAll("_", " ")) + '.</p>'
               + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 65 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
-            section.innerHTML += renderBasePoissonMarketBlock(expected, "o15");
             target.appendChild(section);
             return;
           }
@@ -1407,7 +1407,6 @@
             + '<li>OUI si P(OUI) ≥ 65 % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et 65 % exclu.</li>'
                          + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></details>';
-          section.innerHTML += renderBasePoissonMarketBlock(expected, "o15");
           target.appendChild(section);
           const weatherSlot = section.querySelector(".weather-adjustment-slot");
           if (weatherSlot) {
@@ -1432,7 +1431,6 @@
             section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · +2,5 buts</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(reason.replaceAll("_", " ")) + '.</p>'
               + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 65 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
-            section.innerHTML += renderBasePoissonMarketBlock(expected, "o25");
             target.appendChild(section);
             return;
           }
@@ -1466,7 +1464,6 @@
             + '<li>OUI si P(OUI) ≥ 65 % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et 65 % exclu.</li>'
                          + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></details>';
-          section.innerHTML += renderBasePoissonMarketBlock(expected, "o25");
           target.appendChild(section);
           const weatherSlot = section.querySelector(".weather-adjustment-slot");
           if (weatherSlot) {
@@ -1490,7 +1487,6 @@
             section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · les deux équipes marquent</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(String(reason).replaceAll("_", " ")) + '.</p>'
               + '<footer class="over15-v2-design-foot"><span>Seuil : <b>65 %</b></span><span>Modèle indépendant · non calibré</span></footer>';
-            section.innerHTML += renderBasePoissonMarketBlock(expected, "btts");
             target.appendChild(section); return;
           }
           const threshold = 65;
@@ -1518,7 +1514,6 @@
             + '<li>Seuil OUI : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li>'
                          + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></details>';
-          section.innerHTML += renderBasePoissonMarketBlock(expected, "btts");
           target.appendChild(section);
           const weatherSlot = section.querySelector(".weather-adjustment-slot");
           if (weatherSlot) {
@@ -1540,6 +1535,7 @@
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
+        renderHistoricalBaseV2(pronostics, selectedPredictionKey, "o15");
         const renderO15AdjustedEngine = (index, engineLabel, includeDynamics) => {
           const record = index.get(selectedPredictionKey);
           const section = document.createElement("section");
@@ -1590,6 +1586,7 @@
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         renderO25V2Poisson(pronosticsOver25, o25V2Index, selectedPredictionKey);
+        renderHistoricalBaseV2(pronosticsOver25, selectedPredictionKey, "o25");
         // V2.2 retiré de l’affichage public.
         // V2.3 retiré de l’affichage public.
         renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 75, "team_scored_count", [
@@ -1605,6 +1602,7 @@
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         renderBttsV2Poisson(pronosticsBtts, bttsV2Index, selectedPredictionKey);
+        renderHistoricalBaseV2(pronosticsBtts, selectedPredictionKey, "btts");
         // V2.2 retiré de l’affichage public.
         // V2.3 retiré de l’affichage public.
         const renderOverUnderV2 = (panel, marketKey, label) => {
