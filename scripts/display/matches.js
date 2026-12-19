@@ -1565,8 +1565,8 @@
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
-        renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
         renderHistoricalBaseV2(pronostics, selectedPredictionKey, "o15");
+        renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
         const renderO15AdjustedEngine = (index, engineLabel, includeDynamics) => {
           const record = index.get(selectedPredictionKey);
           const section = document.createElement("section");
