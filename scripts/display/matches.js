@@ -1351,8 +1351,8 @@
             target.appendChild(section); return;
           }
           const yes = Number(marketRecord.probability_yes), no = Number(marketRecord.probability_no);
-           const verdictProbability = decision === "OUI" ? yes : decision === "NON" ? no : Math.max(yes, no);
-           const decision = yes >= 65 ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
+          const decision = yes >= 65 ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
+          const verdictProbability = decision === "OUI" ? yes : decision === "NON" ? no : Math.max(yes, no);
           const lambdaHome = Number(record.lambda_home), lambdaAway = Number(record.lambda_away);
           const lambdaTotal = Number(record.lambda_total);
           let formula = "", caption = "", substitution = "";
