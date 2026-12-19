@@ -3,7 +3,7 @@
   "engine": "BTTS V1",
   "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
   "market": "team_to_score",
-  "generated_at_utc": "2026-12-19T05:56:56.763638Z",
+  "generated_at_utc": "2026-12-19T06:24:46.386837Z",
   "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
   "selection_parameters": {
     "minimum_frequency_pct": 75.0,
@@ -2829,82 +2829,6 @@
       "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
       "history_sample_limit": 10
     },
-    "m_23IASm": {
-      "match_id": "m_23IASm",
-      "competition_slug": "jp-j1-league",
-      "season": "2026",
-      "kickoff_utc": "2026-12-19T06:00:00Z",
-      "home_team": "Kashima Antlers",
-      "away_team": "Tokyo Verdy",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 9,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 90.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 6,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 60.0
-        },
-        "combined_mean_pct": 75.0
-      },
-      "selection_threshold_pct": 75.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "candidate",
-      "selection_verdict": "yes",
-      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 75 %.",
-      "selection_rule": "combined_mean_gte_threshold",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-19T06:00:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
-    "m_1TmggS": {
-      "match_id": "m_1TmggS",
-      "competition_slug": "jp-j1-league",
-      "season": "2026",
-      "kickoff_utc": "2026-12-19T06:00:00Z",
-      "home_team": "Vissel Kobe",
-      "away_team": "Yokohama F.Marinos",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 9,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 90.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 7,
-          "matches_count": 10,
-          "sample_limit": 10,
-          "frequency_pct": 70.0
-        },
-        "combined_mean_pct": 80.0
-      },
-      "selection_threshold_pct": 75.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "candidate",
-      "selection_verdict": "yes",
-      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 75 %.",
-      "selection_rule": "combined_mean_gte_threshold",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-19T06:00:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
     "m_0ZWBMJ": {
       "match_id": "m_0ZWBMJ",
       "competition_slug": "jp-j1-league",
@@ -3591,9 +3515,9 @@
     }
   },
   "quality": {
-    "fixtures_received": 94,
-    "fixtures_evaluated": 94,
-    "selection_candidates": 51,
+    "fixtures_received": 92,
+    "fixtures_evaluated": 92,
+    "selection_candidates": 49,
     "below_threshold": 43,
     "selection_no_verdicts": 6,
     "selection_neutral_verdicts": 37,
@@ -3611,9 +3535,9 @@
   "fixture_quality": {
     "files_read": 12,
     "records_scanned": 100,
-    "fixtures_loaded": 94,
+    "fixtures_loaded": 92,
     "invalid_fixtures": 0,
-    "finished_or_past": 6,
+    "finished_or_past": 8,
     "duplicates": 0,
     "files_missing": 0
   }
