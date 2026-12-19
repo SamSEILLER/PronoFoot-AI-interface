@@ -1351,11 +1351,45 @@
           }
           const yes = Number(marketRecord.probability_yes), no = Number(marketRecord.probability_no);
           const samples = record.lambda_samples || {};
+          const lambdaHome = Number(record.lambda_home), lambdaAway = Number(record.lambda_away);
+          const lambdaTotal = Number(record.lambda_total);
+          let formula = "", caption = "", substitution = "";
+          if (market === "o15") {
+            formula = "P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)";
+            caption = "λtotal = λ domicile + λ extérieur = " + fmt(lambdaHome) + " + " + fmt(lambdaAway) + " = " + fmt(lambdaTotal);
+            substitution = "P(T ≥ 2) = 1 − e<sup>−" + fmt(lambdaTotal) + "</sup> × (1 + " + fmt(lambdaTotal) + ")";
+          } else if (market === "o25") {
+            formula = "P(T ≥ 3) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)";
+            caption = "λtotal = λ domicile + λ extérieur = " + fmt(lambdaHome) + " + " + fmt(lambdaAway) + " = " + fmt(lambdaTotal);
+            substitution = "P(T ≥ 3) = 1 − e<sup>−" + fmt(lambdaTotal) + "</sup> × (1 + " + fmt(lambdaTotal) + " + (" + fmt(lambdaTotal) + "² / 2))";
+          } else {
+            formula = "P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)";
+            caption = "λ domicile = " + fmt(lambdaHome) + " · λ extérieur = " + fmt(lambdaAway);
+            substitution = "P(BTTS) = (1 − e<sup>−" + fmt(lambdaHome) + "</sup>) × (1 − e<sup>−" + fmt(lambdaAway) + "</sup>)";
+          }
+          const criteria = market === "btts"
+            ? '<li>BTTS signifie que les deux équipes marquent au moins un but ; calcul par Poisson indépendant.</li>'
+            : '<li>Le marché porte sur le total de buts : OUI à partir de ' + (market === "o15" ? "2" : "3") + ' buts.</li>';
           section.innerHTML = header
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Échantillons : domicile ' + Number(samples.home_venue || 0) + '/5 · extérieur ' + Number(samples.away_venue || 0) + '/5 · compétition ' + Number(samples.competition || 0) + '/80</span><span>λ dom. : ' + fmt(record.lambda_home) + ' · λ ext. : ' + fmt(record.lambda_away) + ' · λ total : ' + fmt(record.lambda_total) + '</span></footer>'
-            + '<footer class="over15-v2-design-foot" style="padding-top:0"><span>Fichier indépendant : historical-v2-predictions.json</span><span>Poisson indépendant · sans seuil · sans ajustement · non calibré</span></footer>';
+            + '<footer class="over15-v2-design-foot"><span>Échantillons : domicile ' + Number(samples.home_venue || 0) + '/5 · extérieur ' + Number(samples.away_venue || 0) + '/5 · compétition ' + Number(samples.competition || 0) + '/80</span><span>λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · λ total : ' + fmt(lambdaTotal) + '</span></footer>'
+            + '<footer class="over15-v2-design-foot" style="padding-top:0"><span>Fichier indépendant : historical-v2-predictions.json</span><span>Poisson indépendant · sans seuil · sans ajustement · non calibré</span></footer>'
+            + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul</summary>'
+            + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — ' + (market === "btts" ? "BTTS" : market.toUpperCase()) + ' V2 HISTORIQUE</div>'
+            + '<div class="over15-poisson-formula">' + formula + '</div>'
+            + '<div class="over15-poisson-caption">' + caption + '</div>'
+            + '<div class="over15-poisson-substitution">' + substitution + '</div>'
+            + '<div class="over15-poisson-result">Probabilité calculée sans ajustement : <b>' + fmt(yes) + ' %</b></div>'
+            + '<div class="over15-poisson-lambda-note">Les λ domicile et extérieur proviennent du fichier indépendant historical-v2-predictions.json. Aucun ajustement repos ou météo n’est appliqué.</div>'
+            + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
+            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
+            + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
+            + criteria
+            + '<li>Aucun seuil de décision : la probabilité est affichée sans classement OUI / NON / NEUTRE.</li>'
+            + '<li>Aucun ajustement : λ de base historique utilisé directement.</li>'
+            + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
+            + '</ul></details>';
           target.appendChild(section);
         };
         const renderO15V2Poisson = (target, index, matchId) => {
