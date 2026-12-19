@@ -330,7 +330,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
  const MARKET_NAMES={o15:"O15 (plus de 1,5 but)",o25:"O25 (plus de 2,5 buts)",btts:"BTTS (les deux équipes marquent)"};
  const ENGINE_NAMES={v1:"V1 (Frq.)",v2base:"V2 (λ base)",v2:"V2 (Conf.)"};
  const state={market:["o15"],engine:["v1"],status:"all",season:"all",page:1,pageSize:20,matches:[],summary:null,bestEngines:{}};
- const ENGINE_ORDER=["v1","v2"];
+ const ENGINE_ORDER=["v1","v2base","v2"];
  const MARKET_ORDER=["o15","o25","btts"];
  const fmtInt=n=>Number(n||0).toLocaleString("fr-FR");
  const fmtPct=n=>n===null||n===undefined?"—":Number(n).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
@@ -721,7 +721,12 @@ thead th.group-start{border-left:1px solid #ffffff35}
    for(const [market,sourceMarket] of Object.entries(baseV2MarketMap)){
     const probabilities=item.markets?.[sourceMarket]||{};
     const available=item.status==="available"&&Number.isFinite(probabilities.probability_yes)&&Number.isFinite(probabilities.probability_no);
-    const record={market,engine:"v2base",match_id:id,competition:item.competition_slug,season:item.season,home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,forecast:null,probability_yes:available?probabilities.probability_yes:null,probability_no:available?probabilities.probability_no:null,snapshot_status:available?"available":"unavailable",actual,correct:null,lambda_home:item.lambda_home,lambda_away:item.lambda_away,lambda_total:item.lambda_total,lambda_samples:item.lambda_samples||{},reason:item.reason||null,metric_type:"independent_poisson_probability_no_selection"};
+    const probabilityYes=available?probabilities.probability_yes:null;
+    // Même règle de sélection que V2 confirmé : OUI dès 65 %, NON strictement sous 40 %, sinon NEUTRE.
+    const forecast=!available?null:probabilityYes>=65?"yes":probabilityYes<40?"no":"neutral";
+    const outcome=actual?(market==="o15"?(actual.home_score+actual.away_score>=2?"yes":"no"):market==="o25"?(actual.home_score+actual.away_score>=3?"yes":"no"):(actual.home_score>0&&actual.away_score>0?"yes":"no")):null;
+    const correct=["yes","no"].includes(forecast)&&outcome?forecast===outcome:null;
+    const record={market,engine:"v2base",match_id:id,competition:item.competition_slug,season:item.season,home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,forecast,probability_yes:probabilityYes,probability_no:available?probabilities.probability_no:null,snapshot_status:available?"available":"unavailable",actual,correct,selection_threshold_pct:65,no_threshold_pct:60,selection_rule:"oui_si_probability_yes_gte_65_non_si_probability_yes_lt_40_sinon_neutre",lambda_home:item.lambda_home,lambda_away:item.lambda_away,lambda_total:item.lambda_total,lambda_samples:item.lambda_samples||{},reason:item.reason||null,metric_type:"independent_poisson_probability_with_v2_selection_thresholds"};
     const key=market+":v2base",existing=match.byKey[key];
     if(existing){const index=match.records.indexOf(existing);if(index>=0)match.records[index]=record;}
     else match.records.push(record);
