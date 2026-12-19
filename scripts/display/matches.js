@@ -1343,13 +1343,15 @@
           section.className = "over15-v2-design";
           const label = market === "o15" ? "O1.5" : market === "o25" ? "O2.5" : "BTTS";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
-          const header = '<header class="over15-v2-design-head"><strong>V2 HISTORIQUE · <span style="color:#315f87">λ BASE</span></strong><span>Poisson pur · ' + (market === "o15" ? "+1,5 buts" : market === "o25" ? "+2,5 buts" : "BTTS") + '</span></header>';
+          const engineLabel = market === "o15" ? "O15 V2 HIST." : market === "o25" ? "O25 V2 HIST." : "BTTS V2 HIST.";
+          const header = decision => '<header class="over15-v2-design-head"><strong>' + engineLabel + ' · <span style="color:' + (decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b") + '">' + decision + '</span> · <span style="color:#315f87">λ BASE</span></strong><span>Poisson pur · ' + (market === "o15" ? "+1,5 buts" : market === "o25" ? "+2,5 buts" : "BTTS") + '</span></header>';
           if (!record || record.status !== "available" || !marketRecord || !Number.isFinite(Number(marketRecord.probability_yes)) || !Number.isFinite(Number(marketRecord.probability_no))) {
             const reason = record?.reason || "historique_indisponible_pour_ce_match";
-            section.innerHTML = header + '<p class="match-detail-empty">Résultat historique V2 indisponible : ' + escapeHtml(String(reason).replaceAll("_", " ")) + '.</p><footer class="over15-v2-design-foot"><span>Source : historical-v2-predictions.json</span><span>Sans seuil · sans ajustement · non calibré</span></footer>';
+            section.innerHTML = header("INDISPONIBLE") + '<p class="match-detail-empty">Résultat historique V2 indisponible : ' + escapeHtml(String(reason).replaceAll("_", " ")) + '.</p><footer class="over15-v2-design-foot"><span>Source : historical-v2-predictions.json</span><span>Seuils : OUI ≥ 65 % · NON < 40 % · sinon NEUTRE · sans ajustement · non calibré</span></footer>';
             target.appendChild(section); return;
           }
           const yes = Number(marketRecord.probability_yes), no = Number(marketRecord.probability_no);
+           const decision = yes >= 65 ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
           const lambdaHome = Number(record.lambda_home), lambdaAway = Number(record.lambda_away);
           const lambdaTotal = Number(record.lambda_total);
           let formula = "", caption = "", substitution = "";
@@ -1366,7 +1368,7 @@
             caption = "λ domicile = " + fmt(lambdaHome) + " · λ extérieur = " + fmt(lambdaAway);
             substitution = "P(BTTS) = (1 − e<sup>−" + fmt(lambdaHome) + "</sup>) × (1 − e<sup>−" + fmt(lambdaAway) + "</sup>)";
           }
-          section.innerHTML = header
+          section.innerHTML = header(decision)
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>65,00 %</b> · λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>'
@@ -1534,9 +1536,9 @@
             + '<div class="weather-adjustment-slot"><p class="match-detail-empty">Chargement des données météo…</p></div>'
             + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
             + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
-                                                                        + '<li>BTTS = les deux équipes marquent au moins un but ; calcul par Poisson indépendant.</li>'
-            + '<li>Seuil OUI : ' + fmt(threshold) + ' % ; OUI si la probabilité atteint ou dépasse ce seuil.</li>'
-                         + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
+             + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
+             + '<li>OUI si P(OUI) ≥ 65 % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et 65 % exclu.</li>'
+             + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></details>';
           target.appendChild(section);
           const weatherSlot = section.querySelector(".weather-adjustment-slot");
