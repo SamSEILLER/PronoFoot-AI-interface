@@ -602,7 +602,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
  $("season-filter").addEventListener("change",e=>{state.season=e.target.value;state.page=1;render();});
  pageSize.addEventListener("change",e=>{state.pageSize=Number(e.target.value);state.page=1;render();});
  try{
-  const [response,v1Response,o15V1Response,o25V1Response,bttsV1Response,baseV2Response]=await Promise.all([
+  const [response,v1Response,o15V1Response,o25V1Response,bttsV1Response,baseV2Response,baseV3Response]=await Promise.all([
    fetch("./data/specialized-engine-history.json",{cache:"no-store"}),
    fetch("./data/prediction-engine-results.json",{cache:"no-store"}),
    fetch("./data/o15-v1-predictions.json",{cache:"no-store"}),
@@ -613,11 +613,11 @@ thead th.group-start{border-left:1px solid #ffffff35}
   ]);
   if(!response.ok)throw new Error("Impossible de charger les archives.");
   if(!v1Response.ok)throw new Error("Impossible de charger les calculs V1 historiques.");
-  for(const [label,result] of [["O15 V1",o15V1Response],["O25 V1",o25V1Response],["BTTS V1",bttsV1Response],["Historique V2 λ base",baseV2Response],["Historique V3 λ corrigés",arguments[5]]]){
+  for(const [label,result] of [["O15 V1",o15V1Response],["O25 V1",o25V1Response],["BTTS V1",bttsV1Response],["Historique V2 λ base",baseV2Response],["Historique V3 λ corrigés",baseV3Response]]){
    if(!result.ok)throw new Error("Impossible de charger les prédictions "+label+".");
   }
   const [archive,v1Archive,o15V1Archive,o25V1Archive,bttsV1Archive,baseV2Archive,baseV3Archive]=await Promise.all([
-   response.json(),v1Response.json(),o15V1Response.json(),o25V1Response.json(),bttsV1Response.json(),baseV2Response.json()
+   response.json(),v1Response.json(),o15V1Response.json(),o25V1Response.json(),bttsV1Response.json(),baseV2Response.json(),baseV3Response.json()
   ]);
   // Les probabilités et verdicts V2 sont lus tels qu'archivés.
   // Aucun recalcul côté interface : la source archive fait foi.
