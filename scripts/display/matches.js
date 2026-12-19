@@ -1396,7 +1396,7 @@
             && Number.isFinite(Number(record.probability_no));
           if (!available) {
             const reason = record?.reason || expected.reason || "prediction_unavailable";
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · +1,5 buts</span></header>'
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · repos · météo · +1,5 buts</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(reason.replaceAll("_", " ")) + '.</p>'
               + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 65 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
             target.appendChild(section);
@@ -1413,7 +1413,7 @@
           const lambdaHome = Number(expected.lambda_home);
           const lambdaAway = Number(expected.lambda_away);
 
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · +1,5 buts</span></header>'
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · repos · météo · +1,5 buts</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b></span>'
