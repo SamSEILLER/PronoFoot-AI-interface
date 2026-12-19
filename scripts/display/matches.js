@@ -1351,6 +1351,7 @@
             target.appendChild(section); return;
           }
           const yes = Number(marketRecord.probability_yes), no = Number(marketRecord.probability_no);
+           const verdictProbability = decision === "OUI" ? yes : decision === "NON" ? no : Math.max(yes, no);
            const decision = yes >= 65 ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
           const lambdaHome = Number(record.lambda_home), lambdaAway = Number(record.lambda_away);
           const lambdaTotal = Number(record.lambda_total);
@@ -1369,6 +1370,7 @@
             substitution = "P(BTTS) = (1 − e<sup>−" + fmt(lambdaHome) + "</sup>) × (1 − e<sup>−" + fmt(lambdaAway) + "</sup>)";
           }
           section.innerHTML = header(decision)
+             + '<div class="over15-v2-design-verdict" style="margin:8px 12px;padding:7px 10px;border-radius:8px;background:#f8fafc;text-align:center;color:#334e68;font-size:12px"><b>' + decision + '</b> · probabilité associée : <strong>' + fmt(verdictProbability) + ' %</strong></div>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>65,00 %</b> · λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>'
