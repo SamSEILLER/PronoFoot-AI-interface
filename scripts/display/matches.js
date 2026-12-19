@@ -1421,7 +1421,6 @@
           const section = document.createElement("section");
           section.className = "over15-v2-design";
           const expected = record?.expected_goals || {};
-          const samples = expected.samples || {};
           const available = record?.status === "available"
             && Number.isFinite(Number(record.probability_yes))
             && Number.isFinite(Number(record.probability_no));
@@ -1476,7 +1475,6 @@
           if (!target) return;
           const record = index.get(matchId);
           const expected = record?.expected_goals || {};
-          const samples = expected.samples || {};
           const yes = Number(record?.probability_yes), no = Number(record?.probability_no);
           const available = record?.status === "available" && Number.isFinite(yes) && Number.isFinite(no);
           const section = document.createElement("section");
