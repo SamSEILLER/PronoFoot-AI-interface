@@ -1343,7 +1343,7 @@
           section.className = "over15-v2-design";
           const label = market === "o15" ? "O1.5" : market === "o25" ? "O2.5" : "BTTS";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
-          const header = '<header class="over15-v2-design-head"><strong>V2 HISTORIQUE · <span style="color:#315f87">λ BASE</span></strong><span>Poisson pur · ' + label + '</span></header>';
+          const header = '<header class="over15-v2-design-head"><strong>V2 HISTORIQUE · <span style="color:#315f87">λ BASE</span></strong><span>Poisson pur · ' + (market === "o15" ? "+1,5 buts" : market === "o25" ? "+2,5 buts" : "BTTS") + '</span></header>';
           if (!record || record.status !== "available" || !marketRecord || !Number.isFinite(Number(marketRecord.probability_yes)) || !Number.isFinite(Number(marketRecord.probability_no))) {
             const reason = record?.reason || "historique_indisponible_pour_ce_match";
             section.innerHTML = header + '<p class="match-detail-empty">Résultat historique V2 indisponible : ' + escapeHtml(String(reason).replaceAll("_", " ")) + '.</p><footer class="over15-v2-design-foot"><span>Source : historical-v2-predictions.json</span><span>Sans seuil · sans ajustement · non calibré</span></footer>';
