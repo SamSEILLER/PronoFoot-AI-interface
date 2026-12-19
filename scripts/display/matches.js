@@ -1410,7 +1410,7 @@
           const no = Number(record.probability_no);
           const threshold = 65;
           const decision = record.selection || "INDISPONIBLE";
-           const verdictProbability = yes;
+           const verdictProbability = decision === "NEUTRE" ? (yes + no) / 2 : yes;
           const isYes = decision === "OUI";
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
@@ -1469,7 +1469,7 @@
           const no = Number(record.probability_no);
           const threshold = 65;
           const decision = record.selection || "INDISPONIBLE";
-           const verdictProbability = yes;
+           const verdictProbability = decision === "NEUTRE" ? (yes + no) / 2 : yes;
           const isYes = decision === "OUI";
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
