@@ -1410,6 +1410,7 @@
           const no = Number(record.probability_no);
           const threshold = 65;
           const decision = record.selection || "INDISPONIBLE";
+           const verdictProbability = decision === "OUI" ? yes : decision === "NON" ? no : Math.max(yes, no);
           const isYes = decision === "OUI";
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
@@ -1418,6 +1419,7 @@
           const lambdaAway = Number(expected.lambda_away);
 
           section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · repos · météo · +1,5 buts</span></header>'
+             + '<div style="margin:8px 12px;padding:7px 10px;border-radius:8px;background:#f8fafc;text-align:center;color:#334e68;font-size:12px"><b>' + decision + '</b> · probabilité associée : <strong>' + fmt(verdictProbability) + ' %</strong></div>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b></span>'
@@ -1467,6 +1469,7 @@
           const no = Number(record.probability_no);
           const threshold = 65;
           const decision = record.selection || "INDISPONIBLE";
+           const verdictProbability = decision === "OUI" ? yes : decision === "NON" ? no : Math.max(yes, no);
           const isYes = decision === "OUI";
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
@@ -1474,6 +1477,7 @@
           const lambdaAway = Number(expected.lambda_away);
 
           section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · repos · météo · +2,5 buts</span></header>'
+             + '<div style="margin:8px 12px;padding:7px 10px;border-radius:8px;background:#f8fafc;text-align:center;color:#334e68;font-size:12px"><b>' + decision + '</b> · probabilité associée : <strong>' + fmt(verdictProbability) + ' %</strong></div>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b></span>'
@@ -1519,11 +1523,13 @@
           }
           const threshold = 65;
           const decision = record.selection || "INDISPONIBLE";
+           const verdictProbability = decision === "OUI" ? yes : decision === "NON" ? no : Math.max(yes, no);
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lh = Number(expected.lambda_home), la = Number(expected.lambda_away);
 
           section.innerHTML = '<header class="over15-v2-design-head"><strong>BTTS V2 · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · repos · météo · les deux équipes marquent</span></header>'
+             + '<div style="margin:8px 12px;padding:7px 10px;border-radius:8px;background:#f8fafc;text-align:center;color:#334e68;font-size:12px"><b>' + decision + '</b> · probabilité associée : <strong>' + fmt(verdictProbability) + ' %</strong></div>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="BTTS OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b></span><span>λ dom. : ' + fmt(lh) + ' · λ ext. : ' + fmt(la) + ' · Poisson indépendant · non calibré</span></footer>'
