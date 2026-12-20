@@ -338,24 +338,19 @@ thead th.group-start{border-left:1px solid #ffffff35}
   const records=Array.isArray(archive.records)?archive.records:[];
   // Recalculer les indicateurs depuis les prédictions évaluées, sans dépendre
   // d'un résumé JSON potentiellement ancien ou incohérent.
-  // Comparaison équitable : chaque moteur est évalué sur les mêmes
-  // identifiants de matchs terminés, avec un verdict disponible pour les 4.
-  const comparableByMarket={};
+  // Chaque moteur est évalué sur ses propres pronostics terminés et vérifiables.
+  // Les archives des moteurs étant indépendantes, aucun match commun aux 4
+  // moteurs n'est exigé pour afficher un taux de réussite individuel.
+  const byMarketAndEngine={};
   for(const market of MARKET_ORDER){
-   const byEngine=Object.fromEntries(ENGINE_ORDER.map(id=>[id,new Map(
+   byMarketAndEngine[market]=Object.fromEntries(ENGINE_ORDER.map(id=>[id,
     records.filter(r=>r.market===market&&r.engine===id&&r.match_id)
-     .map(r=>[r.match_id,r])
-   )]));
-   const commonIds=[...byEngine[ENGINE_ORDER[0]].keys()].filter(matchId=>
-    ENGINE_ORDER.every(id=>typeof byEngine[id].get(matchId)?.correct==="boolean")
-   );
-   comparableByMarket[market]={byEngine,commonIds};
+   ]));
   }
   const rowsByEngine=ENGINE_ORDER.map(id=>({id,cells:MARKET_ORDER.map(market=>{
-   const comparison=comparableByMarket[market];
-   const subset=comparison.commonIds.map(matchId=>comparison.byEngine[id].get(matchId));
+   const subset=byMarketAndEngine[market][id].filter(r=>typeof r.correct==="boolean");
    const correct=subset.filter(r=>r.correct===true).length;
-   const snapshots=records.filter(r=>r.market===market&&r.engine===id).length;
+   const snapshots=byMarketAndEngine[market][id].length;
    return {evaluated:subset.length,correct,snapshots,rate:subset.length?100*correct/subset.length:null};
   })}));
   const matchesById=new Map();
