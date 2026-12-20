@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-20T09:36:40.781939Z",
+  "generated_at_utc": "2026-12-20T14:31:41.999840Z",
   "description": "Source unique pré-calculée V1/V2 pour matchs futurs et archives historiques. Les pages web affichent ces résultats sans recalcul métier.",
   "engines": {
     "v1": {
@@ -23,8 +23,8 @@
   "archive_v1_backfilled": 38,
   "counts": {
     "total_matches": 484,
-    "future_matches": 96,
-    "historical_matches": 388
+    "future_matches": 87,
+    "historical_matches": 397
   },
   "matches": [
     {
@@ -34748,21 +34748,21 @@
       "kickoff_utc": "2026-12-20T11:30:00Z",
       "home_team": "Fiorentina",
       "away_team": "Bologna",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 87.42,
-              "probability_no": 12.58,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 65.75,
               "probability_no": 34.25,
               "prediction": "OUI",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 87.42,
+              "probability_no": 12.58,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 59.61,
@@ -34772,19 +34772,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-20T09:31:51.732363Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -34796,21 +34792,21 @@
       "kickoff_utc": "2026-12-20T12:30:00Z",
       "home_team": "Standard Liège",
       "away_team": "Anderlecht",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 45.38,
-              "probability_no": 54.62,
-              "prediction": "NEUTRE",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 19.29,
               "probability_no": 80.71,
               "prediction": "NON",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 45.38,
+              "probability_no": 54.62,
+              "prediction": "NEUTRE",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 23.8,
@@ -34820,19 +34816,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-20T09:31:51.732363Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -34844,21 +34836,21 @@
       "kickoff_utc": "2026-12-20T13:00:00Z",
       "home_team": "Rayo Vallecano",
       "away_team": "Málaga",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 67.98,
-              "probability_no": 32.02,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 39.84,
               "probability_no": 60.16,
               "prediction": "NON",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 67.98,
+              "probability_no": 32.02,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 43.68,
@@ -34868,19 +34860,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-20T09:31:51.732363Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -34892,21 +34880,21 @@
       "kickoff_utc": "2026-12-20T14:00:00Z",
       "home_team": "Nottingham Forest",
       "away_team": "Everton",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 63.44,
-              "probability_no": 36.56,
-              "prediction": "NEUTRE",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 35.04,
               "probability_no": 64.96,
               "prediction": "NON",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 63.44,
+              "probability_no": 36.56,
+              "prediction": "NEUTRE",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 32.01,
@@ -34916,19 +34904,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-20T09:31:51.732363Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -34940,21 +34924,21 @@
       "kickoff_utc": "2026-12-20T14:00:00Z",
       "home_team": "Brighton & Hove Albion",
       "away_team": "Ipswich Town",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 93.11,
-              "probability_no": 6.89,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 75.61,
               "probability_no": 24.39,
               "prediction": "OUI",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 93.11,
+              "probability_no": 6.89,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 28.28,
@@ -34964,19 +34948,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-20T09:31:51.732363Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -34988,21 +34968,21 @@
       "kickoff_utc": "2026-12-20T14:00:00Z",
       "home_team": "Sunderland",
       "away_team": "Crystal Palace",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 70.78,
-              "probability_no": 29.22,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 43.22,
               "probability_no": 56.78,
               "prediction": "NEUTRE",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 70.78,
+              "probability_no": 29.22,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 49.61,
@@ -35012,19 +34992,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-20T09:31:51.732363Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -35036,21 +35012,21 @@
       "kickoff_utc": "2026-12-20T14:00:00Z",
       "home_team": "Torino",
       "away_team": "Cagliari",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 92.69,
-              "probability_no": 7.31,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 74.83,
               "probability_no": 25.17,
               "prediction": "OUI",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 92.69,
+              "probability_no": 7.31,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 61.37,
@@ -35060,19 +35036,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-20T09:31:51.732363Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -35084,21 +35056,21 @@
       "kickoff_utc": "2026-12-20T14:00:00Z",
       "home_team": "Venezia",
       "away_team": "Monza",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 65.38,
-              "probability_no": 34.62,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 37.2,
               "probability_no": 62.8,
               "prediction": "NON",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 65.38,
+              "probability_no": 34.62,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 38.66,
@@ -35108,19 +35080,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-20T09:31:51.732363Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -35132,21 +35100,21 @@
       "kickoff_utc": "2026-12-20T14:30:00Z",
       "home_team": "Freiburg",
       "away_team": "VfB Stuttgart",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 83.78,
-              "probability_no": 16.22,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 60.1,
               "probability_no": 39.9,
               "prediction": "NEUTRE",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 83.78,
+              "probability_no": 16.22,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 62.34,
@@ -35156,19 +35124,15 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-20T09:31:51.732363Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       },
       "actual": null
@@ -35211,7 +35175,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35259,7 +35223,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35307,7 +35271,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35355,7 +35319,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35403,7 +35367,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35451,7 +35415,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35499,7 +35463,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35547,7 +35511,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35595,7 +35559,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35643,7 +35607,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35691,7 +35655,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35739,7 +35703,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35787,7 +35751,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35835,7 +35799,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35883,7 +35847,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35931,7 +35895,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -35979,7 +35943,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36027,7 +35991,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36075,7 +36039,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36123,7 +36087,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36171,7 +36135,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36219,7 +36183,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36267,7 +36231,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36315,7 +36279,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36363,7 +36327,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36411,7 +36375,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36459,7 +36423,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36507,7 +36471,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36555,7 +36519,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36603,7 +36567,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36651,7 +36615,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36699,7 +36663,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36747,7 +36711,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36795,7 +36759,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36843,7 +36807,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36891,7 +36855,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36939,7 +36903,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -36987,7 +36951,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37035,7 +36999,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37083,7 +37047,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37131,7 +37095,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37179,7 +37143,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37227,7 +37191,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37275,7 +37239,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37323,7 +37287,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37371,7 +37335,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37419,7 +37383,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37467,7 +37431,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37515,7 +37479,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37563,7 +37527,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37611,7 +37575,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37659,7 +37623,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37707,7 +37671,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37755,7 +37719,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37803,7 +37767,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37851,7 +37815,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37899,7 +37863,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37947,7 +37911,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -37995,7 +37959,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38043,7 +38007,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38091,7 +38055,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38139,7 +38103,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38187,7 +38151,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38235,7 +38199,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38283,7 +38247,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38331,7 +38295,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38379,7 +38343,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38427,7 +38391,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38475,7 +38439,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38523,7 +38487,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38571,7 +38535,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38619,7 +38583,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38667,7 +38631,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38715,7 +38679,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38763,7 +38727,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38811,7 +38775,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38859,7 +38823,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38907,7 +38871,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -38955,7 +38919,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -39003,7 +38967,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -39051,7 +39015,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -39099,7 +39063,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -39147,7 +39111,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -39195,7 +39159,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -39243,7 +39207,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -39291,7 +39255,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
@@ -39339,7 +39303,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-20T09:36:39.434789Z"
+          "snapshot_at_utc": "2026-12-20T14:31:40.774539Z"
         },
         "v1": {
           "prediction": null,
