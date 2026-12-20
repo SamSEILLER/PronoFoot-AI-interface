@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at_utc": "2026-12-19T19:32:39.036995Z",
+  "generated_at_utc": "2026-12-20T05:53:54.173740Z",
   "description": "Source unique pré-calculée V1/V2 pour matchs futurs et archives historiques. Les pages web affichent ces résultats sans recalcul métier.",
   "engines": {
     "v1": {
@@ -20,11 +20,11 @@
     "over_2_5",
     "btts"
   ],
-  "archive_v1_backfilled": 32,
+  "archive_v1_backfilled": 38,
   "counts": {
-    "total_matches": 413,
-    "future_matches": 72,
-    "historical_matches": 341
+    "total_matches": 442,
+    "future_matches": 96,
+    "historical_matches": 346
   },
   "matches": [
     {
@@ -30464,12 +30464,71 @@
           "calibration_status": "not_calibrated"
         },
         "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
+          "prediction": {
+            "over_1_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 65.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 55.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 60.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches_reconstructed_at_kickoff",
+          "snapshot_stage": "historical_backfill"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": 0,
+        "away_score": 1
+      }
     },
     {
       "match_id": "m_1cTvKm",
@@ -30478,21 +30537,21 @@
       "kickoff_utc": "2026-12-19T19:45:00Z",
       "home_team": "Roma",
       "away_team": "Juventus",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 87.34,
-              "probability_no": 12.66,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 65.61,
               "probability_no": 34.39,
               "prediction": "OUI",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 87.34,
+              "probability_no": 12.66,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 41.7,
@@ -30502,22 +30561,77 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 90.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 10,
+                "percentage": 100,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 65.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 6,
+                "percentage": 60,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 40.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 3,
+                "percentage": 30,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches_reconstructed_at_kickoff",
+          "snapshot_stage": "historical_backfill"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": 0,
+        "away_score": 3
+      }
     },
     {
       "match_id": "m_0HtrBX",
@@ -30526,21 +30640,21 @@
       "kickoff_utc": "2026-12-19T19:45:00Z",
       "home_team": "Lommel",
       "away_team": "RAAL La Louvière",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 42.6,
-              "probability_no": 57.4,
-              "prediction": "NEUTRE",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 17.3,
               "probability_no": 82.7,
               "prediction": "NON",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 42.6,
+              "probability_no": 57.4,
+              "prediction": "NEUTRE",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 23.93,
@@ -30550,22 +30664,77 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 80.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 60.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 40.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 3,
+                "percentage": 30,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches_reconstructed_at_kickoff",
+          "snapshot_stage": "historical_backfill"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": 3,
+        "away_score": 3
+      }
     },
     {
       "match_id": "m_2IgIMQ",
@@ -30574,21 +30743,21 @@
       "kickoff_utc": "2026-12-19T19:45:00Z",
       "home_team": "Sporting Charleroi",
       "away_team": "Genk",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 82.42,
-              "probability_no": 17.58,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 58.11,
               "probability_no": 41.89,
               "prediction": "NEUTRE",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 82.42,
+              "probability_no": 17.58,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 50.98,
@@ -30598,22 +30767,77 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "prediction": {
+            "over_1_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 70.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 60.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 40.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 3,
+                "percentage": 30,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches_reconstructed_at_kickoff",
+          "snapshot_stage": "historical_backfill"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": 2,
+        "away_score": 3
+      }
     },
     {
       "match_id": "m_1EKkEJ",
@@ -30622,21 +30846,21 @@
       "kickoff_utc": "2026-12-19T20:00:00Z",
       "home_team": "Barcelona",
       "away_team": "Real Sociedad",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 100.0,
-              "probability_no": 0.0,
-              "prediction": "OUI",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 100.0,
               "probability_no": 0.0,
               "prediction": "OUI",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 100.0,
+              "probability_no": 0.0,
+              "prediction": "OUI",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 92.12,
@@ -30646,22 +30870,77 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "prediction": {
+            "over_1_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 95.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 10,
+                "percentage": 100,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 9,
+                "percentage": 90,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 90.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 10,
+                "percentage": 100,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "yes",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 75.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 8,
+                "percentage": 80,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches_reconstructed_at_kickoff",
+          "snapshot_stage": "historical_backfill"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": 3,
+        "away_score": 0
+      }
     },
     {
       "match_id": "m_0Jy20t",
@@ -30670,21 +30949,21 @@
       "kickoff_utc": "2026-12-19T20:30:00Z",
       "home_team": "Arouca",
       "away_team": "Casa Pia AC",
-      "historical": false,
+      "historical": true,
       "engines": {
         "v2": {
           "prediction": {
-            "over_1_5": {
-              "probability_yes": 34.55,
-              "probability_no": 65.45,
-              "prediction": "NON",
-              "threshold": 65.0
-            },
             "over_2_5": {
               "probability_yes": 12.13,
               "probability_no": 87.87,
               "prediction": "NON",
               "threshold": 65.0
+            },
+            "over_1_5": {
+              "probability_yes": 34.55,
+              "probability_no": 65.45,
+              "prediction": "NON",
+              "threshold": 65
             },
             "btts": {
               "probability_yes": 20.76,
@@ -30694,22 +30973,77 @@
             }
           },
           "calculation_status": "available",
+          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z",
           "model": "shared_base_lambdas_v1",
-          "thresholds": {
-            "over_1_5": 65.0,
-            "over_2_5": 65.0,
-            "btts": 65.0
-          },
-          "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "thresholds": {},
+          "calibration_status": "not_calibrated"
         },
         "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "prediction": {
+            "over_1_5": {
+              "status": "neutral",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 55.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 7,
+                "percentage": 70,
+                "status": "available"
+              }
+            },
+            "over_2_5": {
+              "status": "no",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 30.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 3,
+                "percentage": 30,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 3,
+                "percentage": 30,
+                "status": "available"
+              }
+            },
+            "btts": {
+              "status": "no",
+              "threshold": 75,
+              "no_threshold": 50,
+              "combined_mean_pct": 45.0,
+              "home_frequency": {
+                "matches": 10,
+                "count": 4,
+                "percentage": 40,
+                "status": "available"
+              },
+              "away_frequency": {
+                "matches": 10,
+                "count": 5,
+                "percentage": 50,
+                "status": "available"
+              }
+            }
+          },
+          "calculation_status": "available",
+          "source": "same_competition_season_last_10_finished_matches_reconstructed_at_kickoff",
+          "snapshot_stage": "historical_backfill"
         }
       },
-      "actual": null
+      "actual": {
+        "home_score": 1,
+        "away_score": 1
+      }
     },
     {
       "match_id": "m_05d7pu",
@@ -30723,20 +31057,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 87.75,
-              "probability_no": 12.25,
+              "probability_yes": 87.42,
+              "probability_no": 12.58,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 66.28,
-              "probability_no": 33.72,
+              "probability_yes": 65.75,
+              "probability_no": 34.25,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 59.41,
-              "probability_no": 40.59,
+              "probability_yes": 59.61,
+              "probability_no": 40.39,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -30749,7 +31083,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -30771,20 +31105,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 46.2,
-              "probability_no": 53.8,
+              "probability_yes": 45.38,
+              "probability_no": 54.62,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 19.9,
-              "probability_no": 80.1,
+              "probability_yes": 19.29,
+              "probability_no": 80.71,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 24.6,
-              "probability_no": 75.4,
+              "probability_yes": 23.8,
+              "probability_no": 76.2,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -30797,7 +31131,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -30819,20 +31153,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 67.44,
-              "probability_no": 32.56,
+              "probability_yes": 67.98,
+              "probability_no": 32.02,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 39.26,
-              "probability_no": 60.74,
+              "probability_yes": 39.84,
+              "probability_no": 60.16,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 42.67,
-              "probability_no": 57.33,
+              "probability_yes": 43.68,
+              "probability_no": 56.32,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -30845,7 +31179,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -30893,7 +31227,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -30941,7 +31275,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -30963,20 +31297,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 71.14,
-              "probability_no": 28.86,
+              "probability_yes": 70.78,
+              "probability_no": 29.22,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 43.44,
-              "probability_no": 56.56,
+              "probability_yes": 43.22,
+              "probability_no": 56.78,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 49.86,
-              "probability_no": 50.14,
+              "probability_yes": 49.61,
+              "probability_no": 50.39,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -30989,7 +31323,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31011,20 +31345,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 92.49,
-              "probability_no": 7.51,
+              "probability_yes": 92.69,
+              "probability_no": 7.31,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 74.47,
-              "probability_no": 25.53,
+              "probability_yes": 74.83,
+              "probability_no": 25.17,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 61.82,
-              "probability_no": 38.18,
+              "probability_yes": 61.37,
+              "probability_no": 38.63,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -31037,7 +31371,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31059,20 +31393,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 65.14,
-              "probability_no": 34.86,
+              "probability_yes": 65.38,
+              "probability_no": 34.62,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 36.95,
-              "probability_no": 63.05,
+              "probability_yes": 37.2,
+              "probability_no": 62.8,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 38.88,
-              "probability_no": 61.12,
+              "probability_yes": 38.66,
+              "probability_no": 61.34,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -31085,7 +31419,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31133,7 +31467,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31155,20 +31489,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 88.73,
-              "probability_no": 11.27,
+              "probability_yes": 88.18,
+              "probability_no": 11.82,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 67.89,
-              "probability_no": 32.11,
+              "probability_yes": 66.98,
+              "probability_no": 33.02,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 49.83,
-              "probability_no": 50.17,
+              "probability_yes": 48.52,
+              "probability_no": 51.48,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -31181,7 +31515,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31203,20 +31537,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 49.68,
-              "probability_no": 50.32,
+              "probability_yes": 50.53,
+              "probability_no": 49.47,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 22.57,
-              "probability_no": 77.43,
+              "probability_yes": 23.27,
+              "probability_no": 76.73,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 31.64,
-              "probability_no": 68.36,
+              "probability_yes": 32.33,
+              "probability_no": 67.67,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -31229,7 +31563,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31251,20 +31585,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 83.95,
-              "probability_no": 16.05,
+              "probability_yes": 85.11,
+              "probability_no": 14.89,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 60.35,
-              "probability_no": 39.65,
+              "probability_yes": 62.13,
+              "probability_no": 37.87,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 50.32,
-              "probability_no": 49.68,
+              "probability_yes": 51.29,
+              "probability_no": 48.71,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -31277,7 +31611,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31325,7 +31659,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31373,7 +31707,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31395,20 +31729,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 62.86,
-              "probability_no": 37.14,
+              "probability_yes": 63.29,
+              "probability_no": 36.71,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 34.44,
-              "probability_no": 65.56,
+              "probability_yes": 34.88,
+              "probability_no": 65.12,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 28.59,
-              "probability_no": 71.41,
+              "probability_yes": 28.36,
+              "probability_no": 71.64,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -31421,7 +31755,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31443,20 +31777,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 61.4,
-              "probability_no": 38.6,
+              "probability_yes": 62.71,
+              "probability_no": 37.29,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 33.13,
-              "probability_no": 66.87,
+              "probability_yes": 34.45,
+              "probability_no": 65.55,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 38.42,
-              "probability_no": 61.58,
+              "probability_yes": 38.99,
+              "probability_no": 61.01,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -31469,7 +31803,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31491,20 +31825,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 57.99,
-              "probability_no": 42.01,
+              "probability_yes": 58.78,
+              "probability_no": 41.22,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 29.74,
-              "probability_no": 70.26,
+              "probability_yes": 30.47,
+              "probability_no": 69.53,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 37.8,
-              "probability_no": 62.2,
+              "probability_yes": 38.62,
+              "probability_no": 61.38,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -31517,7 +31851,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31539,20 +31873,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 95.98,
-              "probability_no": 4.02,
+              "probability_yes": 95.38,
+              "probability_no": 4.62,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 81.21,
-              "probability_no": 18.79,
+              "probability_yes": 80.0,
+              "probability_no": 20.0,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 78.65,
-              "probability_no": 21.35,
+              "probability_yes": 77.46,
+              "probability_no": 22.54,
               "prediction": "OUI",
               "threshold": 65.0
             }
@@ -31565,7 +31899,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31587,20 +31921,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 86.37,
-              "probability_no": 13.63,
+              "probability_yes": 87.32,
+              "probability_no": 12.68,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 64.07,
-              "probability_no": 35.93,
-              "prediction": "NEUTRE",
+              "probability_yes": 65.58,
+              "probability_no": 34.42,
+              "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 62.14,
-              "probability_no": 37.86,
+              "probability_yes": 63.39,
+              "probability_no": 36.61,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -31613,7 +31947,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31635,20 +31969,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 93.8,
-              "probability_no": 6.2,
+              "probability_yes": 93.11,
+              "probability_no": 6.89,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 76.9,
-              "probability_no": 23.1,
+              "probability_yes": 75.62,
+              "probability_no": 24.38,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 75.22,
-              "probability_no": 24.78,
+              "probability_yes": 73.99,
+              "probability_no": 26.01,
               "prediction": "OUI",
               "threshold": 65.0
             }
@@ -31661,7 +31995,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31709,7 +32043,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31731,20 +32065,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 87.37,
-              "probability_no": 12.63,
+              "probability_yes": 87.28,
+              "probability_no": 12.72,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 65.66,
-              "probability_no": 34.34,
+              "probability_yes": 65.51,
+              "probability_no": 34.49,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 67.24,
-              "probability_no": 32.76,
+              "probability_yes": 67.17,
+              "probability_no": 32.83,
               "prediction": "OUI",
               "threshold": 65.0
             }
@@ -31757,7 +32091,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31779,20 +32113,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 88.41,
-              "probability_no": 11.59,
+              "probability_yes": 89.9,
+              "probability_no": 10.1,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 67.37,
-              "probability_no": 32.63,
+              "probability_yes": 69.88,
+              "probability_no": 30.12,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 26.57,
-              "probability_no": 73.43,
+              "probability_yes": 26.54,
+              "probability_no": 73.46,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -31805,7 +32139,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31827,20 +32161,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 39.77,
-              "probability_no": 60.23,
-              "prediction": "NON",
+              "probability_yes": 40.72,
+              "probability_no": 59.28,
+              "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 15.39,
-              "probability_no": 84.61,
+              "probability_yes": 16.01,
+              "probability_no": 83.99,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 11.36,
-              "probability_no": 88.64,
+              "probability_yes": 11.76,
+              "probability_no": 88.24,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -31853,7 +32187,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31881,14 +32215,14 @@
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 99.42,
-              "probability_no": 0.58,
+              "probability_yes": 100.0,
+              "probability_no": 0.0,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 77.74,
-              "probability_no": 22.26,
+              "probability_yes": 78.47,
+              "probability_no": 21.53,
               "prediction": "OUI",
               "threshold": 65.0
             }
@@ -31901,7 +32235,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31949,7 +32283,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -31971,20 +32305,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 62.96,
-              "probability_no": 37.04,
+              "probability_yes": 63.25,
+              "probability_no": 36.75,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 34.7,
-              "probability_no": 65.3,
+              "probability_yes": 35.14,
+              "probability_no": 64.86,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 40.19,
-              "probability_no": 59.81,
+              "probability_yes": 40.92,
+              "probability_no": 59.08,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -31997,7 +32331,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32019,20 +32353,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 80.01,
-              "probability_no": 19.99,
+              "probability_yes": 81.24,
+              "probability_no": 18.76,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 54.69,
-              "probability_no": 45.31,
+              "probability_yes": 56.42,
+              "probability_no": 43.58,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 51.42,
-              "probability_no": 48.58,
+              "probability_yes": 52.48,
+              "probability_no": 47.52,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -32045,7 +32379,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32067,20 +32401,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 74.76,
-              "probability_no": 25.24,
+              "probability_yes": 75.97,
+              "probability_no": 24.03,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 47.81,
-              "probability_no": 52.19,
+              "probability_yes": 49.33,
+              "probability_no": 50.67,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 53.34,
-              "probability_no": 46.66,
+              "probability_yes": 54.56,
+              "probability_no": 45.44,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -32093,7 +32427,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32115,20 +32449,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 94.27,
-              "probability_no": 5.73,
+              "probability_yes": 94.89,
+              "probability_no": 5.11,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 77.79,
-              "probability_no": 22.21,
+              "probability_yes": 79.01,
+              "probability_no": 20.99,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 41.0,
-              "probability_no": 59.0,
+              "probability_yes": 41.96,
+              "probability_no": 58.04,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -32141,7 +32475,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32189,7 +32523,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32211,20 +32545,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 82.05,
-              "probability_no": 17.95,
+              "probability_yes": 81.19,
+              "probability_no": 18.81,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 57.57,
-              "probability_no": 42.43,
+              "probability_yes": 56.33,
+              "probability_no": 43.67,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 57.19,
-              "probability_no": 42.81,
+              "probability_yes": 55.87,
+              "probability_no": 44.13,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -32237,7 +32571,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32285,7 +32619,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32333,7 +32667,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32381,7 +32715,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32429,7 +32763,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32451,21 +32785,21 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 63.49,
-              "probability_no": 36.51,
+              "probability_yes": 62.07,
+              "probability_no": 37.93,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 35.08,
-              "probability_no": 64.92,
+              "probability_yes": 33.64,
+              "probability_no": 66.36,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 40.8,
-              "probability_no": 59.2,
-              "prediction": "NEUTRE",
+              "probability_yes": 39.87,
+              "probability_no": 60.13,
+              "prediction": "NON",
               "threshold": 65.0
             }
           },
@@ -32477,7 +32811,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32499,20 +32833,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 76.26,
-              "probability_no": 23.74,
+              "probability_yes": 75.16,
+              "probability_no": 24.84,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 49.71,
-              "probability_no": 50.29,
+              "probability_yes": 48.31,
+              "probability_no": 51.69,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 54.66,
-              "probability_no": 45.34,
+              "probability_yes": 53.46,
+              "probability_no": 46.54,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -32525,7 +32859,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32573,7 +32907,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32595,20 +32929,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 49.84,
-              "probability_no": 50.16,
+              "probability_yes": 48.41,
+              "probability_no": 51.59,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 22.72,
-              "probability_no": 77.28,
+              "probability_yes": 21.58,
+              "probability_no": 78.42,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 28.17,
-              "probability_no": 71.83,
+              "probability_yes": 27.45,
+              "probability_no": 72.55,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -32621,7 +32955,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32643,20 +32977,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 86.87,
-              "probability_no": 13.13,
+              "probability_yes": 86.22,
+              "probability_no": 13.78,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 64.86,
-              "probability_no": 35.14,
+              "probability_yes": 63.83,
+              "probability_no": 36.17,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 53.88,
-              "probability_no": 46.12,
+              "probability_yes": 52.53,
+              "probability_no": 47.47,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -32669,7 +33003,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32717,7 +33051,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32739,20 +33073,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 89.37,
-              "probability_no": 10.63,
+              "probability_yes": 88.99,
+              "probability_no": 11.01,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 68.96,
-              "probability_no": 31.04,
+              "probability_yes": 68.33,
+              "probability_no": 31.67,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 23.68,
-              "probability_no": 76.32,
+              "probability_yes": 22.91,
+              "probability_no": 77.09,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -32765,7 +33099,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32813,7 +33147,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32835,20 +33169,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 85.79,
-              "probability_no": 14.21,
+              "probability_yes": 85.06,
+              "probability_no": 14.94,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 63.16,
-              "probability_no": 36.84,
+              "probability_yes": 62.03,
+              "probability_no": 37.97,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 57.18,
-              "probability_no": 42.82,
+              "probability_yes": 55.82,
+              "probability_no": 44.18,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -32861,7 +33195,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32883,20 +33217,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 90.69,
-              "probability_no": 9.31,
+              "probability_yes": 91.51,
+              "probability_no": 8.49,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 71.24,
-              "probability_no": 28.76,
+              "probability_yes": 72.68,
+              "probability_no": 27.32,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 66.21,
-              "probability_no": 33.79,
+              "probability_yes": 67.45,
+              "probability_no": 32.55,
               "prediction": "OUI",
               "threshold": 65.0
             }
@@ -32909,7 +33243,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32957,7 +33291,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -32979,20 +33313,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 92.56,
-              "probability_no": 7.44,
+              "probability_yes": 92.14,
+              "probability_no": 7.86,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 74.59,
-              "probability_no": 25.41,
+              "probability_yes": 73.8,
+              "probability_no": 26.2,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 46.64,
-              "probability_no": 53.36,
+              "probability_yes": 45.37,
+              "probability_no": 54.63,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -33005,7 +33339,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33027,20 +33361,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 92.23,
-              "probability_no": 7.77,
+              "probability_yes": 91.39,
+              "probability_no": 8.61,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 73.98,
-              "probability_no": 26.02,
+              "probability_yes": 72.47,
+              "probability_no": 27.53,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 73.5,
-              "probability_no": 26.5,
+              "probability_yes": 72.42,
+              "probability_no": 27.58,
               "prediction": "OUI",
               "threshold": 65.0
             }
@@ -33053,7 +33387,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33101,7 +33435,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33123,20 +33457,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 53.12,
-              "probability_no": 46.88,
+              "probability_yes": 54.51,
+              "probability_no": 45.49,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 25.41,
-              "probability_no": 74.59,
+              "probability_yes": 26.61,
+              "probability_no": 73.39,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 26.3,
-              "probability_no": 73.7,
+              "probability_yes": 27.05,
+              "probability_no": 72.95,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -33149,7 +33483,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33171,20 +33505,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 68.05,
-              "probability_no": 31.95,
+              "probability_yes": 69.34,
+              "probability_no": 30.66,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 39.92,
-              "probability_no": 60.08,
-              "prediction": "NON",
+              "probability_yes": 41.37,
+              "probability_no": 58.63,
+              "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 46.6,
-              "probability_no": 53.4,
+              "probability_yes": 47.74,
+              "probability_no": 52.26,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -33197,7 +33531,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33219,20 +33553,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 89.3,
-              "probability_no": 10.7,
+              "probability_yes": 90.09,
+              "probability_no": 9.91,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 68.85,
-              "probability_no": 31.15,
+              "probability_yes": 70.2,
+              "probability_no": 29.8,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 43.21,
-              "probability_no": 56.79,
+              "probability_yes": 44.24,
+              "probability_no": 55.76,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -33245,7 +33579,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33267,20 +33601,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 85.73,
-              "probability_no": 14.27,
+              "probability_yes": 86.89,
+              "probability_no": 13.11,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 63.08,
-              "probability_no": 36.92,
+              "probability_yes": 64.9,
+              "probability_no": 35.1,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 39.07,
-              "probability_no": 60.93,
+              "probability_yes": 39.83,
+              "probability_no": 60.17,
               "prediction": "NON",
               "threshold": 65.0
             }
@@ -33293,7 +33627,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33341,7 +33675,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33389,7 +33723,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33437,7 +33771,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33459,20 +33793,20 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 71.46,
-              "probability_no": 28.54,
+              "probability_yes": 72.65,
+              "probability_no": 27.35,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 43.82,
-              "probability_no": 56.18,
+              "probability_yes": 45.22,
+              "probability_no": 54.78,
               "prediction": "NEUTRE",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 47.03,
-              "probability_no": 52.97,
+              "probability_yes": 48.22,
+              "probability_no": 51.78,
               "prediction": "NEUTRE",
               "threshold": 65.0
             }
@@ -33485,7 +33819,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33533,7 +33867,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33581,7 +33915,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33629,7 +33963,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33677,7 +34011,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33725,7 +34059,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33773,7 +34107,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33821,7 +34155,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33843,21 +34177,21 @@
         "v2": {
           "prediction": {
             "over_1_5": {
-              "probability_yes": 65.87,
-              "probability_no": 34.13,
+              "probability_yes": 67.25,
+              "probability_no": 32.75,
               "prediction": "OUI",
               "threshold": 65.0
             },
             "over_2_5": {
-              "probability_yes": 37.56,
-              "probability_no": 62.44,
+              "probability_yes": 39.04,
+              "probability_no": 60.96,
               "prediction": "NON",
               "threshold": 65.0
             },
             "btts": {
-              "probability_yes": 39.77,
-              "probability_no": 60.23,
-              "prediction": "NON",
+              "probability_yes": 40.77,
+              "probability_no": 59.23,
+              "prediction": "NEUTRE",
               "threshold": 65.0
             }
           },
@@ -33869,7 +34203,7 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
@@ -33917,7 +34251,1399 @@
             "btts": 65.0
           },
           "calibration_status": "not_calibrated",
-          "snapshot_at_utc": "2026-12-19T19:32:37.469832Z"
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_1ZiBX1",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T11:30:00Z",
+      "home_team": "Cagliari",
+      "away_team": "Genoa",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 23.44,
+              "probability_no": 76.56,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 6.39,
+              "probability_no": 93.61,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 13.5,
+              "probability_no": 86.5,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_2ckVQl",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T12:30:00Z",
+      "home_team": "Brighton & Hove Albion",
+      "away_team": "Manchester United",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 91.82,
+              "probability_no": 8.18,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 73.26,
+              "probability_no": 26.74,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 18.06,
+              "probability_no": 81.94,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_1kJWrV",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T13:00:00Z",
+      "home_team": "Rayo Vallecano",
+      "away_team": "Atlético Madrid",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 86.73,
+              "probability_no": 13.27,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 64.64,
+              "probability_no": 35.36,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 39.15,
+              "probability_no": 60.85,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_1bwHGh",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T14:00:00Z",
+      "home_team": "Torino",
+      "away_team": "Venezia",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 58.52,
+              "probability_no": 41.48,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 30.22,
+              "probability_no": 69.78,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 18.4,
+              "probability_no": 81.6,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_1WbtIO",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T14:00:00Z",
+      "home_team": "Fiorentina",
+      "away_team": "Lazio",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 100.0,
+              "probability_no": 0.0,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 96.63,
+              "probability_no": 3.37,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 73.03,
+              "probability_no": 26.97,
+              "prediction": "OUI",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_1fvNhP",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T15:00:00Z",
+      "home_team": "Liverpool",
+      "away_team": "Coventry City",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 85.25,
+              "probability_no": 14.75,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 62.33,
+              "probability_no": 37.67,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 31.71,
+              "probability_no": 68.29,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_4KIN5J",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T15:00:00Z",
+      "home_team": "Brentford",
+      "away_team": "Crystal Palace",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 99.37,
+              "probability_no": 0.63,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 88.58,
+              "probability_no": 11.42,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 70.36,
+              "probability_no": 29.64,
+              "prediction": "OUI",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_3zpPgw",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T15:00:00Z",
+      "home_team": "Arsenal",
+      "away_team": "Ipswich Town",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 93.5,
+              "probability_no": 6.5,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 76.36,
+              "probability_no": 23.64,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 48.13,
+              "probability_no": 51.87,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_2Qw1ky",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T15:00:00Z",
+      "home_team": "Nottingham Forest",
+      "away_team": "Fulham",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 63.91,
+              "probability_no": 36.09,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 35.51,
+              "probability_no": 64.49,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 41.61,
+              "probability_no": 58.39,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_3hZinl",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T15:00:00Z",
+      "home_team": "Sunderland",
+      "away_team": "Hull City",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 51.23,
+              "probability_no": 48.77,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 23.84,
+              "probability_no": 76.16,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 26.97,
+              "probability_no": 73.03,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_1w47EE",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T15:15:00Z",
+      "home_team": "Levante",
+      "away_team": "Valencia",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 87.29,
+              "probability_no": 12.71,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 65.53,
+              "probability_no": 34.47,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 53.39,
+              "probability_no": 46.61,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_0EOsXz",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T16:00:00Z",
+      "home_team": "Brest",
+      "away_team": "Marseille",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 73.22,
+              "probability_no": 26.78,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 45.91,
+              "probability_no": 54.09,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 48.77,
+              "probability_no": 51.23,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_3zlpUw",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T17:00:00Z",
+      "home_team": "Roma",
+      "away_team": "Frosinone",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 100.0,
+              "probability_no": 0.0,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 95.64,
+              "probability_no": 4.36,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 68.97,
+              "probability_no": 31.03,
+              "prediction": "OUI",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_2FnYly",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T17:30:00Z",
+      "home_team": "AFC Bournemouth",
+      "away_team": "Aston Villa",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 76.91,
+              "probability_no": 23.09,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 50.56,
+              "probability_no": 49.44,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 53.5,
+              "probability_no": 46.5,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_2hJ54g",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T17:30:00Z",
+      "home_team": "Real Sociedad",
+      "away_team": "Osasuna",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 92.3,
+              "probability_no": 7.7,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 74.1,
+              "probability_no": 25.9,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 60.39,
+              "probability_no": 39.61,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_07W7gS",
+      "competition": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T18:00:00Z",
+      "home_team": "Grenoble",
+      "away_team": "Sochaux",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 62.27,
+              "probability_no": 37.73,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 33.84,
+              "probability_no": 66.16,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 40.74,
+              "probability_no": 59.26,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_0DELFp",
+      "competition": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T18:00:00Z",
+      "home_team": "Clermont Foot",
+      "away_team": "Pau",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 79.6,
+              "probability_no": 20.4,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 54.13,
+              "probability_no": 45.87,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 47.86,
+              "probability_no": 52.14,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_348idD",
+      "competition": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T18:00:00Z",
+      "home_team": "Reims",
+      "away_team": "Laval",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 90.7,
+              "probability_no": 9.3,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 71.26,
+              "probability_no": 28.74,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 60.7,
+              "probability_no": 39.3,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_3PPYeN",
+      "competition": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T18:00:00Z",
+      "home_team": "Rodez",
+      "away_team": "Red Star",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 87.52,
+              "probability_no": 12.48,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 65.9,
+              "probability_no": 34.1,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 59.33,
+              "probability_no": 40.67,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_0avHjZ",
+      "competition": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T18:00:00Z",
+      "home_team": "Montpellier",
+      "away_team": "Guingamp",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 72.29,
+              "probability_no": 27.71,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 44.79,
+              "probability_no": 55.21,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 46.66,
+              "probability_no": 53.34,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_036H9I",
+      "competition": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T18:00:00Z",
+      "home_team": "Dijon",
+      "away_team": "Nantes",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 57.31,
+              "probability_no": 42.69,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 29.11,
+              "probability_no": 70.89,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 37.4,
+              "probability_no": 62.6,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_0yYXCn",
+      "competition": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T18:00:00Z",
+      "home_team": "Dunkerque",
+      "away_team": "Boulogne",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 48.29,
+              "probability_no": 51.71,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 21.49,
+              "probability_no": 78.51,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 28.17,
+              "probability_no": 71.83,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_0st3rF",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T19:45:00Z",
+      "home_team": "Monza",
+      "away_team": "Milan",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 51.01,
+              "probability_no": 48.99,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 23.66,
+              "probability_no": 76.34,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 31.78,
+              "probability_no": 68.22,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_3dBKe4",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T20:00:00Z",
+      "home_team": "Espanyol",
+      "away_team": "Barcelona",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 84.96,
+              "probability_no": 15.04,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 61.87,
+              "probability_no": 38.13,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 22.27,
+              "probability_no": 77.73,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_35txD0",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T20:00:00Z",
+      "home_team": "Toulouse",
+      "away_team": "Angers",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 88.8,
+              "probability_no": 11.2,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 68.02,
+              "probability_no": 31.98,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 33.48,
+              "probability_no": 66.52,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_1vile4",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T20:00:00Z",
+      "home_team": "Lorient",
+      "away_team": "Auxerre",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 65.58,
+              "probability_no": 34.42,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 37.25,
+              "probability_no": 62.75,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 37.54,
+              "probability_no": 62.46,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_3pUo04",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T20:00:00Z",
+      "home_team": "Monaco",
+      "away_team": "Nice",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 58.87,
+              "probability_no": 41.13,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 30.57,
+              "probability_no": 69.43,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 38.86,
+              "probability_no": 61.14,
+              "prediction": "NON",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_2VkKEa",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T20:00:00Z",
+      "home_team": "Troyes",
+      "away_team": "Rennes",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 100.0,
+              "probability_no": 0.0,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 90.56,
+              "probability_no": 9.44,
+              "prediction": "OUI",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 84.42,
+              "probability_no": 15.58,
+              "prediction": "OUI",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
+        },
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      },
+      "actual": null
+    },
+    {
+      "match_id": "m_2ag6CZ",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-02T20:30:00Z",
+      "home_team": "Sporting CP",
+      "away_team": "Santa Clara",
+      "historical": false,
+      "engines": {
+        "v2": {
+          "prediction": {
+            "over_1_5": {
+              "probability_yes": 63.21,
+              "probability_no": 36.79,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            },
+            "over_2_5": {
+              "probability_yes": 34.8,
+              "probability_no": 65.2,
+              "prediction": "NON",
+              "threshold": 65.0
+            },
+            "btts": {
+              "probability_yes": 40.67,
+              "probability_no": 59.33,
+              "prediction": "NEUTRE",
+              "threshold": 65.0
+            }
+          },
+          "calculation_status": "available",
+          "model": "shared_base_lambdas_v1",
+          "thresholds": {
+            "over_1_5": 65.0,
+            "over_2_5": 65.0,
+            "btts": 65.0
+          },
+          "calibration_status": "not_calibrated",
+          "snapshot_at_utc": "2026-12-20T05:53:52.268554Z"
         },
         "v1": {
           "prediction": null,
