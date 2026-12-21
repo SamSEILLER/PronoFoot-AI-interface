@@ -305,9 +305,9 @@ thead th.group-start{border-left:1px solid #ffffff35}
 </section>
 <section aria-label="Filtres et liste des matchs">
  <div class="filters">
-  <div class="filter-group"><span class="filter-label">Marché :</span><div class="segmented" id="market-filter"><button class="active" data-value="o15">O15</button><button data-value="o25">O25</button><button data-value="btts">BTTS</button></div></div>
+  <div class="filter-group"><span class="filter-label">Marché :</span><div class="segmented" id="market-filter"><button class="active" data-value="o15">O15</button><button data-value="o25">O25</button><button data-value="btts">BTTS</button><button data-value="1x2">1X2</button></div></div>
   <span class="filter-divider"></span>
-  <div class="filter-group"><span class="filter-label">Moteur :</span><div class="segmented" id="engine-filter"><button class="active" data-value="v1">V1 (Frq.)</button><button data-value="v2base">V2 Hist. (λ base)</button><button data-value="v3hist">V3 Hist. (λ corrigés)</button><button data-value="v2">V2 (Conf.)</button></div></div>
+  <div class="filter-group"><span class="filter-label">Moteur :</span><div class="segmented" id="engine-filter"><button class="active" data-value="v1">V1 (Frq.)</button><button data-value="v2base">V2 Hist. (λ base)</button><button data-value="v3hist">V3 Hist. (λ corrigés)</button><button data-value="v2">V2 (Conf.)</button><button data-value="1x2v1">1X2 V1</button></div></div>
   <span class="filter-divider"></span>
   <div class="filter-group"><label class="filter-label" for="status-filter">Statut :</label><select id="status-filter"><option value="all">Tous les matchs</option><option value="scheduled">À jouer</option><option value="pending">Joué · résultat en attente</option><option value="finished">Terminés</option></select></div>
   <div class="filter-group season"><label class="filter-label" for="season-filter">Saison :</label><select id="season-filter"><option value="all">Toutes les saisons</option></select></div>
@@ -327,10 +327,10 @@ thead th.group-start{border-left:1px solid #ffffff35}
 </main>
 <script>
 (async function(){
- const MARKET_NAMES={o15:"O15 (plus de 1,5 but)",o25:"O25 (plus de 2,5 buts)",btts:"BTTS (les deux équipes marquent)"};
-  const ENGINE_NAMES={v1:"V1 (Frq.)",v2base:"V2 Hist. (λ base)",v3hist:"V3 Hist. (λ corrigés)",v2:"V2 (Conf.)"};
+ const MARKET_NAMES={o15:"O15 (plus de 1,5 but)",o25:"O25 (plus de 2,5 buts)",btts:"BTTS (les deux équipes marquent)", "1x2":"1X2 (victoire / nul / défaite)"};
+  const ENGINE_NAMES={v1:"V1 (Frq.)",v2base:"V2 Hist. (λ base)",v3hist:"V3 Hist. (λ corrigés)",v2:"V2 (Conf.)", "1x2v1":"1X2 V1"};
  const state={market:["o15"],engine:["v1"],status:"all",season:"all",page:1,pageSize:20,matches:[],summary:null,bestEngines:{}};
- const ENGINE_ORDER=["v1","v2base","v3hist","v2"];
+ const ENGINE_ORDER=["v1","v2base","v3hist","v2","1x2v1"];
  const MARKET_ORDER=["o15","o25","btts"];
  const fmtInt=n=>Number(n||0).toLocaleString("fr-FR");
  const fmtPct=n=>n===null||n===undefined?"—":Number(n).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
@@ -490,6 +490,14 @@ thead th.group-start{border-left:1px solid #ffffff35}
   return '<details class="rest-history-details"><summary>Repos / ajustement</summary><div class="rest-history-body"><table><thead><tr><th>Équipe</th><th>Repos</th><th>Ajust.</th></tr></thead><tbody>'+row(record.home_team,teams.home||{})+row(record.away_team,teams.away||{})+'</tbody></table><p>Brut : '+signed(rest.raw_total_adjustment_pct)+' % · appliqué : '+signed(applied)+' %.</p>'+(Number.isFinite(Number(before))?'<p>Base : '+fmtPct(before)+' % → ajustée : '+fmtPct(after)+' %.</p>':'')+'<p>Plafond cumulé : −12 % à +5 %. Repos mesuré entre deux coups d’envoi.</p></div></details>';
  }
  function prediction(record,showPercent,isBestO15=false){
+  if(record?.engine==="1x2v1"){
+   if(record.snapshot_status!=="available"||!record.probabilities)return '<span class="prediction na">—</span>';
+   const p=record.probabilities;
+   const values=["1","N","2"].map(key=>key+" "+(Number.isFinite(Number(p[key]))?Number(p[key]).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %":"—")).join(" · ");
+   const label=record.forecast==="1"?"1":record.forecast==="N"?"N":record.forecast==="2"?"2":"Tendance faible";
+   const selected=record.forecast==="1"?"yes":record.forecast==="N"?"neutral":record.forecast==="2"?"no":"na";
+   return '<span class="prediction '+selected+'" title="'+esc(values+' · Échantillon '+(record.sample_count??0)+'/5 · Stabilité '+(record.stability||'non évaluable')+(record.warning?' · '+record.warning:''))+'">'+label+'</span> <span class="probability">'+esc(values)+'</span>';
+  }
   if(record?.engine==="v2base"){
    if(!Number.isFinite(record.probability_yes)||!Number.isFinite(record.probability_no)||!["yes","no","neutral"].includes(record.forecast))return '<span class="prediction na" title="'+esc(record.reason||"Calcul λ indisponible")+'">—</span>';
    const title=percentageTitle(record);
@@ -597,22 +605,24 @@ thead th.group-start{border-left:1px solid #ffffff35}
  $("season-filter").addEventListener("change",e=>{state.season=e.target.value;state.page=1;render();});
  pageSize.addEventListener("change",e=>{state.pageSize=Number(e.target.value);state.page=1;render();});
  try{
-  const [response,v1Response,o15V1Response,o25V1Response,bttsV1Response,baseV2Response,baseV3Response]=await Promise.all([
+  const [response,v1Response,o15V1Response,o25V1Response,bttsV1Response,baseV2Response,baseV3Response,oneXTwoResponse]=await Promise.all([
    fetch("./data/specialized-engine-history.json",{cache:"no-store"}),
    fetch("./data/prediction-engine-results.json",{cache:"no-store"}),
    fetch("./data/o15-v1-predictions.json",{cache:"no-store"}),
    fetch("./data/o25-v1-predictions.json",{cache:"no-store"}),
    fetch("./data/btts-v1-predictions.json",{cache:"no-store"}),
    fetch("./data/historical-v2-predictions.json",{cache:"no-store"}),
-   fetch("./data/historical-v3-predictions.json",{cache:"no-store"})
+   fetch("./data/historical-v3-predictions.json",{cache:"no-store"}),
+   fetch("./data/1x2-v1-predictions.json",{cache:"no-store"}).catch(()=>null)
   ]);
   if(!response.ok)throw new Error("Impossible de charger les archives.");
   if(!v1Response.ok)throw new Error("Impossible de charger les calculs V1 historiques.");
   for(const [label,result] of [["O15 V1",o15V1Response],["O25 V1",o25V1Response],["BTTS V1",bttsV1Response],["Historique V2 λ base",baseV2Response],["Historique V3 λ corrigés",baseV3Response]]){
    if(!result.ok)throw new Error("Impossible de charger les prédictions "+label+".");
   }
-  const [archive,v1Archive,o15V1Archive,o25V1Archive,bttsV1Archive,baseV2Archive,baseV3Archive]=await Promise.all([
-   response.json(),v1Response.json(),o15V1Response.json(),o25V1Response.json(),bttsV1Response.json(),baseV2Response.json(),baseV3Response.json()
+  const [archive,v1Archive,o15V1Archive,o25V1Archive,bttsV1Archive,baseV2Archive,baseV3Archive,oneXTwoArchive]=await Promise.all([
+   response.json(),v1Response.json(),o15V1Response.json(),o25V1Response.json(),bttsV1Response.json(),baseV2Response.json(),baseV3Response.json(),
+   oneXTwoResponse && oneXTwoResponse.ok ? oneXTwoResponse.json() : Promise.resolve({matches:{}})
   ]);
   // Les probabilités et verdicts V2 sont lus tels qu'archivés.
   // Aucun recalcul côté interface : la source archive fait foi.
@@ -730,6 +740,18 @@ thead th.group-start{border-left:1px solid #ffffff35}
     else match.records.push(record);
     match.byKey[key]=record;
    }
+  }
+  // 1X2 V1 : snapshots calculés par le moteur Python et conservés après le coup d'envoi.
+  for(const [matchId,item] of Object.entries(oneXTwoArchive.matches||{})){
+   if(!item||!item.kickoff_utc||!item.home_team||!item.away_team)continue;
+   const id=String(item.match_id||matchId);
+   if(!groups.has(id))groups.set(id,{id,kickoff:item.kickoff_utc,home:item.home_team,away:item.away_team,season:item.season||"Non renseignée",records:[],byKey:{}});
+   const match=groups.get(id);
+   if(Date.parse(item.kickoff_utc)>Date.parse(match.kickoff))match.kickoff=item.kickoff_utc;
+   const record={market:"1x2",engine:"1x2v1",match_id:id,competition:item.competition_slug,season:item.season,home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,forecast:item.prediction,probabilities:item.probabilities||{},sample_count:item.sample_count,concentration_pct:item.concentration_pct,stability:item.stability,warning:item.warning,selected_matches:item.selected_matches||[],snapshot_status:item.status==="available"?"available":"unavailable",actual:item.actual||null,historical:!!item.historical,metric_type:item.metric_type||"weighted_h2h_historical_tendency"};
+   const key="1x2:1x2v1",existing=match.byKey[key];
+   if(existing){const index=match.records.indexOf(existing);if(index>=0)match.records[index]=record;}else match.records.push(record);
+   match.byKey[key]=record;
   }
   // V3 historique : mêmes trois marchés, avec les lambdas corrigés par force des adversaires.
   for(const [matchId,item] of Object.entries(baseV3Archive.matches||{})){
