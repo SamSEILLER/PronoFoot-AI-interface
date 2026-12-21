@@ -2999,6 +2999,61 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
 }
 
 /* Pronostics 1X2 V1 — calcul pré-match issu du moteur Python */
+
+/* 1X2 V1 — reprend les composants et proportions du panneau O25 de référence */
+.history-1x2-reference{gap:10px!important;padding-bottom:10px!important;border-radius:12px!important}
+.history-1x2-reference .over15-v2-design-head{padding:10px 12px;min-height:44px}
+.history-1x2-reference .over15-v2-design-head strong{font-size:13px}
+.history-1x2-reference .over15-v2-design-head strong b{color:#15803d}
+.history-1x2-reference .over15-v2-design-head span{padding:5px 9px;font-size:10px}
+.history-1x2-reference .history-1x2-columns{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0 12px}
+.history-1x2-reference .history-1x2-columns>div{min-width:0;min-height:92px;padding:10px 8px 8px;border:1px solid;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center}
+.history-1x2-reference .history-1x2-columns .team-home{background:#eff6ff;border-color:#cfe0f2;color:#173f70}
+.history-1x2-reference .history-1x2-columns .team-draw{background:#f3f5f8;border-color:#dce3eb;color:#536579}
+.history-1x2-reference .history-1x2-columns .team-away{background:#fff7ed;border-color:#f1ddc8;color:#8c482b}
+.history-1x2-reference .history-1x2-columns>div strong{font-size:13px;line-height:1.25;font-weight:800;overflow-wrap:anywhere}
+.history-1x2-reference .history-1x2-columns>div b{font-size:22px;line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums}
+.history-1x2-reference .history-1x2-columns .team-home b{color:#176b43}
+.history-1x2-reference .history-1x2-columns .team-draw b{color:#536579}
+.history-1x2-reference .history-1x2-columns .team-away b{color:#a43c36}
+.history-1x2-reference .history-1x2-columns .fixed-team-progress{display:block;width:100%;height:6px;border-radius:99px;background:#d8e4ef;overflow:hidden}
+.history-1x2-reference .history-1x2-columns .team-draw .fixed-team-progress{background:#dce3eb}
+.history-1x2-reference .history-1x2-columns .team-away .fixed-team-progress{background:#f0dfd1}
+.history-1x2-reference .history-1x2-columns .fixed-team-progress i{display:block;height:100%;border-radius:99px;background:#16a36a}
+.history-1x2-reference .history-1x2-columns .team-draw .fixed-team-progress i{background:#8293a6}
+.history-1x2-reference .history-1x2-columns .team-away .fixed-team-progress i{background:#e58a42}
+.history-1x2-selected{font-size:9px;line-height:1.2;font-weight:850;letter-spacing:.55px;color:#8c482b}
+.history-1x2-selected-placeholder{font-size:9px;line-height:1.2}
+.history-1x2-mean{margin:0 12px!important;padding:7px 12px!important;border-radius:9px;background:#f1f5f9;text-align:center}
+.history-1x2-mean span,.history-1x2-mean strong,.history-1x2-mean small{display:block}
+.history-1x2-mean span{font-size:11px;color:#64748b}
+.history-1x2-mean strong{margin-top:3px;font-size:16px;color:#243d5b}
+.history-1x2-mean small{margin-top:3px;font-size:11px;font-weight:800}
+.history-1x2-mean .is-stable{color:#16815f}
+.history-1x2-mean .is-unstable{color:#b45309}
+.history-1x2-mean .is-unknown{color:#64748b}
+.history-1x2-mean .history-1x2-stability-detail{font-size:10px;font-weight:500;color:#64748b}
+.history-1x2-warning-wrap{padding:0 12px}
+.history-1x2-warning{margin:0!important}
+.history-1x2-engine-details{margin:0 12px!important;padding:0 12px!important}
+.history-1x2-engine-details>summary{padding:9px 0!important;font-size:11px!important}
+.history-1x2-engine-details table{width:100%;border-collapse:collapse;font-size:10px}
+.history-1x2-engine-details th,.history-1x2-engine-details td{padding:6px 4px;border-bottom:1px solid #e5edf5;text-align:left}
+.history-1x2-method-note{margin:8px 0 10px;color:#64748b;font-size:10px;line-height:1.45}
+@media(max-width:560px){
+ .history-1x2-reference{gap:8px!important}
+ .history-1x2-reference .over15-v2-design-head{padding:9px 10px}
+ .history-1x2-reference .over15-v2-design-head strong{font-size:11px}
+ .history-1x2-reference .over15-v2-design-head span{font-size:9px;padding:4px 7px}
+ .history-1x2-reference .history-1x2-columns{gap:6px;padding:0 9px}
+ .history-1x2-reference .history-1x2-columns>div{min-height:76px;padding:8px 5px 6px;gap:4px}
+ .history-1x2-reference .history-1x2-columns>div strong{font-size:11px}
+ .history-1x2-reference .history-1x2-columns>div b{font-size:17px}
+ .history-1x2-selected{font-size:8px}
+ .history-1x2-mean{margin:0 9px!important;padding:7px 8px!important}
+ .history-1x2-engine-details{margin:0 9px!important;padding:0 9px!important}
+}
+
 .match-detail-accordion-body[data-detail-panel="one-x-two"]{padding:0!important;background:#fff}
 
 .history-1x2-accordion{margin-top:14px;border:1px solid #d8e5f2;border-radius:10px;background:#f8fbff;overflow:hidden}
