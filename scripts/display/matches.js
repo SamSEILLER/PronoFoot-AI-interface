@@ -600,11 +600,13 @@
             fetch("./data/recent-form.json?v=" + Date.now(), { cache:"no-store" })
               .then(response => { if (!response.ok) throw new Error("recent-form HTTP " + response.status); return response.json(); }),
             fetch("./data/head-to-head.json?v=" + Date.now(), { cache:"no-store" })
-              .then(response => { if (!response.ok) throw new Error("head-to-head HTTP " + response.status); return response.json(); })
-          ]).then(([recentForm, headToHead]) => ({ recentForm, headToHead }))
+              .then(response => { if (!response.ok) throw new Error("head-to-head HTTP " + response.status); return response.json(); }),
+            fetch("./data/1x2-v1-predictions.json?v=" + Date.now(), { cache:"no-store" })
+              .then(response => { if (!response.ok) throw new Error("1X2 V1 HTTP " + response.status); return response.json(); })
+          ]).then(([recentForm, headToHead, oneXTwo]) => ({ recentForm, headToHead, oneXTwo }))
             .catch(error => {
               console.warn("Historique des équipes indisponible :", error);
-              return { recentForm:{ teams:{} }, headToHead:{ pairs:{} } };
+              return { recentForm:{ teams:{} }, headToHead:{ pairs:{} }, oneXTwo:{ matches:{} } };
             });
         }
         return historyDataPromise;
@@ -721,9 +723,36 @@
         if (window.chartJsReady && typeof window.chartJsReady.then==="function") window.chartJsReady.then(draw);
         else draw(window.Chart);
       };
+      const renderOneXTwoAccordion = (payload, match) => {
+        const matchId = String(match.match_id || match.provider_match_id || match.id || "");
+        const item = payload?.matches?.[matchId];
+        if (!item || item.status !== "available") {
+          const count = Number(item?.sample_count || 0);
+          return '<details class="history-1x2-accordion"><summary>Pronostics 1X2</summary><p class="history-1x2-empty">'+
+            (count ? 'Historique insuffisant : '+count+' confrontation(s) valide(s), 2 minimum.' : 'Pronostic 1X2 indisponible pour cette rencontre.')+
+            '</p></details>';
+        }
+        const probabilities = item.probabilities || {};
+        const labels = {"1":match.home_team || "Équipe A","N":"Nul","2":match.away_team || "Équipe B"};
+        const values = ["1","N","2"].map(key => {
+          const value = Number(probabilities[key]);
+          const active = item.prediction === key;
+          return '<div class="history-1x2-bubble'+(active?' is-selected':'')+'"><strong>'+ (Number.isFinite(value)?value.toFixed(1).replace(".",",")+" %":"—") +'</strong><span>'+escapeHtml(labels[key])+'</span></div>';
+        }).join("");
+        const selected = Array.isArray(item.selected_matches) ? item.selected_matches : [];
+        const detailRows = selected.map(row => '<tr><td>'+escapeHtml(compactHistoryDate(row.date))+'</td><td>'+escapeHtml(row.home)+' – '+escapeHtml(row.away)+'</td><td>'+row.score_home+'–'+row.score_away+'</td><td>×'+row.weight+'</td></tr>').join("");
+        const warning = item.warning ? '<p class="history-1x2-warning">'+escapeHtml(item.warning)+'</p>' : '';
+        const predictionLabel = item.prediction ? 'Tendance : '+escapeHtml(labels[item.prediction]) : 'Aucune tendance suffisamment marquée';
+        return '<details class="history-1x2-accordion"><summary>Pronostics 1X2</summary>'+
+          '<div class="history-1x2-content"><div class="history-1x2-bubbles">'+values+'</div>'+
+          '<p class="history-1x2-verdict">'+predictionLabel+'</p>'+
+          '<div class="history-1x2-reliability"><span>Échantillon : '+item.sample_count+'/5</span><span>Concentration : '+Number(item.concentration_pct||0).toFixed(1).replace(".",",")+' %</span><span>Stabilité : '+escapeHtml(item.stability)+'</span></div>'+
+          warning+
+          '<details class="history-1x2-details"><summary>Comprendre le calcul 1X2</summary><table><thead><tr><th>Date</th><th>Rencontre</th><th>Score</th><th>Poids</th></tr></thead><tbody>'+detailRows+'</tbody></table><p>Confrontations directes pondérées par ancienneté : 5, 4, 3, 2, 1. Indicateur historique, non assimilable à une probabilité calibrée.</p></details></div></details>';
+      };
       const renderHistoryOverview = (body, match) => {
         body.innerHTML = '<p class="history-loading">Chargement de la forme récente et des confrontations…</p>';
-        loadHistoryData().then(({ recentForm, headToHead }) => {
+        loadHistoryData().then(({ recentForm, headToHead, oneXTwo }) => {
           if (selectedDetailMatch !== match || !body.isConnected || !detailPanel.querySelector('[data-detail-panel="overview"]')) return;
           const teams = recentForm?.teams || {};
           const pairs = headToHead?.pairs || {};
@@ -840,7 +869,8 @@
               '<div class="history-h2h-bar-row"><div class="history-h2h-bar-label"><span class="history-h2h-dot draw"></span><b>Nuls</b><strong>'+h2hStats.draw+'</strong><small>'+Math.round(drawPct)+' %</small></div><div class="history-h2h-track"><span class="draw" style="width:'+drawPct+'%"></span></div></div>'+
               '<div class="history-h2h-bar-row"><div class="history-h2h-bar-label"><span class="history-h2h-dot away"></span><b>'+escapeHtml(match.away_team)+' · Victoires</b><strong>'+h2hStats.away+'</strong><small>'+Math.round(awayPct)+' %</small></div><div class="history-h2h-track"><span class="away" style="width:'+awayPct+'%"></span></div></div>'+
               '</div><div class="history-h2h-list">'+h2hRows+'</div></div>':'<p class="history-empty">Aucune confrontation directe terminée trouvée dans les archives disponibles.</p>')+
-            '</section></div>';
+            '</section></div>'+
+            renderOneXTwoAccordion(oneXTwo, match);
           renderFormChart(formChartStats);
         });
       };
