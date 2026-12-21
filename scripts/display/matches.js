@@ -767,10 +767,10 @@
         const stabilityDetail = stabilityReasons[item.stability_reason] || "";
         const predictionLabel = item.prediction ? 'Tendance : '+escapeHtml(labels[item.prediction]) : 'Aucune tendance suffisamment marquée';
         const verdictHeader = item.prediction
-          ? '1X2 V1 · TENDANCE '+escapeHtml(item.prediction)
-          : '1X2 V1 · AUCUNE TENDANCE';
+          ? '1X2 V1 · '+escapeHtml(item.prediction)
+          : '1X2 V1 · —';
         const stabilityColor = item.stability === "stable" ? "#16815f" : item.stability === "unstable" ? "#b45309" : "#64748b";
-        return '<section class="history-1x2-content" style="overflow:hidden;border:1px solid #d5e0e9;border-radius:12px;background:#fff">'+
+        return '<section class="history-1x2-content" style="overflow:hidden;border:0;border-radius:0;background:#fff">'+
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 13px;background:#eaf3fb;border-bottom:1px solid #d7e5f1">'+
             '<strong style="font-size:.82rem;color:#176b53">'+verdictHeader+'</strong>'+
             '<span style="padding:5px 9px;border-radius:18px;background:#fff;color:#536579;font-size:.68rem;font-weight:750">1X2 · fréquence historique</span>'+
