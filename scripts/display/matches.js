@@ -742,11 +742,21 @@
         const selected = Array.isArray(item.selected_matches) ? item.selected_matches : [];
         const detailRows = selected.map(row => '<tr><td>'+escapeHtml(String(row.date || "").slice(0,10) || "—")+'</td><td>'+escapeHtml(row.home)+' – '+escapeHtml(row.away)+'</td><td>'+row.score_home+'–'+row.score_away+'</td><td>×'+row.weight+'</td></tr>').join("");
         const warning = item.warning ? '<p class="history-1x2-warning">'+escapeHtml(item.warning)+'</p>' : '';
+        const stabilityLabels = {stable:"Stable",unstable:"Instable",not_evaluable:"Non évaluable"};
+        const stabilityLabel = stabilityLabels[item.stability] || "Non renseignée";
+        const stabilityReasons = {
+          tie_in_full_sample:"Plusieurs résultats à égalité dans l'échantillon complet",
+          tie_after_removing_oldest:"Plusieurs résultats à égalité après retrait du plus ancien match",
+          dominant_outcome_changed:"Le résultat dominant change après retrait du plus ancien match",
+          same_unique_dominant_outcome:"Même résultat dominant unique dans les deux calculs",
+          fewer_than_three_matches:"Moins de trois matchs : contrôle impossible"
+        };
+        const stabilityDetail = stabilityReasons[item.stability_reason] || "";
         const predictionLabel = item.prediction ? 'Tendance : '+escapeHtml(labels[item.prediction]) : 'Aucune tendance suffisamment marquée';
         return '<details class="history-1x2-accordion"><summary>Pronostics 1X2</summary>'+
           '<div class="history-1x2-content"><div class="history-1x2-bubbles">'+values+'</div>'+
           '<p class="history-1x2-verdict">'+predictionLabel+'</p>'+
-          '<div class="history-1x2-reliability"><span>Échantillon : '+item.sample_count+'/5</span><span>Concentration : '+Number(item.concentration_pct||0).toFixed(1).replace(".",",")+' %</span><span>Stabilité : '+escapeHtml(item.stability)+'</span></div>'+
+          '<div class="history-1x2-reliability"><span>Échantillon : '+item.sample_count+'/5</span><span>Concentration : '+Number(item.concentration_pct||0).toFixed(1).replace(".",",")+' %</span><span>Stabilité : '+escapeHtml(stabilityLabel)+(stabilityDetail?' · '+escapeHtml(stabilityDetail):'')+'</span></div>'+
           warning+
           '<details class="history-1x2-details"><summary>Comprendre le calcul 1X2</summary><table><thead><tr><th>Date</th><th>Rencontre</th><th>Score</th><th>Poids</th></tr></thead><tbody>'+detailRows+'</tbody></table><p>Confrontations directes pondérées par ancienneté : 5, 4, 3, 2, 1. Indicateur historique, non assimilable à une probabilité calibrée.</p></details></div></details>';
       };
