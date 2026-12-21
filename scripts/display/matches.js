@@ -1399,10 +1399,11 @@
           const section = document.createElement("section");
           section.className = "over15-v2-design";
           const marketLabel = market === "o15" ? "+1,5 buts" : market === "o25" ? "+2,5 buts" : "BTTS";
+          const engineLabel = market === "o15" ? "O15 V3 HIST." : market === "o25" ? "O25 V3 HIST." : "BTTS V3 HIST.";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           if (!record || record.status !== "available" || !marketRecord || !Number.isFinite(Number(marketRecord.probability_yes)) || !Number.isFinite(Number(marketRecord.probability_no))) {
             const reason = record?.reason || "historique_v3_indisponible_pour_ce_match";
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>V3 HIST. · <span style="color:#64748b">INDISPONIBLE</span> · <span style="color:#315f87">λ CORRIGÉS</span></strong><span>Poisson · '+marketLabel+'</span></header><p class="match-detail-empty">Résultat historique V3 indisponible : '+escapeHtml(String(reason).replaceAll("_"," "))+'.</p><footer class="over15-v2-design-foot"><span>Source : historical-v3-predictions.json</span><span>Force des adversaires indisponible ou échantillon insuffisant.</span></footer>';
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:#64748b">INDISPONIBLE</span> · <span style="color:#315f87">λ CORRIGÉS</span></strong><span>Poisson · '+marketLabel+'</span></header><p class="match-detail-empty">Résultat historique V3 indisponible : '+escapeHtml(String(reason).replaceAll("_"," "))+'.</p><footer class="over15-v2-design-foot"><span>Source : historical-v3-predictions.json</span><span>Force des adversaires indisponible ou échantillon insuffisant.</span></footer>';
             target.appendChild(section); return;
           }
           const yes = Number(marketRecord.probability_yes), no = Number(marketRecord.probability_no);
@@ -1412,7 +1413,7 @@
           const corrected = record.corrected_team_rates || {};
           const rows = [["Domicile · buts marqués",corrected.home_scored_per_match],["Domicile · buts encaissés",corrected.home_conceded_per_match],["Extérieur · buts marqués",corrected.away_scored_per_match],["Extérieur · buts encaissés",corrected.away_conceded_per_match]]
             .map(([label,value]) => '<tr><th>'+label+'</th><td>'+fmt(Number(value))+'</td></tr>').join("");
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>V3 HIST. · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+decision+'</span> · <span style="color:#315f87">λ CORRIGÉS</span></strong><span>Poisson · '+marketLabel+'</span></header>'
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+decision+'</span> · <span style="color:#315f87">λ CORRIGÉS</span></strong><span>Poisson · '+marketLabel+'</span></header>'
             + '<div style="margin:8px 12px;padding:7px 10px;border-radius:8px;background:#f8fafc;text-align:center;color:#334e68;font-size:12px"><b>'+decision+'</b> · probabilité associée : <strong>'+fmt(verdictProbability)+' %</strong></div>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
@@ -1607,8 +1608,8 @@
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         renderHistoricalBaseV2(pronostics, selectedPredictionKey, "o15");
-        renderHistoricalCorrectedV3(pronostics, selectedPredictionKey, "o15");
         renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
+        renderHistoricalCorrectedV3(pronostics, selectedPredictionKey, "o15");
         const renderO15AdjustedEngine = (index, engineLabel, includeDynamics) => {
           const record = index.get(selectedPredictionKey);
           const section = document.createElement("section");
@@ -1659,8 +1660,8 @@
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         renderHistoricalBaseV2(pronosticsOver25, selectedPredictionKey, "o25");
-        renderHistoricalCorrectedV3(pronosticsOver25, selectedPredictionKey, "o25");
         renderO25V2Poisson(pronosticsOver25, o25V2Index, selectedPredictionKey);
+        renderHistoricalCorrectedV3(pronosticsOver25, selectedPredictionKey, "o25");
         // V2.2 retiré de l’affichage public.
         // V2.3 retiré de l’affichage public.
         renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 75, "team_scored_count", [
@@ -1676,8 +1677,8 @@
           "Il s’agit d’une fréquence historique, pas d’une probabilité prédictive."
         ]);
         renderHistoricalBaseV2(pronosticsBtts, selectedPredictionKey, "btts");
-        renderHistoricalCorrectedV3(pronosticsBtts, selectedPredictionKey, "btts");
         renderBttsV2Poisson(pronosticsBtts, bttsV2Index, selectedPredictionKey);
+        renderHistoricalCorrectedV3(pronosticsBtts, selectedPredictionKey, "btts");
         // V2.2 retiré de l’affichage public.
         // V2.3 retiré de l’affichage public.
         const renderOverUnderV2 = (panel, marketKey, label) => {
