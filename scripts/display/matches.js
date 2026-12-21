@@ -602,7 +602,7 @@
             fetch("./data/head-to-head.json?v=" + Date.now(), { cache:"no-store" })
               .then(response => { if (!response.ok) throw new Error("head-to-head HTTP " + response.status); return response.json(); }),
             fetch("./data/1x2-v1-predictions.json?v=" + Date.now(), { cache:"no-store" })
-              .then(response => { if (!response.ok) throw new Error("1X2 V1 HTTP " + response.status); return response.json(); })
+               .then(response => { if (!response.ok) throw new Error("1X2 V1 HTTP " + response.status); return response.json(); }).catch(error => { console.warn("Pronostics 1X2 V1 indisponibles :", error); return { matches:{} }; })
           ]).then(([recentForm, headToHead, oneXTwo]) => ({ recentForm, headToHead, oneXTwo }))
             .catch(error => {
               console.warn("Historique des équipes indisponible :", error);
@@ -740,7 +740,7 @@
           return '<div class="history-1x2-bubble'+(active?' is-selected':'')+'"><strong>'+ (Number.isFinite(value)?value.toFixed(1).replace(".",",")+" %":"—") +'</strong><span>'+escapeHtml(labels[key])+'</span></div>';
         }).join("");
         const selected = Array.isArray(item.selected_matches) ? item.selected_matches : [];
-        const detailRows = selected.map(row => '<tr><td>'+escapeHtml(compactHistoryDate(row.date))+'</td><td>'+escapeHtml(row.home)+' – '+escapeHtml(row.away)+'</td><td>'+row.score_home+'–'+row.score_away+'</td><td>×'+row.weight+'</td></tr>').join("");
+        const detailRows = selected.map(row => '<tr><td>'+escapeHtml(String(row.date || "").slice(0,10) || "—")+'</td><td>'+escapeHtml(row.home)+' – '+escapeHtml(row.away)+'</td><td>'+row.score_home+'–'+row.score_away+'</td><td>×'+row.weight+'</td></tr>').join("");
         const warning = item.warning ? '<p class="history-1x2-warning">'+escapeHtml(item.warning)+'</p>' : '';
         const predictionLabel = item.prediction ? 'Tendance : '+escapeHtml(labels[item.prediction]) : 'Aucune tendance suffisamment marquée';
         return '<details class="history-1x2-accordion"><summary>Pronostics 1X2</summary>'+
