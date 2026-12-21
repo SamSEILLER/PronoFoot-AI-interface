@@ -766,12 +766,30 @@
         };
         const stabilityDetail = stabilityReasons[item.stability_reason] || "";
         const predictionLabel = item.prediction ? 'Tendance : '+escapeHtml(labels[item.prediction]) : 'Aucune tendance suffisamment marquée';
-        return '<details class="history-1x2-accordion"><summary>Détails du calcul 1X2</summary>'+
-          '<div class="history-1x2-content"><div class="history-1x2-bubbles">'+values+'</div>'+
-          '<p class="history-1x2-verdict">'+predictionLabel+'</p>'+
-          '<div class="history-1x2-reliability"><span>Échantillon : '+item.sample_count+'/5</span><span>Concentration : '+Number(item.concentration_pct||0).toFixed(1).replace(".",",")+' %</span><span>Stabilité : '+escapeHtml(stabilityLabel)+(stabilityDetail?' · '+escapeHtml(stabilityDetail):'')+'</span></div>'+
-          warning+
-          '<details class="history-1x2-details"><summary>Comprendre le calcul 1X2</summary><table><thead><tr><th>Date</th><th>Rencontre</th><th>Score</th><th>Poids</th></tr></thead><tbody>'+detailRows+'</tbody></table><p>Confrontations directes pondérées par ancienneté : 5, 4, 3, 2, 1. Indicateur historique, non assimilable à une probabilité calibrée.</p></details></div></details>';
+        const verdictHeader = item.prediction
+          ? '1X2 V1 · TENDANCE '+escapeHtml(item.prediction)
+          : '1X2 V1 · AUCUNE TENDANCE';
+        const stabilityColor = item.stability === "stable" ? "#16815f" : item.stability === "unstable" ? "#b45309" : "#64748b";
+        return '<section class="history-1x2-content" style="overflow:hidden;border:1px solid #d5e0e9;border-radius:12px;background:#fff">'+
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 13px;background:#eaf3fb;border-bottom:1px solid #d7e5f1">'+
+            '<strong style="font-size:.82rem;color:#176b53">'+verdictHeader+'</strong>'+
+            '<span style="padding:5px 9px;border-radius:18px;background:#fff;color:#536579;font-size:.68rem;font-weight:750">1X2 · fréquence historique</span>'+
+          '</div>'+
+          '<div class="history-1x2-bubbles" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px 11px 8px">'+values+'</div>'+
+          '<div style="margin:0 11px 10px;padding:10px 12px;border-radius:10px;background:#f1f5f9;text-align:center">'+
+            '<div style="font-size:.72rem;color:#64748b;margin-bottom:4px">Échantillon · concentration · stabilité</div>'+
+            '<strong style="display:block;font-size:.95rem;color:#263f58">'+item.sample_count+'/5 matchs · '+Number(item.concentration_pct||0).toFixed(1).replace(".",",")+' %</strong>'+
+            '<span style="display:block;margin-top:3px;font-size:.72rem;font-weight:750;color:'+stabilityColor+'">Stabilité : '+escapeHtml(stabilityLabel)+'</span>'+
+            (stabilityDetail?'<span style="display:block;margin-top:2px;font-size:.68rem;color:#64748b">'+escapeHtml(stabilityDetail)+'</span>':'')+
+          '</div>'+
+          (warning?'<div style="padding:0 11px 9px">'+warning+'</div>':'')+
+          '<details class="history-1x2-details" style="margin:0 11px 11px;border:1px solid #d8e0e8;border-radius:9px;overflow:hidden">'+
+            '<summary style="padding:11px 13px;cursor:pointer;font-size:.8rem;font-weight:750;color:#40566c;background:#fff">Comprendre le moteur</summary>'+
+            '<div style="padding:10px 12px;font-size:.74rem;line-height:1.5;color:#536579">'+
+              '<table><thead><tr><th>Date</th><th>Rencontre</th><th>Score</th><th>Poids</th></tr></thead><tbody>'+detailRows+'</tbody></table>'+
+              '<p>Confrontations directes pondérées par ancienneté : 5, 4, 3, 2, 1. Les pourcentages représentent une tendance historique pondérée, pas des probabilités de match calibrées.</p>'+
+            '</div>'+
+          '</details></section>';
       };
       const renderHistoryOverview = (body, match) => {
         body.innerHTML = '<p class="history-loading">Chargement de la forme récente et des confrontations…</p>';
