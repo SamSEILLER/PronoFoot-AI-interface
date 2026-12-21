@@ -734,10 +734,23 @@
         }
         const probabilities = item.probabilities || {};
         const labels = {"1":match.home_team || "Équipe A","N":"Nul","2":match.away_team || "Équipe B"};
+        const cardStyles = {
+          "1": {background:"#eef6ff", border:"#d4e3f2", text:"#24527a", bar:"#159b78"},
+          "N": {background:"#f3f5f8", border:"#dce3eb", text:"#536579", bar:"#8293a6"},
+          "2": {background:"#fff7ec", border:"#eadfce", text:"#8b4b2d", bar:"#e28b45"}
+        };
         const values = ["1","N","2"].map(key => {
-          const value = Number(probabilities[key]);
+          const raw = Number(probabilities[key]);
+          const value = Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : null;
           const active = item.prediction === key;
-          return '<div class="history-1x2-bubble'+(active?' is-selected':'')+'"><strong>'+ (Number.isFinite(value)?value.toFixed(1).replace(".",",")+" %":"—") +'</strong><span>'+escapeHtml(labels[key])+'</span></div>';
+          const style = cardStyles[key];
+          const pct = value === null ? "—" : value.toFixed(1).replace(".",",")+" %";
+          return '<div class="history-1x2-card'+(active?' is-selected':'')+'" style="min-width:0;padding:13px 10px 10px;border:1px solid '+(active?style.bar:style.border)+';border-radius:11px;background:'+style.background+';text-align:center;box-shadow:'+(active?'0 0 0 1px '+style.bar+' inset':'none')+'">'+
+            '<div style="min-height:30px;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:750;color:'+style.text+';line-height:1.2">'+escapeHtml(labels[key])+'</div>'+
+            '<strong style="display:block;margin:3px 0 8px;font-size:1.35rem;line-height:1.15;font-weight:850;letter-spacing:-.03em;color:'+style.text+'">'+pct+'</strong>'+
+            '<div role="progressbar" aria-label="'+escapeHtml(labels[key])+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+(value===null?0:value)+'" style="height:6px;border-radius:99px;background:#dce5ed;overflow:hidden"><span style="display:block;width:'+(value===null?0:value)+'%;height:100%;border-radius:99px;background:'+style.bar+'"></span></div>'+
+            (active?'<div style="margin-top:7px;font-size:.65rem;font-weight:800;letter-spacing:.04em;color:'+style.text+'">TENDANCE</div>':'<div style="height:18px"></div>')+
+            '</div>';
         }).join("");
         const selected = Array.isArray(item.selected_matches) ? item.selected_matches : [];
         const detailRows = selected.map(row => '<tr><td>'+escapeHtml(String(row.date || "").slice(0,10) || "—")+'</td><td>'+escapeHtml(row.home)+' – '+escapeHtml(row.away)+'</td><td>'+row.score_home+'–'+row.score_away+'</td><td>×'+row.weight+'</td></tr>').join("");
