@@ -728,7 +728,7 @@
         const item = payload?.matches?.[matchId];
         if (!item || item.status !== "available") {
           const count = Number(item?.sample_count || 0);
-          return '<details class="history-1x2-accordion"><summary>Pronostics 1X2</summary><p class="history-1x2-empty">'+
+          return '<details class="history-1x2-accordion"><summary>Détails du calcul 1X2</summary><p class="history-1x2-empty">'+
             (count ? 'Historique insuffisant : '+count+' confrontation(s) valide(s), 2 minimum.' : 'Pronostic 1X2 indisponible pour cette rencontre.')+
             '</p></details>';
         }
@@ -753,7 +753,7 @@
         };
         const stabilityDetail = stabilityReasons[item.stability_reason] || "";
         const predictionLabel = item.prediction ? 'Tendance : '+escapeHtml(labels[item.prediction]) : 'Aucune tendance suffisamment marquée';
-        return '<details class="history-1x2-accordion"><summary>Pronostics 1X2</summary>'+
+        return '<details class="history-1x2-accordion"><summary>Détails du calcul 1X2</summary>'+
           '<div class="history-1x2-content"><div class="history-1x2-bubbles">'+values+'</div>'+
           '<p class="history-1x2-verdict">'+predictionLabel+'</p>'+
           '<div class="history-1x2-reliability"><span>Échantillon : '+item.sample_count+'/5</span><span>Concentration : '+Number(item.concentration_pct||0).toFixed(1).replace(".",",")+' %</span><span>Stabilité : '+escapeHtml(stabilityLabel)+(stabilityDetail?' · '+escapeHtml(stabilityDetail):'')+'</span></div>'+
@@ -879,8 +879,9 @@
               '<div class="history-h2h-bar-row"><div class="history-h2h-bar-label"><span class="history-h2h-dot draw"></span><b>Nuls</b><strong>'+h2hStats.draw+'</strong><small>'+Math.round(drawPct)+' %</small></div><div class="history-h2h-track"><span class="draw" style="width:'+drawPct+'%"></span></div></div>'+
               '<div class="history-h2h-bar-row"><div class="history-h2h-bar-label"><span class="history-h2h-dot away"></span><b>'+escapeHtml(match.away_team)+' · Victoires</b><strong>'+h2hStats.away+'</strong><small>'+Math.round(awayPct)+' %</small></div><div class="history-h2h-track"><span class="away" style="width:'+awayPct+'%"></span></div></div>'+
               '</div><div class="history-h2h-list">'+h2hRows+'</div></div>':'<p class="history-empty">Aucune confrontation directe terminée trouvée dans les archives disponibles.</p>')+
-            '</section></div>'+
-            renderOneXTwoAccordion(oneXTwo, match);
+            '</section></div>';
+          const oneXTwoPanel = detailPanel.querySelector('[data-detail-panel="one-x-two"]');
+          if (oneXTwoPanel) oneXTwoPanel.innerHTML = renderOneXTwoAccordion(oneXTwo, match);
           renderFormChart(formChartStats);
         });
       };
@@ -1117,6 +1118,7 @@
         if (!detailPanel || !selectedDetailMatch) return;
         const matchSnapshot = selectedDetailMatch;
         const overview = detailPanel.querySelector('[data-detail-panel="overview"]');
+        const oneXTwoPanel = detailPanel.querySelector('[data-detail-panel="one-x-two"]');
         const experiment = detailPanel.querySelector('[data-detail-panel="experimentation"]');
         const pronostics = detailPanel.querySelector('[data-detail-panel="pronostics"]');
         const pronosticsOver25 = detailPanel.querySelector('[data-detail-panel="pronostics-over25"]');
@@ -1129,6 +1131,7 @@
         const shots = detailPanel.querySelector('[data-detail-panel="shots"]');
         renderMatchCompositions(selectedDetailMatch);
         if (overview) renderHistoryOverview(overview, selectedDetailMatch);
+        if (oneXTwoPanel) oneXTwoPanel.innerHTML = '<p class="history-loading">Chargement du pronostic 1X2…</p>';
         if (experiment) experiment.replaceChildren();
         if (pronostics) pronostics.replaceChildren();
         if (pronosticsOver25) pronosticsOver25.replaceChildren();
@@ -2606,6 +2609,10 @@
               <details class="match-detail-accordion" name="match-detail">
                 <summary><span class="match-detail-accordion-icon">${detailTabs[0].icon}</span><span>Vue d'ensemble</span><span class="match-detail-accordion-chevron" aria-hidden="true">⌄</span></summary>
                 <div class="match-detail-accordion-body" data-detail-panel="overview">Chargement des données…</div>
+              </details>
+              <details class="match-detail-accordion" name="match-detail">
+                <summary><span class="match-detail-accordion-icon">⚖️</span><span>Pronostics 1X2</span><span class="match-detail-accordion-chevron" aria-hidden="true">⌄</span></summary>
+                <div class="match-detail-accordion-body" data-detail-panel="one-x-two"><p class="history-loading">Chargement du pronostic 1X2…</p></div>
               </details>
               <details class="match-detail-accordion" name="match-detail">
                 <summary><span class="match-detail-accordion-icon">🎯</span><span>Pronostics +1.5 Buts</span><span class="match-detail-accordion-chevron" aria-hidden="true">⌄</span></summary>
