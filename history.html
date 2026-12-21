@@ -496,7 +496,10 @@ thead th.group-start{border-left:1px solid #ffffff35}
    const values=["1","N","2"].map(key=>key+" "+(Number.isFinite(Number(p[key]))?Number(p[key]).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %":"—")).join(" · ");
    const label=record.forecast==="1"?"1":record.forecast==="N"?"N":record.forecast==="2"?"2":"Tendance faible";
    const selected=record.forecast==="1"?"yes":record.forecast==="N"?"neutral":record.forecast==="2"?"no":"na";
-   return '<span class="prediction '+selected+'" title="'+esc(values+' · Échantillon '+(record.sample_count??0)+'/5 · Stabilité '+(record.stability||'non évaluable')+(record.warning?' · '+record.warning:''))+'">'+label+'</span> <span class="probability">'+esc(values)+'</span>';
+   const stabilityLabels={stable:"Stable",unstable:"Instable",not_evaluable:"Non évaluable"};
+   const stabilityReasons={tie_in_full_sample:"Égalité dans l'échantillon complet",tie_after_removing_oldest:"Égalité après retrait du plus ancien match",dominant_outcome_changed:"Résultat dominant modifié après retrait du plus ancien match",same_unique_dominant_outcome:"Même résultat dominant unique",fewer_than_three_matches:"Moins de trois matchs pour contrôler la stabilité"};
+   const stability=(stabilityLabels[record.stability]||"Non renseignée")+(record.stability_reason&&stabilityReasons[record.stability_reason]?" · "+stabilityReasons[record.stability_reason]:"");
+   return '<span class="prediction '+selected+'" title="'+esc(values+' · Échantillon '+(record.sample_count??0)+'/5 · Stabilité '+stability+(record.warning?' · '+record.warning:''))+'">'+label+'</span> <span class="probability">'+esc(values)+'</span>';
   }
   if(record?.engine==="v2base"){
    if(!Number.isFinite(record.probability_yes)||!Number.isFinite(record.probability_no)||!["yes","no","neutral"].includes(record.forecast))return '<span class="prediction na" title="'+esc(record.reason||"Calcul λ indisponible")+'">—</span>';
@@ -748,7 +751,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
    if(!groups.has(id))groups.set(id,{id,kickoff:item.kickoff_utc,home:item.home_team,away:item.away_team,season:item.season||"Non renseignée",records:[],byKey:{}});
    const match=groups.get(id);
    if(Date.parse(item.kickoff_utc)>Date.parse(match.kickoff))match.kickoff=item.kickoff_utc;
-   const record={market:"1x2",engine:"1x2v1",match_id:id,competition:item.competition_slug,season:item.season,home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,forecast:item.prediction,probabilities:item.probabilities||{},sample_count:item.sample_count,concentration_pct:item.concentration_pct,stability:item.stability,warning:item.warning,selected_matches:item.selected_matches||[],snapshot_status:item.status==="available"?"available":"unavailable",actual:item.actual||null,historical:!!item.historical,metric_type:item.metric_type||"weighted_h2h_historical_tendency"};
+   const record={market:"1x2",engine:"1x2v1",match_id:id,competition:item.competition_slug,season:item.season,home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,forecast:item.prediction,probabilities:item.probabilities||{},sample_count:item.sample_count,concentration_pct:item.concentration_pct,stability:item.stability,stability_reason:item.stability_reason,warning:item.warning,selected_matches:item.selected_matches||[],snapshot_status:item.status==="available"?"available":"unavailable",actual:item.actual||null,historical:!!item.historical,metric_type:item.metric_type||"weighted_h2h_historical_tendency"};
    const key="1x2:1x2v1",existing=match.byKey[key];
    if(existing){const index=match.records.indexOf(existing);if(index>=0)match.records[index]=record;}else match.records.push(record);
    match.byKey[key]=record;
