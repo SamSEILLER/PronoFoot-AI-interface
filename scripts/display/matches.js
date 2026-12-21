@@ -726,37 +726,10 @@
       const renderOneXTwoAccordion = (payload, match) => {
         const matchId = String(match.match_id || match.provider_match_id || match.id || "");
         const item = payload?.matches?.[matchId];
-        if (!item || item.status !== "available") {
-          const count = Number(item?.sample_count || 0);
-          return '<details class="history-1x2-accordion"><summary>Détails du calcul 1X2</summary><p class="history-1x2-empty">'+
-            (count ? 'Historique insuffisant : '+count+' confrontation(s) valide(s), 2 minimum.' : 'Pronostic 1X2 indisponible pour cette rencontre.')+
-            '</p></details>';
-        }
-        const probabilities = item.probabilities || {};
-        const labels = {"1":match.home_team || "Équipe A","N":"Nul","2":match.away_team || "Équipe B"};
-        const cardStyles = {
-          "1": {background:"#eef6ff", border:"#d4e3f2", text:"#24527a", bar:"#159b78"},
-          "N": {background:"#f3f5f8", border:"#dce3eb", text:"#536579", bar:"#8293a6"},
-          "2": {background:"#fff7ec", border:"#eadfce", text:"#8b4b2d", bar:"#e28b45"}
-        };
-        const values = ["1","N","2"].map(key => {
-          const raw = Number(probabilities[key]);
-          const value = Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : null;
-          const active = item.prediction === key;
-          const style = cardStyles[key];
-          const pct = value === null ? "—" : value.toFixed(1).replace(".",",")+" %";
-          return '<div class="history-1x2-card'+(active?' is-selected':'')+'" style="min-width:0;padding:13px 10px 10px;border:1px solid '+(active?style.bar:style.border)+';border-radius:11px;background:'+style.background+';text-align:center;box-shadow:'+(active?'0 0 0 1px '+style.bar+' inset':'none')+'">'+
-            '<div style="min-height:30px;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:750;color:'+style.text+';line-height:1.2">'+escapeHtml(labels[key])+'</div>'+
-            '<strong style="display:block;margin:3px 0 8px;font-size:1.35rem;line-height:1.15;font-weight:850;letter-spacing:-.03em;color:'+style.text+'">'+pct+'</strong>'+
-            '<div role="progressbar" aria-label="'+escapeHtml(labels[key])+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+(value===null?0:value)+'" style="height:6px;border-radius:99px;background:#dce5ed;overflow:hidden"><span style="display:block;width:'+(value===null?0:value)+'%;height:100%;border-radius:99px;background:'+style.bar+'"></span></div>'+
-            (active?'<div style="margin-top:7px;font-size:.65rem;font-weight:800;letter-spacing:.04em;color:'+style.text+'">TENDANCE</div>':'<div style="height:18px"></div>')+
-            '</div>';
-        }).join("");
-        const selected = Array.isArray(item.selected_matches) ? item.selected_matches : [];
-        const detailRows = selected.map(row => '<tr><td>'+escapeHtml(String(row.date || "").slice(0,10) || "—")+'</td><td>'+escapeHtml(row.home)+' – '+escapeHtml(row.away)+'</td><td>'+row.score_home+'–'+row.score_away+'</td><td>×'+row.weight+'</td></tr>').join("");
-        const warning = item.warning ? '<p class="history-1x2-warning">'+escapeHtml(item.warning)+'</p>' : '';
+        const unavailable = !item || item.status !== "available";
+        const count = Number(item?.sample_count || 0);
         const stabilityLabels = {stable:"Stable",unstable:"Instable",not_evaluable:"Non évaluable"};
-        const stabilityLabel = stabilityLabels[item.stability] || "Non renseignée";
+        const stabilityLabel = stabilityLabels[item?.stability] || "Non renseignée";
         const stabilityReasons = {
           tie_in_full_sample:"Plusieurs résultats à égalité dans l'échantillon complet",
           tie_after_removing_oldest:"Plusieurs résultats à égalité après retrait du plus ancien match",
@@ -764,31 +737,46 @@
           same_unique_dominant_outcome:"Même résultat dominant unique dans les deux calculs",
           fewer_than_three_matches:"Moins de trois matchs : contrôle impossible"
         };
+        if (unavailable) {
+          return '<section class="over15-v2-design fixed-historical-engine-panel history-1x2-reference">'+
+            '<header class="over15-v2-design-head"><strong>1X2 V1 · <b style="color:#64748b">INDISPONIBLE</b></strong><span>1X2 · fréquence historique</span></header>'+
+            '<p class="match-detail-empty">'+(count ? 'Historique insuffisant : '+count+' confrontation(s) valide(s), 2 minimum.' : 'Pronostic 1X2 indisponible pour cette rencontre.')+'</p>'+
+          '</section>';
+        }
+        const probabilities = item.probabilities || {};
+        const labels = {"1":match.home_team || "Équipe domicile","N":"Nul","2":match.away_team || "Équipe extérieure"};
+        const cardClasses = {"1":"team-home","N":"team-draw","2":"team-away"};
+        const values = ["1","N","2"].map(key => {
+          const raw = Number(probabilities[key]);
+          const value = Number.isFinite(raw) ? Math.max(0,Math.min(100,raw)) : null;
+          const active = item.prediction === key;
+          const pct = value === null ? "—" : value.toFixed(2).replace(".",",")+" %";
+          return '<div class="'+cardClasses[key]+'">'+
+            '<strong>'+escapeHtml(labels[key])+'</strong>'+
+            '<b>'+pct+'</b>'+
+            '<span class="fixed-team-progress" role="img" aria-label="Progression '+pct+'"><i style="width:'+(value===null?0:value)+'%"></i></span>'+
+            (active?'<small class="history-1x2-selected">TENDANCE</small>':'<small class="history-1x2-selected-placeholder">&nbsp;</small>')+
+          '</div>';
+        }).join("");
+        const selected = Array.isArray(item.selected_matches) ? item.selected_matches : [];
+        const detailRows = selected.map(row => '<tr><td>'+escapeHtml(String(row.date || "").slice(0,10) || "—")+'</td><td>'+escapeHtml(row.home)+' – '+escapeHtml(row.away)+'</td><td>'+row.score_home+'–'+row.score_away+'</td><td>×'+row.weight+'</td></tr>').join("");
+        const warning = item.warning ? '<p class="history-1x2-warning">'+escapeHtml(item.warning)+'</p>' : "";
         const stabilityDetail = stabilityReasons[item.stability_reason] || "";
-        const predictionLabel = item.prediction ? 'Tendance : '+escapeHtml(labels[item.prediction]) : 'Aucune tendance suffisamment marquée';
-        const verdictHeader = item.prediction
-          ? '1X2 V1 · '+escapeHtml(item.prediction)
-          : '1X2 V1 · —';
-        const stabilityColor = item.stability === "stable" ? "#16815f" : item.stability === "unstable" ? "#b45309" : "#64748b";
-        return '<section class="history-1x2-content" style="overflow:hidden;border:0;border-radius:0;background:#fff">'+
-          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 13px;background:#eaf3fb;border-bottom:1px solid #d7e5f1">'+
-            '<strong style="font-size:.82rem;color:#176b53">'+verdictHeader+'</strong>'+
-            '<span style="padding:5px 9px;border-radius:18px;background:#fff;color:#536579;font-size:.68rem;font-weight:750">1X2 · fréquence historique</span>'+
+        const headerStatus = item.prediction ? 'TENDANCE '+escapeHtml(item.prediction) : 'AUCUNE TENDANCE';
+        const stabilityClass = item.stability === "stable" ? "is-stable" : item.stability === "unstable" ? "is-unstable" : "is-unknown";
+        return '<section class="over15-v2-design fixed-historical-engine-panel history-1x2-reference">'+
+          '<header class="over15-v2-design-head"><strong>1X2 V1 · <b>'+headerStatus+'</b></strong><span>1X2 · fréquence historique</span></header>'+
+          '<div class="over15-v2-design-probs fixed-team-columns history-1x2-columns">'+values+'</div>'+
+          '<div class="over15-v1-mean history-1x2-mean"><span>Échantillon · concentration · stabilité</span>'+
+            '<strong>'+item.sample_count+'/5 matchs · '+Number(item.concentration_pct||0).toFixed(1).replace(".",",")+' %</strong>'+
+            '<small class="'+stabilityClass+'">Stabilité : '+escapeHtml(stabilityLabel)+'</small>'+
+            (stabilityDetail?'<small class="history-1x2-stability-detail">'+escapeHtml(stabilityDetail)+'</small>':'')+
           '</div>'+
-          '<div class="history-1x2-bubbles" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:10px 11px 8px">'+values+'</div>'+
-          '<div style="margin:0 11px 10px;padding:10px 12px;border-radius:10px;background:#f1f5f9;text-align:center">'+
-            '<div style="font-size:.72rem;color:#64748b;margin-bottom:4px">Échantillon · concentration · stabilité</div>'+
-            '<strong style="display:block;font-size:.95rem;color:#263f58">'+item.sample_count+'/5 matchs · '+Number(item.concentration_pct||0).toFixed(1).replace(".",",")+' %</strong>'+
-            '<span style="display:block;margin-top:3px;font-size:.72rem;font-weight:750;color:'+stabilityColor+'">Stabilité : '+escapeHtml(stabilityLabel)+'</span>'+
-            (stabilityDetail?'<span style="display:block;margin-top:2px;font-size:.68rem;color:#64748b">'+escapeHtml(stabilityDetail)+'</span>':'')+
-          '</div>'+
-          (warning?'<div style="padding:0 11px 9px">'+warning+'</div>':'')+
-          '<details class="history-1x2-details" style="margin:0 11px 11px;border:1px solid #d8e0e8;border-radius:9px;overflow:hidden">'+
-            '<summary style="padding:11px 13px;cursor:pointer;font-size:.8rem;font-weight:750;color:#40566c;background:#fff">Comprendre le moteur</summary>'+
-            '<div style="padding:10px 12px;font-size:.74rem;line-height:1.5;color:#536579">'+
-              '<table><thead><tr><th>Date</th><th>Rencontre</th><th>Score</th><th>Poids</th></tr></thead><tbody>'+detailRows+'</tbody></table>'+
-              '<p>Confrontations directes pondérées par ancienneté : 5, 4, 3, 2, 1. Les pourcentages représentent une tendance historique pondérée, pas des probabilités de match calibrées.</p>'+
-            '</div>'+
+          (warning?'<div class="history-1x2-warning-wrap">'+warning+'</div>':'')+
+          '<details class="engine-description history-1x2-engine-details"><summary>Comprendre le moteur</summary>'+
+            '<div class="o15-v1-rules-title">HISTORIQUE ET PONDÉRATION</div>'+
+            '<table><thead><tr><th>Date</th><th>Rencontre</th><th>Score</th><th>Poids</th></tr></thead><tbody>'+detailRows+'</tbody></table>'+
+            '<p class="history-1x2-method-note">Les cinq confrontations directes les plus récentes sont pondérées de 5 à 1 selon leur ancienneté. Les pourcentages expriment une tendance historique pondérée et ne sont pas des probabilités de match calibrées.</p>'+
           '</details></section>';
       };
       const renderHistoryOverview = (body, match) => {
