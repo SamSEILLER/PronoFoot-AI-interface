@@ -276,6 +276,10 @@ thead th.group-start{border-left:1px solid #ffffff35}
 
 .performance-1x2-head{min-width:105px;background:#123f70!important}
 .performance-1x2-empty,.performance-1x2-na{text-align:center;color:#718096;font-size:11px}
+.performance-1x2-head{text-align:center!important}
+.performance-1x2-row .success-combined{font-size:11px;text-align:center;white-space:nowrap}
+.performance-1x2-row .rate-value{font-weight:850}
+
 .performance-1x2-row td{background:#edf4fb}
 .performance-1x2-na small{display:block;margin-top:3px;font-size:10px;font-weight:500}
 </style>
@@ -300,13 +304,13 @@ thead th.group-start{border-left:1px solid #ffffff35}
  <div style="overflow-x:auto">
  <table class="performance-table" aria-label="Comparaison des performances par marché">
   <thead>
-   <tr><th rowspan="2">Moteur</th><th colspan="2"><span class="market-icon market-icon-stats" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 40h38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="27" width="7" height="13" rx="1.5" fill="currentColor"/><rect x="18" y="19" width="7" height="21" rx="1.5" fill="currentColor"/><rect x="29" y="10" width="7" height="30" rx="1.5" fill="currentColor"/><circle cx="35.5" cy="32.5" r="9" fill="#fff" stroke="currentColor" stroke-width="2.3"/><path d="m35.5 26.5 3.8 2.8-1.5 4.5h-4.6l-1.5-4.5z" fill="currentColor"/><path d="m35.5 26.5v-2.2m3.8 5 2.3-.7m-3.8 5 1.3 2m-7.6-2-1.3 2m-.2-7.3-2.3-.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span> O15</th><th colspan="2"><span class="market-icon market-icon-stats" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 40h38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="27" width="7" height="13" rx="1.5" fill="currentColor"/><rect x="18" y="19" width="7" height="21" rx="1.5" fill="currentColor"/><rect x="29" y="10" width="7" height="30" rx="1.5" fill="currentColor"/><circle cx="35.5" cy="32.5" r="9" fill="#fff" stroke="currentColor" stroke-width="2.3"/><path d="m35.5 26.5 3.8 2.8-1.5 4.5h-4.6l-1.5-4.5z" fill="currentColor"/><path d="m35.5 26.5v-2.2m3.8 5 2.3-.7m-3.8 5 1.3 2m-7.6-2-1.3 2m-.2-7.3-2.3-.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span> O25</th><th colspan="2"><span class="market-icon market-icon-btts" aria-hidden="true"><svg viewBox="0 0 48 48"><g transform="translate(1 1)"><circle cx="15" cy="17" r="10" fill="#fff" stroke="currentColor" stroke-width="2.2"/><path d="m15 11 4 3-1.5 5h-5l-1.5-5z" fill="currentColor"/><path d="m15 11v-4m4 7 4-1m-5.5 6 2 4m-9 0 2-4m-5.5-6 4-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(18 1)"><circle cx="15" cy="17" r="10" fill="#fff" stroke="currentColor" stroke-width="2.2"/><path d="m15 11 4 3-1.5 5h-5l-1.5-5z" fill="currentColor"/><path d="m15 11v-4m4 7 4-1m-5.5 6 2 4m-9 0 2-4m-5.5-6 4-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></g><path d="m17 34 5 5 10-12" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> BTTS</th><th rowspan="2" class="performance-1x2-head">1X2 V1</th></tr>
-    <tr><th>Oui</th><th>Non</th><th>Oui</th><th>Non</th><th>Oui</th><th>Non</th></tr>
+   <tr><th rowspan="2">Moteur</th><th colspan="2"><span class="market-icon market-icon-stats" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 40h38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="27" width="7" height="13" rx="1.5" fill="currentColor"/><rect x="18" y="19" width="7" height="21" rx="1.5" fill="currentColor"/><rect x="29" y="10" width="7" height="30" rx="1.5" fill="currentColor"/><circle cx="35.5" cy="32.5" r="9" fill="#fff" stroke="currentColor" stroke-width="2.3"/><path d="m35.5 26.5 3.8 2.8-1.5 4.5h-4.6l-1.5-4.5z" fill="currentColor"/><path d="m35.5 26.5v-2.2m3.8 5 2.3-.7m-3.8 5 1.3 2m-7.6-2-1.3 2m-.2-7.3-2.3-.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span> O15</th><th colspan="2"><span class="market-icon market-icon-stats" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M5 40h38" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="7" y="27" width="7" height="13" rx="1.5" fill="currentColor"/><rect x="18" y="19" width="7" height="21" rx="1.5" fill="currentColor"/><rect x="29" y="10" width="7" height="30" rx="1.5" fill="currentColor"/><circle cx="35.5" cy="32.5" r="9" fill="#fff" stroke="currentColor" stroke-width="2.3"/><path d="m35.5 26.5 3.8 2.8-1.5 4.5h-4.6l-1.5-4.5z" fill="currentColor"/><path d="m35.5 26.5v-2.2m3.8 5 2.3-.7m-3.8 5 1.3 2m-7.6-2-1.3 2m-.2-7.3-2.3-.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span> O25</th><th colspan="2"><span class="market-icon market-icon-btts" aria-hidden="true"><svg viewBox="0 0 48 48"><g transform="translate(1 1)"><circle cx="15" cy="17" r="10" fill="#fff" stroke="currentColor" stroke-width="2.2"/><path d="m15 11 4 3-1.5 5h-5l-1.5-5z" fill="currentColor"/><path d="m15 11v-4m4 7 4-1m-5.5 6 2 4m-9 0 2-4m-5.5-6 4-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></g><g transform="translate(18 1)"><circle cx="15" cy="17" r="10" fill="#fff" stroke="currentColor" stroke-width="2.2"/><path d="m15 11 4 3-1.5 5h-5l-1.5-5z" fill="currentColor"/><path d="m15 11v-4m4 7 4-1m-5.5 6 2 4m-9 0 2-4m-5.5-6 4-1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></g><path d="m17 34 5 5 10-12" fill="none" stroke="#16a34a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span> BTTS</th><th colspan="4" class="performance-1x2-head">1X2 V1 · H2H</th></tr>
+    <tr><th>Oui</th><th>Non</th><th>Oui</th><th>Non</th><th>Oui</th><th>Non</th><th>1</th><th>N</th><th>2</th><th>Global</th></tr>
   </thead>
-   <tbody id="performance-body"><tr><td colspan="8" class="waiting">Chargement des performances…</td></tr></tbody>
+   <tbody id="performance-body"><tr><td colspan="11" class="waiting">Chargement des performances…</td></tr></tbody>
  </table>
  </div>
-  <p class="performance-note">O15, O25 et BTTS affichent les résultats OUI / NON. Le 1X2 V1 sera évalué sur l’issue exacte (1 / N / 2) lorsque des pronostics historiques associés à des scores finaux seront archivés. Les matchs en attente et les pronostics indisponibles ne sont pas inclus.</p>
+  <p class="performance-note">O15, O25 et BTTS affichent les résultats OUI / NON. Le 1X2 V1 affiche les taux de réussite par issue (1 / N / 2) et le taux global d’issue exacte, calculés uniquement sur les snapshots pré-match archivés et les scores finaux disponibles. Échantillon encore limité ; taux descriptifs non calibrés.</p>
 </section>
 <section aria-label="Filtres et liste des matchs">
  <div class="filters">
@@ -341,6 +345,25 @@ thead th.group-start{border-left:1px solid #ffffff35}
  const fmtPct=n=>n===null||n===undefined?"—":Number(n).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
  function renderDashboard(archive){
   const records=Array.isArray(archive.records)?archive.records:[];
+  const oneXTwoMatches=Array.isArray(archive.oneXTwoMatches)?archive.oneXTwoMatches:[];
+  const oneXTwoEvaluated=oneXTwoMatches.filter(item=>
+   item&&item.historical===true&&item.actual
+   &&Number.isInteger(item.actual.home_score)&&Number.isInteger(item.actual.away_score)
+   &&["1","N","2"].includes(item.prediction)
+   &&Date.parse(item.kickoff_utc)>=Date.parse("2026-12-06T11:00:00Z")
+  );
+  const oneXTwoStats=Object.fromEntries(["1","N","2"].map(outcome=>{
+   const subset=oneXTwoEvaluated.filter(item=>item.prediction===outcome);
+   const correct=subset.filter(item=>{
+    const actual=item.actual.home_score>item.actual.away_score?"1":item.actual.home_score<item.actual.away_score?"2":"N";
+    return actual===outcome;
+   }).length;
+   return [outcome,{correct,evaluated:subset.length,rate:subset.length?100*correct/subset.length:null}];
+  }));
+  const oneXTwoCorrect=oneXTwoEvaluated.filter(item=>
+   item.prediction===(item.actual.home_score>item.actual.away_score?"1":item.actual.home_score<item.actual.away_score?"2":"N")
+  ).length;
+  const oneXTwoGlobalRate=oneXTwoEvaluated.length?100*oneXTwoCorrect/oneXTwoEvaluated.length:null;
   // Recalculer les indicateurs depuis les prédictions évaluées, sans dépendre
   // d'un résumé JSON potentiellement ancien ou incohérent.
   // Chaque moteur est évalué sur ses propres pronostics terminés et vérifiables.
@@ -424,10 +447,12 @@ thead th.group-start{border-left:1px solid #ffffff35}
      tr+='<td class="success-combined '+(yesRate===null?"waiting":best?"best":"")+'">'+(yesRate===null?"—":'<span class="rate-value">'+fmtPct(yesRate)+'</span> · '+(yes.length?fmtInt(yesCorrect)+" / "+fmtInt(yes.length):"—"))+"</td>";
      tr+='<td class="success-combined '+(noRate===null?"waiting":best?"best":"")+'">'+(noRate===null?"—":'<span class="rate-value">'+fmtPct(noRate)+'</span> · '+(no.length?fmtInt(noCorrect)+" / "+fmtInt(no.length):"—"))+"</td>";
     });
-    tr+='<td class="waiting performance-1x2-empty" title="Le moteur 1X2 V1 ne dispose pas encore d’un historique de pronostics évalués.">—</td>';
+    for(let i=0;i<4;i++)tr+='<td class="waiting performance-1x2-empty">—</td>';
     return tr+"</tr>";
    }).join("")+
-   '<tr class="performance-1x2-row"><td><span class="engine-name">1X2 V1 (H2H)</span></td><td colspan="6" class="waiting performance-1x2-na">Marchés O15 / O25 / BTTS : non concernés</td><td class="waiting performance-1x2-na"><strong>Non évalué</strong><small>0 / 0 pronostic</small></td></tr>';
+   '<tr class="performance-1x2-row"><td><span class="engine-name">1X2 V1 (H2H)</span></td><td colspan="6" class="waiting performance-1x2-na">Marchés O15 / O25 / BTTS : non concernés</td>'+
+   ["1","N","2"].map(key=>{const stat=oneXTwoStats[key];return '<td class="success-combined '+(stat.evaluated?"":"waiting")+'" title="Pronostics '+key+' corrects / pronostics '+key+' évalués">'+(stat.evaluated?'<span class="rate-value">'+fmtPct(stat.rate)+'</span> · '+fmtInt(stat.correct)+' / '+fmtInt(stat.evaluated):"— · 0 / 0")+'</td>';}).join("")+
+   '<td class="success-combined '+(oneXTwoEvaluated.length?"":"waiting")+'" title="Issues exactes correctes / pronostics 1X2 évalués">'+(oneXTwoEvaluated.length?'<span class="rate-value">'+fmtPct(oneXTwoGlobalRate)+'</span> · '+fmtInt(oneXTwoCorrect)+' / '+fmtInt(oneXTwoEvaluated.length):"— · 0 / 0")+'</td></tr>';
 
  }
 
@@ -818,7 +843,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
    .sort((a,b)=>new Date(b.kickoff)-new Date(a.kickoff));
   // Les KPI et le tableau utilisent exactement ce même périmètre filtré.
   const visibleRecords=state.matches.flatMap(match=>match.records);
-  renderDashboard({records:visibleRecords});
+  renderDashboard({records:visibleRecords,oneXTwoMatches:Object.values(oneXTwoArchive.matches||{})});
   const seasons=[...new Set(state.matches.map(m=>String(m.season)))].sort((a,b)=>b.localeCompare(a,"fr",{numeric:true}));
   for(const season of seasons){const option=document.createElement("option");option.value=season;option.textContent=season;$("season-filter").append(option);}
   render();
