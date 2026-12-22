@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "O15 V2",
   "model": "shared_base_lambdas_independent_poisson_o15_v2",
-  "generated_at_utc": "2026-12-22T11:32:08.188411Z",
+  "generated_at_utc": "2026-12-22T19:16:59.905936Z",
   "scope": "same_competition_same_season_strictly_prior_matches",
   "selection": {
     "minimum_probability_pct": 65.0,
@@ -6425,98 +6425,6 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
     },
-    "m_4LWU5f": {
-      "match_id": "m_4LWU5f",
-      "competition_slug": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-22T18:45:00Z",
-      "home_team": "Braga",
-      "away_team": "Académico Viseu",
-      "history_cutoff_exclusive_utc": "2026-12-22T18:45:00Z",
-      "expected_goals": {
-        "status": "estimated",
-        "model": "shared_base_lambdas_v1",
-        "lambda_home": 1.3458,
-        "lambda_away": 1.2,
-        "lambda_total": 2.5458,
-        "samples": {
-          "home_venue": 5,
-          "away_venue": 5,
-          "competition": 80
-        },
-        "competition_baselines": {
-          "home_goals_per_match": 1.3375,
-          "away_goals_per_match": 1.4
-        },
-        "team_rates": {
-          "home_scored_per_match": 1.8,
-          "home_conceded_per_match": 1.4,
-          "away_scored_per_match": 1.2,
-          "away_conceded_per_match": 1.0
-        },
-        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
-        "team_reference_matches": 5,
-        "competition_reference_matches": 80,
-        "season_scope": "2026/2027",
-        "history_cutoff_exclusive_utc": "2026-12-22T18:45:00Z"
-      },
-      "status": "available",
-      "market": "over_1_5",
-      "probability_yes": 75.81,
-      "probability_no": 24.19,
-      "threshold_pct": 65.0,
-      "selection": "OUI",
-      "calibration_status": "not_calibrated",
-      "probability_yes_before_rest_adjustment": 72.2,
-      "rest_adjustment": {
-        "status": "available",
-        "teams": {
-          "home": {
-            "rest_hours": 190.5,
-            "adjustment_pct": 3.0,
-            "status": "available"
-          },
-          "away": {
-            "rest_hours": 262.5,
-            "adjustment_pct": 3.0,
-            "status": "available"
-          }
-        },
-        "raw_total_adjustment_pct": 6.0,
-        "applied_adjustment_pct": 5.0,
-        "limits_pct": {
-          "minimum": -12.0,
-          "maximum": 5.0
-        },
-        "method": "proportional_probability_adjustment_before_selection",
-        "measurement_basis": "hours_between_previous_and_target_kickoffs"
-      },
-      "probability_yes_before_weather_adjustment": 75.81,
-      "weather_adjustment": {
-        "status": "available",
-        "signals": {
-          "precipitation_mm_h": 0.0,
-          "precipitation_probability_pct": 0.0,
-          "wind_speed_kmh": 4.3,
-          "wind_gusts_kmh": 15.1,
-          "temperature_c": 10.2
-        },
-        "factors": [],
-        "raw_total_adjustment_pct": 0,
-        "applied_adjustment_pct": 0.0,
-        "maximum_penalty_pct": -2.0,
-        "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-1",
-        "retrieved_at_utc": "2026-12-21T08:09:26.614938+00:00",
-        "forecast_time_utc": "2026-12-22T18:00:00+00:00",
-        "location_status": "verified",
-        "provider": "Open-Meteo",
-        "calibration_status": "experimental_not_calibrated"
-      },
-      "no_threshold_pct": 60.0,
-      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
-      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
-    },
     "m_3DNHoi": {
       "match_id": "m_3DNHoi",
       "competition_slug": "pt-primeira-liga",
@@ -7560,18 +7468,18 @@
   "quality": {
     "history_matches_loaded": 2280,
     "fixtures_loaded": 90,
-    "fixtures_with_records": 90,
+    "fixtures_with_records": 89,
     "fixtures_without_features": 0,
-    "fixtures_past_or_started": 0,
+    "fixtures_past_or_started": 1,
     "fixtures_invalid_kickoff": 0,
     "fixtures_invalid_status": 0,
-    "fixtures_with_probability": 90,
-    "selected_oui": 67,
+    "fixtures_with_probability": 89,
+    "selected_oui": 66,
     "selected_non": 4,
     "selected_neutral": 19,
     "fixtures_insufficient_or_invalid_history": 0,
     "feature_builder": {
-      "matches_with_features": 2370,
+      "matches_with_features": 2369,
       "matches_skipped": 0,
       "competition_seasons": 12,
       "same_kickoff_batching": true
