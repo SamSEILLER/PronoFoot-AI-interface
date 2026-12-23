@@ -10,6 +10,7 @@
   const O15_V1_URL = "./data/o15-v1-predictions.json";
   const O15_V2_URL = "./data/o15-v2-predictions.json";
   const O25_V2_URL = "./data/o25-v2-predictions.json";
+  const O25_V3_1_URL = "./data/o25-v3-1-predictions.json";
   const O25_V1_URL = "./data/o25-v1-predictions.json";
   const BTTS_V1_URL = "./data/btts-v1-predictions.json";
   const BTTS_V2_URL = "./data/btts-v2-predictions.json";
@@ -350,8 +351,11 @@
     fetch("./data/historical-v3-predictions.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Historique V3 λ corrigés indisponible.", error); return null; }),
+    fetch(O25_V3_1_URL + "?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("Données O2.5 V3.1 indisponibles.", error); return null; }),
   ])
-     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data]) => {
+     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data, o25V3_1Data]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -365,6 +369,7 @@
       const bttsV2Index = new Map(Object.entries(bttsV2Data?.matches && typeof bttsV2Data.matches === "object" ? bttsV2Data.matches : {}));
       const historicalV2Index = new Map(Object.entries(historicalV2Data?.matches && typeof historicalV2Data.matches === "object" ? historicalV2Data.matches : {}));
       const historicalV3Index = new Map(Object.entries(historicalV3Data?.matches && typeof historicalV3Data.matches === "object" ? historicalV3Data.matches : {}));
+      const o25V3_1Index = new Map(Object.entries(o25V3_1Data?.matches && typeof o25V3_1Data.matches === "object" ? o25V3_1Data.matches : {}));
       const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
         .map(record => [String(record.match_id || ""), record]));
       const teamDiagnosticsIndex = new Map(Object.entries(
@@ -1455,6 +1460,24 @@
             + '</ul></details>';
           target.appendChild(section);
         };
+        const renderO25V3_1 = (target, matchId) => {
+          if (!target) return;
+          const record = o25V3_1Index.get(matchId);
+          const section = document.createElement("section");
+          section.className = "over15-v2-design";
+          const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
+          const available = record?.status === "available" && Number.isFinite(Number(record.probability_yes));
+          const decision = available ? (record.selection || (Number(record.probability_yes) >= 70 ? "OUI" : "NEUTRE")) : "INDISPONIBLE";
+          const color = decision === "OUI" ? "#15803d" : "#64748b";
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>O2.5 V3.1 · <span style="color:'+color+'">'+decision+'</span></strong><span>λ corrigés force adversaire · Poisson</span></header>'
+            + (available
+              ? '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(record.probability_yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(record.probability_no)+' %</b></div></div>'
+                + '<div class="over15-v2-design-bar" role="img" aria-label="OUI '+fmt(record.probability_yes)+' %, NON '+fmt(record.probability_no)+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,Number(record.probability_yes)))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,Number(record.probability_no)))+'%"></span></div>'
+                + '<footer class="over15-v2-design-foot"><span>Seuil OUI : <b>70 %</b></span><span>En dessous : NEUTRE · non calibré</span></footer>'
+                + '<details class="engine-description"><summary>λ corrigés et méthode</summary><p>λ domicile : '+fmt(record.lambda_home)+' · λ extérieur : '+fmt(record.lambda_away)+' · λ total : '+fmt(record.lambda_total)+'</p><p>P(O2.5) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)</p><p>Correction de force des adversaires uniquement ; aucun ajustement repos ou météo.</p></details>'
+              : '<p class="match-detail-empty">Calcul V3.1 indisponible pour ce match : '+escapeHtml(String(record?.reason || "historique_insuffisant").replaceAll("_"," "))+'.</p><footer class="over15-v2-design-foot"><span>Seuil OUI : <b>70 %</b></span><span>Moteur indépendant · non calibré</span></footer>');
+          target.appendChild(section);
+        };
         const renderHistoricalCorrectedV3 = (target, matchId, market) => {
           if (!target) return;
           const record = historicalV3Index.get(matchId), marketRecord = record?.markets?.[market];
@@ -1724,6 +1747,7 @@
         renderHistoricalBaseV2(pronosticsOver25, selectedPredictionKey, "o25");
         renderO25V2Poisson(pronosticsOver25, o25V2Index, selectedPredictionKey);
         renderHistoricalCorrectedV3(pronosticsOver25, selectedPredictionKey, "o25");
+        renderO25V3_1(pronosticsOver25, selectedPredictionKey);
         // V2.2 retiré de l’affichage public.
         // V2.3 retiré de l’affichage public.
         renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 75, "team_scored_count", [
