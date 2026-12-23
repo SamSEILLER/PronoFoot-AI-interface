@@ -316,7 +316,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
  <div class="filters">
   <div class="filter-group"><span class="filter-label">Marché :</span><div class="segmented" id="market-filter"><button class="active" data-value="o15">O15</button><button data-value="o25">O25</button><button data-value="btts">BTTS</button><button data-value="1x2">1X2</button></div></div>
   <span class="filter-divider"></span>
-  <div class="filter-group"><span class="filter-label">Moteur :</span><div class="segmented" id="engine-filter"><button class="active" data-value="v1">V1 (Frq.)</button><button data-value="v2base">V2 Hist. (λ base)</button><button data-value="v3hist">V3 Hist. (λ corrigés)</button><button data-value="v2">V2 (Conf.)</button><button data-value="1x2v1">1X2 V1</button></div></div>
+  <div class="filter-group"><span class="filter-label">Moteur :</span><div class="segmented" id="engine-filter"><button class="active" data-value="v1">V1 (Frq.)</button><button data-value="v2base">V2 Hist. (λ base)</button><button data-value="v3hist">V3 Hist. (λ corrigés)</button><button data-value="v2">V2 (Conf.)</button><button data-value="v3_1">V3.1 O2.5 (70 %)</button><button data-value="1x2v1">1X2 V1</button></div></div>
   <span class="filter-divider"></span>
   <div class="filter-group"><label class="filter-label" for="status-filter">Statut :</label><select id="status-filter"><option value="all">Tous les matchs</option><option value="scheduled">À jouer</option><option value="pending">Joué · résultat en attente</option><option value="finished">Terminés</option></select></div>
   <div class="filter-group season"><label class="filter-label" for="season-filter">Saison :</label><select id="season-filter"><option value="all">Toutes les saisons</option></select></div>
@@ -337,9 +337,9 @@ thead th.group-start{border-left:1px solid #ffffff35}
 <script>
 (async function(){
  const MARKET_NAMES={o15:"O15 (plus de 1,5 but)",o25:"O25 (plus de 2,5 buts)",btts:"BTTS (les deux équipes marquent)", "1x2":"1X2 (victoire / nul / défaite)"};
-  const ENGINE_NAMES={v1:"V1 (Frq.)",v2base:"V2 Hist. (λ base)",v3hist:"V3 Hist. (λ corrigés)",v2:"V2 (Conf.)", "1x2v1":"1X2 V1"};
+  const ENGINE_NAMES={v1:"V1 (Frq.)",v2base:"V2 Hist. (λ base)",v3hist:"V3 Hist. (λ corrigés)",v2:"V2 (Conf.)",v3_1:"V3.1 O2.5 (λ corrigés · 70 %)", "1x2v1":"1X2 V1"};
  const state={market:["o15"],engine:["v1"],status:"all",season:"all",page:1,pageSize:20,matches:[],summary:null,bestEngines:{}};
- const ENGINE_ORDER=["v1","v2base","v3hist","v2"];
+ const ENGINE_ORDER=["v1","v2base","v3hist","v2","v3_1"];
  const MARKET_ORDER=["o15","o25","btts"];
  const fmtInt=n=>Number(n||0).toLocaleString("fr-FR");
  const fmtPct=n=>n===null||n===undefined?"—":Number(n).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
@@ -664,7 +664,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   // O25 V1 spécialisé : seuil 65 % ; exception inclusive >=75 % / >=60 %.
   const groups=new Map();
   for(const record of archive.records||[]){
-   if(!["v1","v2"].includes(record.engine))continue;
+   if(!["v1","v2","v3_1"].includes(record.engine))continue;
    if(!record.match_id||!record.kickoff_utc)continue;
    if(!groups.has(record.match_id))groups.set(record.match_id,{id:record.match_id,kickoff:record.kickoff_utc,home:record.home_team||"Équipe domicile",away:record.away_team||"Équipe extérieure",season:record.season||"Non renseignée",records:[],byKey:{}});
    const match=groups.get(record.match_id);
