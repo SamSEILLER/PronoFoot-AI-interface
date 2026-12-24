@@ -833,7 +833,19 @@ thead th.group-start{border-left:1px solid #ffffff35}
   const endOfDayAfterTomorrow=parisMidnightUtc(
    Number(parisDate.year),Number(parisDate.month),Number(parisDate.day)+2
   );
+  // Limite ponctuelle d'affichage de F1 Fréquence uniquement.
+  // Les sources V1 restent intactes : les calculs utilisent toujours
+  // l'intégralité des historiques disponibles.
+  const frequencyDisplayCutoff=Date.parse("2026-12-18T17:30:00Z");
+  for(const match of groups.values()){
+   match.records=match.records.filter(record=>{
+    if(record.engine!=="v1")return true;
+    const kickoff=Date.parse(record.kickoff_utc);
+    return Number.isFinite(kickoff)&&kickoff>=frequencyDisplayCutoff;
+   });
+  }
   state.matches=[...groups.values()]
+   .filter(match=>match.records.length>0)
    .filter(match=>{
     const kickoff=new Date(match.kickoff);
     return Number.isFinite(kickoff.getTime())
