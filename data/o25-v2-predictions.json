@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "O25 V2",
   "model": "shared_base_lambdas_independent_poisson_o25_v2",
-  "generated_at_utc": "2026-12-25T02:32:53.416392Z",
+  "generated_at_utc": "2026-12-25T07:23:22.143013Z",
   "scope": "same_competition_same_season_strictly_prior_matches",
   "selection": {
     "minimum_probability_pct": 65.0,
@@ -3397,6 +3397,85 @@
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
       "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
     },
+    "m_1w1uBg": {
+      "match_id": "m_1w1uBg",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-07T20:00:00Z",
+      "home_team": "Manchester United",
+      "away_team": "Newcastle United",
+      "history_cutoff_exclusive_utc": "2027-01-07T20:00:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 0.3879,
+        "lambda_away": 4.6222,
+        "lambda_total": 5.0101,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.65,
+          "away_goals_per_match": 1.2375
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 2.6,
+          "away_scored_per_match": 2.2,
+          "away_conceded_per_match": 0.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-07T20:00:00Z"
+      },
+      "status": "available",
+      "market": "over_2_5",
+      "probability_yes": 92.0,
+      "probability_no": 8.0,
+      "threshold_pct": 65.0,
+      "selection": "OUI",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 87.62,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 435.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 463.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 92.0,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
     "m_1kJWrV": {
       "match_id": "m_1kJWrV",
       "competition_slug": "es-la-liga",
@@ -5597,6 +5676,164 @@
         "measurement_basis": "hours_between_previous_and_target_kickoffs"
       },
       "probability_yes_before_weather_adjustment": 93.62,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
+    "m_0vO1Og": {
+      "match_id": "m_0vO1Og",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-07T17:30:00Z",
+      "home_team": "Sassuolo",
+      "away_team": "Udinese",
+      "history_cutoff_exclusive_utc": "2027-01-07T17:30:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.28,
+        "lambda_away": 1.4222,
+        "lambda_total": 2.7022,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.6,
+          "home_conceded_per_match": 2.6,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 1.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-07T17:30:00Z"
+      },
+      "status": "available",
+      "market": "over_2_5",
+      "probability_yes": 53.22,
+      "probability_no": 46.78,
+      "threshold_pct": 65.0,
+      "selection": "NEUTRE",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 50.69,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 459.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 432.5,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 53.22,
+      "weather_adjustment": {
+        "status": "unevaluated",
+        "applied_adjustment_pct": 0.0,
+        "raw_total_adjustment_pct": 0.0,
+        "factors": [],
+        "reason": "forecast_or_verified_stadium_location_unavailable",
+        "collection_stage": null
+      },
+      "no_threshold_pct": 60.0,
+      "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
+      "selection_rule": "oui_at_market_threshold_no_if_probability_yes_strictly_lt_40_else_neutral"
+    },
+    "m_18Ilfu": {
+      "match_id": "m_18Ilfu",
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-07T19:45:00Z",
+      "home_team": "Napoli",
+      "away_team": "Cagliari",
+      "history_cutoff_exclusive_utc": "2027-01-07T19:45:00Z",
+      "expected_goals": {
+        "status": "estimated",
+        "model": "shared_base_lambdas_v1",
+        "lambda_home": 1.6457,
+        "lambda_away": 0.6564,
+        "lambda_total": 2.3021,
+        "samples": {
+          "home_venue": 5,
+          "away_venue": 5,
+          "competition": 80
+        },
+        "competition_baselines": {
+          "home_goals_per_match": 1.75,
+          "away_goals_per_match": 1.4625
+        },
+        "team_rates": {
+          "home_scored_per_match": 1.2,
+          "home_conceded_per_match": 1.2,
+          "away_scored_per_match": 0.8,
+          "away_conceded_per_match": 2.4
+        },
+        "method": "last_5_home_and_away_team_matches_times_opponent_conceded_divided_by_last_80_competition_venue_average",
+        "team_reference_matches": 5,
+        "competition_reference_matches": 80,
+        "season_scope": "2026/2027",
+        "history_cutoff_exclusive_utc": "2027-01-07T19:45:00Z"
+      },
+      "status": "available",
+      "market": "over_2_5",
+      "probability_yes": 42.47,
+      "probability_no": 57.53,
+      "threshold_pct": 65.0,
+      "selection": "NEUTRE",
+      "calibration_status": "not_calibrated",
+      "probability_yes_before_rest_adjustment": 40.45,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 432.0,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 437.75,
+            "adjustment_pct": 3.0,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6.0,
+        "applied_adjustment_pct": 5.0,
+        "limits_pct": {
+          "minimum": -12.0,
+          "maximum": 5.0
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "probability_yes_before_weather_adjustment": 42.47,
       "weather_adjustment": {
         "status": "unevaluated",
         "applied_adjustment_pct": 0.0,
@@ -8822,19 +9059,19 @@
   },
   "quality": {
     "history_matches_loaded": 2282,
-    "fixtures_loaded": 105,
-    "fixtures_with_records": 105,
+    "fixtures_loaded": 108,
+    "fixtures_with_records": 108,
     "fixtures_without_features": 0,
     "fixtures_past_or_started": 0,
     "fixtures_invalid_kickoff": 0,
     "fixtures_invalid_status": 0,
-    "fixtures_with_probability": 105,
-    "selected_oui": 40,
+    "fixtures_with_probability": 108,
+    "selected_oui": 41,
     "selected_non": 33,
-    "selected_neutral": 32,
+    "selected_neutral": 34,
     "fixtures_insufficient_or_invalid_history": 0,
     "feature_builder": {
-      "matches_with_features": 2387,
+      "matches_with_features": 2390,
       "matches_skipped": 0,
       "competition_seasons": 12,
       "same_kickoff_batching": true
