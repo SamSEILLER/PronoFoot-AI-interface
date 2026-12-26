@@ -659,6 +659,12 @@ thead th.group-start{border-left:1px solid #ffffff35}
    response.json(),v1Response.json(),o15V1Response.json(),o25V1Response.json(),bttsV1Response.json(),baseV2Response.json(),baseV3Response.json(),
    oneXTwoResponse && oneXTwoResponse.ok ? oneXTwoResponse.json() : Promise.resolve({matches:{}})
   ]);
+  // La liste V2base identifie les rencontres de la saison active dans les 12 compétitions.
+  const currentSeasonMatchIds=new Set(
+   Object.entries(baseV2Archive.matches||{})
+    .filter(([,item])=>item&&item.current_season===true)
+    .map(([id,item])=>String(item.match_id||id))
+  );
   // Les probabilités et verdicts V2 sont lus tels qu'archivés.
   // Aucun recalcul côté interface : la source archive fait foi.
   // O25 V1 spécialisé : seuil 65 % ; exception inclusive >=75 % / >=60 %.
@@ -827,9 +833,10 @@ thead th.group-start{border-left:1px solid #ffffff35}
     Number(values.hour),Number(values.minute),Number(values.second));
    return new Date(utcMidnight-(parisClockAsUtc-utcMidnight));
   };
-  // Périmètre demandé : archives à partir du 06/12/2026 12:00
-  // (heure de Paris), plus les rencontres futures de J0 et J+1 uniquement.
-  const archiveCutoff=new Date("2026-12-06T11:00:00Z");
+  // Afficher tous les matchs terminés de la saison active, puis les rencontres futures de J0 et J+1.
+  const todayStart=parisMidnightUtc(
+   Number(parisDate.year),Number(parisDate.month),Number(parisDate.day)
+  );
   const endOfDayAfterTomorrow=parisMidnightUtc(
    Number(parisDate.year),Number(parisDate.month),Number(parisDate.day)+2
   );
@@ -848,9 +855,11 @@ thead th.group-start{border-left:1px solid #ffffff35}
    .filter(match=>match.records.length>0)
    .filter(match=>{
     const kickoff=new Date(match.kickoff);
-    return Number.isFinite(kickoff.getTime())
-     && kickoff>=archiveCutoff
-     && kickoff<endOfDayAfterTomorrow;
+    const kickoffMs=kickoff.getTime();
+    return currentSeasonMatchIds.has(match.id)
+     && Number.isFinite(kickoffMs)
+     && (kickoffMs<=now.getTime()
+      || (kickoffMs>=todayStart.getTime()&&kickoffMs<endOfDayAfterTomorrow.getTime()));
    })
    .sort((a,b)=>new Date(b.kickoff)-new Date(a.kickoff));
   // Les KPI et le tableau utilisent exactement ce même périmètre filtré.
