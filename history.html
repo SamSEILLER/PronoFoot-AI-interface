@@ -316,7 +316,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
  <div class="filters">
   <div class="filter-group"><span class="filter-label">Marché :</span><div class="segmented" id="market-filter"><button class="active" data-value="o15">O15</button><button data-value="o25">O25</button><button data-value="btts">BTTS</button><button data-value="1x2">1X2</button></div></div>
   <span class="filter-divider"></span>
-  <div class="filter-group"><span class="filter-label">Moteur :</span><div class="segmented" id="engine-filter"><button class="active" data-value="v1">V1 (Frq.)</button><button data-value="v2base">V2 Hist. (λ base)</button><button data-value="v3hist">V3 Hist. (λ corrigés)</button><button data-value="v2">V2 (Conf.)</button><button data-value="v3_1">V3.1 O2.5 (70 %)</button><button data-value="1x2v1">1X2 V1</button></div></div>
+  <div class="filter-group"><span class="filter-label">Moteur :</span><div class="segmented" id="engine-filter"><button class="active" data-value="v1">V1 (Frq.)</button><button data-value="v2base">V2 Hist. (λ base)</button><button data-value="v3hist">V3 Hist. (λ corrigés)</button><button data-value="v2">V2 (Conf.)</button><button data-value="1x2v1">1X2 V1</button></div></div>
   <span class="filter-divider"></span>
   <div class="filter-group"><label class="filter-label" for="status-filter">Statut :</label><select id="status-filter"><option value="all">Tous les matchs</option><option value="scheduled">À jouer</option><option value="pending">Joué · résultat en attente</option><option value="finished">Terminés</option></select></div>
   <div class="filter-group season"><label class="filter-label" for="season-filter">Saison :</label><select id="season-filter"><option value="all">Toutes les saisons</option></select></div>
@@ -337,9 +337,9 @@ thead th.group-start{border-left:1px solid #ffffff35}
 <script>
 (async function(){
  const MARKET_NAMES={o15:"O15 (plus de 1,5 but)",o25:"O25 (plus de 2,5 buts)",btts:"BTTS (les deux équipes marquent)", "1x2":"1X2 (victoire / nul / défaite)"};
-  const ENGINE_NAMES={v1:"V1 (Frq.)",v2base:"V2 Hist. (λ base)",v3hist:"V3 Hist. (λ corrigés)",v2:"V2 (Conf.)",v3_1:"V3.1 O2.5 (λ corrigés · 70 %)", "1x2v1":"1X2 V1"};
+  const ENGINE_NAMES={v1:"V1 (Frq.)",v2base:"V2 Hist. (λ base)",v3hist:"V3 Hist. (λ corrigés)",v2:"V2 (Conf.)",v3hist:"V3 Hist. (λ corrigés · O1.5 70 % / O2.5 70 % / BTTS 65 %)", "1x2v1":"1X2 V1"};
  const state={market:["o15"],engine:["v1"],status:"all",season:"all",page:1,pageSize:20,matches:[],summary:null,bestEngines:{}};
- const ENGINE_ORDER=["v1","v2base","v3hist","v2","v3_1"];
+ const ENGINE_ORDER=["v1","v2base","v3hist","v2"];
  const MARKET_ORDER=["o15","o25","btts"];
  const fmtInt=n=>Number(n||0).toLocaleString("fr-FR");
  const fmtPct=n=>n===null||n===undefined?"—":Number(n).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
@@ -498,7 +498,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
  function percentageTitle(record){
   if(record?.engine==="v2base"||record?.engine==="v3hist"){
    const samples=record.lambda_samples||{};
-   return (record.engine==="v3hist"?"Poisson indépendant sur λ corrigés par force des adversaires":"Poisson indépendant sur λ de base V2")+" · λ domicile : "+(record.lambda_home??"indisponible")+" · λ extérieur : "+(record.lambda_away??"indisponible")+" · échantillons domicile : "+(samples.home_venue??"—")+" · extérieur : "+(samples.away_venue??"—")+" · compétition : "+(samples.competition??"—")+" · règle : OUI ≥ 65 % ; NON < 40 % ; sinon NEUTRE.";
+   return (record.engine==="v3hist"?"Poisson indépendant sur λ corrigés par force des adversaires":"Poisson indépendant sur λ de base V2")+" · λ domicile : "+(record.lambda_home??"indisponible")+" · λ extérieur : "+(record.lambda_away??"indisponible")+" · échantillons domicile : "+(samples.home_venue??"—")+" · extérieur : "+(samples.away_venue??"—")+" · compétition : "+(samples.competition??"—")+" · règle V3 Hist : OUI ≥ seuil du marché (O1.5 70 %, O2.5 70 %, BTTS 65 %) ; NON < 40 % ; sinon NEUTRE."
   }
   if(record?.engine!=="v1")return "";
   const frequency=record.historical_frequency||{};
@@ -670,7 +670,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   // O25 V1 spécialisé : seuil 65 % ; exception inclusive >=75 % / >=60 %.
   const groups=new Map();
   for(const record of archive.records||[]){
-   if(!["v1","v2","v3_1"].includes(record.engine))continue;
+   if(!["v1","v2","v3hist"].includes(record.engine))continue;
    if(!record.match_id||!record.kickoff_utc)continue;
    if(!groups.has(record.match_id))groups.set(record.match_id,{id:record.match_id,kickoff:record.kickoff_utc,home:record.home_team||"Équipe domicile",away:record.away_team||"Équipe extérieure",season:record.season||"Non renseignée",records:[],byKey:{}});
    const match=groups.get(record.match_id);
@@ -772,7 +772,8 @@ thead th.group-start{border-left:1px solid #ffffff35}
     const available=item.status==="available"&&Number.isFinite(probabilities.probability_yes)&&Number.isFinite(probabilities.probability_no);
     const probabilityYes=available?probabilities.probability_yes:null;
     // Même règle de sélection que V2 confirmé : OUI dès 65 %, NON strictement sous 40 %, sinon NEUTRE.
-    const forecast=!available?null:probabilityYes>=65?"yes":probabilityYes<40?"no":"neutral";
+    const threshold={o15:70,o25:70,btts:65}[market];
+    const forecast=!available?null:probabilityYes>=threshold?"yes":probabilityYes<40?"no":"neutral";
     const outcome=actual?(market==="o15"?(actual.home_score+actual.away_score>=2?"yes":"no"):market==="o25"?(actual.home_score+actual.away_score>=3?"yes":"no"):(actual.home_score>0&&actual.away_score>0?"yes":"no")):null;
     const correct=["yes","no"].includes(forecast)&&outcome?forecast===outcome:null;
     const record={market,engine:"v2base",match_id:id,competition:item.competition_slug,season:item.season,home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,forecast,probability_yes:probabilityYes,probability_no:available?probabilities.probability_no:null,snapshot_status:available?"available":"unavailable",actual,correct,selection_threshold_pct:65,no_threshold_pct:60,selection_rule:"oui_si_probability_yes_gte_65_non_si_probability_yes_lt_40_sinon_neutre",lambda_home:item.lambda_home,lambda_away:item.lambda_away,lambda_total:item.lambda_total,lambda_samples:item.lambda_samples||{},reason:item.reason||null,metric_type:"independent_poisson_probability_with_v2_selection_thresholds"};
@@ -809,7 +810,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
     const probabilityYes=available?probabilities.probability_yes:null;
     const forecast=!available?null:probabilityYes>=65?"yes":probabilityYes<40?"no":"neutral";
     const outcome=actual?(market==="o15"?(actual.home_score+actual.away_score>=2?"yes":"no"):market==="o25"?(actual.home_score+actual.away_score>=3?"yes":"no"):(actual.home_score>0&&actual.away_score>0?"yes":"no")):null;
-    const record={market,engine:"v3hist",match_id:id,competition:item.competition_slug,season:item.season,home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,forecast,probability_yes:probabilityYes,probability_no:available?probabilities.probability_no:null,snapshot_status:available?"available":"unavailable",actual,correct:["yes","no"].includes(forecast)&&outcome?forecast===outcome:null,selection_threshold_pct:65,no_threshold_pct:40,selection_rule:"oui_si_probability_yes_gte_65_non_si_probability_yes_lt_40_sinon_neutre",lambda_home:item.lambda_home,lambda_away:item.lambda_away,lambda_total:item.lambda_total,corrected_team_rates:item.corrected_team_rates||{},opponent_strength:item.opponent_strength||{},lambda_samples:item.lambda_samples||{},reason:item.reason||null,metric_type:"independent_poisson_probability_opponent_strength_corrected"};
+    const record={market,engine:"v3hist",match_id:id,competition:item.competition_slug,season:item.season,home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,forecast,probability_yes:probabilityYes,probability_no:available?probabilities.probability_no:null,snapshot_status:available?"available":"unavailable",actual,correct:["yes","no"].includes(forecast)&&outcome?forecast===outcome:null,selection_threshold_pct:threshold,no_threshold_pct:60,selection_rule:"oui_si_seuil_du_marche_non_si_probability_yes_lt_40_sinon_neutre",lambda_home:item.lambda_home,lambda_away:item.lambda_away,lambda_total:item.lambda_total,corrected_team_rates:item.corrected_team_rates||{},opponent_strength:item.opponent_strength||{},lambda_samples:item.lambda_samples||{},reason:item.reason||null,metric_type:"independent_poisson_probability_opponent_strength_corrected"};
     const key=market+":v3hist",existing=match.byKey[key];
     if(existing){const index=match.records.indexOf(existing);if(index>=0)match.records[index]=record;}else match.records.push(record);
     match.byKey[key]=record;
