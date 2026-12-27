@@ -3,7 +3,7 @@
   "engine": "BTTS V1",
   "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
   "market": "team_to_score",
-  "generated_at_utc": "2026-12-27T10:03:23.585334Z",
+  "generated_at_utc": "2026-12-27T12:43:15.227396Z",
   "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
   "selection_parameters": {
     "minimum_frequency_pct": 65.0,
@@ -17,44 +17,6 @@
   },
   "metric_type": "historical_frequency_not_prediction_probability",
   "matches": {
-    "m_2HgsHC": {
-      "match_id": "m_2HgsHC",
-      "competition_slug": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-27T12:30:00Z",
-      "home_team": "Anderlecht",
-      "away_team": "St.Truiden",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 6,
-          "matches_count": 7,
-          "sample_limit": 10,
-          "frequency_pct": 85.71
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 6,
-          "matches_count": 7,
-          "sample_limit": 10,
-          "frequency_pct": 85.71
-        },
-        "combined_mean_pct": 85.71
-      },
-      "selection_threshold_pct": 65.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "candidate",
-      "selection_verdict": "yes",
-      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 65 %.",
-      "selection_rule": "combined_mean_gte_threshold",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-27T12:30:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
     "m_2vhUkQ": {
       "match_id": "m_2vhUkQ",
       "competition_slug": "be-first-division-a",
@@ -4199,9 +4161,9 @@
     }
   },
   "quality": {
-    "fixtures_received": 110,
-    "fixtures_evaluated": 110,
-    "selection_candidates": 86,
+    "fixtures_received": 109,
+    "fixtures_evaluated": 109,
+    "selection_candidates": 85,
     "below_threshold": 24,
     "selection_no_verdicts": 4,
     "selection_neutral_verdicts": 20,
@@ -4219,9 +4181,9 @@
   "fixture_quality": {
     "files_read": 12,
     "records_scanned": 110,
-    "fixtures_loaded": 110,
+    "fixtures_loaded": 109,
     "invalid_fixtures": 0,
-    "finished_or_past": 0,
+    "finished_or_past": 1,
     "duplicates": 0,
     "files_missing": 0
   }
