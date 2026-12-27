@@ -1192,7 +1192,7 @@
             const awayPct = teamStats[1]?.pct ?? null;
             const enough = teamStats.every(team=>team.validCount>=2 && team.pct!==null);
             const mean = enough ? (homePct + awayPct) / 2 : null;
-            const verdict = !enough ? "unavailable" : mean >= 75 ? "yes" : mean < 50 ? "no" : "neutral";
+            const verdict = !enough ? "unavailable" : mean >= 70 ? "yes" : mean < 50 ? "no" : "neutral";
             const selected = verdict === "yes";
             const v1Teams = teamStats.map((team,index) => ({
               ...team,
@@ -1204,11 +1204,11 @@
               '<section class="over15-v1-team '+(team.verdict==='yes'?'is-yes':team.verdict==='no'?'is-no':'is-neutral')+'">'
                 +'<div class="over15-v1-team-label">'+team.sideLabel+'</div>'
                 +'<div class="over15-v1-team-result"><span class="over15-v1-chip">'+(team.pct===null?'INDISPONIBLE':team.verdict.toUpperCase())+'</span></div>'
-                +'<small>'+(team.pct===null?'Critère indisponible':team.verdict==='yes'?'Moyenne ≥ 75 %':team.verdict==='no'?'Moyenne < 50 %':'Moyenne entre 50 % et moins de 75 % : NEUTRE')+'</small>'
+                +'<small>'+(team.pct===null?'Critère indisponible':team.verdict==='yes'?'Moyenne ≥ 70 %':team.verdict==='no'?'Moyenne < 50 %':'Moyenne entre 50 % et moins de 70 % : NEUTRE')+'</small>'
               +'</section>'
             ).join("");
             const v1Label = verdict === "unavailable" ? "INDISPONIBLE" : verdict.toUpperCase();
-            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Moyenne ≥ 75 % : OUI · moyenne < 50 % : NON · sinon NEUTRE</span></header><div class="over15-v1-team-grid">'+teamCards+'</div></section>';
+            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Moyenne ≥ 70 % : OUI · moyenne < 50 % : NON · sinon NEUTRE</span></header><div class="over15-v1-team-grid">'+teamCards+'</div></section>';
           })();
           
           const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
@@ -1246,7 +1246,7 @@
             const homePct = teamStats[0]?.pct ?? null;
             const awayPct = teamStats[1]?.pct ?? null;
             const mean = sufficient ? (homePct + awayPct) / 2 : null;
-            const verdict = !sufficient ? "unavailable" : mean >= 75 ? "yes" : mean < 50 ? "no" : "neutral";
+            const verdict = !sufficient ? "unavailable" : mean >= 70 ? "yes" : mean < 50 ? "no" : "neutral";
             const selected = verdict === "yes";
             const v1Teams = teamStats.map((team,index) => ({
               ...team,
@@ -1258,11 +1258,11 @@
               '<section class="over15-v1-team '+(team.verdict==='yes'?'is-yes':team.verdict==='no'?'is-no':'is-neutral')+'">'
                 +'<div class="over15-v1-team-label">'+team.sideLabel+'</div>'
                 +'<div class="over15-v1-team-result"><span class="over15-v1-chip">'+(team.pct===null?'INDISPONIBLE':team.verdict.toUpperCase())+'</span></div>'
-                +'<small>'+(team.pct===null?'Critère indisponible':team.verdict==='yes'?'Moyenne ≥ 75 %':team.verdict==='no'?'Moyenne < 50 %':'Moyenne entre 50 % et moins de 75 % : NEUTRE')+'</small>'
+                +'<small>'+(team.pct===null?'Critère indisponible':team.verdict==='yes'?'Moyenne ≥ 70 %':team.verdict==='no'?'Moyenne < 50 %':'Moyenne entre 50 % et moins de 70 % : NEUTRE')+'</small>'
               +'</section>'
             ).join("");
             const v1Label = verdict === "unavailable" ? "INDISPONIBLE" : verdict.toUpperCase();
-            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>OUI : moyenne ≥ 75 % · NON : moyenne < 50 % · sinon NEUTRE</span></header></section>';
+            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>OUI : moyenne ≥ 70 % · NON : moyenne < 50 % · sinon NEUTRE</span></header></section>';
           })();
           
           const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];

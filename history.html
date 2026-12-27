@@ -667,7 +667,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   );
   // Les probabilités et verdicts V2 sont lus tels qu'archivés.
   // Aucun recalcul côté interface : la source archive fait foi.
-  // O25 V1 spécialisé : seuil 65 % ; exception inclusive >=75 % / >=60 %.
+  // O15/O25 V1 : moyenne arithmétique >= 70 % ; NON < 50 % ; sinon NEUTRE.
   const groups=new Map();
   for(const record of archive.records||[]){
    if(!["v1","v2","v3hist"].includes(record.engine))continue;
