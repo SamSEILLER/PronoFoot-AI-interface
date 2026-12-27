@@ -505,7 +505,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   const home=frequency.home_team_home||{},away=frequency.away_team_away||{};
   const fmt=value=>Number.isFinite(value)?Number(value).toLocaleString("fr-FR",{maximumFractionDigits:2})+" %":"indisponible";
   const threshold=Number.isFinite(record.selection_threshold_pct)?fmt(record.selection_threshold_pct):"non renseigné";
-  return "Fréquence domicile : "+fmt(home.frequency_pct)+" ("+(home.matches_count??"—")+" matchs) · fréquence extérieur : "+fmt(away.frequency_pct)+" ("+(away.matches_count??"—")+" matchs) · moyenne : "+fmt(frequency.combined_mean_pct)+" · règle : OUI ≥ 75 % ; NON < 50 % ; sinon NEUTRE · seuil OUI : "+threshold+" · fréquence historique, pas une probabilité";
+  return "Fréquence domicile : "+fmt(home.frequency_pct)+" ("+(home.matches_count??"—")+" matchs) · fréquence extérieur : "+fmt(away.frequency_pct)+" ("+(away.matches_count??"—")+" matchs) · moyenne : "+fmt(frequency.combined_mean_pct)+" · règle : OUI ≥ "+threshold+" ; NON < 50 % ; sinon NEUTRE · seuil OUI : "+threshold+" · fréquence historique, pas une probabilité";
  }
  function restHistoryDetails(record){
   const rest=record?.rest_adjustment;
@@ -693,13 +693,14 @@ thead th.group-start{border-left:1px solid #ffffff35}
     const awayPct=Number.isFinite(away.percentage)?away.percentage:null;
     const mean=homePct!==null&&awayPct!==null?(homePct+awayPct)/2:null;
     const enough=Number(home.matches||0)>=2&&Number(away.matches||0)>=2&&mean!==null;
-    const forecast=!enough?null:mean>=75?"yes":mean<50?"no":"neutral";
+    const threshold=market==="btts"?75:70;
+    const forecast=!enough?null:mean>=threshold?"yes":mean<50?"no":"neutral";
     let outcomeValue=null;
     if(actual){
      const total=actual.home_score+actual.away_score;
      outcomeValue=market==="o15"?(total>=2?"yes":"no"):market==="o25"?(total>=3?"yes":"no"):(actual.home_score>0&&actual.away_score>0?"yes":"no");
     }
-    const record={market,engine:"v1",match_id:item.match_id,competition:item.competition,season:item.season,home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,snapshot_at_utc:engine.snapshot_at_utc,forecast,probability_yes:null,snapshot_status:forecast?"available":"unavailable",actual,correct:["yes","no"].includes(forecast)&&outcomeValue?forecast===outcomeValue:null,selection_status:forecast,selection_threshold_pct:75,selection_no_threshold_pct:50,selection_rule:forecast==="yes"?"combined_mean_gte_threshold":forecast==="no"?"combined_mean_lt_no_threshold":forecast==="neutral"?"combined_mean_between_thresholds_neutral":null,historical_frequency:{home_team_home:{frequency_pct:homePct,matches_count:home.matches},away_team_away:{frequency_pct:awayPct,matches_count:away.matches},combined_mean_pct:mean},metric_type:"historical_frequency_not_prediction_probability"};
+    const record={market,engine:"v1",match_id:item.match_id,competition:item.competition,season:item.season,home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,snapshot_at_utc:engine.snapshot_at_utc,forecast,probability_yes:null,snapshot_status:forecast?"available":"unavailable",actual,correct:["yes","no"].includes(forecast)&&outcomeValue?forecast===outcomeValue:null,selection_status:forecast,selection_threshold_pct:threshold,selection_no_threshold_pct:50,selection_rule:forecast==="yes"?"combined_mean_gte_threshold":forecast==="no"?"combined_mean_lt_no_threshold":forecast==="neutral"?"combined_mean_between_thresholds_neutral":null,historical_frequency:{home_team_home:{frequency_pct:homePct,matches_count:home.matches},away_team_away:{frequency_pct:awayPct,matches_count:away.matches},combined_mean_pct:mean},metric_type:"historical_frequency_not_prediction_probability"};
     if(!groups.has(item.match_id))groups.set(item.match_id,{id:item.match_id,kickoff:item.kickoff_utc,home:item.home_team||"Équipe domicile",away:item.away_team||"Équipe extérieure",season:item.season||"Non renseignée",records:[],byKey:{}});
     const match=groups.get(item.match_id);
     const existing=match.byKey[market+":v1"];
