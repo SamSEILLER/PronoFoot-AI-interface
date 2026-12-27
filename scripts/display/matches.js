@@ -1288,7 +1288,7 @@
           const isO15V1 = engineLabel === "O15 V1";
           const isO25V1 = engineLabel === "O25 V1";
           const isBttsV1 = engineLabel === "BTTS V1";
-          const fixedThreshold = Number(threshold || 75);
+          const fixedThreshold = Number(threshold || 70);
           const noThreshold = 50;
           const normalSelected = combined !== null && combined >= fixedThreshold;
           const selected = (isO15V1 || isO25V1 || isBttsV1) ? normalSelected : record?.selection_status === "candidate";
@@ -1298,9 +1298,9 @@
           const status = !record ? "INDISPONIBLE" : !enough ? "HISTORIQUE INSUFFISANT"
             : selectionVerdict === "yes" ? "OUI" : selectionVerdict === "no" ? "NON" : "NEUTRE";
           const selectionRule = (isO15V1 || isO25V1 || isBttsV1)
-            ? selectionVerdict === "yes" ? "Moyenne des deux fréquences ≥ 75 %"
+            ? selectionVerdict === "yes" ? "Moyenne des deux fréquences ≥ " + fixedThreshold + " %"
               : selectionVerdict === "no" ? "Moyenne des deux fréquences < 50 %"
-              : "Moyenne entre 50 % et moins de 75 % : NEUTRE"
+              : "Moyenne entre 50 % et moins de " + fixedThreshold + " % : NEUTRE"
             : status === "NEUTRE" ? "OUI non validé : NEUTRE"
               : record?.selection_rule === "both_sides_at_threshold"
                 ? "Règle normale : les deux côtés atteignent le seuil"
@@ -1683,10 +1683,10 @@
         };
 
         const selectedPredictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
-        renderFixedHistoricalEngine(pronostics, o15V1Index, selectedPredictionKey, "O15 V1", "+1,5 buts", 75, "over_1_5_count", [
-          "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 75 %.",
+        renderFixedHistoricalEngine(pronostics, o15V1Index, selectedPredictionKey, "O15 V1", "+1,5 buts", 70, "over_1_5_count", [
+          "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 70 %.",
           "NON : moyenne arithmétique strictement < 50 %.",
-          "NEUTRE : moyenne ≥ 50 % et < 75 % lorsque le OUI n’est pas validé.",
+          "NEUTRE : moyenne ≥ 50 % et < 70 % lorsque le OUI n’est pas validé.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
@@ -1735,10 +1735,10 @@
           pronostics.appendChild(section);
         };
         // V2.2 retiré de l’affichage public ; V1 et V2 restent actifs.
-        renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 75, "over_2_5_count", [
-          "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 75 %.",
+        renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 70, "over_2_5_count", [
+          "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 70 %.",
           "NON : moyenne arithmétique strictement < 50 %.",
-          "NEUTRE : moyenne ≥ 50 % et < 75 % lorsque le OUI n’est pas validé.",
+          "NEUTRE : moyenne ≥ 50 % et < 70 % lorsque le OUI n’est pas validé.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
