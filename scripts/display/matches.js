@@ -1415,14 +1415,15 @@
           const label = market === "o15" ? "O1.5" : market === "o25" ? "O2.5" : "BTTS";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const engineLabel = market === "o15" ? "O15 V2 HIST." : market === "o25" ? "O25 V2 HIST." : "BTTS V2 HIST.";
+          const threshold = market === "btts" ? 65 : 70;
           const header = decision => '<header class="over15-v2-design-head"><strong>' + engineLabel + ' · <span style="color:' + (decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b") + '">' + decision + '</span> · <span style="color:#315f87">λ BASE</span></strong><span>Poisson pur · ' + (market === "o15" ? "+1,5 buts" : market === "o25" ? "+2,5 buts" : "BTTS") + '</span></header>';
           if (!record || record.status !== "available" || !marketRecord || !Number.isFinite(Number(marketRecord.probability_yes)) || !Number.isFinite(Number(marketRecord.probability_no))) {
             const reason = record?.reason || "historique_indisponible_pour_ce_match";
-            section.innerHTML = header("INDISPONIBLE") + '<p class="match-detail-empty">Résultat historique V2 indisponible : ' + escapeHtml(String(reason).replaceAll("_", " ")) + '.</p><footer class="over15-v2-design-foot"><span>Source : historical-v2-predictions.json</span><span>Seuils : OUI ≥ 65 % · NON < 40 % · sinon NEUTRE · sans ajustement · non calibré</span></footer>';
+            section.innerHTML = header("INDISPONIBLE") + '<p class="match-detail-empty">Résultat historique V2 indisponible : ' + escapeHtml(String(reason).replaceAll("_", " ")) + '.</p><footer class="over15-v2-design-foot"><span>Source : historical-v2-predictions.json</span><span>Seuils : OUI ≥ ' + threshold + ' % · NON < 40 % · sinon NEUTRE · sans ajustement · non calibré</span></footer>';
             target.appendChild(section); return;
           }
           const yes = Number(marketRecord.probability_yes), no = Number(marketRecord.probability_no);
-          const decision = yes >= 65 ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
+          const decision = yes >= threshold ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
           const verdictProbability = decision === "NEUTRE" ? (yes + no) / 2 : yes;
           const lambdaHome = Number(record.lambda_home), lambdaAway = Number(record.lambda_away);
           const lambdaTotal = Number(record.lambda_total);
@@ -1444,7 +1445,7 @@
              + '<div class="over15-v2-design-verdict" style="margin:8px 12px;padding:7px 10px;border-radius:8px;background:#f8fafc;text-align:center;color:#334e68;font-size:12px"><b>' + decision + '</b> · probabilité associée : <strong>' + fmt(verdictProbability) + ' %</strong></div>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar" role="img" aria-label="OUI ' + fmt(yes) + ' %, NON ' + fmt(no) + ' %"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>65,00 %</b> · λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>'
+            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · λ dom. : ' + fmt(lambdaHome) + ' · λ ext. : ' + fmt(lambdaAway) + ' · Poisson indépendant · non calibré</span></footer>'
             + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul</summary>'
             + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — ' + (market === "btts" ? "BTTS" : market.toUpperCase()) + ' V2 HISTORIQUE</div>'
             + '<div class="over15-poisson-formula">' + formula + '</div>'
@@ -1455,7 +1456,7 @@
             + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
             + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
             + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
-            + '<li>OUI si P(OUI) ≥ 65 % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et 65 % exclu.</li>'
+            + '<li>OUI si P(OUI) ≥ ' + threshold + ' % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et ' + threshold + ' % exclu.</li>'
             + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></details>';
           target.appendChild(section);
@@ -1485,6 +1486,7 @@
           section.className = "over15-v2-design";
           const marketLabel = market === "o15" ? "+1,5 buts" : market === "o25" ? "+2,5 buts" : "BTTS";
           const engineLabel = market === "o15" ? "O15 V3 HIST." : market === "o25" ? "O25 V3 HIST." : "BTTS V3 HIST.";
+          const threshold = market === "btts" ? 65 : 70;
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           if (!record || record.status !== "available" || !marketRecord || !Number.isFinite(Number(marketRecord.probability_yes)) || !Number.isFinite(Number(marketRecord.probability_no))) {
             const reason = record?.reason || "historique_v3_indisponible_pour_ce_match";
@@ -1492,7 +1494,7 @@
             target.appendChild(section); return;
           }
           const yes = Number(marketRecord.probability_yes), no = Number(marketRecord.probability_no);
-          const decision = yes >= 65 ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
+          const decision = yes >= threshold ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
           const verdictProbability = decision === "NEUTRE" ? (yes + no) / 2 : yes;
           const lh = Number(record.lambda_home), la = Number(record.lambda_away);
           const corrected = record.corrected_team_rates || {};
@@ -1502,7 +1504,7 @@
             + '<div style="margin:8px 12px;padding:7px 10px;border-radius:8px;background:#f8fafc;text-align:center;color:#334e68;font-size:12px"><b>'+decision+'</b> · probabilité associée : <strong>'+fmt(verdictProbability)+' %</strong></div>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>65,00 %</b> · λ dom. : '+fmt(lh)+' · λ ext. : '+fmt(la)+' · Poisson indépendant · non calibré</span></footer>'
+            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+fmt(threshold)+' %</b> · λ dom. : '+fmt(lh)+' · λ ext. : '+fmt(la)+' · Poisson indépendant · non calibré</span></footer>'
             + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul</summary>'
             + '<div class="over15-poisson-title">CORRECTION PAR LA FORCE DES ADVERSAIRES</div>'
             + '<p class="over15-poisson-caption">Chaque moyenne de buts marqués et encaissés est corrigée match par match selon l’écart de points par match (PPM) entre l’équipe et son adversaire avant la rencontre. Coefficients : très faible 0,80/1,20 ; faible 0,90/1,10 ; moyenne 1,00/1,00 ; forte 1,10/0,90 ; très forte 1,20/0,80.</p>'
@@ -1510,7 +1512,7 @@
             + '<div class="over15-poisson-title">FORMULE DE POISSON</div>'
             + (market==="o15" ? '<div class="over15-poisson-formula">P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)</div>' : market==="o25" ? '<div class="over15-poisson-formula">P(T ≥ 3) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)</div>' : '<div class="over15-poisson-formula">P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)</div>')
             + '<div class="over15-poisson-result">Probabilité calculée : <b>'+fmt(yes)+' %</b></div>'
-            + '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>OUI si P(OUI) ≥ 65 % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et 65 % exclu.</li><li>Poisson indépendant ; Dixon-Coles non appliqué.</li><li>Modèle non calibré : probabilité estimée, non validée comme fréquence prédictive.</li><li>Snapshot pris avant le coup d’envoi ; aucun recalcul rétroactif.</li></ul></details>';
+            + '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>OUI si P(OUI) ≥ '+threshold+' % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et '+threshold+' % exclu.</li><li>Poisson indépendant ; Dixon-Coles non appliqué.</li><li>Modèle non calibré : probabilité estimée, non validée comme fréquence prédictive.</li><li>Snapshot pris avant le coup d’envoi ; aucun recalcul rétroactif.</li></ul></details>';
           target.appendChild(section);
         };
         const renderO15V2Poisson = (target, index, matchId) => {
@@ -1526,13 +1528,13 @@
             const reason = record?.reason || expected.reason || "prediction_unavailable";
             section.innerHTML = '<header class="over15-v2-design-head"><strong>O15 V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · repos · météo · +1,5 buts</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(reason.replaceAll("_", " ")) + '.</p>'
-              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 65 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
+              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 70 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
             target.appendChild(section);
             return;
           }
           const yes = Number(record.probability_yes);
           const no = Number(record.probability_no);
-          const threshold = 65;
+          const threshold = 70;
           const decision = record.selection || "INDISPONIBLE";
            const verdictProbability = decision === "NEUTRE" ? (yes + no) / 2 : yes;
           const isYes = decision === "OUI";
@@ -1560,7 +1562,7 @@
             + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
             + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
                                                                         + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
-            + '<li>OUI si P(OUI) ≥ 65 % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et 65 % exclu.</li>'
+            + '<li>OUI si P(OUI) ≥ 70 % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et 70 % exclu.</li>'
                          + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></details>';
           target.appendChild(section);
@@ -1585,13 +1587,13 @@
             const reason = record?.reason || expected.reason || "prediction_unavailable";
             section.innerHTML = '<header class="over15-v2-design-head"><strong>O25 V2 · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · repos · météo · +2,5 buts</span></header>'
               + '<p class="match-detail-empty">Probabilité non calculable : ' + escapeHtml(reason.replaceAll("_", " ")) + '.</p>'
-              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 65 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
+              + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + 70 + ' %</b></span><span>Modèle Poisson indépendant · non calibré</span></footer>';
             target.appendChild(section);
             return;
           }
           const yes = Number(record.probability_yes);
           const no = Number(record.probability_no);
-          const threshold = 65;
+          const threshold = 70;
           const decision = record.selection || "INDISPONIBLE";
            const verdictProbability = decision === "NEUTRE" ? (yes + no) / 2 : yes;
           const isYes = decision === "OUI";
@@ -1618,7 +1620,7 @@
             + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
             + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
                                                                         + '<li>Modèle de Poisson indépendant ; Dixon-Coles n’est pas appliqué.</li>'
-            + '<li>OUI si P(OUI) ≥ 65 % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et 65 % exclu.</li>'
+            + '<li>OUI si P(OUI) ≥ 70 % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et 70 % exclu.</li>'
                          + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></details>';
           target.appendChild(section);
@@ -1750,13 +1752,13 @@
         renderO25V3_1(pronosticsOver25, selectedPredictionKey);
         // V2.2 retiré de l’affichage public.
         // V2.3 retiré de l’affichage public.
-        renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 75, "team_scored_count", [
+        renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 65, "team_scored_count", [
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
           "Le but de l’adversaire n’est pas nécessaire.",
-          "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 75 %.",
+          "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 65 %.",
           "NON : moyenne arithmétique strictement < 50 %.",
-          "NEUTRE : moyenne ≥ 50 % et < 75 % lorsque le OUI n’est pas validé.",
+          "NEUTRE : moyenne ≥ 50 % et < 65 % lorsque le OUI n’est pas validé.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
