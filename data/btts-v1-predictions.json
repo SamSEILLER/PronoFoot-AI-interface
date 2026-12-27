@@ -3,7 +3,7 @@
   "engine": "BTTS V1",
   "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
   "market": "team_to_score",
-  "generated_at_utc": "2026-12-27T12:52:17.560767Z",
+  "generated_at_utc": "2026-12-27T14:32:08.197734Z",
   "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
   "selection_parameters": {
     "minimum_frequency_pct": 65.0,
@@ -1610,44 +1610,6 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2027-01-04T19:45:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
-    "m_1UNnRa": {
-      "match_id": "m_1UNnRa",
-      "competition_slug": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-27T14:00:00Z",
-      "home_team": "Coventry City",
-      "away_team": "Chelsea",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 4,
-          "matches_count": 8,
-          "sample_limit": 10,
-          "frequency_pct": 50.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 5,
-          "matches_count": 7,
-          "sample_limit": 10,
-          "frequency_pct": 71.43
-        },
-        "combined_mean_pct": 60.72
-      },
-      "selection_threshold_pct": 65.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "below_threshold",
-      "selection_verdict": "neutral",
-      "selection_reason": "La moyenne est comprise entre 50 % inclus et 65 % exclu : NEUTRE.",
-      "selection_rule": "combined_mean_between_thresholds_neutral",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-27T14:00:00Z",
       "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
       "history_sample_limit": 10
     },
@@ -4161,12 +4123,12 @@
     }
   },
   "quality": {
-    "fixtures_received": 109,
-    "fixtures_evaluated": 109,
+    "fixtures_received": 108,
+    "fixtures_evaluated": 108,
     "selection_candidates": 85,
-    "below_threshold": 24,
+    "below_threshold": 23,
     "selection_no_verdicts": 4,
-    "selection_neutral_verdicts": 20,
+    "selection_neutral_verdicts": 19,
     "insufficient_history": 0,
     "invalid_fixtures": 0
   },
@@ -4181,9 +4143,9 @@
   "fixture_quality": {
     "files_read": 12,
     "records_scanned": 110,
-    "fixtures_loaded": 109,
+    "fixtures_loaded": 108,
     "invalid_fixtures": 0,
-    "finished_or_past": 1,
+    "finished_or_past": 2,
     "duplicates": 0,
     "files_missing": 0
   }
