@@ -24,7 +24,7 @@ Les fichiers JSON sont publiés dans `data/` par le moteur V2 ou synchronisés d
 - `o15-v2-1-predictions.json` — O15 V2.1 : base O15 V2 + repos/fatigue, sans dynamique des équipes.
 - `o15-v2-2-predictions.json` — O15 V2.2 : base O15 V2 + DYNAMIQUE DES ÉQUIPES uniquement, sans repos ni fatigue.
 - `o15-v2-3-predictions.json` — O15 V2.3 : base O15 V2 + critère MÉTÉO uniquement ; diagnostic qualitatif sans ajustement de probabilité.
-- `specialized-engine-history.json` — snapshots pré-match immuables par marché et moteur (V1, V2, V2.1, V2.2 et variantes météo), avec verdicts, probabilités, diagnostics disponibles et scores finaux lorsqu'ils sont connus.
+- `specialized-engine-history.json` — archives par marché et moteur V1, V2 et V3 Hist (λ corrigés), avec probabilités, seuils V3 Hist O1.5 70 % / O2.5 70 % / BTTS 65 %, diagnostics et scores finaux lorsqu'ils sont connus. V3.1 O2.5 est retiré.
 - `error-analysis-results.json` et `error-analysis-history.json` — synthèse et détail des analyses rétrospectives des erreurs, publiés par le workflow du dépôt moteur.
 - `o25-v2-2-predictions.json` — O25 V2.2 : base O25 V2 + DYNAMIQUE DES ÉQUIPES uniquement ; seuil O25 conservé à 70 %.
 - `o25-v2-3-predictions.json` — O25 V2.3 : base O25 V2 + critère MÉTÉO uniquement ; diagnostic qualitatif sans ajustement, seuil O25 conservé à 70 %.
