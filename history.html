@@ -342,7 +342,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
  const ENGINE_ORDER=["v1","v2base","v3hist","v2"];
  const MARKET_ORDER=["o15","o25","btts"];
  const fmtInt=n=>Number(n||0).toLocaleString("fr-FR");
- const fmtPct=n=>n===null||n===undefined?"—":Number(n).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
+ const fmtPct=n=>n===null||n===undefined?"—":Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" %";
  function renderDashboard(archive){
   const records=Array.isArray(archive.records)?archive.records:[];
   const oneXTwoMatches=Array.isArray(archive.oneXTwoMatches)?archive.oneXTwoMatches:[];
@@ -472,7 +472,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
  }
  function statusLabel(status){return status==="finished"?"Terminé":status==="pending"?"Joué · en attente":"À jouer";}
  function fmtPrecisePct(value){
-  return Number(value).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
+  return Number(value).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" %";
  }
  function pctText(record){
   if(!record)return "—";
@@ -498,7 +498,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   if(record?.engine!=="v1")return "";
   const frequency=record.historical_frequency||{};
   const home=frequency.home_team_home||{},away=frequency.away_team_away||{};
-  const fmt=value=>Number.isFinite(value)?Number(value).toLocaleString("fr-FR",{maximumFractionDigits:2})+" %":"indisponible";
+  const fmt=value=>Number.isFinite(value)?Number(value).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" %":"indisponible";
   const threshold=Number.isFinite(record.selection_threshold_pct)?fmt(record.selection_threshold_pct):"non renseigné";
   return "Fréquence domicile : "+fmt(home.frequency_pct)+" ("+(home.matches_count??"—")+" matchs) · fréquence extérieur : "+fmt(away.frequency_pct)+" ("+(away.matches_count??"—")+" matchs) · moyenne : "+fmt(frequency.combined_mean_pct)+" · règle : OUI ≥ "+threshold+" ; NON < 50 % ; sinon NEUTRE · seuil OUI : "+threshold+" · fréquence historique, pas une probabilité";
  }
@@ -508,7 +508,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   const teams=rest.teams||{};
   const fmtHours=value=>Number.isFinite(Number(value))?Number(value).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1}):"—";
   const fmtPct=value=>Number.isFinite(Number(value))?Number(value).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}):"—";
-  const fmtAdjustment=value=>Number.isFinite(Number(value))?Number(value).toLocaleString("fr-FR",{maximumFractionDigits:0}):"—";
+  const fmtAdjustment=value=>Number.isFinite(Number(value))?Number(value).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}):"—";
   const signed=value=>(Number(value)>0?"+":Number(value)<0?"−":"")+fmtAdjustment(Math.abs(Number(value)||0));
   const row=(name,data)=>'<tr><th>'+esc(name)+'</th><td>'+(data?.rest_hours==null?"—":fmtHours(data.rest_hours)+" h")+'</td><td>'+(data?.adjustment_pct==null?"—":signed(data.adjustment_pct)+" %")+'</td></tr>';
   const before=record.probability_yes_before_rest_adjustment;
@@ -520,7 +520,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   if(record?.engine==="1x2v1"){
    if(record.snapshot_status!=="available"||!record.probabilities)return '<span class="prediction na">—</span>';
    const p=record.probabilities;
-   const values=["1","N","2"].map(key=>key+" "+(Number.isFinite(Number(p[key]))?Number(p[key]).toLocaleString("fr-FR",{maximumFractionDigits:1})+" %":"—")).join(" · ");
+   const values=["1","N","2"].map(key=>key+" "+(Number.isFinite(Number(p[key]))?Number(p[key]).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" %":"—")).join(" · ");
    const label=record.forecast==="1"?"1":record.forecast==="N"?"N":record.forecast==="2"?"2":"Tendance faible";
    const selected=record.forecast==="1"?"yes":record.forecast==="N"?"neutral":record.forecast==="2"?"no":"na";
    const stabilityLabels={stable:"Stable",unstable:"Instable",not_evaluable:"Non évaluable"};

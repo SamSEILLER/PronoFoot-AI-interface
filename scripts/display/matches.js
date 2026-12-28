@@ -777,7 +777,7 @@
           '<header class="over15-v2-design-head"><strong>1X2 V1 · <b>'+headerStatus+'</b></strong><span>1X2 · fréquence historique</span></header>'+
           '<div class="over15-v2-design-probs fixed-team-columns history-1x2-columns">'+values+'</div>'+
           '<div class="over15-v1-mean history-1x2-mean"><span>Échantillon · concentration · stabilité</span>'+
-            '<strong>'+item.sample_count+'/5 matchs · '+Number(item.concentration_pct||0).toFixed(1).replace(".",",")+' %</strong>'+
+            '<strong>'+item.sample_count+'/5 matchs · '+Number(item.concentration_pct||0).toFixed(2).replace(".",",")+' %</strong>'+
             '<small class="'+stabilityClass+'">Stabilité : '+escapeHtml(stabilityLabel)+'</small>'+
             (stabilityDetail?'<small class="history-1x2-stability-detail">'+escapeHtml(stabilityDetail)+'</small>':'')+
           '</div>'+
@@ -1336,7 +1336,7 @@
           const teams = rest.teams || {};
           const fmtHours = value => Number.isFinite(Number(value)) ? Number(value).toFixed(1).replace(".", ",") : "—";
           const fmtPct = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
-          const fmtAdjustment = value => Number.isFinite(Number(value)) ? Number(value).toFixed(0).replace(".", ",") : "—";
+          const fmtAdjustment = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const signed = value => (Number(value) > 0 ? "+" : Number(value) < 0 ? "−" : "") + fmtAdjustment(Math.abs(Number(value) || 0));
           const teamRow = (label, data) => {
             const state = data?.status || "unavailable";
@@ -1379,7 +1379,7 @@
           const factors = Array.isArray(adjustment.factors) ? adjustment.factors : [];
           const factorLabels = {precipitation:"Pluie",wind:"Vent (signal le plus fort)",temperature:"Température extrême"};
           const factorRows = factors.length
-            ? factors.map(item => row(factorLabels[item.criterion] || item.criterion, fmt(item.value, item.criterion === "temperature" ? " °C" : item.criterion === "precipitation" ? " mm/h" : " km/h", 1) + " · " + fmt(item.adjustment_pct, " %", 1))).join("")
+            ? factors.map(item => row(factorLabels[item.criterion] || item.criterion, fmt(item.value, item.criterion === "temperature" ? " °C" : item.criterion === "precipitation" ? " mm/h" : " km/h", 1) + " · " + fmt(item.adjustment_pct, " %", 2))).join("")
             : row("Facteurs pénalisants", adjustment.status === "unevaluated" ? "Non évalués" : "Aucun seuil météo déclenché");
           const statusLabel = adjustment.status === "available" ? "Évalué" : adjustment.status === "partial" ? "Partiel" : "Non évalué";
           const beforeLabel = Number.isFinite(before) ? pct(before) : "—";
@@ -1391,7 +1391,7 @@
           return '<section class="weather-adjustment-detail"><div class="over15-poisson-title">MÉTÉO ET AJUSTEMENT EXPÉRIMENTAL</div>'
             + '<div class="weather-adjustment-meta">Prévision ' + escapeHtml(stage) + ' · relevée le ' + escapeHtml(retrieved) + ' · Open-Meteo · ' + statusLabel + '</div>'
             + '<div class="rest-adjustment-table-wrap"><table class="rest-adjustment-table"><tbody>'
-            + row("Probabilité de précipitations", fmt(hour.precipitation_probability, " %", 0))
+            + row("Probabilité de précipitations", fmt(hour.precipitation_probability, " %", 2))
             + row("Précipitations prévues", fmt(hour.precipitation, " mm/h", 1))
             + row("Vent moyen", fmt(hour.wind_speed_10m, " km/h", 1))
             + row("Rafales", fmt(hour.wind_gusts_10m, " km/h", 1))
