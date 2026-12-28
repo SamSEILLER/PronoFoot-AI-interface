@@ -107,10 +107,12 @@
   };
 
   const formatVerdictProbability = (decision, yes, no) => {
+    if (!Number.isFinite(yes) || !Number.isFinite(no)) return "Probabilités indisponibles";
     const format = value => Number(value).toFixed(2).replace(".", ",");
     if (decision === "OUI") return "P(OUI) : " + format(yes) + " %";
     if (decision === "NON") return "P(NON) : " + format(no) + " %";
-    return "P(OUI) : " + format(yes) + " % · P(NON) : " + format(no) + " %";
+    if (decision === "NEUTRE") return "P(OUI) : " + format(yes) + " % · P(NON) : " + format(no) + " %";
+    return "Probabilités indisponibles";
   };
 
   const setText = (root, field, value) => {
