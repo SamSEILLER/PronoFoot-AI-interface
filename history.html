@@ -346,9 +346,24 @@ thead th.group-start{border-left:1px solid #ffffff35}
  function renderDashboard(archive){
   const records=Array.isArray(archive.records)?archive.records:[];
   const performanceSource=Array.isArray(archive.performanceRecords)?archive.performanceRecords:records;
+  // Pour V1 O1.5/O2.5, les lignes brutes de l'archive conservent les scores
+  // et verdicts évalués. Les lignes reconstruites pour l'affichage peuvent les perdre.
+  const visibleMatchIds=new Set(records.map(record=>String(record.match_id||"")).filter(Boolean));
+  const archivedV1Performance=(archive.rawRecords||[]).filter(record=>
+   record?.engine==="v1"&&["o15","o25"].includes(record.market)
+   &&visibleMatchIds.has(String(record.match_id||""))
+   &&Number.isFinite(Date.parse(record.kickoff_utc))
+   &&Date.parse(record.kickoff_utc)>=Date.parse("2026-12-27T12:30:00Z")
+  );
+  const performanceByKey=new Map(performanceSource.map(record=>[
+   [record.market,record.engine,String(record.match_id)].join(":"),record
+  ]));
+  for(const record of archivedV1Performance){
+   performanceByKey.set([record.market,record.engine,String(record.match_id)].join(":"),record);
+  }
   // Réévaluer les verdicts V1 à partir du score réel et du verdict archivé.
   // Cela évite qu'un champ "correct" absent ou obsolète masque les matchs terminés.
-  const performanceRecords=performanceSource.map(record=>{
+  const performanceRecords=[...performanceByKey.values()].map(record=>{
    if(record?.engine!=="v1"||!["yes","no"].includes(record.forecast)
     ||!Number.isInteger(record.actual?.home_score)||!Number.isInteger(record.actual?.away_score))return record;
    const total=record.actual.home_score+record.actual.away_score;
@@ -886,7 +901,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   const visibleRecords=state.matches.flatMap(match=>match.records);
   // Les performances utilisent le même périmètre que les compteurs : à partir du 27/12/2026 inclus.
   const allPerformanceRecords=visibleRecords;
-  renderDashboard({records:visibleRecords,performanceRecords:allPerformanceRecords,oneXTwoMatches:Object.values(oneXTwoArchive.matches||{})});
+  renderDashboard({records:visibleRecords,performanceRecords:allPerformanceRecords,rawRecords:archive.records||[],oneXTwoMatches:Object.values(oneXTwoArchive.matches||{})});
   const seasons=[...new Set(state.matches.map(m=>String(m.season)))].sort((a,b)=>b.localeCompare(a,"fr",{numeric:true}));
   for(const season of seasons){const option=document.createElement("option");option.value=season;option.textContent=season;$("season-filter").append(option);}
   render();
