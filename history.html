@@ -866,6 +866,18 @@ thead th.group-start{border-left:1px solid #ffffff35}
   const visibleRecords=state.matches.flatMap(match=>match.records);
   // La performance moteur doit couvrir toutes les archives évaluées, pas seulement les matchs visibles dans la liste.
   const allPerformanceRecords=[...groups.values()].flatMap(match=>match.records);
+  // Les performances V1 O1.5/O2.5 incluent aussi les matchs terminés
+  // antérieurs au cutoff de couverture commun. Les archives restent intactes.
+  const performanceKeys=new Set(allPerformanceRecords.map(r=>r.market+":"+r.engine+":"+r.match_id));
+  for(const record of archive.records||[]){
+   if(record.engine!=="v1"||!["o15","o25"].includes(record.market))continue;
+   if(!Number.isFinite(Date.parse(record.kickoff_utc))||Date.parse(record.kickoff_utc)>=COMMON_ARCHIVE_START_UTC)continue;
+   if(!record.actual||!Number.isInteger(record.actual.home_score)||!Number.isInteger(record.actual.away_score))continue;
+   const key=record.market+":v1:"+record.match_id;
+   if(performanceKeys.has(key))continue;
+   allPerformanceRecords.push(record);
+   performanceKeys.add(key);
+  }
   renderDashboard({records:visibleRecords,performanceRecords:allPerformanceRecords,oneXTwoMatches:Object.values(oneXTwoArchive.matches||{})});
   const seasons=[...new Set(state.matches.map(m=>String(m.season)))].sort((a,b)=>b.localeCompare(a,"fr",{numeric:true}));
   for(const season of seasons){const option=document.createElement("option");option.value=season;option.textContent=season;$("season-filter").append(option);}
