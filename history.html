@@ -345,7 +345,18 @@ thead th.group-start{border-left:1px solid #ffffff35}
  const fmtPct=n=>n===null||n===undefined?"—":Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" %";
  function renderDashboard(archive){
   const records=Array.isArray(archive.records)?archive.records:[];
-  const performanceRecords=Array.isArray(archive.performanceRecords)?archive.performanceRecords:records;
+  const performanceSource=Array.isArray(archive.performanceRecords)?archive.performanceRecords:records;
+  // Réévaluer les verdicts V1 à partir du score réel et du verdict archivé.
+  // Cela évite qu'un champ "correct" absent ou obsolète masque les matchs terminés.
+  const performanceRecords=performanceSource.map(record=>{
+   if(record?.engine!=="v1"||!["yes","no"].includes(record.forecast)
+    ||!Number.isInteger(record.actual?.home_score)||!Number.isInteger(record.actual?.away_score))return record;
+   const total=record.actual.home_score+record.actual.away_score;
+   const outcome=record.market==="o15"?(total>=2?"yes":"no")
+    :record.market==="o25"?(total>=3?"yes":"no")
+    :null;
+   return outcome?{...record,correct:record.forecast===outcome}:record;
+  });
   const oneXTwoMatches=Array.isArray(archive.oneXTwoMatches)?archive.oneXTwoMatches:[];
   const oneXTwoEvaluated=oneXTwoMatches.filter(item=>
    item&&item.historical===true&&item.actual
