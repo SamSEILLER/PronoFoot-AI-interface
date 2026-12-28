@@ -337,7 +337,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
 <script>
 (async function(){
  const MARKET_NAMES={o15:"O15 (plus de 1,5 but)",o25:"O25 (plus de 2,5 buts)",btts:"BTTS (les deux équipes marquent)", "1x2":"1X2 (victoire / nul / défaite)"};
-  const ENGINE_NAMES={v1:"V1 (Frq.)",v2base:"V2 Hist. (λ base)",v3hist:"V3 Hist. (λ corrigés · O1.5 70 % / O2.5 70 % / BTTS 65 %)",v2:"V2 (Conf.)", "1x2v1":"1X2 V1"};
+  const ENGINE_NAMES={v1:"V1 (Frq.)",v2base:"V2 Hist. (λ base)",v3hist:"V3 Hist. (λ corrigés)",v2:"V2 (Conf.)", "1x2v1":"1X2 V1"};
  const state={market:["o15"],engine:["v1"],status:"all",season:"all",page:1,pageSize:20,matches:[],summary:null,bestEngines:{}};
  const ENGINE_ORDER=["v1","v2base","v3hist","v2"];
  const MARKET_ORDER=["o15","o25","btts"];
@@ -345,6 +345,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
  const fmtPct=n=>n===null||n===undefined?"—":Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" %";
  function renderDashboard(archive){
   const records=Array.isArray(archive.records)?archive.records:[];
+  const performanceRecords=Array.isArray(archive.performanceRecords)?archive.performanceRecords:records;
   const oneXTwoMatches=Array.isArray(archive.oneXTwoMatches)?archive.oneXTwoMatches:[];
   const oneXTwoEvaluated=oneXTwoMatches.filter(item=>
    item&&item.historical===true&&item.actual
@@ -372,7 +373,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   const byMarketAndEngine={};
   for(const market of MARKET_ORDER){
    byMarketAndEngine[market]=Object.fromEntries(ENGINE_ORDER.map(id=>[id,
-    records.filter(r=>r.market===market&&r.engine===id&&r.match_id)
+    performanceRecords.filter(r=>r.market===market&&r.engine===id&&r.match_id)
    ]));
   }
   const rowsByEngine=ENGINE_ORDER.map(id=>({id,cells:MARKET_ORDER.map(market=>{
@@ -382,7 +383,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
    return {evaluated:subset.length,correct,snapshots,rate:subset.length?100*correct/subset.length:null};
   })}));
   const matchesById=new Map();
-  records.filter(r=>r.match_id).forEach(record=>{
+  performanceRecords.filter(r=>r.match_id).forEach(record=>{
    const current=matchesById.get(record.match_id);
    if(!current||Date.parse(record.kickoff_utc)>Date.parse(current.kickoff_utc))matchesById.set(record.match_id,record);
   });
@@ -398,7 +399,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   // sont candidats au meilleur moteur. Aucun seuil arbitraire d'échantillon n'est appliqué.
   const yesStatsByMarket=Object.fromEntries(MARKET_ORDER.map(market=>[market,
    Object.fromEntries(ENGINE_ORDER.map(id=>{
-    const yes=records.filter(r=>r.market===market&&r.engine===id&&r.forecast==="yes"&&typeof r.correct==="boolean");
+    const yes=performanceRecords.filter(r=>r.market===market&&r.engine===id&&r.forecast==="yes"&&typeof r.correct==="boolean");
     const correct=yes.filter(r=>r.correct===true).length;
     return [id,{yesCount:yes.length,correct,rate:yes.length?100*correct/yes.length:null}];
    }))
@@ -411,7 +412,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   });
   for(let i=0;i<MARKET_ORDER.length;i++){
    const market=MARKET_ORDER[i];
-   const marketRecords=records.filter(r=>r.market===market&&r.match_id);
+   const marketRecords=performanceRecords.filter(r=>r.market===market&&r.match_id);
    const marketMatchesById=new Map();
    marketRecords.forEach(record=>{
     const current=marketMatchesById.get(record.match_id);
@@ -437,8 +438,8 @@ thead th.group-start{border-left:1px solid #ffffff35}
     let tr='<tr><td><span class="engine-name">'+ENGINE_NAMES[row.id]+'</span></td>';
     row.cells.forEach((cell,index)=>{
      const market=MARKET_ORDER[index];
-     const yes=records.filter(r=>r.market===market&&r.engine===row.id&&r.forecast==="yes"&&typeof r.correct==="boolean");
-     const no=records.filter(r=>r.market===market&&r.engine===row.id&&r.forecast==="no"&&typeof r.correct==="boolean");
+     const yes=performanceRecords.filter(r=>r.market===market&&r.engine===row.id&&r.forecast==="yes"&&typeof r.correct==="boolean");
+     const no=performanceRecords.filter(r=>r.market===market&&r.engine===row.id&&r.forecast==="no"&&typeof r.correct==="boolean");
      const yesCorrect=yes.filter(r=>r.correct===true).length;
      const noCorrect=no.filter(r=>r.correct===true).length;
      const yesRate=yes.length?100*yesCorrect/yes.length:null;
@@ -852,7 +853,9 @@ thead th.group-start{border-left:1px solid #ffffff35}
    .sort((a,b)=>new Date(b.kickoff)-new Date(a.kickoff));
   // Les KPI et le tableau utilisent exactement ce même périmètre filtré.
   const visibleRecords=state.matches.flatMap(match=>match.records);
-  renderDashboard({records:visibleRecords,oneXTwoMatches:Object.values(oneXTwoArchive.matches||{})});
+  // La performance moteur doit couvrir toutes les archives évaluées, pas seulement les matchs visibles dans la liste.
+  const allPerformanceRecords=[...groups.values()].flatMap(match=>match.records);
+  renderDashboard({records:visibleRecords,performanceRecords:allPerformanceRecords,oneXTwoMatches:Object.values(oneXTwoArchive.matches||{})});
   const seasons=[...new Set(state.matches.map(m=>String(m.season)))].sort((a,b)=>b.localeCompare(a,"fr",{numeric:true}));
   for(const season of seasons){const option=document.createElement("option");option.value=season;option.textContent=season;$("season-filter").append(option);}
   render();
