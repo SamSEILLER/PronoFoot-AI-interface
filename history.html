@@ -382,8 +382,10 @@ thead th.group-start{border-left:1px solid #ffffff35}
    const snapshots=byMarketAndEngine[market][id].length;
    return {evaluated:subset.length,correct,snapshots,rate:subset.length?100*correct/subset.length:null};
   })}));
+  // Compteur général limité au périmètre commun : 06/12/2026 à 00:00 Europe/Paris.
+  const ARCHIVE_START_UTC=Date.parse("2026-12-05T23:00:00Z");
   const matchesById=new Map();
-  performanceRecords.filter(r=>r.match_id).forEach(record=>{
+  performanceRecords.filter(r=>r.match_id&&Number.isFinite(Date.parse(r.kickoff_utc))&&Date.parse(r.kickoff_utc)>=ARCHIVE_START_UTC).forEach(record=>{
    const current=matchesById.get(record.match_id);
    if(!current||Date.parse(record.kickoff_utc)>Date.parse(current.kickoff_utc))matchesById.set(record.match_id,record);
   });
