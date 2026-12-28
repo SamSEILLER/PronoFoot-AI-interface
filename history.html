@@ -725,7 +725,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
     const frequency=item.historical_frequency||{};
     const home=frequency.home_team_home||{},away=frequency.away_team_away||{};
     const archivedRecord=(archive.records||[]).find(record=>record.engine==="v1"&&record.market===market&&String(record.match_id)===String(item.match_id||matchId))||null;
-    const forecast=["yes","no","neutral"].includes(item.selection_verdict)?item.selection_verdict:(["yes","no","neutral"].includes(existing?.forecast)?existing.forecast:(["yes","no","neutral"].includes(archivedRecord?.forecast)?archivedRecord.forecast:null));
+    const forecast=["yes","no","neutral"].includes(item.selection_verdict)?item.selection_verdict:(["yes","no","neutral"].includes(archivedRecord?.forecast)?archivedRecord.forecast:null);
     if(!groups.has(String(item.match_id||matchId)))groups.set(String(item.match_id||matchId),{
      id:String(item.match_id||matchId),kickoff:item.kickoff_utc,home:item.home_team,
      away:item.away_team,season:item.season||"Non renseignée",records:[],byKey:{}
