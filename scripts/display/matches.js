@@ -106,10 +106,11 @@
     }
   };
 
-  const formatVerdictProbability = (decision, yes, no, fmt) => {
-    if (decision === "OUI") return "P(OUI) : " + fmt(yes) + " %";
-    if (decision === "NON") return "P(NON) : " + fmt(no) + " %";
-    return "P(OUI) : " + fmt(yes) + " % · P(NON) : " + fmt(no) + " %";
+  const formatVerdictProbability = (decision, yes, no) => {
+    const format = value => Number(value).toFixed(2).replace(".", ",");
+    if (decision === "OUI") return "P(OUI) : " + format(yes) + " %";
+    if (decision === "NON") return "P(NON) : " + format(no) + " %";
+    return "P(OUI) : " + format(yes) + " % · P(NON) : " + format(no) + " %";
   };
 
   const setText = (root, field, value) => {
@@ -1417,7 +1418,7 @@
           }
           const yes = Number(marketRecord.probability_yes), no = Number(marketRecord.probability_no);
           const decision = yes >= threshold ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
-          const verdictProbabilityText = formatVerdictProbability(decision, yes, no, fmt);
+          const verdictProbabilityText = formatVerdictProbability(decision, yes, no);
           const lambdaHome = Number(record.lambda_home), lambdaAway = Number(record.lambda_away);
           const lambdaTotal = Number(record.lambda_total);
           let formula = "", caption = "", substitution = "";
@@ -1470,7 +1471,7 @@
           }
           const yes = Number(marketRecord.probability_yes), no = Number(marketRecord.probability_no);
           const decision = yes >= threshold ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
-          const verdictProbabilityText = formatVerdictProbability(decision, yes, no, fmt);
+          const verdictProbabilityText = formatVerdictProbability(decision, yes, no);
           const lh = Number(record.lambda_home), la = Number(record.lambda_away);
           const corrected = record.corrected_team_rates || {};
           const rows = [["Domicile · buts marqués",corrected.home_scored_per_match],["Domicile · buts encaissés",corrected.home_conceded_per_match],["Extérieur · buts marqués",corrected.away_scored_per_match],["Extérieur · buts encaissés",corrected.away_conceded_per_match]]
@@ -1511,7 +1512,7 @@
           const no = Number(record.probability_no);
           const threshold = 70;
           const decision = record.selection || "INDISPONIBLE";
-           const verdictProbabilityText = formatVerdictProbability(decision, yes, no, fmt);
+           const verdictProbabilityText = formatVerdictProbability(decision, yes, no);
           const isYes = decision === "OUI";
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
@@ -1570,7 +1571,7 @@
           const no = Number(record.probability_no);
           const threshold = 70;
           const decision = record.selection || "INDISPONIBLE";
-           const verdictProbabilityText = formatVerdictProbability(decision, yes, no, fmt);
+           const verdictProbabilityText = formatVerdictProbability(decision, yes, no);
           const isYes = decision === "OUI";
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
@@ -1624,7 +1625,7 @@
           }
           const threshold = 65;
           const decision = record.selection || "INDISPONIBLE";
-           const verdictProbabilityText = formatVerdictProbability(decision, yes, no, fmt);
+           const verdictProbabilityText = formatVerdictProbability(decision, yes, no);
           const color = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
           const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
           const lh = Number(expected.lambda_home), la = Number(expected.lambda_away);
