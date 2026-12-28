@@ -7,11 +7,9 @@
   const NOW = Date.now();
   const STANDINGS_URL = "./data/standings.json";
   const OPPONENT_STRENGTH_URL = "./data/opponent-strength-predictions.json";
-  const O15_V1_URL = "./data/o15-v1-predictions.json";
+  const V1_URL = "./data/v1-predictions.json";
   const O15_V2_URL = "./data/o15-v2-predictions.json";
   const O25_V2_URL = "./data/o25-v2-predictions.json";
-  const O25_V1_URL = "./data/o25-v1-predictions.json";
-  const BTTS_V1_URL = "./data/btts-v1-predictions.json";
   const BTTS_V2_URL = "./data/btts-v2-predictions.json";
 
   // Codes d'affichage uniques des 12 compétitions suivies.
@@ -331,15 +329,9 @@
     fetch(O25_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O25 V2 Poisson indisponibles.", error); return null; }),
-    fetch(O15_V1_URL + "?v=" + Date.now(), { cache: "no-store" })
+    fetch(V1_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Données O15 V1 indisponibles.", error); return null; }),
-    fetch(O25_V1_URL + "?v=" + Date.now(), { cache: "no-store" })
-      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Données O25 V1 indisponibles.", error); return null; }),
-    fetch(BTTS_V1_URL + "?v=" + Date.now(), { cache: "no-store" })
-      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Données BTTS V1 indisponibles.", error); return null; }),
+      .catch((error) => { console.warn("Source unifiée V1 indisponible.", error); return null; }),
     fetch(BTTS_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données BTTS V2 indisponibles.", error); return null; }),
@@ -360,7 +352,7 @@
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Historique V3 λ corrigés indisponible.", error); return null; }),
   ])
-     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data]) => {
+     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, v1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -384,7 +376,7 @@
         .map(record => [String(record.match_id || ""), record]));
       const getPrecomputedV1Market = (marketKey) => {
         const matchId = String(selectedDetailMatch?.match_id || selectedDetailMatch?.provider_match_id || selectedDetailMatch?.id || "");
-        return engineResultsIndex.get(matchId)?.engines?.v1?.prediction?.[marketKey] || null;
+        return v1EngineResultsIndex.get(matchId)?.engines?.v1?.prediction?.[marketKey] || null;
       };
       const matchAnalyticsIndex = new Map();
       (Array.isArray(matchAnalytics?.competitions) ? matchAnalytics.competitions : []).forEach((competition) => {
