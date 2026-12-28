@@ -749,9 +749,9 @@ thead th.group-start{border-left:1px solid #ffffff35}
   // Les sorties V1 spécialisées sont la source de référence pour les matchs
   // futurs. prediction-engine-results.json conserve le rôle d’archive historique.
   const currentV1Sources=[
-   ["over_1_5","o15",o15V1Archive],
-   ["over_2_5","o25",o25V1Archive],
-   ["team_to_score","btts",bttsV1Archive]
+   ["over_1_5","o15",v1Archive.markets?.over_1_5],
+   ["over_2_5","o25",v1Archive.markets?.over_2_5],
+   ["team_to_score","btts",v1Archive.markets?.btts]
   ];
   for(const [sourceMarket,market,payload] of currentV1Sources){
    for(const [matchId,item] of Object.entries(payload.matches||{})){
