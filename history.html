@@ -345,7 +345,18 @@ thead th.group-start{border-left:1px solid #ffffff35}
  const fmtPct=n=>n===null||n===undefined?"—":Number(n).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" %";
  function renderDashboard(archive){
   const records=Array.isArray(archive.records)?archive.records:[];
-  const performanceRecords=Array.isArray(archive.performanceRecords)?archive.performanceRecords:records;
+  const performanceSource=Array.isArray(archive.performanceRecords)?archive.performanceRecords:records;
+  // Réévaluer les verdicts V1 à partir du score réel et du verdict archivé.
+  // Cela évite qu'un champ "correct" absent ou obsolète masque les matchs terminés.
+  const performanceRecords=performanceSource.map(record=>{
+   if(record?.engine!=="v1"||!["yes","no"].includes(record.forecast)
+    ||!Number.isInteger(record.actual?.home_score)||!Number.isInteger(record.actual?.away_score))return record;
+   const total=record.actual.home_score+record.actual.away_score;
+   const outcome=record.market==="o15"?(total>=2?"yes":"no")
+    :record.market==="o25"?(total>=3?"yes":"no")
+    :record.market==="btts"?(record.actual.home_score>0&&record.actual.away_score>0?"yes":"no"):null;
+   return outcome?{...record,correct:record.forecast===outcome}:record;
+  });
   const oneXTwoMatches=Array.isArray(archive.oneXTwoMatches)?archive.oneXTwoMatches:[];
   const oneXTwoEvaluated=oneXTwoMatches.filter(item=>
    item&&item.historical===true&&item.actual
@@ -670,7 +681,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   // O15/O25 V1 : moyenne arithmétique >= 70 % ; NON < 50 % ; sinon NEUTRE.
   // Périmètre V1 O1.5/O2.5 : à partir du 06/12/2026 inclus (minuit Europe/Paris).
   // BTTS V1 reste volontairement inchangé.
-  const COMMON_ARCHIVE_START_UTC=Date.parse("2026-12-27T12:30:00Z");
+  const COMMON_ARCHIVE_START_UTC=Date.parse("2026-12-27T00:00:00Z");
   const isBeforeCommonArchiveStart=kickoff=>!Number.isFinite(Date.parse(kickoff))||Date.parse(kickoff)<COMMON_ARCHIVE_START_UTC;
   const groups=new Map();
   for(const record of archive.records||[]){
