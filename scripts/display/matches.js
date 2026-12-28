@@ -360,13 +360,15 @@
       const opponentStrengthIndex = new Map(Object.entries(opponentStrengthData?.matches && typeof opponentStrengthData.matches === "object" ? opponentStrengthData.matches : {}));
       const o15V2Index = new Map(Object.entries(o15V2Data?.matches && typeof o15V2Data.matches === "object" ? o15V2Data.matches : {}));
       const o25V2Index = new Map(Object.entries(o25V2Data?.matches && typeof o25V2Data.matches === "object" ? o25V2Data.matches : {}));
-      const o15V1Index = new Map(Object.entries(o15V1Data?.matches && typeof o15V1Data.matches === "object" ? o15V1Data.matches : {}));
-      const o25V1Index = new Map(Object.entries(o25V1Data?.matches && typeof o25V1Data.matches === "object" ? o25V1Data.matches : {}));
-      const bttsV1Index = new Map(Object.entries(bttsV1Data?.matches && typeof bttsV1Data.matches === "object" ? bttsV1Data.matches : {}));
+      const o15V1Index = new Map(Object.entries(v1Data?.markets?.over_1_5?.matches && typeof v1Data.markets.over_1_5.matches === "object" ? v1Data.markets.over_1_5.matches : {}));
+      const o25V1Index = new Map(Object.entries(v1Data?.markets?.over_2_5?.matches && typeof v1Data.markets.over_2_5.matches === "object" ? v1Data.markets.over_2_5.matches : {}));
+      const bttsV1Index = new Map(Object.entries(v1Data?.markets?.btts?.matches && typeof v1Data.markets.btts.matches === "object" ? v1Data.markets.btts.matches : {}));
       const bttsV2Index = new Map(Object.entries(bttsV2Data?.matches && typeof bttsV2Data.matches === "object" ? bttsV2Data.matches : {}));
       const historicalV2Index = new Map(Object.entries(historicalV2Data?.matches && typeof historicalV2Data.matches === "object" ? historicalV2Data.matches : {}));
       const historicalV3Index = new Map(Object.entries(historicalV3Data?.matches && typeof historicalV3Data.matches === "object" ? historicalV3Data.matches : {}));
       const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
+        .map(record => [String(record.match_id || ""), record]));
+      const v1EngineResultsIndex = new Map((Array.isArray(v1Data?.matches) ? v1Data.matches : [])
         .map(record => [String(record.match_id || ""), record]));
       const teamDiagnosticsIndex = new Map(Object.entries(
         teamDiagnosticsPayload?.matches && typeof teamDiagnosticsPayload.matches === "object"
