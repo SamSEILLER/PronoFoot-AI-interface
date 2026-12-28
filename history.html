@@ -477,7 +477,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
      const noRate=no.length?100*noCorrect/no.length:null;
      const best=winners[index]?.id===row.id;
      tr+='<td class="success-combined '+(yesRate===null?"waiting":best?"best":"")+'">'+(yesRate===null?"—":'<span class="rate-value">'+fmtPct(yesRate)+'</span> · '+(yes.length?fmtInt(yesCorrect)+" / "+fmtInt(yes.length):"—"))+"</td>";
-     tr+='<td class="success-combined neutral-count '+(neutral.length?"":"waiting")+'">'+(neutral.length?fmtInt(neutral.length)+" / "+fmtInt(total):"—")+"</td>";
+     tr+='<td class="success-combined neutral-count '+(neutral.length?"":"waiting")+'">'+(neutral.length?fmtInt(neutral.length):"0")+"</td>";
      tr+='<td class="success-combined '+(noRate===null?"waiting":best?"best":"")+'">'+(noRate===null?"—":'<span class="rate-value">'+fmtPct(noRate)+'</span> · '+(no.length?fmtInt(noCorrect)+" / "+fmtInt(no.length):"—"))+"</td>";
     });
     return tr+"</tr>";
