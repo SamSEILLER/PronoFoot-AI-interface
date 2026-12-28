@@ -658,6 +658,13 @@ thead th.group-start{border-left:1px solid #ffffff35}
     .filter(([,item])=>item&&item.current_season===true)
     .map(([id,item])=>String(item.match_id||id))
   );
+  // Inclure aussi les matchs présents dans l’archive spécialisée depuis le cutoff :
+  // certains matchs V1 terminés ne figurent pas dans l’index de saison V2.
+  for(const record of archive.records||[]){
+   if(record?.match_id&&record.kickoff_utc&&Date.parse(record.kickoff_utc)>=Date.parse("2026-12-27T00:00:00Z")){
+    currentSeasonMatchIds.add(String(record.match_id));
+   }
+  }
   // Les probabilités et verdicts V2 sont lus tels qu'archivés.
   // Aucun recalcul côté interface : la source archive fait foi.
   // O15/O25 V1 : moyenne arithmétique >= 70 % ; NON < 50 % ; sinon NEUTRE.
