@@ -3,35 +3,35 @@
   "engine": "O15 V2",
   "model": "venue_attack_defence_smoothed_independent_poisson_v1",
   "validation_method": "chronological_walk_forward_strictly_prior_same_competition_season",
-  "generated_at_utc": "2026-12-28T06:21:45.173509Z",
+  "generated_at_utc": "2026-12-28T07:20:41.237865Z",
   "calibration_status": "evaluation_pending_review",
   "threshold_pct_evaluated": 65.0,
   "source_quality": {
     "competitions_configured": 12,
     "files_found": 12,
     "files_missing": [],
-    "rows_loaded": 9930,
-    "finished_rows": 9926
+    "rows_loaded": 9938,
+    "finished_rows": 9934
   },
   "coverage": {
-    "historical_rows_with_features": 9926,
-    "finished_matches": 9926,
-    "evaluated_matches": 8214,
+    "historical_rows_with_features": 9934,
+    "finished_matches": 9934,
+    "evaluated_matches": 8222,
     "unavailable_insufficient_history": 1712,
     "skipped_missing_identity_or_features": 0,
     "temporal_holdout_fraction": 0.3,
-    "temporal_holdout_matches": 2465,
+    "temporal_holdout_matches": 2467,
     "same_kickoff_batching": true,
     "strict_prior_cutoff": true
   },
   "all_period": {
     "probability_metrics": {
-      "sample_count": 8214,
-      "brier_score": 0.209701,
-      "log_loss": 0.683774,
-      "observed_rate": 0.772218,
-      "mean_predicted_probability": 0.706453,
-      "expected_calibration_error": 0.128597,
+      "sample_count": 8222,
+      "brier_score": 0.209595,
+      "log_loss": 0.683438,
+      "observed_rate": 0.772318,
+      "mean_predicted_probability": 0.7066,
+      "expected_calibration_error": 0.128456,
       "calibration_bins": [
         {
           "band_pct": "0-10",
@@ -83,25 +83,25 @@
         },
         {
           "band_pct": "80-90",
-          "count": 1898,
+          "count": 1904,
           "mean_probability_pct": 84.87,
-          "observed_frequency_pct": 78.93
+          "observed_frequency_pct": 78.94
         },
         {
           "band_pct": "90-100",
-          "count": 1152,
+          "count": 1154,
           "mean_probability_pct": 94.2,
-          "observed_frequency_pct": 81.6
+          "observed_frequency_pct": 81.63
         }
       ]
     },
     "competition_baseline_metrics": {
-      "sample_count": 8214,
-      "brier_score": 0.174911,
-      "log_loss": 0.533967,
-      "observed_rate": 0.772218,
-      "mean_predicted_probability": 0.76587,
-      "expected_calibration_error": 0.014226,
+      "sample_count": 8222,
+      "brier_score": 0.174861,
+      "log_loss": 0.533858,
+      "observed_rate": 0.772318,
+      "mean_predicted_probability": 0.765901,
+      "expected_calibration_error": 0.01436,
       "calibration_bins": [
         {
           "band_pct": "60-70",
@@ -111,15 +111,15 @@
         },
         {
           "band_pct": "70-80",
-          "count": 5341,
+          "count": 5345,
           "mean_probability_pct": 75.37,
-          "observed_frequency_pct": 76.63
+          "observed_frequency_pct": 76.65
         },
         {
           "band_pct": "80-90",
-          "count": 2125,
+          "count": 2129,
           "mean_probability_pct": 82.82,
-          "observed_frequency_pct": 81.41
+          "observed_frequency_pct": 81.4
         },
         {
           "band_pct": "90-100",
@@ -129,19 +129,19 @@
         }
       ]
     },
-    "brier_skill_score_vs_competition_baseline": -0.198901,
+    "brier_skill_score_vs_competition_baseline": -0.198638,
     "decision_at_65_pct": {
       "threshold_pct": 65.0,
-      "sample_count": 8214,
-      "selected_count": 5592,
-      "coverage_pct": 68.08,
-      "accuracy_all_pct": 61.05,
-      "precision_selected_pct": 78.11,
-      "observed_over_1_5_rate_selected_pct": 78.11,
-      "recall_pct": 68.86,
+      "sample_count": 8222,
+      "selected_count": 5600,
+      "coverage_pct": 68.11,
+      "accuracy_all_pct": 61.08,
+      "precision_selected_pct": 78.12,
+      "observed_over_1_5_rate_selected_pct": 78.12,
+      "recall_pct": 68.9,
       "confusion_matrix": {
-        "true_positive": 4368,
-        "false_positive": 1224,
+        "true_positive": 4375,
+        "false_positive": 1225,
         "true_negative": 647,
         "false_negative": 1975
       }
@@ -149,158 +149,158 @@
     "threshold_sweep": [
       {
         "threshold_pct": 50.0,
-        "sample_count": 8214,
-        "selected_count": 7015,
-        "coverage_pct": 85.4,
-        "accuracy_all_pct": 70.0,
-        "precision_selected_pct": 77.65,
-        "observed_over_1_5_rate_selected_pct": 77.65,
-        "recall_pct": 85.87,
+        "sample_count": 8222,
+        "selected_count": 7023,
+        "coverage_pct": 85.42,
+        "accuracy_all_pct": 70.02,
+        "precision_selected_pct": 77.66,
+        "observed_over_1_5_rate_selected_pct": 77.66,
+        "recall_pct": 85.89,
         "confusion_matrix": {
-          "true_positive": 5447,
-          "false_positive": 1568,
+          "true_positive": 5454,
+          "false_positive": 1569,
           "true_negative": 303,
           "false_negative": 896
         }
       },
       {
         "threshold_pct": 55.0,
-        "sample_count": 8214,
-        "selected_count": 6634,
-        "coverage_pct": 80.76,
-        "accuracy_all_pct": 67.75,
-        "precision_selected_pct": 77.84,
-        "observed_over_1_5_rate_selected_pct": 77.84,
-        "recall_pct": 81.41,
+        "sample_count": 8222,
+        "selected_count": 6642,
+        "coverage_pct": 80.78,
+        "accuracy_all_pct": 67.77,
+        "precision_selected_pct": 77.85,
+        "observed_over_1_5_rate_selected_pct": 77.85,
+        "recall_pct": 81.43,
         "confusion_matrix": {
-          "true_positive": 5164,
-          "false_positive": 1470,
+          "true_positive": 5171,
+          "false_positive": 1471,
           "true_negative": 401,
           "false_negative": 1179
         }
       },
       {
         "threshold_pct": 60.0,
-        "sample_count": 8214,
-        "selected_count": 6171,
-        "coverage_pct": 75.13,
-        "accuracy_all_pct": 65.06,
-        "precision_selected_pct": 78.14,
-        "observed_over_1_5_rate_selected_pct": 78.14,
-        "recall_pct": 76.02,
+        "sample_count": 8222,
+        "selected_count": 6179,
+        "coverage_pct": 75.15,
+        "accuracy_all_pct": 65.08,
+        "precision_selected_pct": 78.15,
+        "observed_over_1_5_rate_selected_pct": 78.15,
+        "recall_pct": 76.05,
         "confusion_matrix": {
-          "true_positive": 4822,
-          "false_positive": 1349,
+          "true_positive": 4829,
+          "false_positive": 1350,
           "true_negative": 522,
           "false_negative": 1521
         }
       },
       {
         "threshold_pct": 65.0,
-        "sample_count": 8214,
-        "selected_count": 5592,
-        "coverage_pct": 68.08,
-        "accuracy_all_pct": 61.05,
-        "precision_selected_pct": 78.11,
-        "observed_over_1_5_rate_selected_pct": 78.11,
-        "recall_pct": 68.86,
+        "sample_count": 8222,
+        "selected_count": 5600,
+        "coverage_pct": 68.11,
+        "accuracy_all_pct": 61.08,
+        "precision_selected_pct": 78.12,
+        "observed_over_1_5_rate_selected_pct": 78.12,
+        "recall_pct": 68.9,
         "confusion_matrix": {
-          "true_positive": 4368,
-          "false_positive": 1224,
+          "true_positive": 4375,
+          "false_positive": 1225,
           "true_negative": 647,
           "false_negative": 1975
         }
       },
       {
         "threshold_pct": 70.0,
-        "sample_count": 8214,
-        "selected_count": 4832,
-        "coverage_pct": 58.83,
-        "accuracy_all_pct": 56.28,
-        "precision_selected_pct": 78.48,
-        "observed_over_1_5_rate_selected_pct": 78.48,
-        "recall_pct": 59.78,
+        "sample_count": 8222,
+        "selected_count": 4840,
+        "coverage_pct": 58.87,
+        "accuracy_all_pct": 56.31,
+        "precision_selected_pct": 78.49,
+        "observed_over_1_5_rate_selected_pct": 78.49,
+        "recall_pct": 59.83,
         "confusion_matrix": {
-          "true_positive": 3792,
-          "false_positive": 1040,
+          "true_positive": 3799,
+          "false_positive": 1041,
           "true_negative": 831,
           "false_negative": 2551
         }
       },
       {
         "threshold_pct": 75.0,
-        "sample_count": 8214,
-        "selected_count": 3968,
-        "coverage_pct": 48.31,
-        "accuracy_all_pct": 50.88,
-        "precision_selected_pct": 79.08,
-        "observed_over_1_5_rate_selected_pct": 79.08,
-        "recall_pct": 49.47,
+        "sample_count": 8222,
+        "selected_count": 3976,
+        "coverage_pct": 48.36,
+        "accuracy_all_pct": 50.91,
+        "precision_selected_pct": 79.1,
+        "observed_over_1_5_rate_selected_pct": 79.1,
+        "recall_pct": 49.53,
         "confusion_matrix": {
-          "true_positive": 3138,
-          "false_positive": 830,
+          "true_positive": 3145,
+          "false_positive": 831,
           "true_negative": 1041,
           "false_negative": 3205
         }
       },
       {
         "threshold_pct": 80.0,
-        "sample_count": 8214,
-        "selected_count": 3050,
-        "coverage_pct": 37.13,
-        "accuracy_all_pct": 45.01,
-        "precision_selected_pct": 79.93,
-        "observed_over_1_5_rate_selected_pct": 79.93,
-        "recall_pct": 38.44,
+        "sample_count": 8222,
+        "selected_count": 3058,
+        "coverage_pct": 37.19,
+        "accuracy_all_pct": 45.05,
+        "precision_selected_pct": 79.95,
+        "observed_over_1_5_rate_selected_pct": 79.95,
+        "recall_pct": 38.5,
         "confusion_matrix": {
-          "true_positive": 2438,
-          "false_positive": 612,
+          "true_positive": 2445,
+          "false_positive": 613,
           "true_negative": 1259,
           "false_negative": 3905
         }
       },
       {
         "threshold_pct": 85.0,
-        "sample_count": 8214,
-        "selected_count": 2056,
-        "coverage_pct": 25.03,
-        "accuracy_all_pct": 37.92,
-        "precision_selected_pct": 80.25,
-        "observed_over_1_5_rate_selected_pct": 80.25,
-        "recall_pct": 26.01,
+        "sample_count": 8222,
+        "selected_count": 2060,
+        "coverage_pct": 25.05,
+        "accuracy_all_pct": 37.95,
+        "precision_selected_pct": 80.29,
+        "observed_over_1_5_rate_selected_pct": 80.29,
+        "recall_pct": 26.05,
         "confusion_matrix": {
-          "true_positive": 1650,
+          "true_positive": 1654,
           "false_positive": 406,
-          "true_negative": 1465,
-          "false_negative": 4693
+          "true_negative": 1466,
+          "false_negative": 4696
         }
       },
       {
         "threshold_pct": 90.0,
-        "sample_count": 8214,
-        "selected_count": 1152,
-        "coverage_pct": 14.02,
-        "accuracy_all_pct": 31.64,
-        "precision_selected_pct": 81.6,
-        "observed_over_1_5_rate_selected_pct": 81.6,
-        "recall_pct": 14.82,
+        "sample_count": 8222,
+        "selected_count": 1154,
+        "coverage_pct": 14.04,
+        "accuracy_all_pct": 31.65,
+        "precision_selected_pct": 81.63,
+        "observed_over_1_5_rate_selected_pct": 81.63,
+        "recall_pct": 14.83,
         "confusion_matrix": {
-          "true_positive": 940,
+          "true_positive": 942,
           "false_positive": 212,
-          "true_negative": 1659,
-          "false_negative": 5403
+          "true_negative": 1660,
+          "false_negative": 5408
         }
       }
     ]
   },
   "all_period_calibrated": {
     "probability_metrics": {
-      "sample_count": 8172,
-      "brier_score": 0.177349,
-      "log_loss": 0.644107,
-      "observed_rate": 0.772149,
-      "mean_predicted_probability": 0.774694,
-      "expected_calibration_error": 0.007975,
+      "sample_count": 8180,
+      "brier_score": 0.17729,
+      "log_loss": 0.643869,
+      "observed_rate": 0.772249,
+      "mean_predicted_probability": 0.774703,
+      "expected_calibration_error": 0.007878,
       "calibration_bins": [
         {
           "band_pct": "0-10",
@@ -328,9 +328,9 @@
         },
         {
           "band_pct": "70-80",
-          "count": 7361,
+          "count": 7369,
           "mean_probability_pct": 77.11,
-          "observed_frequency_pct": 76.89
+          "observed_frequency_pct": 76.9
         },
         {
           "band_pct": "80-90",
@@ -347,12 +347,12 @@
       ]
     },
     "uncalibrated_same_sample_metrics": {
-      "sample_count": 8172,
-      "brier_score": 0.209091,
-      "log_loss": 0.67905,
-      "observed_rate": 0.772149,
-      "mean_predicted_probability": 0.70716,
-      "expected_calibration_error": 0.127637,
+      "sample_count": 8180,
+      "brier_score": 0.208985,
+      "log_loss": 0.678716,
+      "observed_rate": 0.772249,
+      "mean_predicted_probability": 0.707308,
+      "expected_calibration_error": 0.127496,
       "calibration_bins": [
         {
           "band_pct": "0-10",
@@ -404,32 +404,32 @@
         },
         {
           "band_pct": "80-90",
-          "count": 1893,
-          "mean_probability_pct": 84.87,
-          "observed_frequency_pct": 78.87
+          "count": 1899,
+          "mean_probability_pct": 84.86,
+          "observed_frequency_pct": 78.88
         },
         {
           "band_pct": "90-100",
-          "count": 1144,
+          "count": 1146,
           "mean_probability_pct": 94.18,
-          "observed_frequency_pct": 81.73
+          "observed_frequency_pct": 81.76
         }
       ]
     },
-    "brier_improvement_vs_uncalibrated": 0.031742,
-    "log_loss_improvement_vs_uncalibrated": 0.034943,
+    "brier_improvement_vs_uncalibrated": 0.031695,
+    "log_loss_improvement_vs_uncalibrated": 0.034847,
     "decision_at_65_pct": {
       "threshold_pct": 65.0,
-      "sample_count": 8172,
-      "selected_count": 8127,
+      "sample_count": 8180,
+      "selected_count": 8135,
       "coverage_pct": 99.45,
-      "accuracy_all_pct": 77.03,
-      "precision_selected_pct": 77.27,
-      "observed_over_1_5_rate_selected_pct": 77.27,
-      "recall_pct": 99.52,
+      "accuracy_all_pct": 77.04,
+      "precision_selected_pct": 77.28,
+      "observed_over_1_5_rate_selected_pct": 77.28,
+      "recall_pct": 99.53,
       "confusion_matrix": {
-        "true_positive": 6280,
-        "false_positive": 1847,
+        "true_positive": 6287,
+        "false_positive": 1848,
         "true_negative": 15,
         "false_negative": 30
       }
@@ -437,160 +437,160 @@
     "threshold_sweep": [
       {
         "threshold_pct": 50.0,
-        "sample_count": 8172,
-        "selected_count": 8138,
+        "sample_count": 8180,
+        "selected_count": 8146,
         "coverage_pct": 99.58,
-        "accuracy_all_pct": 77.04,
-        "precision_selected_pct": 77.24,
-        "observed_over_1_5_rate_selected_pct": 77.24,
+        "accuracy_all_pct": 77.05,
+        "precision_selected_pct": 77.25,
+        "observed_over_1_5_rate_selected_pct": 77.25,
         "recall_pct": 99.62,
         "confusion_matrix": {
-          "true_positive": 6286,
-          "false_positive": 1852,
+          "true_positive": 6293,
+          "false_positive": 1853,
           "true_negative": 10,
           "false_negative": 24
         }
       },
       {
         "threshold_pct": 55.0,
-        "sample_count": 8172,
-        "selected_count": 8128,
+        "sample_count": 8180,
+        "selected_count": 8136,
         "coverage_pct": 99.46,
-        "accuracy_all_pct": 77.02,
-        "precision_selected_pct": 77.26,
-        "observed_over_1_5_rate_selected_pct": 77.26,
-        "recall_pct": 99.52,
+        "accuracy_all_pct": 77.03,
+        "precision_selected_pct": 77.27,
+        "observed_over_1_5_rate_selected_pct": 77.27,
+        "recall_pct": 99.53,
         "confusion_matrix": {
-          "true_positive": 6280,
-          "false_positive": 1848,
+          "true_positive": 6287,
+          "false_positive": 1849,
           "true_negative": 14,
           "false_negative": 30
         }
       },
       {
         "threshold_pct": 60.0,
-        "sample_count": 8172,
-        "selected_count": 8127,
+        "sample_count": 8180,
+        "selected_count": 8135,
         "coverage_pct": 99.45,
-        "accuracy_all_pct": 77.03,
-        "precision_selected_pct": 77.27,
-        "observed_over_1_5_rate_selected_pct": 77.27,
-        "recall_pct": 99.52,
+        "accuracy_all_pct": 77.04,
+        "precision_selected_pct": 77.28,
+        "observed_over_1_5_rate_selected_pct": 77.28,
+        "recall_pct": 99.53,
         "confusion_matrix": {
-          "true_positive": 6280,
-          "false_positive": 1847,
+          "true_positive": 6287,
+          "false_positive": 1848,
           "true_negative": 15,
           "false_negative": 30
         }
       },
       {
         "threshold_pct": 65.0,
-        "sample_count": 8172,
-        "selected_count": 8127,
+        "sample_count": 8180,
+        "selected_count": 8135,
         "coverage_pct": 99.45,
-        "accuracy_all_pct": 77.03,
-        "precision_selected_pct": 77.27,
-        "observed_over_1_5_rate_selected_pct": 77.27,
-        "recall_pct": 99.52,
+        "accuracy_all_pct": 77.04,
+        "precision_selected_pct": 77.28,
+        "observed_over_1_5_rate_selected_pct": 77.28,
+        "recall_pct": 99.53,
         "confusion_matrix": {
-          "true_positive": 6280,
-          "false_positive": 1847,
+          "true_positive": 6287,
+          "false_positive": 1848,
           "true_negative": 15,
           "false_negative": 30
         }
       },
       {
         "threshold_pct": 70.0,
-        "sample_count": 8172,
-        "selected_count": 8118,
+        "sample_count": 8180,
+        "selected_count": 8126,
         "coverage_pct": 99.34,
-        "accuracy_all_pct": 77.02,
-        "precision_selected_pct": 77.3,
-        "observed_over_1_5_rate_selected_pct": 77.3,
+        "accuracy_all_pct": 77.03,
+        "precision_selected_pct": 77.31,
+        "observed_over_1_5_rate_selected_pct": 77.31,
         "recall_pct": 99.45,
         "confusion_matrix": {
-          "true_positive": 6275,
-          "false_positive": 1843,
+          "true_positive": 6282,
+          "false_positive": 1844,
           "true_negative": 19,
           "false_negative": 35
         }
       },
       {
         "threshold_pct": 75.0,
-        "sample_count": 8172,
-        "selected_count": 7495,
+        "sample_count": 8180,
+        "selected_count": 7503,
         "coverage_pct": 91.72,
-        "accuracy_all_pct": 72.99,
-        "precision_selected_pct": 77.37,
-        "observed_over_1_5_rate_selected_pct": 77.37,
-        "recall_pct": 91.9,
+        "accuracy_all_pct": 73.01,
+        "precision_selected_pct": 77.38,
+        "observed_over_1_5_rate_selected_pct": 77.38,
+        "recall_pct": 91.91,
         "confusion_matrix": {
-          "true_positive": 5799,
-          "false_positive": 1696,
+          "true_positive": 5806,
+          "false_positive": 1697,
           "true_negative": 166,
           "false_negative": 511
         }
       },
       {
         "threshold_pct": 80.0,
-        "sample_count": 8172,
+        "sample_count": 8180,
         "selected_count": 757,
-        "coverage_pct": 9.26,
-        "accuracy_all_pct": 28.57,
+        "coverage_pct": 9.25,
+        "accuracy_all_pct": 28.56,
         "precision_selected_pct": 81.24,
         "observed_over_1_5_rate_selected_pct": 81.24,
-        "recall_pct": 9.75,
+        "recall_pct": 9.74,
         "confusion_matrix": {
           "true_positive": 615,
           "false_positive": 142,
-          "true_negative": 1720,
-          "false_negative": 5695
+          "true_negative": 1721,
+          "false_negative": 5702
         }
       },
       {
         "threshold_pct": 85.0,
-        "sample_count": 8172,
+        "sample_count": 8180,
         "selected_count": 118,
         "coverage_pct": 1.44,
-        "accuracy_all_pct": 23.57,
+        "accuracy_all_pct": 23.56,
         "precision_selected_pct": 77.12,
         "observed_over_1_5_rate_selected_pct": 77.12,
         "recall_pct": 1.44,
         "confusion_matrix": {
           "true_positive": 91,
           "false_positive": 27,
-          "true_negative": 1835,
-          "false_negative": 6219
+          "true_negative": 1836,
+          "false_negative": 6226
         }
       },
       {
         "threshold_pct": 90.0,
-        "sample_count": 8172,
+        "sample_count": 8180,
         "selected_count": 116,
         "coverage_pct": 1.42,
-        "accuracy_all_pct": 23.57,
+        "accuracy_all_pct": 23.56,
         "precision_selected_pct": 77.59,
         "observed_over_1_5_rate_selected_pct": 77.59,
-        "recall_pct": 1.43,
+        "recall_pct": 1.42,
         "confusion_matrix": {
           "true_positive": 90,
           "false_positive": 26,
-          "true_negative": 1836,
-          "false_negative": 6220
+          "true_negative": 1837,
+          "false_negative": 6227
         }
       }
     ],
-    "calibrated_match_count": 8172,
+    "calibrated_match_count": 8180,
     "excluded_before_calibration_minimum": 42
   },
   "chronological_holdout_last_30_pct": {
     "probability_metrics": {
-      "sample_count": 2465,
-      "brier_score": 0.202181,
-      "log_loss": 0.65528,
-      "observed_rate": 0.789452,
-      "mean_predicted_probability": 0.723083,
-      "expected_calibration_error": 0.137636,
+      "sample_count": 2467,
+      "brier_score": 0.202,
+      "log_loss": 0.654767,
+      "observed_rate": 0.790028,
+      "mean_predicted_probability": 0.723575,
+      "expected_calibration_error": 0.137787,
       "calibration_bins": [
         {
           "band_pct": "0-10",
@@ -624,61 +624,61 @@
         },
         {
           "band_pct": "50-60",
-          "count": 251,
-          "mean_probability_pct": 55.58,
-          "observed_frequency_pct": 79.68
+          "count": 250,
+          "mean_probability_pct": 55.6,
+          "observed_frequency_pct": 80.0
         },
         {
           "band_pct": "60-70",
-          "count": 365,
-          "mean_probability_pct": 65.18,
-          "observed_frequency_pct": 80.27
+          "count": 363,
+          "mean_probability_pct": 65.19,
+          "observed_frequency_pct": 80.44
         },
         {
           "band_pct": "70-80",
-          "count": 554,
-          "mean_probability_pct": 75.13,
-          "observed_frequency_pct": 77.26
+          "count": 553,
+          "mean_probability_pct": 75.14,
+          "observed_frequency_pct": 77.22
         },
         {
           "band_pct": "80-90",
-          "count": 619,
-          "mean_probability_pct": 84.87,
-          "observed_frequency_pct": 78.51
+          "count": 624,
+          "mean_probability_pct": 84.86,
+          "observed_frequency_pct": 78.53
         },
         {
           "band_pct": "90-100",
-          "count": 383,
-          "mean_probability_pct": 94.38,
-          "observed_frequency_pct": 81.72
+          "count": 384,
+          "mean_probability_pct": 94.39,
+          "observed_frequency_pct": 81.77
         }
       ]
     },
     "competition_baseline_metrics": {
-      "sample_count": 2465,
-      "brier_score": 0.165759,
-      "log_loss": 0.513826,
-      "observed_rate": 0.789452,
-      "mean_predicted_probability": 0.782923,
-      "expected_calibration_error": 0.015704,
+      "sample_count": 2467,
+      "brier_score": 0.165388,
+      "log_loss": 0.512944,
+      "observed_rate": 0.790028,
+      "mean_predicted_probability": 0.782999,
+      "expected_calibration_error": 0.015857,
       "calibration_bins": [
         {
           "band_pct": "60-70",
-          "count": 63,
-          "mean_probability_pct": 69.57,
-          "observed_frequency_pct": 73.02
+          "count": 62,
+          "mean_probability_pct": 69.56,
+          "observed_frequency_pct": 72.58
         },
         {
           "band_pct": "70-80",
-          "count": 1420,
+          "count": 1421,
           "mean_probability_pct": 75.27,
-          "observed_frequency_pct": 77.04
+          "observed_frequency_pct": 77.13
         },
         {
           "band_pct": "80-90",
-          "count": 976,
-          "mean_probability_pct": 83.18,
-          "observed_frequency_pct": 82.27
+          "count": 978,
+          "mean_probability_pct": 83.17,
+          "observed_frequency_pct": 82.31
         },
         {
           "band_pct": "90-100",
@@ -688,178 +688,178 @@
         }
       ]
     },
-    "brier_skill_score_vs_competition_baseline": -0.219729,
+    "brier_skill_score_vs_competition_baseline": -0.22137,
     "decision_at_65_pct": {
       "threshold_pct": 65.0,
-      "sample_count": 2465,
-      "selected_count": 1754,
-      "coverage_pct": 71.16,
-      "accuracy_all_pct": 62.43,
-      "precision_selected_pct": 79.08,
-      "observed_over_1_5_rate_selected_pct": 79.08,
-      "recall_pct": 71.27,
+      "sample_count": 2467,
+      "selected_count": 1758,
+      "coverage_pct": 71.26,
+      "accuracy_all_pct": 62.42,
+      "precision_selected_pct": 79.07,
+      "observed_over_1_5_rate_selected_pct": 79.07,
+      "recall_pct": 71.32,
       "confusion_matrix": {
-        "true_positive": 1387,
-        "false_positive": 367,
-        "true_negative": 152,
+        "true_positive": 1390,
+        "false_positive": 368,
+        "true_negative": 150,
         "false_negative": 559
       }
     },
     "threshold_sweep": [
       {
         "threshold_pct": 50.0,
-        "sample_count": 2465,
-        "selected_count": 2172,
-        "coverage_pct": 88.11,
-        "accuracy_all_pct": 72.49,
-        "precision_selected_pct": 79.19,
-        "observed_over_1_5_rate_selected_pct": 79.19,
-        "recall_pct": 88.39,
+        "sample_count": 2467,
+        "selected_count": 2174,
+        "coverage_pct": 88.12,
+        "accuracy_all_pct": 72.56,
+        "precision_selected_pct": 79.25,
+        "observed_over_1_5_rate_selected_pct": 79.25,
+        "recall_pct": 88.4,
         "confusion_matrix": {
-          "true_positive": 1720,
-          "false_positive": 452,
+          "true_positive": 1723,
+          "false_positive": 451,
           "true_negative": 67,
           "false_negative": 226
         }
       },
       {
         "threshold_pct": 55.0,
-        "sample_count": 2465,
-        "selected_count": 2064,
-        "coverage_pct": 83.73,
-        "accuracy_all_pct": 69.9,
-        "precision_selected_pct": 79.17,
-        "observed_over_1_5_rate_selected_pct": 79.17,
-        "recall_pct": 83.97,
+        "sample_count": 2467,
+        "selected_count": 2067,
+        "coverage_pct": 83.79,
+        "accuracy_all_pct": 69.92,
+        "precision_selected_pct": 79.2,
+        "observed_over_1_5_rate_selected_pct": 79.2,
+        "recall_pct": 83.99,
         "confusion_matrix": {
-          "true_positive": 1634,
+          "true_positive": 1637,
           "false_positive": 430,
-          "true_negative": 89,
+          "true_negative": 88,
           "false_negative": 312
         }
       },
       {
         "threshold_pct": 60.0,
-        "sample_count": 2465,
-        "selected_count": 1921,
-        "coverage_pct": 77.93,
-        "accuracy_all_pct": 66.45,
-        "precision_selected_pct": 79.13,
-        "observed_over_1_5_rate_selected_pct": 79.13,
-        "recall_pct": 78.11,
+        "sample_count": 2467,
+        "selected_count": 1924,
+        "coverage_pct": 77.99,
+        "accuracy_all_pct": 66.48,
+        "precision_selected_pct": 79.16,
+        "observed_over_1_5_rate_selected_pct": 79.16,
+        "recall_pct": 78.14,
         "confusion_matrix": {
-          "true_positive": 1520,
+          "true_positive": 1523,
           "false_positive": 401,
-          "true_negative": 118,
+          "true_negative": 117,
           "false_negative": 426
         }
       },
       {
         "threshold_pct": 65.0,
-        "sample_count": 2465,
-        "selected_count": 1754,
-        "coverage_pct": 71.16,
-        "accuracy_all_pct": 62.43,
-        "precision_selected_pct": 79.08,
-        "observed_over_1_5_rate_selected_pct": 79.08,
-        "recall_pct": 71.27,
+        "sample_count": 2467,
+        "selected_count": 1758,
+        "coverage_pct": 71.26,
+        "accuracy_all_pct": 62.42,
+        "precision_selected_pct": 79.07,
+        "observed_over_1_5_rate_selected_pct": 79.07,
+        "recall_pct": 71.32,
         "confusion_matrix": {
-          "true_positive": 1387,
-          "false_positive": 367,
-          "true_negative": 152,
+          "true_positive": 1390,
+          "false_positive": 368,
+          "true_negative": 150,
           "false_negative": 559
         }
       },
       {
         "threshold_pct": 70.0,
-        "sample_count": 2465,
-        "selected_count": 1556,
-        "coverage_pct": 63.12,
-        "accuracy_all_pct": 57.48,
+        "sample_count": 2467,
+        "selected_count": 1561,
+        "coverage_pct": 63.28,
+        "accuracy_all_pct": 57.52,
         "precision_selected_pct": 78.86,
         "observed_over_1_5_rate_selected_pct": 78.86,
-        "recall_pct": 63.05,
+        "recall_pct": 63.16,
         "confusion_matrix": {
-          "true_positive": 1227,
-          "false_positive": 329,
-          "true_negative": 190,
-          "false_negative": 719
+          "true_positive": 1231,
+          "false_positive": 330,
+          "true_negative": 188,
+          "false_negative": 718
         }
       },
       {
         "threshold_pct": 75.0,
-        "sample_count": 2465,
-        "selected_count": 1279,
-        "coverage_pct": 51.89,
-        "accuracy_all_pct": 51.76,
-        "precision_selected_pct": 79.59,
-        "observed_over_1_5_rate_selected_pct": 79.59,
-        "recall_pct": 52.31,
+        "sample_count": 2467,
+        "selected_count": 1285,
+        "coverage_pct": 52.09,
+        "accuracy_all_pct": 51.84,
+        "precision_selected_pct": 79.61,
+        "observed_over_1_5_rate_selected_pct": 79.61,
+        "recall_pct": 52.49,
         "confusion_matrix": {
-          "true_positive": 1018,
-          "false_positive": 261,
-          "true_negative": 258,
-          "false_negative": 928
+          "true_positive": 1023,
+          "false_positive": 262,
+          "true_negative": 256,
+          "false_negative": 926
         }
       },
       {
         "threshold_pct": 80.0,
-        "sample_count": 2465,
-        "selected_count": 1002,
-        "coverage_pct": 40.65,
-        "accuracy_all_pct": 45.23,
-        "precision_selected_pct": 79.74,
-        "observed_over_1_5_rate_selected_pct": 79.74,
-        "recall_pct": 41.06,
+        "sample_count": 2467,
+        "selected_count": 1008,
+        "coverage_pct": 40.86,
+        "accuracy_all_pct": 45.32,
+        "precision_selected_pct": 79.76,
+        "observed_over_1_5_rate_selected_pct": 79.76,
+        "recall_pct": 41.25,
         "confusion_matrix": {
-          "true_positive": 799,
-          "false_positive": 203,
-          "true_negative": 316,
-          "false_negative": 1147
+          "true_positive": 804,
+          "false_positive": 204,
+          "true_negative": 314,
+          "false_negative": 1145
         }
       },
       {
         "threshold_pct": 85.0,
-        "sample_count": 2465,
-        "selected_count": 683,
-        "coverage_pct": 27.71,
-        "accuracy_all_pct": 37.81,
-        "precision_selected_pct": 80.23,
-        "observed_over_1_5_rate_selected_pct": 80.23,
-        "recall_pct": 28.16,
+        "sample_count": 2467,
+        "selected_count": 686,
+        "coverage_pct": 27.81,
+        "accuracy_all_pct": 37.86,
+        "precision_selected_pct": 80.32,
+        "observed_over_1_5_rate_selected_pct": 80.32,
+        "recall_pct": 28.27,
         "confusion_matrix": {
-          "true_positive": 548,
+          "true_positive": 551,
           "false_positive": 135,
-          "true_negative": 384,
+          "true_negative": 383,
           "false_negative": 1398
         }
       },
       {
         "threshold_pct": 90.0,
-        "sample_count": 2465,
-        "selected_count": 383,
-        "coverage_pct": 15.54,
-        "accuracy_all_pct": 30.91,
-        "precision_selected_pct": 81.72,
-        "observed_over_1_5_rate_selected_pct": 81.72,
-        "recall_pct": 16.08,
+        "sample_count": 2467,
+        "selected_count": 384,
+        "coverage_pct": 15.57,
+        "accuracy_all_pct": 30.89,
+        "precision_selected_pct": 81.77,
+        "observed_over_1_5_rate_selected_pct": 81.77,
+        "recall_pct": 16.11,
         "confusion_matrix": {
-          "true_positive": 313,
+          "true_positive": 314,
           "false_positive": 70,
-          "true_negative": 449,
-          "false_negative": 1633
+          "true_negative": 448,
+          "false_negative": 1635
         }
       }
     ]
   },
   "chronological_holdout_last_30_pct_calibrated": {
     "probability_metrics": {
-      "sample_count": 2465,
-      "brier_score": 0.166537,
-      "log_loss": 0.515476,
-      "observed_rate": 0.789452,
-      "mean_predicted_probability": 0.769677,
-      "expected_calibration_error": 0.02026,
+      "sample_count": 2467,
+      "brier_score": 0.166234,
+      "log_loss": 0.5148,
+      "observed_rate": 0.790028,
+      "mean_predicted_probability": 0.769735,
+      "expected_calibration_error": 0.020778,
       "calibration_bins": [
         {
           "band_pct": "40-50",
@@ -881,9 +881,9 @@
         },
         {
           "band_pct": "70-80",
-          "count": 2363,
-          "mean_probability_pct": 76.88,
-          "observed_frequency_pct": 78.8
+          "count": 2365,
+          "mean_probability_pct": 76.89,
+          "observed_frequency_pct": 78.86
         },
         {
           "band_pct": "80-90",
@@ -894,12 +894,12 @@
       ]
     },
     "uncalibrated_same_sample_metrics": {
-      "sample_count": 2465,
-      "brier_score": 0.202181,
-      "log_loss": 0.65528,
-      "observed_rate": 0.789452,
-      "mean_predicted_probability": 0.723083,
-      "expected_calibration_error": 0.137636,
+      "sample_count": 2467,
+      "brier_score": 0.202,
+      "log_loss": 0.654767,
+      "observed_rate": 0.790028,
+      "mean_predicted_probability": 0.723575,
+      "expected_calibration_error": 0.137787,
       "calibration_bins": [
         {
           "band_pct": "0-10",
@@ -933,50 +933,50 @@
         },
         {
           "band_pct": "50-60",
-          "count": 251,
-          "mean_probability_pct": 55.58,
-          "observed_frequency_pct": 79.68
+          "count": 250,
+          "mean_probability_pct": 55.6,
+          "observed_frequency_pct": 80.0
         },
         {
           "band_pct": "60-70",
-          "count": 365,
-          "mean_probability_pct": 65.18,
-          "observed_frequency_pct": 80.27
+          "count": 363,
+          "mean_probability_pct": 65.19,
+          "observed_frequency_pct": 80.44
         },
         {
           "band_pct": "70-80",
-          "count": 554,
-          "mean_probability_pct": 75.13,
-          "observed_frequency_pct": 77.26
+          "count": 553,
+          "mean_probability_pct": 75.14,
+          "observed_frequency_pct": 77.22
         },
         {
           "band_pct": "80-90",
-          "count": 619,
-          "mean_probability_pct": 84.87,
-          "observed_frequency_pct": 78.51
+          "count": 624,
+          "mean_probability_pct": 84.86,
+          "observed_frequency_pct": 78.53
         },
         {
           "band_pct": "90-100",
-          "count": 383,
-          "mean_probability_pct": 94.38,
-          "observed_frequency_pct": 81.72
+          "count": 384,
+          "mean_probability_pct": 94.39,
+          "observed_frequency_pct": 81.77
         }
       ]
     },
-    "brier_improvement_vs_uncalibrated": 0.035644,
-    "log_loss_improvement_vs_uncalibrated": 0.139804,
+    "brier_improvement_vs_uncalibrated": 0.035766,
+    "log_loss_improvement_vs_uncalibrated": 0.139967,
     "decision_at_65_pct": {
       "threshold_pct": 65.0,
-      "sample_count": 2465,
-      "selected_count": 2459,
+      "sample_count": 2467,
+      "selected_count": 2461,
       "coverage_pct": 99.76,
-      "accuracy_all_pct": 78.86,
-      "precision_selected_pct": 78.98,
-      "observed_over_1_5_rate_selected_pct": 78.98,
+      "accuracy_all_pct": 78.92,
+      "precision_selected_pct": 79.03,
+      "observed_over_1_5_rate_selected_pct": 79.03,
       "recall_pct": 99.79,
       "confusion_matrix": {
-        "true_positive": 1942,
-        "false_positive": 517,
+        "true_positive": 1945,
+        "false_positive": 516,
         "true_negative": 2,
         "false_negative": 4
       }
@@ -984,150 +984,150 @@
     "threshold_sweep": [
       {
         "threshold_pct": 50.0,
-        "sample_count": 2465,
-        "selected_count": 2462,
+        "sample_count": 2467,
+        "selected_count": 2464,
         "coverage_pct": 99.88,
-        "accuracy_all_pct": 78.82,
-        "precision_selected_pct": 78.92,
-        "observed_over_1_5_rate_selected_pct": 78.92,
+        "accuracy_all_pct": 78.88,
+        "precision_selected_pct": 78.98,
+        "observed_over_1_5_rate_selected_pct": 78.98,
         "recall_pct": 99.85,
         "confusion_matrix": {
-          "true_positive": 1943,
-          "false_positive": 519,
+          "true_positive": 1946,
+          "false_positive": 518,
           "true_negative": 0,
           "false_negative": 3
         }
       },
       {
         "threshold_pct": 55.0,
-        "sample_count": 2465,
-        "selected_count": 2459,
+        "sample_count": 2467,
+        "selected_count": 2461,
         "coverage_pct": 99.76,
-        "accuracy_all_pct": 78.86,
-        "precision_selected_pct": 78.98,
-        "observed_over_1_5_rate_selected_pct": 78.98,
+        "accuracy_all_pct": 78.92,
+        "precision_selected_pct": 79.03,
+        "observed_over_1_5_rate_selected_pct": 79.03,
         "recall_pct": 99.79,
         "confusion_matrix": {
-          "true_positive": 1942,
-          "false_positive": 517,
+          "true_positive": 1945,
+          "false_positive": 516,
           "true_negative": 2,
           "false_negative": 4
         }
       },
       {
         "threshold_pct": 60.0,
-        "sample_count": 2465,
-        "selected_count": 2459,
+        "sample_count": 2467,
+        "selected_count": 2461,
         "coverage_pct": 99.76,
-        "accuracy_all_pct": 78.86,
-        "precision_selected_pct": 78.98,
-        "observed_over_1_5_rate_selected_pct": 78.98,
+        "accuracy_all_pct": 78.92,
+        "precision_selected_pct": 79.03,
+        "observed_over_1_5_rate_selected_pct": 79.03,
         "recall_pct": 99.79,
         "confusion_matrix": {
-          "true_positive": 1942,
-          "false_positive": 517,
+          "true_positive": 1945,
+          "false_positive": 516,
           "true_negative": 2,
           "false_negative": 4
         }
       },
       {
         "threshold_pct": 65.0,
-        "sample_count": 2465,
-        "selected_count": 2459,
+        "sample_count": 2467,
+        "selected_count": 2461,
         "coverage_pct": 99.76,
-        "accuracy_all_pct": 78.86,
-        "precision_selected_pct": 78.98,
-        "observed_over_1_5_rate_selected_pct": 78.98,
+        "accuracy_all_pct": 78.92,
+        "precision_selected_pct": 79.03,
+        "observed_over_1_5_rate_selected_pct": 79.03,
         "recall_pct": 99.79,
         "confusion_matrix": {
-          "true_positive": 1942,
-          "false_positive": 517,
+          "true_positive": 1945,
+          "false_positive": 516,
           "true_negative": 2,
           "false_negative": 4
         }
       },
       {
         "threshold_pct": 70.0,
-        "sample_count": 2465,
-        "selected_count": 2456,
-        "coverage_pct": 99.63,
-        "accuracy_all_pct": 78.82,
-        "precision_selected_pct": 78.99,
-        "observed_over_1_5_rate_selected_pct": 78.99,
+        "sample_count": 2467,
+        "selected_count": 2458,
+        "coverage_pct": 99.64,
+        "accuracy_all_pct": 78.88,
+        "precision_selected_pct": 79.05,
+        "observed_over_1_5_rate_selected_pct": 79.05,
         "recall_pct": 99.69,
         "confusion_matrix": {
-          "true_positive": 1940,
-          "false_positive": 516,
+          "true_positive": 1943,
+          "false_positive": 515,
           "true_negative": 3,
           "false_negative": 6
         }
       },
       {
         "threshold_pct": 75.0,
-        "sample_count": 2465,
-        "selected_count": 2252,
-        "coverage_pct": 91.36,
-        "accuracy_all_pct": 74.2,
-        "precision_selected_pct": 79.09,
-        "observed_over_1_5_rate_selected_pct": 79.09,
-        "recall_pct": 91.52,
+        "sample_count": 2467,
+        "selected_count": 2254,
+        "coverage_pct": 91.37,
+        "accuracy_all_pct": 74.26,
+        "precision_selected_pct": 79.15,
+        "observed_over_1_5_rate_selected_pct": 79.15,
+        "recall_pct": 91.53,
         "confusion_matrix": {
-          "true_positive": 1781,
-          "false_positive": 471,
+          "true_positive": 1784,
+          "false_positive": 470,
           "true_negative": 48,
           "false_negative": 165
         }
       },
       {
         "threshold_pct": 80.0,
-        "sample_count": 2465,
+        "sample_count": 2467,
         "selected_count": 93,
         "coverage_pct": 3.77,
-        "accuracy_all_pct": 23.61,
+        "accuracy_all_pct": 23.55,
         "precision_selected_pct": 83.87,
         "observed_over_1_5_rate_selected_pct": 83.87,
-        "recall_pct": 4.01,
+        "recall_pct": 4.0,
         "confusion_matrix": {
           "true_positive": 78,
           "false_positive": 15,
-          "true_negative": 504,
-          "false_negative": 1868
+          "true_negative": 503,
+          "false_negative": 1871
         }
       },
       {
         "threshold_pct": 85.0,
-        "sample_count": 2465,
+        "sample_count": 2467,
         "selected_count": 0,
         "coverage_pct": 0.0,
-        "accuracy_all_pct": 21.05,
+        "accuracy_all_pct": 21.0,
         "precision_selected_pct": null,
         "observed_over_1_5_rate_selected_pct": null,
         "recall_pct": 0.0,
         "confusion_matrix": {
           "true_positive": 0,
           "false_positive": 0,
-          "true_negative": 519,
-          "false_negative": 1946
+          "true_negative": 518,
+          "false_negative": 1949
         }
       },
       {
         "threshold_pct": 90.0,
-        "sample_count": 2465,
+        "sample_count": 2467,
         "selected_count": 0,
         "coverage_pct": 0.0,
-        "accuracy_all_pct": 21.05,
+        "accuracy_all_pct": 21.0,
         "precision_selected_pct": null,
         "observed_over_1_5_rate_selected_pct": null,
         "recall_pct": 0.0,
         "confusion_matrix": {
           "true_positive": 0,
           "false_positive": 0,
-          "true_negative": 519,
-          "false_negative": 1946
+          "true_negative": 518,
+          "false_negative": 1949
         }
       }
     ],
-    "calibrated_match_count": 2465,
+    "calibrated_match_count": 2467,
     "excluded_before_calibration_minimum": 0
   },
   "calibration": {
@@ -1136,7 +1136,7 @@
     "ridge": 1.0,
     "strict_prior_cutoff": true,
     "same_kickoff_batched": true,
-    "calibrated_records": 8172
+    "calibrated_records": 8180
   },
   "dixon_coles_o15_invariance": {
     "status": "mathematically_invariant_for_fixed_lambdas",
@@ -190077,6 +190077,190 @@
       "away_venue_samples": 7,
       "calibrated_probability_yes": 0.7781908218716539,
       "calibration_training_matches": 8213
+    },
+    {
+      "match_id": "m_2HgsHC",
+      "competition_slug": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T12:30:00Z",
+      "home_team": "Anderlecht",
+      "away_team": "St.Truiden",
+      "lambda_home": 2.7309,
+      "lambda_away": 0.4713,
+      "probability_yes": 0.8290854922756948,
+      "baseline_probability_yes": 0.8240845515188098,
+      "actual_yes": true,
+      "actual_score": [
+        2,
+        2
+      ],
+      "selection_65": true,
+      "sample_level": "medium",
+      "home_venue_samples": 7,
+      "away_venue_samples": 7,
+      "calibrated_probability_yes": 0.7796334034905699,
+      "calibration_training_matches": 8214
+    },
+    {
+      "match_id": "m_1UNnRa",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T14:00:00Z",
+      "home_team": "Coventry City",
+      "away_team": "Chelsea",
+      "lambda_home": 1.9419,
+      "lambda_away": 2.6682,
+      "probability_yes": 0.9441748869015842,
+      "baseline_probability_yes": 0.7683080869261374,
+      "actual_yes": true,
+      "actual_score": [
+        1,
+        3
+      ],
+      "selection_65": true,
+      "sample_level": "medium",
+      "home_venue_samples": 8,
+      "away_venue_samples": 7,
+      "calibrated_probability_yes": 0.795610598097697,
+      "calibration_training_matches": 8215
+    },
+    {
+      "match_id": "m_2vhUkQ",
+      "competition_slug": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T15:00:00Z",
+      "home_team": "Genk",
+      "away_team": "Lommel",
+      "lambda_home": 2.2012,
+      "lambda_away": 0.8808,
+      "probability_yes": 0.812769150768529,
+      "baseline_probability_yes": 0.8248716252008123,
+      "actual_yes": false,
+      "actual_score": [
+        0,
+        1
+      ],
+      "selection_65": true,
+      "sample_level": "medium",
+      "home_venue_samples": 7,
+      "away_venue_samples": 7,
+      "calibrated_probability_yes": 0.7782373986528337,
+      "calibration_training_matches": 8216
+    },
+    {
+      "match_id": "m_1jQfBs",
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T15:30:00Z",
+      "home_team": "Santa Clara",
+      "away_team": "Estrela da Amadora",
+      "lambda_home": 2.1723,
+      "lambda_away": 1.3352,
+      "probability_yes": 0.8649023358437674,
+      "baseline_probability_yes": 0.7732113977510722,
+      "actual_yes": true,
+      "actual_score": [
+        4,
+        0
+      ],
+      "selection_65": true,
+      "sample_level": "medium",
+      "home_venue_samples": 8,
+      "away_venue_samples": 7,
+      "calibrated_probability_yes": 0.7832143218523031,
+      "calibration_training_matches": 8217
+    },
+    {
+      "match_id": "m_1i4sM0",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T16:30:00Z",
+      "home_team": "Manchester United",
+      "away_team": "Nottingham Forest",
+      "lambda_home": 2.108,
+      "lambda_away": 2.0377,
+      "probability_yes": 0.9185314795540447,
+      "baseline_probability_yes": 0.7695340185452355,
+      "actual_yes": true,
+      "actual_score": [
+        2,
+        0
+      ],
+      "selection_65": true,
+      "sample_level": "medium",
+      "home_venue_samples": 7,
+      "away_venue_samples": 8,
+      "calibrated_probability_yes": 0.7905007846144557,
+      "calibration_training_matches": 8218
+    },
+    {
+      "match_id": "m_33zHjW",
+      "competition_slug": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T17:30:00Z",
+      "home_team": "Gent",
+      "away_team": "Royal Antwerp",
+      "lambda_home": 2.4246,
+      "lambda_away": 0.5884,
+      "probability_yes": 0.8027850264105483,
+      "baseline_probability_yes": 0.8228239910005766,
+      "actual_yes": true,
+      "actual_score": [
+        3,
+        0
+      ],
+      "selection_65": true,
+      "sample_level": "medium",
+      "home_venue_samples": 7,
+      "away_venue_samples": 7,
+      "calibrated_probability_yes": 0.7773475946886265,
+      "calibration_training_matches": 8219
+    },
+    {
+      "match_id": "m_2wch8O",
+      "competition_slug": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T18:15:00Z",
+      "home_team": "KV Mechelen",
+      "away_team": "Zulte Waregem",
+      "lambda_home": 1.3572,
+      "lambda_away": 2.3332,
+      "probability_yes": 0.8829181637232146,
+      "baseline_probability_yes": 0.8226759487174418,
+      "actual_yes": true,
+      "actual_score": [
+        2,
+        1
+      ],
+      "selection_65": true,
+      "sample_level": "medium",
+      "home_venue_samples": 7,
+      "away_venue_samples": 8,
+      "calibrated_probability_yes": 0.7854363727957421,
+      "calibration_training_matches": 8220
+    },
+    {
+      "match_id": "m_0QC6gL",
+      "competition_slug": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-27T19:00:00Z",
+      "home_team": "Crystal Palace",
+      "away_team": "Arsenal",
+      "lambda_home": 0.8903,
+      "lambda_away": 2.1781,
+      "probability_yes": 0.8108377559861938,
+      "baseline_probability_yes": 0.7687173613899002,
+      "actual_yes": true,
+      "actual_score": [
+        1,
+        1
+      ],
+      "selection_65": true,
+      "sample_level": "medium",
+      "home_venue_samples": 7,
+      "away_venue_samples": 8,
+      "calibrated_probability_yes": 0.7780912327682745,
+      "calibration_training_matches": 8221
     }
   ]
 }
