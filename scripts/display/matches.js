@@ -10,7 +10,6 @@
   const O15_V1_URL = "./data/o15-v1-predictions.json";
   const O15_V2_URL = "./data/o15-v2-predictions.json";
   const O25_V2_URL = "./data/o25-v2-predictions.json";
-  const O25_V3_1_URL = "./data/o25-v3-1-predictions.json";
   const O25_V1_URL = "./data/o25-v1-predictions.json";
   const BTTS_V1_URL = "./data/btts-v1-predictions.json";
   const BTTS_V2_URL = "./data/btts-v2-predictions.json";
@@ -351,11 +350,8 @@
     fetch("./data/historical-v3-predictions.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Historique V3 λ corrigés indisponible.", error); return null; }),
-    fetch(O25_V3_1_URL + "?v=" + Date.now(), { cache: "no-store" })
-      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Données O2.5 V3.1 indisponibles.", error); return null; }),
   ])
-     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data, o25V3_1Data]) => {
+     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -369,7 +365,6 @@
       const bttsV2Index = new Map(Object.entries(bttsV2Data?.matches && typeof bttsV2Data.matches === "object" ? bttsV2Data.matches : {}));
       const historicalV2Index = new Map(Object.entries(historicalV2Data?.matches && typeof historicalV2Data.matches === "object" ? historicalV2Data.matches : {}));
       const historicalV3Index = new Map(Object.entries(historicalV3Data?.matches && typeof historicalV3Data.matches === "object" ? historicalV3Data.matches : {}));
-      const o25V3_1Index = new Map(Object.entries(o25V3_1Data?.matches && typeof o25V3_1Data.matches === "object" ? o25V3_1Data.matches : {}));
       const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
         .map(record => [String(record.match_id || ""), record]));
       const teamDiagnosticsIndex = new Map(Object.entries(
@@ -1324,14 +1319,6 @@
               : '<footer class="over15-v2-design-foot fixed-team-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b></span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>');
           target.appendChild(card);
         };
-        const frequencyRuleHtml = (record, fmt) => {
-          const history = record?.historical_frequencies || {};
-          const home = history.home || {}, away = history.away || {};
-          const pct = value => value == null || !Number.isFinite(Number(value)) ? "indisponible" : fmt(value) + " %";
-          const sample = value => Number.isFinite(Number(value)) ? " (" + Number(value) + " matchs)" : "";
-          return '<li>NON sans exception : probabilité NON = 100 % − probabilité OUI ; NON uniquement si elle est strictement supérieure à 70 % (' + pct(record?.probability_no) + ') ; sinon NEUTRE si le OUI n’est pas validé.</li>'
-            + '<li>Fréquence recevant à domicile : ' + pct(home.frequency_pct) + sample(home.sample_size) + ' ; fréquence visiteur à l’extérieur : ' + pct(away.frequency_pct) + sample(away.sample_size) + '.</li>';
-        };
         const renderRestAdjustmentDetails = (record) => {
           const rest = record?.rest_adjustment;
           if (!rest || rest.status !== "available") {
@@ -1459,24 +1446,6 @@
             + '<li>OUI si P(OUI) ≥ ' + threshold + ' % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et ' + threshold + ' % exclu.</li>'
             + '<li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li>'
             + '</ul></details>';
-          target.appendChild(section);
-        };
-        const renderO25V3_1 = (target, matchId) => {
-          if (!target) return;
-          const record = o25V3_1Index.get(matchId);
-          const section = document.createElement("section");
-          section.className = "over15-v2-design";
-          const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
-          const available = record?.status === "available" && Number.isFinite(Number(record.probability_yes));
-          const decision = available ? (record.selection || (Number(record.probability_yes) >= 70 ? "OUI" : "NEUTRE")) : "INDISPONIBLE";
-          const color = decision === "OUI" ? "#15803d" : "#64748b";
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>O2.5 V3.1 · <span style="color:'+color+'">'+decision+'</span></strong><span>λ corrigés force adversaire · Poisson</span></header>'
-            + (available
-              ? '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(record.probability_yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(record.probability_no)+' %</b></div></div>'
-                + '<div class="over15-v2-design-bar" role="img" aria-label="OUI '+fmt(record.probability_yes)+' %, NON '+fmt(record.probability_no)+' %"><span class="yes" style="width:'+Math.max(0,Math.min(100,Number(record.probability_yes)))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,Number(record.probability_no)))+'%"></span></div>'
-                + '<footer class="over15-v2-design-foot"><span>Seuil OUI : <b>70 %</b></span><span>En dessous : NEUTRE · non calibré</span></footer>'
-                + '<details class="engine-description"><summary>λ corrigés et méthode</summary><p>λ domicile : '+fmt(record.lambda_home)+' · λ extérieur : '+fmt(record.lambda_away)+' · λ total : '+fmt(record.lambda_total)+'</p><p>P(O2.5) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)</p><p>Correction de force des adversaires uniquement ; aucun ajustement repos ou météo.</p></details>'
-              : '<p class="match-detail-empty">Calcul V3.1 indisponible pour ce match : '+escapeHtml(String(record?.reason || "historique_insuffisant").replaceAll("_"," "))+'.</p><footer class="over15-v2-design-foot"><span>Seuil OUI : <b>70 %</b></span><span>Moteur indépendant · non calibré</span></footer>');
           target.appendChild(section);
         };
         const renderHistoricalCorrectedV3 = (target, matchId, market) => {
@@ -1697,46 +1666,6 @@
         renderHistoricalBaseV2(pronostics, selectedPredictionKey, "o15");
         renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
         renderHistoricalCorrectedV3(pronostics, selectedPredictionKey, "o15");
-        const renderO15AdjustedEngine = (index, engineLabel, includeDynamics) => {
-          const record = index.get(selectedPredictionKey);
-          const section = document.createElement("section");
-          section.className = "over15-v2-design";
-          if (!record || record.status !== "available") {
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:#64748b">INDISPONIBLE</span></strong><span>'+(includeDynamics?'Dynamique des équipes':'Repos et fatigue')+' · +1,5 buts</span></header><p class="match-detail-empty">Données '+engineLabel+' indisponibles pour ce match.</p>';
-            pronostics.appendChild(section);
-            return;
-          }
-          const fmt = n => Number(n).toFixed(2).replace(".", ",");
-          const signed = n => (n>0?"+":n<0?"−":"")+fmt(Math.abs(n));
-          const yes = Number(record.probability_yes), no = Number(record.probability_no);
-          const threshold = Number(record.threshold_pct || 65);
-          const decision = record.selection || "INDISPONIBLE";
-          const home = record.fatigue?.home || {}, away = record.fatigue?.away || {};
-          const fatiguePoints = Number(record.fatigue_adjustment_points || 0);
-          const fatigueRow = (name,data) => '<tr><td>'+escapeHtml(name)+'</td><td>'+escapeHtml(data.category||"indisponible")+'</td><td>'+(data.rest_days==null?"—":fmt(data.rest_days)+" j")+'</td><td>'+fmt(data.points||0)+' pt</td></tr>';
-          let details = includeDynamics ? '' : '<div class="over15-poisson-title">REPOS ET CHARGE PAR ÉQUIPE</div><div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Fatigue</th><th>Repos</th><th>Ajust.</th></tr></thead><tbody>'+fatigueRow(record.home_team,home)+fatigueRow(record.away_team,away)+'</tbody></table></div>';
-          let footer = 'Base O15 V2 : <b>'+fmt(record.base_probability_yes)+' %</b>' + (includeDynamics ? '' : ' · Fatigue : <b>'+signed(fatiguePoints)+' pt</b>');
-          let formula = includeDynamics ? 'P('+engineLabel+') = P(O15 V2) + dynamique des équipes' : 'P('+engineLabel+') = P(O15 V2) + ajustement repos/fatigue';
-          if (includeDynamics) {
-            const dynamics = record.team_dynamics || {};
-            const teams = dynamics.teams || {};
-            const homeD = teams.home || {}, awayD = teams.away || {};
-            const signal = value => !value || value.applied!==true ? '<span style="color:#94a3b8">indisponible</span>' : escapeHtml(value.diagnostic||"neutre")+' · '+signed(Number(value.points||0))+' pt';
-            const row = (name,data) => '<tr><td>'+escapeHtml(name)+'</td><td>'+signal(data.offense)+'</td><td>'+signal(data.defense)+'</td></tr>';
-            const dp = Number(record.team_dynamics_adjustment_points ?? dynamics.points ?? 0);
-            footer += ' · Dynamique : <b>'+signed(dp)+' pt</b>';
-            formula = 'P('+engineLabel+') = P(O15 V2) + dynamique des équipes';
-            details += '<div class="over15-poisson-title">DYNAMIQUE DES ÉQUIPES</div><div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><thead><tr><th>Équipe</th><th>Offensif</th><th>Défensif</th></tr></thead><tbody>'+row(record.home_team,homeD)+row(record.away_team,awayD)+'</tbody></table></div><p style="margin:5px 0;color:#718096;font-size:10px">Ajustement dynamique total : <b>'+signed(dp)+' pt</b>. Favorable +2 ; neutre 0 ; défavorable −2 par signal.</p>';
-          }
-          details += '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : probabilité O15 V2 inchangée.</li>'+(includeDynamics?'':'<li>Repos ≤ 24 h : −4 points ; 24–48 h : −3 ; 48–72 h : −2 ; 72–96 h : −1 ; plus de 96 h : 0 point par équipe.</li><li>Les pénalités de repos des deux équipes s’additionnent.</li>')+''+(includeDynamics?'<li>Dynamique : diagnostic offensif et défensif ; favorable +2 points, neutre 0, défavorable −2 points par signal. Les diagnostics partagés comparent les 5 derniers matchs aux 5 précédents dans la même compétition et saison.</li><li>Signal dynamique indisponible : 0 point pour le signal concerné.</li>':'')+'<li>Seuil OUI : '+fmt(threshold)+' % ; modèle non calibré.</li>'+frequencyRuleHtml(record,fmt)+(includeDynamics?'':'<li>Historique de repos partiel : 5 matchs récents maximum par compétition.</li>')+'</ul>';
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+decision+'</span></strong><span>'+(includeDynamics?'Dynamique des équipes':'Repos et fatigue')+' · +1,5 buts</span></header>'
-            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
-            + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>'+footer+'</span><span>Seuil : '+fmt(threshold)+' % · non calibré</span></footer>'
-            + '<details class="engine-description"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul et les critères</summary><div class="over15-poisson-explanation"><div class="over15-poisson-title">FORMULE '+engineLabel.toUpperCase()+'</div><div class="over15-poisson-formula">'+formula+'</div><div class="over15-poisson-result">Probabilité calculée : <b>'+fmt(yes)+' %</b></div>'+details+'</div></details>';
-          pronostics.appendChild(section);
-        };
-        // V2.2 retiré de l’affichage public ; V1 et V2 restent actifs.
         renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 70, "over_2_5_count", [
           "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 70 %.",
           "NON : moyenne arithmétique strictement < 50 %.",
@@ -1750,8 +1679,6 @@
         renderO25V2Poisson(pronosticsOver25, o25V2Index, selectedPredictionKey);
         renderHistoricalCorrectedV3(pronosticsOver25, selectedPredictionKey, "o25");
         renderO25V3_1(pronosticsOver25, selectedPredictionKey);
-        // V2.2 retiré de l’affichage public.
-        // V2.3 retiré de l’affichage public.
         renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 65, "team_scored_count", [
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
@@ -1767,8 +1694,6 @@
         renderHistoricalBaseV2(pronosticsBtts, selectedPredictionKey, "btts");
         renderBttsV2Poisson(pronosticsBtts, bttsV2Index, selectedPredictionKey);
         renderHistoricalCorrectedV3(pronosticsBtts, selectedPredictionKey, "btts");
-        // V2.2 retiré de l’affichage public.
-        // V2.3 retiré de l’affichage public.
         const renderOverUnderV2 = (panel, marketKey, label) => {
           if (!panel) return;
           const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
@@ -1792,7 +1717,7 @@
           } else {
             const yes = Number(market.probability_yes), no = Number(market.probability_no);
             const threshold = Number(market.threshold ?? engine.thresholds?.[marketKey] ?? engine.threshold ?? 70);
-            const decision = market.prediction || (yes >= threshold ? "OUI" : no > 70 ? "NON" : "NEUTRE");
+            const decision = market.prediction || (yes >= threshold ? "OUI" : yes < 40 ? "NON" : "NEUTRE");
             const isYes = decision === "OUI";
             const decisionColor = decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b";
             const decisionBg = decision === "OUI" ? "#eaf8ef" : decision === "NON" ? "#fff0e4" : "#f1f5f9";
@@ -1866,8 +1791,9 @@
               return '<section class="over15-v2-design over15-v2-btts"><header class="over15-v2-design-head"><strong style="color:#111827">Moteur V2 BTTS · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · BTTS</span></header><p class="match-detail-empty">Résultat V2 pré-calculé indisponible.</p></section>';
             }
             const yes = Number(market.probability_yes), no = Number(market.probability_no);
-            const verdict = String(market.prediction || "INDISPONIBLE");
-            const color = verdict === "OUI" ? "#15803d" : "#b91c1c";
+            const threshold = Number(market.threshold ?? engine.thresholds?.btts ?? engine.threshold ?? 65);
+            const verdict = String(market.prediction || (yes >= threshold ? "OUI" : yes < 40 ? "NON" : "NEUTRE"));
+            const color = verdict === "OUI" ? "#15803d" : verdict === "NON" ? "#b91c1c" : "#64748b";
             const fmt = value => value.toFixed(2).replace(".",",");
             const fmtPct = value => value.toFixed(2).replace(".",",");
             const lh = Number(engine.lambda_home), la = Number(engine.lambda_away);
