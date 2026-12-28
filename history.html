@@ -318,7 +318,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
  <div class="filters">
   <div class="filter-group"><span class="filter-label">Marché :</span><div class="segmented" id="market-filter"><button class="active" data-value="o15">O15</button><button data-value="o25">O25</button><button data-value="btts">BTTS</button></div></div>
   <span class="filter-divider"></span>
-  <div class="filter-group"><span class="filter-label">Moteur :</span><div class="segmented" id="engine-filter"><button class="active" data-value="v1">V1 (Frq.)</button><button data-value="v2base">V2 Hist. (λ base)</button><button data-value="v3hist">V3 Hist. (λ corrigés)</button><button data-value="v2">V2 (Conf.)</button></div></div>
+  <div class="filter-group"><span class="filter-label">Moteur :</span><div class="segmented" id="engine-filter"><button class="active" data-value="v1">V1 (Frq.)</button><button data-value="v2base">V2 Hist. (λ base)</button><button data-value="v3hist">V3 Hist. (λ corrigés)</button><button data-value="v3adj">V3 ajusté (repos + météo)</button><button data-value="v2">V2 (Conf.)</button></div></div>
   <span class="filter-divider"></span>
   <div class="filter-group"><label class="filter-label" for="status-filter">Statut :</label><select id="status-filter"><option value="all">Tous les matchs</option><option value="scheduled">À jouer</option><option value="pending">Joué · résultat en attente</option><option value="finished">Terminés</option></select></div>
   <div class="filter-group season"><label class="filter-label" for="season-filter">Saison :</label><select id="season-filter"><option value="all">Toutes les saisons</option></select></div>
@@ -708,12 +708,50 @@ thead th.group-start{border-left:1px solid #ffffff35}
   const groups=new Map();
   for(const record of archive.records||[]){
    if(isBeforeCommonArchiveStart(record.kickoff_utc))continue;
-   if(!["v1","v2","v3hist"].includes(record.engine))continue;
+   if(!["v1","v2","v3hist","v3adj"].includes(record.engine))continue;
    if(!record.match_id||!record.kickoff_utc)continue;
    if(!groups.has(record.match_id))groups.set(record.match_id,{id:record.match_id,kickoff:record.kickoff_utc,home:record.home_team||"Équipe domicile",away:record.away_team||"Équipe extérieure",season:record.season||"Non renseignée",records:[],byKey:{}});
    const match=groups.get(record.match_id);
    if(Date.parse(record.kickoff_utc)>Date.parse(match.kickoff))match.kickoff=record.kickoff_utc;
    match.records.push(record);match.byKey[record.market+":"+record.engine]=record;
+  }
+  // V3 ajusté : intégrer les trois marchés depuis la source unique publiée.
+  // Les probabilités et verdicts sont calculés côté Python, jamais recalculés ici.
+  const v3MarketKeys=["o15","o25","btts"];
+  for(const [id,item] of Object.entries(v3AdjustedArchive.matches||{})){
+   if(!item||!item.match_id||!item.kickoff_utc||!item.home_team||!item.away_team)continue;
+   if(isBeforeCommonArchiveStart(item.kickoff_utc))continue;
+   const matchId=String(item.match_id||id);
+   if(!groups.has(matchId))groups.set(matchId,{
+    id:matchId,kickoff:item.kickoff_utc,home:item.home_team,away:item.away_team,
+    season:item.season||"Non renseignée",records:[],byKey:{}
+   });
+   const match=groups.get(matchId);
+   for(const market of v3MarketKeys){
+    const prediction=item.markets?.[market];
+    if(!prediction||prediction.status!=="available"||!Number.isFinite(prediction.probability_yes))continue;
+    const forecast=prediction.selection==="OUI"?"yes":prediction.selection==="NON"?"no":prediction.selection==="NEUTRE"?"neutral":null;
+    if(!forecast)continue;
+    const record={
+     market,engine:"v3adj",match_id:matchId,
+     competition:item.competition_slug,season:item.season,
+     home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,
+     snapshot_at_utc:v3AdjustedArchive.generated_at_utc||null,
+     forecast,probability_yes:prediction.probability_yes,
+     probability_no:prediction.probability_no,
+     selection_threshold_pct:prediction.threshold_pct,
+     snapshot_status:"available",
+     lambda_home:item.lambda_home,lambda_away:item.lambda_away,lambda_total:item.lambda_total,
+     rest_adjustment:prediction.rest_adjustment||null,
+     weather_adjustment:prediction.weather_adjustment||null,
+     calibration_status:prediction.calibration_status||item.calibration_status||"experimental_not_calibrated",
+     actual:null,correct:null
+    };
+    const key=market+":v3adj",existing=match.byKey[key];
+    if(existing){const index=match.records.indexOf(existing);if(index>=0)match.records[index]=record;}
+    else match.records.push(record);
+    match.byKey[key]=record;
+   }
   }
   // V1 : les archives récentes stockent les fréquences dans
   // prediction-engine-results.json (home_frequency / away_frequency).
