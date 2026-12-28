@@ -383,7 +383,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
    return {evaluated:subset.length,correct,snapshots,rate:subset.length?100*correct/subset.length:null};
   })}));
   // Tous les compteurs reposent sur les archives effectivement chargées et le même cutoff.
-  const ARCHIVE_START_UTC=Date.parse("2026-12-05T23:00:00Z");
+  const ARCHIVE_START_UTC=Date.parse("2026-12-27T00:00:00Z");
   const countStatuses=sourceRecords=>{
    const byId=new Map();
    sourceRecords.filter(r=>r.match_id&&Number.isFinite(Date.parse(r.kickoff_utc))&&Date.parse(r.kickoff_utc)>=ARCHIVE_START_UTC).forEach(record=>{
