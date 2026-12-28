@@ -7,11 +7,9 @@
   const NOW = Date.now();
   const STANDINGS_URL = "./data/standings.json";
   const OPPONENT_STRENGTH_URL = "./data/opponent-strength-predictions.json";
-  const O15_V1_URL = "./data/o15-v1-predictions.json";
+  const V1_URL = "./data/v1-predictions.json";
   const O15_V2_URL = "./data/o15-v2-predictions.json";
   const O25_V2_URL = "./data/o25-v2-predictions.json";
-  const O25_V1_URL = "./data/o25-v1-predictions.json";
-  const BTTS_V1_URL = "./data/btts-v1-predictions.json";
   const BTTS_V2_URL = "./data/btts-v2-predictions.json";
 
   // Codes d'affichage uniques des 12 compétitions suivies.
@@ -331,15 +329,9 @@
     fetch(O25_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données O25 V2 Poisson indisponibles.", error); return null; }),
-    fetch(O15_V1_URL + "?v=" + Date.now(), { cache: "no-store" })
+    fetch(V1_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Données O15 V1 indisponibles.", error); return null; }),
-    fetch(O25_V1_URL + "?v=" + Date.now(), { cache: "no-store" })
-      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Données O25 V1 indisponibles.", error); return null; }),
-    fetch(BTTS_V1_URL + "?v=" + Date.now(), { cache: "no-store" })
-      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-      .catch((error) => { console.warn("Données BTTS V1 indisponibles.", error); return null; }),
+      .catch((error) => { console.warn("Source unifiée V1 indisponible.", error); return null; }),
     fetch(BTTS_V2_URL + "?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Données BTTS V2 indisponibles.", error); return null; }),
@@ -360,7 +352,7 @@
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Historique V3 λ corrigés indisponible.", error); return null; }),
   ])
-     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, o15V1Data, o25V1Data, bttsV1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data]) => {
+     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, v1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -368,13 +360,15 @@
       const opponentStrengthIndex = new Map(Object.entries(opponentStrengthData?.matches && typeof opponentStrengthData.matches === "object" ? opponentStrengthData.matches : {}));
       const o15V2Index = new Map(Object.entries(o15V2Data?.matches && typeof o15V2Data.matches === "object" ? o15V2Data.matches : {}));
       const o25V2Index = new Map(Object.entries(o25V2Data?.matches && typeof o25V2Data.matches === "object" ? o25V2Data.matches : {}));
-      const o15V1Index = new Map(Object.entries(o15V1Data?.matches && typeof o15V1Data.matches === "object" ? o15V1Data.matches : {}));
-      const o25V1Index = new Map(Object.entries(o25V1Data?.matches && typeof o25V1Data.matches === "object" ? o25V1Data.matches : {}));
-      const bttsV1Index = new Map(Object.entries(bttsV1Data?.matches && typeof bttsV1Data.matches === "object" ? bttsV1Data.matches : {}));
+      const o15V1Index = new Map(Object.entries(v1Data?.markets?.over_1_5?.matches && typeof v1Data.markets.over_1_5.matches === "object" ? v1Data.markets.over_1_5.matches : {}));
+      const o25V1Index = new Map(Object.entries(v1Data?.markets?.over_2_5?.matches && typeof v1Data.markets.over_2_5.matches === "object" ? v1Data.markets.over_2_5.matches : {}));
+      const bttsV1Index = new Map(Object.entries(v1Data?.markets?.btts?.matches && typeof v1Data.markets.btts.matches === "object" ? v1Data.markets.btts.matches : {}));
       const bttsV2Index = new Map(Object.entries(bttsV2Data?.matches && typeof bttsV2Data.matches === "object" ? bttsV2Data.matches : {}));
       const historicalV2Index = new Map(Object.entries(historicalV2Data?.matches && typeof historicalV2Data.matches === "object" ? historicalV2Data.matches : {}));
       const historicalV3Index = new Map(Object.entries(historicalV3Data?.matches && typeof historicalV3Data.matches === "object" ? historicalV3Data.matches : {}));
       const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
+        .map(record => [String(record.match_id || ""), record]));
+      const v1EngineResultsIndex = new Map((Array.isArray(v1Data?.matches) ? v1Data.matches : [])
         .map(record => [String(record.match_id || ""), record]));
       const teamDiagnosticsIndex = new Map(Object.entries(
         teamDiagnosticsPayload?.matches && typeof teamDiagnosticsPayload.matches === "object"
@@ -384,7 +378,7 @@
         .map(record => [String(record.match_id || ""), record]));
       const getPrecomputedV1Market = (marketKey) => {
         const matchId = String(selectedDetailMatch?.match_id || selectedDetailMatch?.provider_match_id || selectedDetailMatch?.id || "");
-        return engineResultsIndex.get(matchId)?.engines?.v1?.prediction?.[marketKey] || null;
+        return v1EngineResultsIndex.get(matchId)?.engines?.v1?.prediction?.[marketKey] || null;
       };
       const matchAnalyticsIndex = new Map();
       (Array.isArray(matchAnalytics?.competitions) ? matchAnalytics.competitions : []).forEach((competition) => {
