@@ -695,6 +695,9 @@ thead th.group-start{border-left:1px solid #ffffff35}
     currentSeasonMatchIds.add(String(record.match_id));
    }
   }
+  for(const [id,item] of Object.entries(v3AdjustedArchive.matches||{})){
+   if(item?.current_season===true)currentSeasonMatchIds.add(String(item.match_id||id));
+  }
   // Les probabilités et verdicts V2 sont lus tels qu'archivés.
   // Aucun recalcul côté interface : la source archive fait foi.
   // O15/O25 V1 : moyenne arithmétique >= 70 % ; NON < 50 % ; sinon NEUTRE.
