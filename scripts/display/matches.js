@@ -351,8 +351,11 @@
     fetch("./data/historical-v3-predictions.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Historique V3 λ corrigés indisponible.", error); return null; }),
+    fetch("./data/v3-predictions.json?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("V3 ajusté indisponible.", error); return null; }),
   ])
-     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, v1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data]) => {
+     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, v1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data, v3AdjustedData]) => {
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -366,6 +369,7 @@
       const bttsV2Index = new Map(Object.entries(bttsV2Data?.matches && typeof bttsV2Data.matches === "object" ? bttsV2Data.matches : {}));
       const historicalV2Index = new Map(Object.entries(historicalV2Data?.matches && typeof historicalV2Data.matches === "object" ? historicalV2Data.matches : {}));
       const historicalV3Index = new Map(Object.entries(historicalV3Data?.matches && typeof historicalV3Data.matches === "object" ? historicalV3Data.matches : {}));
+      const v3AdjustedIndex = new Map(Object.entries(v3AdjustedData?.matches && typeof v3AdjustedData.matches === "object" ? v3AdjustedData.matches : {}));
       const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
         .map(record => [String(record.match_id || ""), record]));
       const v1EngineResultsIndex = new Map((Array.isArray(v1Data?.matches) ? v1Data.matches : [])
@@ -1487,6 +1491,33 @@
             + '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>OUI si P(OUI) ≥ '+threshold+' % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et '+threshold+' % exclu.</li><li>Poisson indépendant ; Dixon-Coles non appliqué.</li><li>Modèle non calibré : probabilité estimée, non validée comme fréquence prédictive.</li><li>Snapshot pris avant le coup d’envoi ; aucun recalcul rétroactif.</li></ul></details>';
           target.appendChild(section);
         };
+        const renderV3Adjusted = (target, matchId, market) => {
+          if (!target) return;
+          const record = v3AdjustedIndex.get(matchId);
+          const result = record?.markets?.[market];
+          const section = document.createElement("section");
+          section.className = "over15-v2-design";
+          const label = market === "o15" ? "+1,5 buts" : market === "o25" ? "+2,5 buts" : "BTTS";
+          const threshold = market === "btts" ? 65 : 70;
+          const fmtV3 = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
+          if (record?.status !== "available" || result?.status !== "available") {
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>V3 AJUSTÉ · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · repos · météo · '+label+'</span></header><p class="match-detail-empty">Calcul indisponible : aucune probabilité V3 ajustée publiée pour ce match.</p>';
+            target.appendChild(section); return;
+          }
+          const yes = Number(result.probability_yes), no = Number(result.probability_no);
+          const verdict = result.selection;
+          const color = verdict === "OUI" ? "#15803d" : verdict === "NON" ? "#b91c1c" : "#b7791f";
+          const rest = result.rest_adjustment?.applied_adjustment_pct;
+          const weather = result.weather_adjustment?.applied_adjustment_pct;
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>V3 AJUSTÉ · <span style="color:'+color+'">'+verdict+'</span></strong><span>Poisson · repos · météo · '+label+'</span></header>'
+            + '<div style="margin:8px 12px;padding:7px 10px;border-radius:8px;background:#f8fafc;text-align:center;color:#334e68;font-size:12px"><b>'+verdict+'</b> · <strong>P(OUI) '+fmtV3(yes)+' %</strong></div>'
+            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmtV3(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmtV3(no)+' %</b></div></div>'
+            + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
+            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+threshold+' %</b> · λ corrigés : '+fmtV3(record.lambda_home)+' / '+fmtV3(record.lambda_away)+' · non calibré</span></footer>'
+            + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Corrections appliquées</summary>'
+            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : λ corrigés issus de V3 Hist.</li><li>Repos : '+(rest === undefined ? "non disponible" : fmtV3(rest)+" %")+'</li><li>Météo expérimentale : '+(weather === undefined ? "non disponible" : fmtV3(weather)+" %")+'</li><li>Ordre : repos puis météo.</li><li>OUI ≥ '+threshold+' % ; NON < 40 % ; NEUTRE entre 40 % inclus et '+threshold+' % exclu.</li><li>Probabilité expérimentale non calibrée ; aucun recalcul dans le navigateur.</li></ul></details>';
+          target.appendChild(section);
+        };
         const renderO15V2Poisson = (target, index, matchId) => {
           if (!target) return;
           const record = index.get(matchId);
@@ -1669,6 +1700,7 @@
         renderHistoricalBaseV2(pronostics, selectedPredictionKey, "o15");
         renderO15V2Poisson(pronostics, o15V2Index, selectedPredictionKey);
         renderHistoricalCorrectedV3(pronostics, selectedPredictionKey, "o15");
+        renderV3Adjusted(pronostics, selectedPredictionKey, "o15");
         renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 70, "over_2_5_count", [
           "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 70 %.",
           "NON : moyenne arithmétique strictement < 50 %.",
@@ -1681,6 +1713,7 @@
         renderHistoricalBaseV2(pronosticsOver25, selectedPredictionKey, "o25");
         renderO25V2Poisson(pronosticsOver25, o25V2Index, selectedPredictionKey);
         renderHistoricalCorrectedV3(pronosticsOver25, selectedPredictionKey, "o25");
+        renderV3Adjusted(pronosticsOver25, selectedPredictionKey, "o25");
         renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 65, "team_scored_count", [
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
@@ -1696,6 +1729,7 @@
         renderHistoricalBaseV2(pronosticsBtts, selectedPredictionKey, "btts");
         renderBttsV2Poisson(pronosticsBtts, bttsV2Index, selectedPredictionKey);
         renderHistoricalCorrectedV3(pronosticsBtts, selectedPredictionKey, "btts");
+        renderV3Adjusted(pronosticsBtts, selectedPredictionKey, "btts");
         const renderOverUnderV2 = (panel, marketKey, label) => {
           if (!panel) return;
           const predictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
