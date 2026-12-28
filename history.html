@@ -471,26 +471,21 @@ thead th.group-start{border-left:1px solid #ffffff35}
   return new Date(match.kickoff).getTime()<=Date.now()?"pending":"scheduled";
  }
  function statusLabel(status){return status==="finished"?"Terminé":status==="pending"?"Joué · en attente":"À jouer";}
- function selectedSidePct(record){
-  if(!record)return null;
-  if(record.engine==="v1"){
-   const combined=record.historical_frequency?.combined_mean_pct;
-   return Number.isFinite(combined)?combined:null;
-  }
-  if(!["yes","no","neutral"].includes(record.forecast))return null;
-  if(!Number.isFinite(record.probability_yes))return null;
-  const yes=record.probability_yes;
-  const no=Number.isFinite(record.probability_no)?record.probability_no:100-yes;
-  if(record.forecast==="yes")return yes;
-  if(record.forecast==="no")return no;
-  return (yes+no)/2;
- }
  function fmtPrecisePct(value){
   return Number(value).toLocaleString("fr-FR",{minimumFractionDigits:1,maximumFractionDigits:1})+" %";
  }
  function pctText(record){
-  const value=selectedSidePct(record);
-  return Number.isFinite(value)?fmtPrecisePct(value):"—";
+  if(!record)return "—";
+  if(record.engine==="v1"){
+   const combined=record.historical_frequency?.combined_mean_pct;
+   return Number.isFinite(combined)?"Fréq. hist. : "+fmtPrecisePct(combined):"—";
+  }
+  if(!["yes","no","neutral"].includes(record.forecast)||!Number.isFinite(record.probability_yes))return "—";
+  const yes=record.probability_yes;
+  const no=Number.isFinite(record.probability_no)?record.probability_no:100-yes;
+  if(record.forecast==="yes")return "P(OUI) : "+fmtPrecisePct(yes);
+  if(record.forecast==="no")return "P(NON) : "+fmtPrecisePct(no);
+  return "P(OUI) : "+fmtPrecisePct(yes)+" · P(NON) : "+fmtPrecisePct(no);
  }
  function probabilityLabel(record){
   return "";
