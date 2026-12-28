@@ -664,8 +664,13 @@ thead th.group-start{border-left:1px solid #ffffff35}
   // Les probabilités et verdicts V2 sont lus tels qu'archivés.
   // Aucun recalcul côté interface : la source archive fait foi.
   // O15/O25 V1 : moyenne arithmétique >= 70 % ; NON < 50 % ; sinon NEUTRE.
+  // Périmètre V1 O1.5/O2.5 : à partir du 06/12/2026 inclus (minuit Europe/Paris).
+  // BTTS V1 reste volontairement inchangé.
+  const V1_ARCHIVE_START_UTC=Date.parse("2026-12-05T23:00:00Z");
+  const isBeforeV1ArchiveStart=kickoff=>!Number.isFinite(Date.parse(kickoff))||Date.parse(kickoff)<V1_ARCHIVE_START_UTC;
   const groups=new Map();
   for(const record of archive.records||[]){
+   if(record.engine==="v1"&&["o15","o25"].includes(record.market)&&isBeforeV1ArchiveStart(record.kickoff_utc))continue;
    if(!["v1","v2","v3hist"].includes(record.engine))continue;
    if(!record.match_id||!record.kickoff_utc)continue;
    if(!groups.has(record.match_id))groups.set(record.match_id,{id:record.match_id,kickoff:record.kickoff_utc,home:record.home_team||"Équipe domicile",away:record.away_team||"Équipe extérieure",season:record.season||"Non renseignée",records:[],byKey:{}});
@@ -683,6 +688,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
    const actual=Number.isInteger(item.actual?.home_score)&&Number.isInteger(item.actual?.away_score)
     ?{home_score:item.actual.home_score,away_score:item.actual.away_score}:null;
    for(const [sourceMarket,market] of Object.entries(v1MarketMap)){
+    if(market!=="btts"&&isBeforeV1ArchiveStart(item.kickoff_utc))continue;
     const prediction=engine.prediction?.[sourceMarket]||{};
     const home=prediction.home_frequency||{},away=prediction.away_frequency||{};
     const homePct=Number.isFinite(home.percentage)?home.percentage:null;
@@ -718,6 +724,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   for(const [sourceMarket,market,payload] of currentV1Sources){
    for(const [matchId,item] of Object.entries(payload.matches||{})){
     if(!item||!item.kickoff_utc||!item.home_team||!item.away_team)continue;
+    if(["o15","o25"].includes(market)&&isBeforeV1ArchiveStart(item.kickoff_utc))continue;
     const frequency=item.historical_frequency||{};
     const home=frequency.home_team_home||{},away=frequency.away_team_away||{};
     const forecast=["yes","no","neutral"].includes(item.selection_verdict)?item.selection_verdict:null;
