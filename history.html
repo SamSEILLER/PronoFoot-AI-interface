@@ -725,13 +725,25 @@ thead th.group-start{border-left:1px solid #ffffff35}
     const frequency=item.historical_frequency||{};
     const home=frequency.home_team_home||{},away=frequency.away_team_away||{};
     const forecast=["yes","no","neutral"].includes(item.selection_verdict)?item.selection_verdict:null;
+    if(!groups.has(String(item.match_id||matchId)))groups.set(String(item.match_id||matchId),{
+     id:String(item.match_id||matchId),kickoff:item.kickoff_utc,home:item.home_team,
+     away:item.away_team,season:item.season||"Non renseignée",records:[],byKey:{}
+    });
+    const match=groups.get(String(item.match_id||matchId));
+    const key=market+":v1",existing=match.byKey[key];
+    // La source spécialisée actualise le pronostic, mais ne doit pas effacer
+    // le score réel déjà archivé ni son évaluation historique.
+    const actual=existing?.actual||null;
+    const total=actual?actual.home_score+actual.away_score:null;
+    const outcome=actual?(market==="o15"?(total>=2?"yes":"no"):market==="o25"?(total>=3?"yes":"no"):(actual.home_score>0&&actual.away_score>0?"yes":"no")):null;
     const record={
      market,engine:"v1",match_id:String(item.match_id||matchId),
      competition:item.competition_slug,season:item.season,
      home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,
      snapshot_at_utc:payload.generated_at_utc||payload.generated_at||null,
      forecast,probability_yes:null,snapshot_status:forecast?"available":"unavailable",
-     actual:null,correct:null,selection_status:item.selection_status||forecast,
+     actual,correct:["yes","no"].includes(forecast)&&outcome!==null?forecast===outcome:null,
+     selection_status:item.selection_status||forecast,
      selection_threshold_pct:item.selection_threshold_pct,
      selection_no_threshold_pct:item.selection_no_threshold_pct,
      selection_rule:item.selection_rule||null,
@@ -742,12 +754,6 @@ thead th.group-start{border-left:1px solid #ffffff35}
      },
      metric_type:"historical_frequency_not_prediction_probability"
     };
-    if(!groups.has(record.match_id))groups.set(record.match_id,{
-     id:record.match_id,kickoff:record.kickoff_utc,home:record.home_team,
-     away:record.away_team,season:record.season||"Non renseignée",records:[],byKey:{}
-    });
-    const match=groups.get(record.match_id);
-    const key=market+":v1",existing=match.byKey[key];
     if(existing){
      const index=match.records.indexOf(existing);
      if(index>=0)match.records[index]=record;
