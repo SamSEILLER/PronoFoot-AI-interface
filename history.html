@@ -451,7 +451,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
      tr+='<td class="success-combined '+(noRate===null?"waiting":best?"best":"")+'">'+(noRate===null?"—":'<span class="rate-value">'+fmtPct(noRate)+'</span> · '+(no.length?fmtInt(noCorrect)+" / "+fmtInt(no.length):"—"))+"</td>";
     });
     return tr+"</tr>";
-
+    }).join("");
  }
 
  const head=document.getElementById("table-head"),body=document.getElementById("table-body"),pagination=document.getElementById("pagination");
