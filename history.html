@@ -683,12 +683,12 @@ thead th.group-start{border-left:1px solid #ffffff35}
   // Les afficher en pourcentage moyen, sans les présenter comme probabilités.
   const v1MarketMap={over_1_5:"o15",over_2_5:"o25",btts:"btts"};
   for(const item of v1Archive.matches||[]){
-   if(isBeforeV1ArchiveStart(item.kickoff_utc))continue;
    const engine=item.engines?.v1;
    if(!item.match_id||!item.kickoff_utc||!engine)continue;
    const actual=Number.isInteger(item.actual?.home_score)&&Number.isInteger(item.actual?.away_score)
     ?{home_score:item.actual.home_score,away_score:item.actual.away_score}:null;
    for(const [sourceMarket,market] of Object.entries(v1MarketMap)){
+    if(market!=="btts"&&isBeforeV1ArchiveStart(item.kickoff_utc))continue;
     const prediction=engine.prediction?.[sourceMarket]||{};
     const home=prediction.home_frequency||{},away=prediction.away_frequency||{};
     const homePct=Number.isFinite(home.percentage)?home.percentage:null;
