@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "engine": "v3_adjusted",
+  "generated_at_utc": "2026-12-29T09:33:25.635Z",
+  "records": [
+    {
+      "engine": "v3adj",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-28T19:48:21.633186Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "snapshot_status": "available",
+      "actual": {
+        "home_score": 3,
+        "away_score": 1,
+        "yes": true
+      },
+      "lambda_home": 2.5071,
+      "lambda_away": 0.6074,
+      "lambda_total": 3.1146,
+      "source_lambdas": {
+        "lambda_home": 2.5071,
+        "lambda_away": 0.6074,
+        "lambda_total": 3.1146
+      },
+      "calibration_status": "experimental_not_calibrated",
+      "selection_rule": "yes_at_threshold_no_below_40_else_neutral",
+      "no_threshold_pct": 40,
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "market": "o15",
+      "forecast": "yes",
+      "probability_yes": 85.82,
+      "probability_no": 14.18,
+      "selection_threshold_pct": 70,
+      "correct": true,
+      "probability_yes_before_rest_adjustment": 81.73,
+      "probability_yes_before_weather_adjustment": 85.82,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168,
+            "adjustment_pct": 3,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 197.25,
+            "adjustment_pct": 3,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6,
+        "applied_adjustment_pct": 5,
+        "limits_pct": {
+          "minimum": -12,
+          "maximum": 5
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "weather_adjustment": {
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0,
+          "precipitation_probability_pct": 0,
+          "wind_speed_kmh": 4.1,
+          "wind_gusts_kmh": 10.4,
+          "temperature_c": 11.3
+        },
+        "factors": [],
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0,
+        "maximum_penalty_pct": -2,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-1",
+        "retrieved_at_utc": "2026-12-27T12:50:13.881418+00:00",
+        "forecast_time_utc": "2026-12-28T20:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
+      },
+      "legacy_recovered_from_commit": "d22eef9fb27215562efe82f9748f112aac062cee",
+      "snapshot_provenance": "published_file_generated_before_kickoff"
+    },
+    {
+      "engine": "v3adj",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-28T19:48:21.633186Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "snapshot_status": "available",
+      "actual": {
+        "home_score": 3,
+        "away_score": 1,
+        "yes": true
+      },
+      "lambda_home": 2.5071,
+      "lambda_away": 0.6074,
+      "lambda_total": 3.1146,
+      "source_lambdas": {
+        "lambda_home": 2.5071,
+        "lambda_away": 0.6074,
+        "lambda_total": 3.1146
+      },
+      "calibration_status": "experimental_not_calibrated",
+      "selection_rule": "yes_at_threshold_no_below_40_else_neutral",
+      "no_threshold_pct": 40,
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "market": "o25",
+      "forecast": "neutral",
+      "probability_yes": 63.21,
+      "probability_no": 36.79,
+      "selection_threshold_pct": 70,
+      "correct": null,
+      "probability_yes_before_rest_adjustment": 60.2,
+      "probability_yes_before_weather_adjustment": 63.21,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168,
+            "adjustment_pct": 3,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 197.25,
+            "adjustment_pct": 3,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6,
+        "applied_adjustment_pct": 5,
+        "limits_pct": {
+          "minimum": -12,
+          "maximum": 5
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "weather_adjustment": {
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0,
+          "precipitation_probability_pct": 0,
+          "wind_speed_kmh": 4.1,
+          "wind_gusts_kmh": 10.4,
+          "temperature_c": 11.3
+        },
+        "factors": [],
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0,
+        "maximum_penalty_pct": -2,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-1",
+        "retrieved_at_utc": "2026-12-27T12:50:13.881418+00:00",
+        "forecast_time_utc": "2026-12-28T20:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
+      },
+      "legacy_recovered_from_commit": "d22eef9fb27215562efe82f9748f112aac062cee",
+      "snapshot_provenance": "published_file_generated_before_kickoff"
+    },
+    {
+      "engine": "v3adj",
+      "match_id": "m_4ev6zi",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-28T20:45:00Z",
+      "snapshot_at_utc": "2026-12-28T19:48:21.633186Z",
+      "home_team": "FC Porto",
+      "away_team": "Nacional",
+      "snapshot_status": "available",
+      "actual": {
+        "home_score": 3,
+        "away_score": 1,
+        "yes": true
+      },
+      "lambda_home": 2.5071,
+      "lambda_away": 0.6074,
+      "lambda_total": 3.1146,
+      "source_lambdas": {
+        "lambda_home": 2.5071,
+        "lambda_away": 0.6074,
+        "lambda_total": 3.1146
+      },
+      "calibration_status": "experimental_not_calibrated",
+      "selection_rule": "yes_at_threshold_no_below_40_else_neutral",
+      "no_threshold_pct": 40,
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "market": "btts",
+      "forecast": "neutral",
+      "probability_yes": 43.9,
+      "probability_no": 56.1,
+      "selection_threshold_pct": 65,
+      "correct": null,
+      "probability_yes_before_rest_adjustment": 41.81,
+      "probability_yes_before_weather_adjustment": 43.9,
+      "rest_adjustment": {
+        "status": "available",
+        "teams": {
+          "home": {
+            "rest_hours": 168,
+            "adjustment_pct": 3,
+            "status": "available"
+          },
+          "away": {
+            "rest_hours": 197.25,
+            "adjustment_pct": 3,
+            "status": "available"
+          }
+        },
+        "raw_total_adjustment_pct": 6,
+        "applied_adjustment_pct": 5,
+        "limits_pct": {
+          "minimum": -12,
+          "maximum": 5
+        },
+        "method": "proportional_probability_adjustment_before_selection",
+        "measurement_basis": "hours_between_previous_and_target_kickoffs"
+      },
+      "weather_adjustment": {
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0,
+          "precipitation_probability_pct": 0,
+          "wind_speed_kmh": 4.1,
+          "wind_gusts_kmh": 10.4,
+          "temperature_c": 11.3
+        },
+        "factors": [],
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0,
+        "maximum_penalty_pct": -2,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-1",
+        "retrieved_at_utc": "2026-12-27T12:50:13.881418+00:00",
+        "forecast_time_utc": "2026-12-28T20:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
+      },
+      "legacy_recovered_from_commit": "d22eef9fb27215562efe82f9748f112aac062cee",
+      "snapshot_provenance": "published_file_generated_before_kickoff"
+    }
+  ],
+  "counts": {
+    "o15": 1,
+    "o25": 1,
+    "btts": 1
+  },
+  "quality": {
+    "legacy_recovered": 3,
+    "confirmed_pre_kickoff": 3,
+    "source_commit": "d22eef9fb27215562efe82f9748f112aac062cee"
+  }
+}
