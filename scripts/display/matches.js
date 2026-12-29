@@ -1497,25 +1497,69 @@
           const result = record?.markets?.[market];
           const section = document.createElement("section");
           section.className = "over15-v2-design";
-          const label = market === "o15" ? "+1,5 buts" : market === "o25" ? "+2,5 buts" : "BTTS";
+          const marketLabel = market === "o15" ? "O1.5" : market === "o25" ? "O2.5" : "BTTS";
           const threshold = market === "btts" ? 65 : 70;
-          const fmtV3 = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
-          if (record?.status !== "available" || result?.status !== "available") {
-            section.innerHTML = '<header class="over15-v2-design-head"><strong>V3 AJUSTÉ · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · repos · météo · '+label+'</span></header><p class="match-detail-empty">Calcul indisponible : aucune probabilité V3 ajustée publiée pour ce match.</p>';
+          const fmt = value => value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? "—" : Number(value).toFixed(2).replace(".", ",");
+          const signed = value => (Number(value) > 0 ? "+" : "") + fmt(value);
+          const verdict = result?.selection || "INDISPONIBLE";
+          const color = verdict === "OUI" ? "#15803d" : verdict === "NON" ? "#b91c1c" : "#64748b";
+          if (record?.status !== "available" || result?.status !== "available" || !Number.isFinite(Number(result.probability_yes))) {
+            section.innerHTML = '<header class="over15-v2-design-head"><strong>V3 AJUSTÉ · <span style="color:#64748b">INDISPONIBLE</span></strong><span>Poisson · λ corrigés · repos · météo · '+marketLabel+'</span></header><p class="match-detail-empty">Calcul indisponible : aucune probabilité V3 ajustée publiée pour ce match.</p>';
             target.appendChild(section); return;
           }
           const yes = Number(result.probability_yes), no = Number(result.probability_no);
-          const verdict = result.selection;
-          const color = verdict === "OUI" ? "#15803d" : verdict === "NON" ? "#b91c1c" : "#b7791f";
-          const rest = result.rest_adjustment?.applied_adjustment_pct;
-          const weather = result.weather_adjustment?.applied_adjustment_pct;
-          section.innerHTML = '<header class="over15-v2-design-head"><strong>V3 AJUSTÉ · <span style="color:'+color+'">'+verdict+'</span></strong><span>Poisson · repos · météo · '+label+'</span></header>'
-            + '<div style="margin:8px 12px;padding:7px 10px;border-radius:8px;background:#f8fafc;text-align:center;color:#334e68;font-size:12px"><b>'+verdict+'</b> · <strong>P(OUI) '+fmtV3(yes)+' %</strong></div>'
-            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmtV3(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmtV3(no)+' %</b></div></div>'
+          const lh = Number(record.lambda_home), la = Number(record.lambda_away), lt = Number(record.lambda_total);
+          const beforeRest = Number(result.probability_yes_before_rest_adjustment);
+          const beforeWeather = Number(result.probability_yes_before_weather_adjustment);
+          const rest = result.rest_adjustment || {}, teams = rest.teams || {};
+          const weather = result.weather_adjustment || {}, signals = weather.signals || {};
+          let formula = "", caption = "", substitution = "";
+          if (market === "o15") {
+            formula = "P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)";
+            caption = "λtotal = λ domicile + λ extérieur = " + fmt(lh) + " + " + fmt(la) + " = " + fmt(lt);
+            substitution = "P(T ≥ 2) = 1 − e<sup>−"+fmt(lt)+"</sup> × (1 + "+fmt(lt)+")";
+          } else if (market === "o25") {
+            formula = "P(T ≥ 3) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)";
+            caption = "λtotal = λ domicile + λ extérieur = " + fmt(lh) + " + " + fmt(la) + " = " + fmt(lt);
+            substitution = "P(T ≥ 3) = 1 − e<sup>−"+fmt(lt)+"</sup> × (1 + "+fmt(lt)+" + ("+fmt(lt)+"² / 2))";
+          } else {
+            formula = "P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)";
+            caption = "λ domicile = " + fmt(lh) + " · λ extérieur = " + fmt(la);
+            substitution = "P(BTTS) = (1 − e<sup>−"+fmt(lh)+"</sup>) × (1 − e<sup>−"+fmt(la)+"</sup>)";
+          }
+          const teamRow = (label, data) => '<tr><th scope="row">'+label+'</th><td>'+fmt(data?.rest_hours)+' h</td><td>'+(data?.adjustment_pct == null ? "—" : signed(data.adjustment_pct)+" %")+'</td><td>'+ (data?.status === "available" ? "Disponible" : data?.status === "partial" ? "Partiel" : "Indisponible") +'</td></tr>';
+          const restApplied = Number(rest.applied_adjustment_pct), restRaw = Number(rest.raw_total_adjustment_pct);
+          const weatherApplied = Number(weather.applied_adjustment_pct), weatherRaw = Number(weather.raw_total_adjustment_pct);
+          const weatherStatus = weather.status === "available" ? "Évalué" : weather.status === "partial" ? "Partiel" : "Non évalué";
+          const retrieved = weather.retrieved_at_utc ? new Date(weather.retrieved_at_utc).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Paris"}) : "Indisponible";
+          const factorLabels = {precipitation:"Pluie",wind:"Vent",temperature:"Température extrême"};
+          const factors = Array.isArray(weather.factors) && weather.factors.length
+            ? weather.factors.map(item=>'<tr><th scope="row">'+(factorLabels[item.criterion]||item.criterion)+'</th><td>'+fmt(item.value)+(item.criterion==="precipitation"?" mm/h":item.criterion==="temperature"?" °C":" km/h")+' · '+fmt(item.adjustment_pct)+' %</td></tr>').join("")
+            : '<tr><th scope="row">Facteurs pénalisants</th><td>'+(weather.status==="unevaluated"?"Non évalués":"Aucun seuil météo déclenché")+'</td></tr>';
+          const weatherNote = weather.status === "unevaluated" ? '<p class="rest-adjustment-unavailable">Aucun malus appliqué : prévision horaire ou localisation vérifiée indisponible.</p>' : "";
+          section.innerHTML = '<header class="over15-v2-design-head"><strong>V3 AJUSTÉ · <span style="color:'+color+'">'+verdict+'</span> · <span style="color:#315f87">λ CORRIGÉS</span></strong><span>Poisson · repos · météo · '+marketLabel+'</span></header>'
+            + '<div class="over15-v2-design-verdict" style="margin:8px 12px;padding:7px 10px;border-radius:8px;background:#f8fafc;text-align:center;color:#334e68;font-size:12px"><b>'+verdict+'</b> · <strong>P(OUI) '+fmt(yes)+' %</strong></div>'
+            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
-            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+threshold+' %</b> · λ corrigés : '+fmtV3(record.lambda_home)+' / '+fmtV3(record.lambda_away)+' · non calibré</span></footer>'
-            + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Corrections appliquées</summary>'
-            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : λ corrigés issus de V3 Hist.</li><li>Repos : '+(rest === undefined ? "non disponible" : fmtV3(rest)+" %")+'</li><li>Météo expérimentale : '+(weather === undefined ? "non disponible" : fmtV3(weather)+" %")+'</li><li>Ordre : repos puis météo.</li><li>OUI ≥ '+threshold+' % ; NON < 40 % ; NEUTRE entre 40 % inclus et '+threshold+' % exclu.</li><li>Probabilité expérimentale non calibrée ; aucun recalcul dans le navigateur.</li></ul></details>';
+            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+threshold+' %</b> · λ dom. : '+fmt(lh)+' · λ ext. : '+fmt(la)+' · non calibré</span></footer>'
+            + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style:disclosure-closed">Comprendre le calcul et les critères</summary>'
+            + '<div class="over15-poisson-title">FORMULE DÉTAILLÉE — '+marketLabel+' V3 AJUSTÉ</div>'
+            + '<div class="over15-poisson-formula">'+formula+'</div><div class="over15-poisson-caption">'+caption+'</div><div class="over15-poisson-substitution">'+substitution+'</div>'
+            + '<div class="over15-poisson-result">Probabilité calculée avant ajustements : <b>'+fmt(beforeRest)+' %</b></div>'
+            + '<div class="over15-poisson-lambda-note">Les λ domicile et extérieur proviennent de V3 Hist. (λ corrigés). Les ajustements sont ensuite appliqués dans l’ordre repos puis météo.</div>'
+            + '<section class="rest-adjustment-detail"><div class="over15-poisson-title">REPOS ET AJUSTEMENT PAR ÉQUIPE</div><div class="rest-adjustment-table-wrap"><table class="rest-adjustment-table"><thead><tr><th>Équipe</th><th>Repos</th><th>Ajustement</th><th>État</th></tr></thead><tbody>'+teamRow(record.home_team,teams.home||{})+teamRow(record.away_team,teams.away||{})+'</tbody></table></div>'
+            + '<div class="rest-adjustment-totals"><span>Ajustement brut : <b>'+fmt(restRaw)+' %</b></span><span>Ajustement appliqué : <b>'+fmt(restApplied)+' %</b></span></div>'
+            + '<p class="rest-adjustment-formula">P ajustée = '+fmt(beforeRest)+' % × (1 + '+signed(restApplied)+' / 100) = <b>'+fmt(beforeWeather)+' %</b></p>'
+            + '<p class="rest-adjustment-result">Nouvelle probabilité calculée après ajustement repos : <b>'+fmt(beforeWeather)+' %</b></p>'
+            + '<p class="rest-adjustment-method">Barème par équipe : &lt;24 h −8 % · 24 à &lt;48 h −5 % · 48 à &lt;72 h −2 % · 72 à &lt;96 h 0 % · 96 à &lt;120 h +1 % · 120 à 144 h +2 % · &gt;144 h +3 %. Cumul plafonné entre −12 % et +5 %.</p>'
+            + '<p class="rest-adjustment-method">Repos mesuré entre les coups d’envoi précédents et le coup d’envoi cible (proxy, faute d’heure réelle de fin de match).</p></section>'
+            + '<section class="weather-adjustment-detail"><div class="over15-poisson-title">MÉTÉO ET AJUSTEMENT EXPÉRIMENTAL</div><div class="weather-adjustment-meta">Prévision '+(weather.collection_stage||"Échéance inconnue")+' · relevée le '+retrieved+' · '+(weather.provider||"Open-Meteo")+' · '+weatherStatus+'</div>'
+            + '<div class="rest-adjustment-table-wrap"><table class="rest-adjustment-table"><tbody>'
+            + '<tr><th>Probabilité de précipitations</th><td>'+fmt(signals.precipitation_probability_pct)+' %</td></tr><tr><th>Précipitations prévues</th><td>'+fmt(signals.precipitation_mm_h)+' mm/h</td></tr><tr><th>Vent moyen</th><td>'+fmt(signals.wind_speed_kmh)+' km/h</td></tr><tr><th>Rafales</th><td>'+fmt(signals.wind_gusts_kmh)+' km/h</td></tr><tr><th>Température</th><td>'+fmt(signals.temperature_c)+' °C</td></tr>'+factors+'</tbody></table></div>'
+            + '<div class="weather-adjustment-totals"><span>Ajustement brut : <b>'+fmt(weatherRaw)+' %</b></span><span>Ajustement appliqué : <b>'+fmt(weatherApplied)+' %</b></span></div>'
+            + '<p class="rest-adjustment-result">Nouvelle probabilité calculée après repos et météo : <b>'+fmt(yes)+' %</b></p>'+weatherNote
+            + '<p class="rest-adjustment-method">Barème expérimental : pluie ≥2 mm/h avec probabilité ≥60 % (−0,5 à −1 %) ; vent (vent moyen ou rafales, sans cumul) −0,5 à −1 % ; température &lt;0 °C ou &gt;32 °C (−0,5 %). Pénalité totale plafonnée à −2 %. Aucun bonus météo. Calibration à venir.</p></section>'
+            + '<div class="over15-poisson-title">CRITÈRES ET CONDITIONS</div><ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>Base : λ corrigés issus de V3 Hist.</li><li>Poisson indépendant ; Dixon-Coles non appliqué.</li><li>OUI si P(OUI) ≥ '+threshold+' % ; NON si P(OUI) &lt; 40 % ; NEUTRE entre 40 % inclus et '+threshold+' % exclu.</li><li>Ordre des ajustements : repos puis météo.</li><li>Modèle non calibré : probabilité estimée, pas encore validée comme fréquence prédictive.</li><li>Aucun recalcul dans le navigateur ; valeurs issues du fichier V3 publié.</li></ul></details>';
           target.appendChild(section);
         };
         const renderO15V2Poisson = (target, index, matchId) => {
