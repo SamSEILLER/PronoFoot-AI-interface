@@ -104,7 +104,6 @@
     }
   };
 
-  };
 
   const setText = (root, field, value) => {
     const node = root.querySelector('[data-field="' + field + '"]');
