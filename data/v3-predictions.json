@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "v3_adjusted",
   "model": "v3_hist_corrected_lambdas_plus_v2_rest_and_experimental_weather_adjustments",
-  "generated_at_utc": "2026-12-29T01:52:26.477836Z",
+  "generated_at_utc": "2026-12-29T07:20:25.200251Z",
   "source": "historical-v3-predictions.json",
   "selection": {
     "o15": {
@@ -2199,582 +2199,6 @@
             "collection_stage": "J-7",
             "retrieved_at_utc": "2026-12-25T07:23:57.391610+00:00",
             "forecast_time_utc": "2027-01-01T20:00:00+00:00",
-            "location_status": "verified",
-            "provider": "Open-Meteo",
-            "calibration_status": "experimental_not_calibrated"
-          }
-        }
-      },
-      "adjustment_order": [
-        "rest",
-        "weather"
-      ],
-      "calibration_status": "experimental_not_calibrated"
-    },
-    "m_0oevgs": {
-      "match_id": "m_0oevgs",
-      "match_category": "future",
-      "current_season": true,
-      "competition_slug": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-28T18:00:00Z",
-      "home_team": "Marítimo",
-      "away_team": "Braga",
-      "source_engine": "historical_v3",
-      "source_lambdas": {
-        "lambda_home": 0.448,
-        "lambda_away": 1.1792,
-        "lambda_total": 1.6272
-      },
-      "status": "available",
-      "lambda_home": 0.448,
-      "lambda_away": 1.1792,
-      "lambda_total": 1.6272,
-      "markets": {
-        "o15": {
-          "status": "available",
-          "market": "over_1_5",
-          "probability_yes": 50.8,
-          "probability_no": 49.2,
-          "threshold_pct": 70.0,
-          "selection": "NEUTRE",
-          "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 48.38,
-          "rest_adjustment": {
-            "status": "available",
-            "teams": {
-              "home": {
-                "rest_hours": 192.0,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              },
-              "away": {
-                "rest_hours": 143.25,
-                "adjustment_pct": 2.0,
-                "status": "available"
-              }
-            },
-            "raw_total_adjustment_pct": 5.0,
-            "applied_adjustment_pct": 5.0,
-            "limits_pct": {
-              "minimum": -12.0,
-              "maximum": 5.0
-            },
-            "method": "proportional_probability_adjustment_before_selection",
-            "measurement_basis": "hours_between_previous_and_target_kickoffs"
-          },
-          "probability_yes_before_weather_adjustment": 50.8,
-          "weather_adjustment": {
-            "status": "available",
-            "signals": {
-              "precipitation_mm_h": 0.0,
-              "precipitation_probability_pct": 0.0,
-              "wind_speed_kmh": 3.1,
-              "wind_gusts_kmh": 20.9,
-              "temperature_c": 17.4
-            },
-            "factors": [],
-            "raw_total_adjustment_pct": 0,
-            "applied_adjustment_pct": 0.0,
-            "maximum_penalty_pct": -2.0,
-            "method": "conservative_proportional_probability_penalty",
-            "collection_stage": "J-1",
-            "retrieved_at_utc": "2026-12-27T12:50:13.780244+00:00",
-            "forecast_time_utc": "2026-12-28T18:00:00+00:00",
-            "location_status": "verified",
-            "provider": "Open-Meteo",
-            "calibration_status": "experimental_not_calibrated"
-          }
-        },
-        "o25": {
-          "status": "available",
-          "market": "over_2_5",
-          "probability_yes": 23.49,
-          "probability_no": 76.51,
-          "threshold_pct": 70.0,
-          "selection": "NON",
-          "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 22.37,
-          "rest_adjustment": {
-            "status": "available",
-            "teams": {
-              "home": {
-                "rest_hours": 192.0,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              },
-              "away": {
-                "rest_hours": 143.25,
-                "adjustment_pct": 2.0,
-                "status": "available"
-              }
-            },
-            "raw_total_adjustment_pct": 5.0,
-            "applied_adjustment_pct": 5.0,
-            "limits_pct": {
-              "minimum": -12.0,
-              "maximum": 5.0
-            },
-            "method": "proportional_probability_adjustment_before_selection",
-            "measurement_basis": "hours_between_previous_and_target_kickoffs"
-          },
-          "probability_yes_before_weather_adjustment": 23.49,
-          "weather_adjustment": {
-            "status": "available",
-            "signals": {
-              "precipitation_mm_h": 0.0,
-              "precipitation_probability_pct": 0.0,
-              "wind_speed_kmh": 3.1,
-              "wind_gusts_kmh": 20.9,
-              "temperature_c": 17.4
-            },
-            "factors": [],
-            "raw_total_adjustment_pct": 0,
-            "applied_adjustment_pct": 0.0,
-            "maximum_penalty_pct": -2.0,
-            "method": "conservative_proportional_probability_penalty",
-            "collection_stage": "J-1",
-            "retrieved_at_utc": "2026-12-27T12:50:13.780244+00:00",
-            "forecast_time_utc": "2026-12-28T18:00:00+00:00",
-            "location_status": "verified",
-            "provider": "Open-Meteo",
-            "calibration_status": "experimental_not_calibrated"
-          }
-        },
-        "btts": {
-          "status": "available",
-          "market": "btts",
-          "probability_yes": 26.25,
-          "probability_no": 73.75,
-          "threshold_pct": 65.0,
-          "selection": "NON",
-          "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 25.0,
-          "rest_adjustment": {
-            "status": "available",
-            "teams": {
-              "home": {
-                "rest_hours": 192.0,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              },
-              "away": {
-                "rest_hours": 143.25,
-                "adjustment_pct": 2.0,
-                "status": "available"
-              }
-            },
-            "raw_total_adjustment_pct": 5.0,
-            "applied_adjustment_pct": 5.0,
-            "limits_pct": {
-              "minimum": -12.0,
-              "maximum": 5.0
-            },
-            "method": "proportional_probability_adjustment_before_selection",
-            "measurement_basis": "hours_between_previous_and_target_kickoffs"
-          },
-          "probability_yes_before_weather_adjustment": 26.25,
-          "weather_adjustment": {
-            "status": "available",
-            "signals": {
-              "precipitation_mm_h": 0.0,
-              "precipitation_probability_pct": 0.0,
-              "wind_speed_kmh": 3.1,
-              "wind_gusts_kmh": 20.9,
-              "temperature_c": 17.4
-            },
-            "factors": [],
-            "raw_total_adjustment_pct": 0,
-            "applied_adjustment_pct": 0.0,
-            "maximum_penalty_pct": -2.0,
-            "method": "conservative_proportional_probability_penalty",
-            "collection_stage": "J-1",
-            "retrieved_at_utc": "2026-12-27T12:50:13.780244+00:00",
-            "forecast_time_utc": "2026-12-28T18:00:00+00:00",
-            "location_status": "verified",
-            "provider": "Open-Meteo",
-            "calibration_status": "experimental_not_calibrated"
-          }
-        }
-      },
-      "adjustment_order": [
-        "rest",
-        "weather"
-      ],
-      "calibration_status": "experimental_not_calibrated"
-    },
-    "m_0F69wg": {
-      "match_id": "m_0F69wg",
-      "match_category": "future",
-      "current_season": true,
-      "competition_slug": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-28T18:45:00Z",
-      "home_team": "Gil Vicente",
-      "away_team": "Arouca",
-      "source_engine": "historical_v3",
-      "source_lambdas": {
-        "lambda_home": 0.9069,
-        "lambda_away": 1.2154,
-        "lambda_total": 2.1223
-      },
-      "status": "available",
-      "lambda_home": 0.9069,
-      "lambda_away": 1.2154,
-      "lambda_total": 2.1223,
-      "markets": {
-        "o15": {
-          "status": "available",
-          "market": "over_1_5",
-          "probability_yes": 65.74,
-          "probability_no": 34.26,
-          "threshold_pct": 70.0,
-          "selection": "NEUTRE",
-          "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 62.61,
-          "rest_adjustment": {
-            "status": "available",
-            "teams": {
-              "home": {
-                "rest_hours": 216.75,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              },
-              "away": {
-                "rest_hours": 214.25,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              }
-            },
-            "raw_total_adjustment_pct": 6.0,
-            "applied_adjustment_pct": 5.0,
-            "limits_pct": {
-              "minimum": -12.0,
-              "maximum": 5.0
-            },
-            "method": "proportional_probability_adjustment_before_selection",
-            "measurement_basis": "hours_between_previous_and_target_kickoffs"
-          },
-          "probability_yes_before_weather_adjustment": 65.74,
-          "weather_adjustment": {
-            "status": "available",
-            "signals": {
-              "precipitation_mm_h": 0.0,
-              "precipitation_probability_pct": 0.0,
-              "wind_speed_kmh": 4.4,
-              "wind_gusts_kmh": 18.4,
-              "temperature_c": 12.3
-            },
-            "factors": [],
-            "raw_total_adjustment_pct": 0,
-            "applied_adjustment_pct": 0.0,
-            "maximum_penalty_pct": -2.0,
-            "method": "conservative_proportional_probability_penalty",
-            "collection_stage": "J-1",
-            "retrieved_at_utc": "2026-12-27T12:50:13.878738+00:00",
-            "forecast_time_utc": "2026-12-28T18:00:00+00:00",
-            "location_status": "verified",
-            "provider": "Open-Meteo",
-            "calibration_status": "experimental_not_calibrated"
-          }
-        },
-        "o25": {
-          "status": "available",
-          "market": "over_2_5",
-          "probability_yes": 37.42,
-          "probability_no": 62.58,
-          "threshold_pct": 70.0,
-          "selection": "NON",
-          "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 35.64,
-          "rest_adjustment": {
-            "status": "available",
-            "teams": {
-              "home": {
-                "rest_hours": 216.75,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              },
-              "away": {
-                "rest_hours": 214.25,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              }
-            },
-            "raw_total_adjustment_pct": 6.0,
-            "applied_adjustment_pct": 5.0,
-            "limits_pct": {
-              "minimum": -12.0,
-              "maximum": 5.0
-            },
-            "method": "proportional_probability_adjustment_before_selection",
-            "measurement_basis": "hours_between_previous_and_target_kickoffs"
-          },
-          "probability_yes_before_weather_adjustment": 37.42,
-          "weather_adjustment": {
-            "status": "available",
-            "signals": {
-              "precipitation_mm_h": 0.0,
-              "precipitation_probability_pct": 0.0,
-              "wind_speed_kmh": 4.4,
-              "wind_gusts_kmh": 18.4,
-              "temperature_c": 12.3
-            },
-            "factors": [],
-            "raw_total_adjustment_pct": 0,
-            "applied_adjustment_pct": 0.0,
-            "maximum_penalty_pct": -2.0,
-            "method": "conservative_proportional_probability_penalty",
-            "collection_stage": "J-1",
-            "retrieved_at_utc": "2026-12-27T12:50:13.878738+00:00",
-            "forecast_time_utc": "2026-12-28T18:00:00+00:00",
-            "location_status": "verified",
-            "provider": "Open-Meteo",
-            "calibration_status": "experimental_not_calibrated"
-          }
-        },
-        "btts": {
-          "status": "available",
-          "market": "btts",
-          "probability_yes": 44.04,
-          "probability_no": 55.96,
-          "threshold_pct": 65.0,
-          "selection": "NEUTRE",
-          "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 41.94,
-          "rest_adjustment": {
-            "status": "available",
-            "teams": {
-              "home": {
-                "rest_hours": 216.75,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              },
-              "away": {
-                "rest_hours": 214.25,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              }
-            },
-            "raw_total_adjustment_pct": 6.0,
-            "applied_adjustment_pct": 5.0,
-            "limits_pct": {
-              "minimum": -12.0,
-              "maximum": 5.0
-            },
-            "method": "proportional_probability_adjustment_before_selection",
-            "measurement_basis": "hours_between_previous_and_target_kickoffs"
-          },
-          "probability_yes_before_weather_adjustment": 44.04,
-          "weather_adjustment": {
-            "status": "available",
-            "signals": {
-              "precipitation_mm_h": 0.0,
-              "precipitation_probability_pct": 0.0,
-              "wind_speed_kmh": 4.4,
-              "wind_gusts_kmh": 18.4,
-              "temperature_c": 12.3
-            },
-            "factors": [],
-            "raw_total_adjustment_pct": 0,
-            "applied_adjustment_pct": 0.0,
-            "maximum_penalty_pct": -2.0,
-            "method": "conservative_proportional_probability_penalty",
-            "collection_stage": "J-1",
-            "retrieved_at_utc": "2026-12-27T12:50:13.878738+00:00",
-            "forecast_time_utc": "2026-12-28T18:00:00+00:00",
-            "location_status": "verified",
-            "provider": "Open-Meteo",
-            "calibration_status": "experimental_not_calibrated"
-          }
-        }
-      },
-      "adjustment_order": [
-        "rest",
-        "weather"
-      ],
-      "calibration_status": "experimental_not_calibrated"
-    },
-    "m_4ev6zi": {
-      "match_id": "m_4ev6zi",
-      "match_category": "future",
-      "current_season": true,
-      "competition_slug": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-28T20:45:00Z",
-      "home_team": "FC Porto",
-      "away_team": "Nacional",
-      "source_engine": "historical_v3",
-      "source_lambdas": {
-        "lambda_home": 2.5071,
-        "lambda_away": 0.6074,
-        "lambda_total": 3.1146
-      },
-      "status": "available",
-      "lambda_home": 2.5071,
-      "lambda_away": 0.6074,
-      "lambda_total": 3.1146,
-      "markets": {
-        "o15": {
-          "status": "available",
-          "market": "over_1_5",
-          "probability_yes": 85.82,
-          "probability_no": 14.18,
-          "threshold_pct": 70.0,
-          "selection": "OUI",
-          "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 81.73,
-          "rest_adjustment": {
-            "status": "available",
-            "teams": {
-              "home": {
-                "rest_hours": 168.0,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              },
-              "away": {
-                "rest_hours": 197.25,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              }
-            },
-            "raw_total_adjustment_pct": 6.0,
-            "applied_adjustment_pct": 5.0,
-            "limits_pct": {
-              "minimum": -12.0,
-              "maximum": 5.0
-            },
-            "method": "proportional_probability_adjustment_before_selection",
-            "measurement_basis": "hours_between_previous_and_target_kickoffs"
-          },
-          "probability_yes_before_weather_adjustment": 85.82,
-          "weather_adjustment": {
-            "status": "available",
-            "signals": {
-              "precipitation_mm_h": 0.0,
-              "precipitation_probability_pct": 0.0,
-              "wind_speed_kmh": 4.1,
-              "wind_gusts_kmh": 10.4,
-              "temperature_c": 11.3
-            },
-            "factors": [],
-            "raw_total_adjustment_pct": 0,
-            "applied_adjustment_pct": 0.0,
-            "maximum_penalty_pct": -2.0,
-            "method": "conservative_proportional_probability_penalty",
-            "collection_stage": "J-1",
-            "retrieved_at_utc": "2026-12-27T12:50:13.881418+00:00",
-            "forecast_time_utc": "2026-12-28T20:00:00+00:00",
-            "location_status": "verified",
-            "provider": "Open-Meteo",
-            "calibration_status": "experimental_not_calibrated"
-          }
-        },
-        "o25": {
-          "status": "available",
-          "market": "over_2_5",
-          "probability_yes": 63.21,
-          "probability_no": 36.79,
-          "threshold_pct": 70.0,
-          "selection": "NEUTRE",
-          "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 60.2,
-          "rest_adjustment": {
-            "status": "available",
-            "teams": {
-              "home": {
-                "rest_hours": 168.0,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              },
-              "away": {
-                "rest_hours": 197.25,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              }
-            },
-            "raw_total_adjustment_pct": 6.0,
-            "applied_adjustment_pct": 5.0,
-            "limits_pct": {
-              "minimum": -12.0,
-              "maximum": 5.0
-            },
-            "method": "proportional_probability_adjustment_before_selection",
-            "measurement_basis": "hours_between_previous_and_target_kickoffs"
-          },
-          "probability_yes_before_weather_adjustment": 63.21,
-          "weather_adjustment": {
-            "status": "available",
-            "signals": {
-              "precipitation_mm_h": 0.0,
-              "precipitation_probability_pct": 0.0,
-              "wind_speed_kmh": 4.1,
-              "wind_gusts_kmh": 10.4,
-              "temperature_c": 11.3
-            },
-            "factors": [],
-            "raw_total_adjustment_pct": 0,
-            "applied_adjustment_pct": 0.0,
-            "maximum_penalty_pct": -2.0,
-            "method": "conservative_proportional_probability_penalty",
-            "collection_stage": "J-1",
-            "retrieved_at_utc": "2026-12-27T12:50:13.881418+00:00",
-            "forecast_time_utc": "2026-12-28T20:00:00+00:00",
-            "location_status": "verified",
-            "provider": "Open-Meteo",
-            "calibration_status": "experimental_not_calibrated"
-          }
-        },
-        "btts": {
-          "status": "available",
-          "market": "btts",
-          "probability_yes": 43.9,
-          "probability_no": 56.1,
-          "threshold_pct": 65.0,
-          "selection": "NEUTRE",
-          "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 41.81,
-          "rest_adjustment": {
-            "status": "available",
-            "teams": {
-              "home": {
-                "rest_hours": 168.0,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              },
-              "away": {
-                "rest_hours": 197.25,
-                "adjustment_pct": 3.0,
-                "status": "available"
-              }
-            },
-            "raw_total_adjustment_pct": 6.0,
-            "applied_adjustment_pct": 5.0,
-            "limits_pct": {
-              "minimum": -12.0,
-              "maximum": 5.0
-            },
-            "method": "proportional_probability_adjustment_before_selection",
-            "measurement_basis": "hours_between_previous_and_target_kickoffs"
-          },
-          "probability_yes_before_weather_adjustment": 43.9,
-          "weather_adjustment": {
-            "status": "available",
-            "signals": {
-              "precipitation_mm_h": 0.0,
-              "precipitation_probability_pct": 0.0,
-              "wind_speed_kmh": 4.1,
-              "wind_gusts_kmh": 10.4,
-              "temperature_c": 11.3
-            },
-            "factors": [],
-            "raw_total_adjustment_pct": 0,
-            "applied_adjustment_pct": 0.0,
-            "maximum_penalty_pct": -2.0,
-            "method": "conservative_proportional_probability_penalty",
-            "collection_stage": "J-1",
-            "retrieved_at_utc": "2026-12-27T12:50:13.881418+00:00",
-            "forecast_time_utc": "2026-12-28T20:00:00+00:00",
             "location_status": "verified",
             "provider": "Open-Meteo",
             "calibration_status": "experimental_not_calibrated"
@@ -13301,7 +12725,7 @@
                 "status": "available"
               },
               "away": {
-                "rest_hours": 362.25,
+                "rest_hours": 170.25,
                 "adjustment_pct": 3.0,
                 "status": "available"
               }
@@ -13356,7 +12780,7 @@
                 "status": "available"
               },
               "away": {
-                "rest_hours": 362.25,
+                "rest_hours": 170.25,
                 "adjustment_pct": 3.0,
                 "status": "available"
               }
@@ -13411,7 +12835,7 @@
                 "status": "available"
               },
               "away": {
-                "rest_hours": 362.25,
+                "rest_hours": 170.25,
                 "adjustment_pct": 3.0,
                 "status": "available"
               }
@@ -20531,7 +19955,7 @@
                 "status": "available"
               },
               "away": {
-                "rest_hours": 501.5,
+                "rest_hours": 309.5,
                 "adjustment_pct": 3.0,
                 "status": "available"
               }
@@ -20573,7 +19997,7 @@
                 "status": "available"
               },
               "away": {
-                "rest_hours": 501.5,
+                "rest_hours": 309.5,
                 "adjustment_pct": 3.0,
                 "status": "available"
               }
@@ -20615,7 +20039,7 @@
                 "status": "available"
               },
               "away": {
-                "rest_hours": 501.5,
+                "rest_hours": 309.5,
                 "adjustment_pct": 3.0,
                 "status": "available"
               }
@@ -20679,12 +20103,12 @@
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 504.0,
+                "rest_hours": 306.75,
                 "adjustment_pct": 3.0,
                 "status": "available"
               },
               "away": {
-                "rest_hours": 525.5,
+                "rest_hours": 308.75,
                 "adjustment_pct": 3.0,
                 "status": "available"
               }
@@ -20721,12 +20145,12 @@
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 504.0,
+                "rest_hours": 306.75,
                 "adjustment_pct": 3.0,
                 "status": "available"
               },
               "away": {
-                "rest_hours": 525.5,
+                "rest_hours": 308.75,
                 "adjustment_pct": 3.0,
                 "status": "available"
               }
@@ -20763,12 +20187,12 @@
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 504.0,
+                "rest_hours": 306.75,
                 "adjustment_pct": 3.0,
                 "status": "available"
               },
               "away": {
-                "rest_hours": 525.5,
+                "rest_hours": 308.75,
                 "adjustment_pct": 3.0,
                 "status": "available"
               }
@@ -20832,7 +20256,7 @@
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 525.5,
+                "rest_hours": 311.25,
                 "adjustment_pct": 3.0,
                 "status": "available"
               },
@@ -20874,7 +20298,7 @@
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 525.5,
+                "rest_hours": 311.25,
                 "adjustment_pct": 3.0,
                 "status": "available"
               },
@@ -20916,7 +20340,7 @@
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 525.5,
+                "rest_hours": 311.25,
                 "adjustment_pct": 3.0,
                 "status": "available"
               },
@@ -21291,12 +20715,12 @@
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 457.75,
+                "rest_hours": 314.5,
                 "adjustment_pct": 3.0,
                 "status": "available"
               },
               "away": {
-                "rest_hours": 479.75,
+                "rest_hours": 311.75,
                 "adjustment_pct": 3.0,
                 "status": "available"
               }
@@ -21333,12 +20757,12 @@
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 457.75,
+                "rest_hours": 314.5,
                 "adjustment_pct": 3.0,
                 "status": "available"
               },
               "away": {
-                "rest_hours": 479.75,
+                "rest_hours": 311.75,
                 "adjustment_pct": 3.0,
                 "status": "available"
               }
@@ -21375,12 +20799,12 @@
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 457.75,
+                "rest_hours": 314.5,
                 "adjustment_pct": 3.0,
                 "status": "available"
               },
               "away": {
-                "rest_hours": 479.75,
+                "rest_hours": 311.75,
                 "adjustment_pct": 3.0,
                 "status": "available"
               }
@@ -21410,12 +20834,777 @@
         "weather"
       ],
       "calibration_status": "experimental_not_calibrated"
+    },
+    "m_4AXPmw": {
+      "match_id": "m_4AXPmw",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-11T20:00:00Z",
+      "home_team": "Sevilla",
+      "away_team": "Celta Vigo",
+      "source_engine": "historical_v3",
+      "source_lambdas": {
+        "lambda_home": 2.9797,
+        "lambda_away": 0.1777,
+        "lambda_total": 3.1574
+      },
+      "status": "available",
+      "lambda_home": 2.9797,
+      "lambda_away": 0.1777,
+      "lambda_total": 3.1574,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 86.44,
+          "probability_no": 13.56,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 82.32,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 559.0,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 532.75,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 86.44,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 64.17,
+          "probability_no": 35.83,
+          "threshold_pct": 70.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 61.11,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 559.0,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 532.75,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 64.17,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 16.22,
+          "probability_no": 83.78,
+          "threshold_pct": 65.0,
+          "selection": "NON",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 15.45,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 559.0,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 532.75,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 16.22,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_38VvFg": {
+      "match_id": "m_38VvFg",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-11T17:30:00Z",
+      "home_team": "Cagliari",
+      "away_team": "Sassuolo",
+      "source_engine": "historical_v3",
+      "source_lambdas": {
+        "lambda_home": 0.4709,
+        "lambda_away": 0.471,
+        "lambda_total": 0.9419
+      },
+      "status": "available",
+      "lambda_home": 0.4709,
+      "lambda_away": 0.471,
+      "lambda_total": 0.9419,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 25.5,
+          "probability_no": 74.5,
+          "threshold_pct": 70.0,
+          "selection": "NON",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 24.29,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 531.5,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 555.5,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 25.5,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 7.34,
+          "probability_no": 92.66,
+          "threshold_pct": 70.0,
+          "selection": "NON",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 6.99,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 531.5,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 555.5,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 7.34,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 14.82,
+          "probability_no": 85.18,
+          "threshold_pct": 65.0,
+          "selection": "NON",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 14.11,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 531.5,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 555.5,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 14.82,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_0psGQX": {
+      "match_id": "m_0psGQX",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-11T19:45:00Z",
+      "home_team": "Udinese",
+      "away_team": "Napoli",
+      "source_engine": "historical_v3",
+      "source_lambdas": {
+        "lambda_home": 0.7661,
+        "lambda_away": 1.8798,
+        "lambda_total": 2.6459
+      },
+      "status": "available",
+      "lambda_home": 0.7661,
+      "lambda_away": 1.8798,
+      "lambda_total": 2.6459,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 77.85,
+          "probability_no": 22.15,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 74.14,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 530.75,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 528.0,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 77.85,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 51.77,
+          "probability_no": 48.23,
+          "threshold_pct": 70.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 49.3,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 530.75,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 528.0,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 51.77,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 47.62,
+          "probability_no": 52.38,
+          "threshold_pct": 65.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 45.35,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 530.75,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 528.0,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 47.62,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_4clwli": {
+      "match_id": "m_4clwli",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-11T18:45:00Z",
+      "home_team": "Famalicão",
+      "away_team": "Vitória de Guimarães",
+      "source_engine": "historical_v3",
+      "source_lambdas": {
+        "lambda_home": 1.271,
+        "lambda_away": 0.5516,
+        "lambda_total": 1.8227
+      },
+      "status": "available",
+      "lambda_home": 1.271,
+      "lambda_away": 0.5516,
+      "lambda_total": 1.8227,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 57.11,
+          "probability_no": 42.89,
+          "threshold_pct": 70.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 54.39,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 502.0,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 526.25,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 57.11,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 28.92,
+          "probability_no": 71.08,
+          "threshold_pct": 70.0,
+          "selection": "NON",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 27.54,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 502.0,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 526.25,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 28.92,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 32.02,
+          "probability_no": 67.98,
+          "threshold_pct": 65.0,
+          "selection": "NON",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 30.5,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 502.0,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 526.25,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 32.02,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_0Cr6lT": {
+      "match_id": "m_0Cr6lT",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-11T20:15:00Z",
+      "home_team": "Estrela da Amadora",
+      "away_team": "Estoril",
+      "source_engine": "historical_v3",
+      "source_lambdas": {
+        "lambda_home": 1.4599,
+        "lambda_away": 0.7632,
+        "lambda_total": 2.2231
+      },
+      "status": "available",
+      "lambda_home": 1.4599,
+      "lambda_away": 0.7632,
+      "lambda_total": 2.2231,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 68.36,
+          "probability_no": 31.64,
+          "threshold_pct": 70.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 65.1,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 364.75,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 479.5,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 68.36,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 40.27,
+          "probability_no": 59.73,
+          "threshold_pct": 70.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 38.35,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 364.75,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 479.5,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 40.27,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 43.03,
+          "probability_no": 56.97,
+          "threshold_pct": 65.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 40.98,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 364.75,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 479.5,
+                "adjustment_pct": 3.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 6.0,
+            "applied_adjustment_pct": 5.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 5.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 43.03,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
     }
   },
   "quality": {
-    "available": 120,
+    "available": 122,
     "unavailable": 0,
-    "future": 120,
+    "future": 122,
     "historical": 0
   }
 }

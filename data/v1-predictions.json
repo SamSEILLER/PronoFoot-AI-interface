@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine": "v1",
-  "generated_at_utc": "2026-12-29T01:52:28.311418Z",
+  "generated_at_utc": "2026-12-29T07:20:26.653675Z",
   "description": "Source unique V1 : sorties spécialisées O1.5, O2.5 et BTTS, ainsi que les snapshots historiques et les scores réels V1. Les payloads de marché sont conservés sans recalcul.",
   "markets": {
     "over_1_5": {
@@ -9,7 +9,7 @@
       "engine": "O15 V1",
       "model": "historical_same_competition_season_venue_frequency_v1",
       "market": "over_1_5",
-      "generated_at_utc": "2026-12-29T01:52:21.857666Z",
+      "generated_at_utc": "2026-12-29T07:20:21.396066Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 70.0,
@@ -1057,6 +1057,43 @@
           "metric_type": "historical_frequency_not_prediction_probability",
           "calibration_status": "not_applicable_no_probability_model",
           "history_cutoff_exclusive_utc": "2027-01-10T20:00:00Z",
+          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+        },
+        "m_4AXPmw": {
+          "match_id": "m_4AXPmw",
+          "competition_slug": "es-la-liga",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T20:00:00Z",
+          "home_team": "Sevilla",
+          "away_team": "Celta Vigo",
+          "market": "over_1_5",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "over_1_5_count": 7,
+              "matches_count": 9,
+              "sample_limit": 10,
+              "frequency_pct": 77.78
+            },
+            "away_team_away": {
+              "venue": "away",
+              "over_1_5_count": 5,
+              "matches_count": 8,
+              "sample_limit": 10,
+              "frequency_pct": 62.5
+            },
+            "combined_mean_pct": 70.14
+          },
+          "selection_threshold_pct": 70.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "candidate",
+          "selection_verdict": "yes",
+          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
+          "selection_rule": "combined_mean_gte_threshold",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T20:00:00Z",
           "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
         },
         "m_0EOsXz": {
@@ -3871,6 +3908,80 @@
           "history_cutoff_exclusive_utc": "2027-01-10T19:45:00Z",
           "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
         },
+        "m_38VvFg": {
+          "match_id": "m_38VvFg",
+          "competition_slug": "it-serie-a",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T17:30:00Z",
+          "home_team": "Cagliari",
+          "away_team": "Sassuolo",
+          "market": "over_1_5",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "over_1_5_count": 2,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 28.57
+            },
+            "away_team_away": {
+              "venue": "away",
+              "over_1_5_count": 7,
+              "matches_count": 8,
+              "sample_limit": 10,
+              "frequency_pct": 87.5
+            },
+            "combined_mean_pct": 58.03
+          },
+          "selection_threshold_pct": 70.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "below_threshold",
+          "selection_verdict": "neutral",
+          "selection_reason": "La moyenne est comprise entre 50 % inclus et 70 % exclu : NEUTRE.",
+          "selection_rule": "combined_mean_between_thresholds_neutral",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T17:30:00Z",
+          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+        },
+        "m_0psGQX": {
+          "match_id": "m_0psGQX",
+          "competition_slug": "it-serie-a",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T19:45:00Z",
+          "home_team": "Udinese",
+          "away_team": "Napoli",
+          "market": "over_1_5",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "over_1_5_count": 6,
+              "matches_count": 8,
+              "sample_limit": 10,
+              "frequency_pct": 75.0
+            },
+            "away_team_away": {
+              "venue": "away",
+              "over_1_5_count": 6,
+              "matches_count": 8,
+              "sample_limit": 10,
+              "frequency_pct": 75.0
+            },
+            "combined_mean_pct": 75.0
+          },
+          "selection_threshold_pct": 70.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "candidate",
+          "selection_verdict": "yes",
+          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
+          "selection_rule": "combined_mean_gte_threshold",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T19:45:00Z",
+          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+        },
         "m_1rktX3": {
           "match_id": "m_1rktX3",
           "competition_slug": "pt-primeira-liga",
@@ -4351,32 +4462,106 @@
           "calibration_status": "not_applicable_no_probability_model",
           "history_cutoff_exclusive_utc": "2027-01-10T20:30:00Z",
           "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+        },
+        "m_4clwli": {
+          "match_id": "m_4clwli",
+          "competition_slug": "pt-primeira-liga",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T18:45:00Z",
+          "home_team": "Famalicão",
+          "away_team": "Vitória de Guimarães",
+          "market": "over_1_5",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "over_1_5_count": 5,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 71.43
+            },
+            "away_team_away": {
+              "venue": "away",
+              "over_1_5_count": 4,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 57.14
+            },
+            "combined_mean_pct": 64.28
+          },
+          "selection_threshold_pct": 70.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "below_threshold",
+          "selection_verdict": "neutral",
+          "selection_reason": "La moyenne est comprise entre 50 % inclus et 70 % exclu : NEUTRE.",
+          "selection_rule": "combined_mean_between_thresholds_neutral",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T18:45:00Z",
+          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+        },
+        "m_0Cr6lT": {
+          "match_id": "m_0Cr6lT",
+          "competition_slug": "pt-primeira-liga",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T20:15:00Z",
+          "home_team": "Estrela da Amadora",
+          "away_team": "Estoril",
+          "market": "over_1_5",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "over_1_5_count": 6,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 85.71
+            },
+            "away_team_away": {
+              "venue": "away",
+              "over_1_5_count": 6,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 85.71
+            },
+            "combined_mean_pct": 85.71
+          },
+          "selection_threshold_pct": 70.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "candidate",
+          "selection_verdict": "yes",
+          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
+          "selection_rule": "combined_mean_gte_threshold",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T20:15:00Z",
+          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
         }
       },
       "quality": {
-        "fixtures_received": 117,
-        "fixtures_evaluated": 117,
-        "selection_candidates": 99,
-        "below_threshold": 18,
+        "fixtures_received": 122,
+        "fixtures_evaluated": 122,
+        "selection_candidates": 102,
+        "below_threshold": 20,
         "selection_no_verdicts": 0,
-        "selection_neutral_verdicts": 18,
+        "selection_neutral_verdicts": 20,
         "insufficient_history": 0,
         "invalid_fixtures": 0
       },
       "history_quality": {
         "files_read": 12,
-        "records_scanned": 9938,
-        "finished_valid_matches": 9934,
+        "records_scanned": 9941,
+        "finished_valid_matches": 9937,
         "invalid_or_unfinished": 4,
         "duplicates": 0,
         "files_missing": 0
       },
       "fixture_quality": {
         "files_read": 12,
-        "records_scanned": 120,
-        "fixtures_loaded": 117,
+        "records_scanned": 122,
+        "fixtures_loaded": 122,
         "invalid_fixtures": 0,
-        "finished_or_past": 3,
+        "finished_or_past": 0,
         "duplicates": 0,
         "files_missing": 0
       }
@@ -4386,7 +4571,7 @@
       "engine": "O25 V1",
       "model": "historical_same_competition_season_venue_frequency_v1",
       "market": "over_2_5",
-      "generated_at_utc": "2026-12-29T01:52:22.135086Z",
+      "generated_at_utc": "2026-12-29T07:20:21.632174Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 70.0,
@@ -5434,6 +5619,43 @@
           "metric_type": "historical_frequency_not_prediction_probability",
           "calibration_status": "not_applicable_no_probability_model",
           "history_cutoff_exclusive_utc": "2027-01-10T20:00:00Z",
+          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+        },
+        "m_4AXPmw": {
+          "match_id": "m_4AXPmw",
+          "competition_slug": "es-la-liga",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T20:00:00Z",
+          "home_team": "Sevilla",
+          "away_team": "Celta Vigo",
+          "market": "over_2_5",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "over_2_5_count": 5,
+              "matches_count": 9,
+              "sample_limit": 10,
+              "frequency_pct": 55.56
+            },
+            "away_team_away": {
+              "venue": "away",
+              "over_2_5_count": 3,
+              "matches_count": 8,
+              "sample_limit": 10,
+              "frequency_pct": 37.5
+            },
+            "combined_mean_pct": 46.53
+          },
+          "selection_threshold_pct": 70.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "below_threshold",
+          "selection_verdict": "no",
+          "selection_reason": "La moyenne des deux fréquences historiques est strictement inférieure au seuil NON de 50 %.",
+          "selection_rule": "combined_mean_lt_no_threshold",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T20:00:00Z",
           "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
         },
         "m_0EOsXz": {
@@ -8248,6 +8470,80 @@
           "history_cutoff_exclusive_utc": "2027-01-10T19:45:00Z",
           "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
         },
+        "m_38VvFg": {
+          "match_id": "m_38VvFg",
+          "competition_slug": "it-serie-a",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T17:30:00Z",
+          "home_team": "Cagliari",
+          "away_team": "Sassuolo",
+          "market": "over_2_5",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "over_2_5_count": 0,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 0.0
+            },
+            "away_team_away": {
+              "venue": "away",
+              "over_2_5_count": 6,
+              "matches_count": 8,
+              "sample_limit": 10,
+              "frequency_pct": 75.0
+            },
+            "combined_mean_pct": 37.5
+          },
+          "selection_threshold_pct": 70.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "below_threshold",
+          "selection_verdict": "no",
+          "selection_reason": "La moyenne des deux fréquences historiques est strictement inférieure au seuil NON de 50 %.",
+          "selection_rule": "combined_mean_lt_no_threshold",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T17:30:00Z",
+          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+        },
+        "m_0psGQX": {
+          "match_id": "m_0psGQX",
+          "competition_slug": "it-serie-a",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T19:45:00Z",
+          "home_team": "Udinese",
+          "away_team": "Napoli",
+          "market": "over_2_5",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "over_2_5_count": 4,
+              "matches_count": 8,
+              "sample_limit": 10,
+              "frequency_pct": 50.0
+            },
+            "away_team_away": {
+              "venue": "away",
+              "over_2_5_count": 3,
+              "matches_count": 8,
+              "sample_limit": 10,
+              "frequency_pct": 37.5
+            },
+            "combined_mean_pct": 43.75
+          },
+          "selection_threshold_pct": 70.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "below_threshold",
+          "selection_verdict": "no",
+          "selection_reason": "La moyenne des deux fréquences historiques est strictement inférieure au seuil NON de 50 %.",
+          "selection_rule": "combined_mean_lt_no_threshold",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T19:45:00Z",
+          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+        },
         "m_1rktX3": {
           "match_id": "m_1rktX3",
           "competition_slug": "pt-primeira-liga",
@@ -8728,32 +9024,106 @@
           "calibration_status": "not_applicable_no_probability_model",
           "history_cutoff_exclusive_utc": "2027-01-10T20:30:00Z",
           "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+        },
+        "m_4clwli": {
+          "match_id": "m_4clwli",
+          "competition_slug": "pt-primeira-liga",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T18:45:00Z",
+          "home_team": "Famalicão",
+          "away_team": "Vitória de Guimarães",
+          "market": "over_2_5",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "over_2_5_count": 4,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 57.14
+            },
+            "away_team_away": {
+              "venue": "away",
+              "over_2_5_count": 2,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 28.57
+            },
+            "combined_mean_pct": 42.86
+          },
+          "selection_threshold_pct": 70.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "below_threshold",
+          "selection_verdict": "no",
+          "selection_reason": "La moyenne des deux fréquences historiques est strictement inférieure au seuil NON de 50 %.",
+          "selection_rule": "combined_mean_lt_no_threshold",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T18:45:00Z",
+          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+        },
+        "m_0Cr6lT": {
+          "match_id": "m_0Cr6lT",
+          "competition_slug": "pt-primeira-liga",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T20:15:00Z",
+          "home_team": "Estrela da Amadora",
+          "away_team": "Estoril",
+          "market": "over_2_5",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "over_2_5_count": 3,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 42.86
+            },
+            "away_team_away": {
+              "venue": "away",
+              "over_2_5_count": 5,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 71.43
+            },
+            "combined_mean_pct": 57.15
+          },
+          "selection_threshold_pct": 70.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "below_threshold",
+          "selection_verdict": "neutral",
+          "selection_reason": "La moyenne est comprise entre 50 % inclus et 70 % exclu : NEUTRE.",
+          "selection_rule": "combined_mean_between_thresholds_neutral",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T20:15:00Z",
+          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
         }
       },
       "quality": {
-        "fixtures_received": 117,
-        "fixtures_evaluated": 117,
+        "fixtures_received": 122,
+        "fixtures_evaluated": 122,
         "selection_candidates": 24,
-        "below_threshold": 93,
-        "selection_no_verdicts": 30,
-        "selection_neutral_verdicts": 63,
+        "below_threshold": 98,
+        "selection_no_verdicts": 34,
+        "selection_neutral_verdicts": 64,
         "insufficient_history": 0,
         "invalid_fixtures": 0
       },
       "history_quality": {
         "files_read": 12,
-        "records_scanned": 9938,
-        "finished_valid_matches": 9934,
+        "records_scanned": 9941,
+        "finished_valid_matches": 9937,
         "invalid_or_unfinished": 4,
         "duplicates": 0,
         "files_missing": 0
       },
       "fixture_quality": {
         "files_read": 12,
-        "records_scanned": 120,
-        "fixtures_loaded": 117,
+        "records_scanned": 122,
+        "fixtures_loaded": 122,
         "invalid_fixtures": 0,
-        "finished_or_past": 3,
+        "finished_or_past": 0,
         "duplicates": 0,
         "files_missing": 0
       }
@@ -8763,7 +9133,7 @@
       "engine": "BTTS V1",
       "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
       "market": "team_to_score",
-      "generated_at_utc": "2026-12-29T01:52:23.951115Z",
+      "generated_at_utc": "2026-12-29T07:20:23.117478Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 65.0,
@@ -9838,6 +10208,44 @@
           "metric_type": "historical_frequency_not_prediction_probability",
           "calibration_status": "not_applicable_no_probability_model",
           "history_cutoff_exclusive_utc": "2027-01-10T20:00:00Z",
+          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
+          "history_sample_limit": 10
+        },
+        "m_4AXPmw": {
+          "match_id": "m_4AXPmw",
+          "competition_slug": "es-la-liga",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T20:00:00Z",
+          "home_team": "Sevilla",
+          "away_team": "Celta Vigo",
+          "market": "team_to_score",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "team_scored_count": 8,
+              "matches_count": 9,
+              "sample_limit": 10,
+              "frequency_pct": 88.89
+            },
+            "away_team_away": {
+              "venue": "away",
+              "team_scored_count": 4,
+              "matches_count": 8,
+              "sample_limit": 10,
+              "frequency_pct": 50.0
+            },
+            "combined_mean_pct": 69.44
+          },
+          "selection_threshold_pct": 65.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "candidate",
+          "selection_verdict": "yes",
+          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 65 %.",
+          "selection_rule": "combined_mean_gte_threshold",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T20:00:00Z",
           "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
           "history_sample_limit": 10
         },
@@ -12729,6 +13137,82 @@
           "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
           "history_sample_limit": 10
         },
+        "m_38VvFg": {
+          "match_id": "m_38VvFg",
+          "competition_slug": "it-serie-a",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T17:30:00Z",
+          "home_team": "Cagliari",
+          "away_team": "Sassuolo",
+          "market": "team_to_score",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "team_scored_count": 3,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 42.86
+            },
+            "away_team_away": {
+              "venue": "away",
+              "team_scored_count": 6,
+              "matches_count": 8,
+              "sample_limit": 10,
+              "frequency_pct": 75.0
+            },
+            "combined_mean_pct": 58.93
+          },
+          "selection_threshold_pct": 65.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "below_threshold",
+          "selection_verdict": "neutral",
+          "selection_reason": "La moyenne est comprise entre 50 % inclus et 65 % exclu : NEUTRE.",
+          "selection_rule": "combined_mean_between_thresholds_neutral",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T17:30:00Z",
+          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
+          "history_sample_limit": 10
+        },
+        "m_0psGQX": {
+          "match_id": "m_0psGQX",
+          "competition_slug": "it-serie-a",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T19:45:00Z",
+          "home_team": "Udinese",
+          "away_team": "Napoli",
+          "market": "team_to_score",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "team_scored_count": 5,
+              "matches_count": 8,
+              "sample_limit": 10,
+              "frequency_pct": 62.5
+            },
+            "away_team_away": {
+              "venue": "away",
+              "team_scored_count": 5,
+              "matches_count": 8,
+              "sample_limit": 10,
+              "frequency_pct": 62.5
+            },
+            "combined_mean_pct": 62.5
+          },
+          "selection_threshold_pct": 65.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "below_threshold",
+          "selection_verdict": "neutral",
+          "selection_reason": "La moyenne est comprise entre 50 % inclus et 65 % exclu : NEUTRE.",
+          "selection_rule": "combined_mean_between_thresholds_neutral",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T19:45:00Z",
+          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
+          "history_sample_limit": 10
+        },
         "m_1rktX3": {
           "match_id": "m_1rktX3",
           "competition_slug": "pt-primeira-liga",
@@ -13222,32 +13706,108 @@
           "history_cutoff_exclusive_utc": "2027-01-10T20:30:00Z",
           "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
           "history_sample_limit": 10
+        },
+        "m_4clwli": {
+          "match_id": "m_4clwli",
+          "competition_slug": "pt-primeira-liga",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T18:45:00Z",
+          "home_team": "Famalicão",
+          "away_team": "Vitória de Guimarães",
+          "market": "team_to_score",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "team_scored_count": 6,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 85.71
+            },
+            "away_team_away": {
+              "venue": "away",
+              "team_scored_count": 3,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 42.86
+            },
+            "combined_mean_pct": 64.28
+          },
+          "selection_threshold_pct": 65.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "below_threshold",
+          "selection_verdict": "neutral",
+          "selection_reason": "La moyenne est comprise entre 50 % inclus et 65 % exclu : NEUTRE.",
+          "selection_rule": "combined_mean_between_thresholds_neutral",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T18:45:00Z",
+          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
+          "history_sample_limit": 10
+        },
+        "m_0Cr6lT": {
+          "match_id": "m_0Cr6lT",
+          "competition_slug": "pt-primeira-liga",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-11T20:15:00Z",
+          "home_team": "Estrela da Amadora",
+          "away_team": "Estoril",
+          "market": "team_to_score",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "team_scored_count": 5,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 71.43
+            },
+            "away_team_away": {
+              "venue": "away",
+              "team_scored_count": 4,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 57.14
+            },
+            "combined_mean_pct": 64.28
+          },
+          "selection_threshold_pct": 65.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "below_threshold",
+          "selection_verdict": "neutral",
+          "selection_reason": "La moyenne est comprise entre 50 % inclus et 65 % exclu : NEUTRE.",
+          "selection_rule": "combined_mean_between_thresholds_neutral",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-11T20:15:00Z",
+          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
+          "history_sample_limit": 10
         }
       },
       "quality": {
-        "fixtures_received": 117,
-        "fixtures_evaluated": 117,
-        "selection_candidates": 94,
-        "below_threshold": 23,
+        "fixtures_received": 122,
+        "fixtures_evaluated": 122,
+        "selection_candidates": 95,
+        "below_threshold": 27,
         "selection_no_verdicts": 6,
-        "selection_neutral_verdicts": 17,
+        "selection_neutral_verdicts": 21,
         "insufficient_history": 0,
         "invalid_fixtures": 0
       },
       "history_quality": {
         "files_read": 12,
-        "records_scanned": 9938,
-        "finished_valid_matches": 9934,
+        "records_scanned": 9941,
+        "finished_valid_matches": 9937,
         "invalid_or_unfinished": 4,
         "duplicates": 0,
         "files_missing": 0
       },
       "fixture_quality": {
         "files_read": 12,
-        "records_scanned": 120,
-        "fixtures_loaded": 117,
+        "records_scanned": 122,
+        "fixtures_loaded": 122,
         "invalid_fixtures": 0,
-        "finished_or_past": 3,
+        "finished_or_past": 0,
         "duplicates": 0,
         "files_missing": 0
       }
@@ -85614,8 +86174,11 @@
       "home_team": "Marítimo",
       "away_team": "Braga",
       "historical": true,
-      "current_season": null,
-      "actual": null,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 2
+      },
       "engines": {
         "v1": {
           "prediction": null,
@@ -85632,8 +86195,11 @@
       "home_team": "Gil Vicente",
       "away_team": "Arouca",
       "historical": true,
-      "current_season": null,
-      "actual": null,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1
+      },
       "engines": {
         "v1": {
           "prediction": null,
@@ -85650,8 +86216,11 @@
       "home_team": "FC Porto",
       "away_team": "Nacional",
       "historical": true,
-      "current_season": null,
-      "actual": null,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 1
+      },
       "engines": {
         "v1": {
           "prediction": null,
@@ -87765,12 +88334,102 @@
           "reason": "missing_team_ids_or_season"
         }
       }
+    },
+    {
+      "match_id": "m_38VvFg",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-11T17:30:00Z",
+      "home_team": "Cagliari",
+      "away_team": "Sassuolo",
+      "historical": false,
+      "current_season": null,
+      "actual": null,
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      }
+    },
+    {
+      "match_id": "m_4clwli",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-11T18:45:00Z",
+      "home_team": "Famalicão",
+      "away_team": "Vitória de Guimarães",
+      "historical": false,
+      "current_season": null,
+      "actual": null,
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      }
+    },
+    {
+      "match_id": "m_0psGQX",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-11T19:45:00Z",
+      "home_team": "Udinese",
+      "away_team": "Napoli",
+      "historical": false,
+      "current_season": null,
+      "actual": null,
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      }
+    },
+    {
+      "match_id": "m_4AXPmw",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-11T20:00:00Z",
+      "home_team": "Sevilla",
+      "away_team": "Celta Vigo",
+      "historical": false,
+      "current_season": null,
+      "actual": null,
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      }
+    },
+    {
+      "match_id": "m_0Cr6lT",
+      "competition": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-11T20:15:00Z",
+      "home_team": "Estrela da Amadora",
+      "away_team": "Estoril",
+      "historical": false,
+      "current_season": null,
+      "actual": null,
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      }
     }
   ],
   "counts": {
-    "market_matches": 117,
-    "indexed_v1_matches": 2432,
+    "market_matches": 122,
+    "indexed_v1_matches": 2437,
     "historical_matches": 2315,
-    "future_matches": 117
+    "future_matches": 122
   }
 }
