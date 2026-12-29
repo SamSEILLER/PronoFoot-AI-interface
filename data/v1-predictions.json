@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine": "v1",
-  "generated_at_utc": "2026-12-29T18:42:54.521631Z",
+  "generated_at_utc": "2026-12-29T18:49:46.167663Z",
   "description": "Source unique V1 : sorties spécialisées O1.5, O2.5 et BTTS, ainsi que les snapshots historiques et les scores réels V1. Les payloads de marché sont conservés sans recalcul.",
   "markets": {
     "over_1_5": {
@@ -9,7 +9,7 @@
       "engine": "O15 V1",
       "model": "historical_same_competition_season_venue_frequency_v1",
       "market": "over_1_5",
-      "generated_at_utc": "2026-12-29T18:42:48.142109Z",
+      "generated_at_utc": "2026-12-29T18:49:41.203011Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 70.0,
@@ -3982,43 +3982,6 @@
           "history_cutoff_exclusive_utc": "2027-01-11T19:45:00Z",
           "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
         },
-        "m_1rktX3": {
-          "match_id": "m_1rktX3",
-          "competition_slug": "pt-primeira-liga",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-29T18:45:00Z",
-          "home_team": "Casa Pia AC",
-          "away_team": "Famalicão",
-          "market": "over_1_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_1_5_count": 4,
-              "matches_count": 7,
-              "sample_limit": 10,
-              "frequency_pct": 57.14
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_1_5_count": 6,
-              "matches_count": 7,
-              "sample_limit": 10,
-              "frequency_pct": 85.71
-            },
-            "combined_mean_pct": 71.42
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-29T18:45:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
         "m_3uE8H1": {
           "match_id": "m_3uE8H1",
           "competition_slug": "pt-primeira-liga",
@@ -4539,9 +4502,9 @@
         }
       },
       "quality": {
-        "fixtures_received": 122,
-        "fixtures_evaluated": 122,
-        "selection_candidates": 102,
+        "fixtures_received": 121,
+        "fixtures_evaluated": 121,
+        "selection_candidates": 101,
         "below_threshold": 20,
         "selection_no_verdicts": 0,
         "selection_neutral_verdicts": 20,
@@ -4559,9 +4522,9 @@
       "fixture_quality": {
         "files_read": 12,
         "records_scanned": 122,
-        "fixtures_loaded": 122,
+        "fixtures_loaded": 121,
         "invalid_fixtures": 0,
-        "finished_or_past": 0,
+        "finished_or_past": 1,
         "duplicates": 0,
         "files_missing": 0
       }
@@ -4571,7 +4534,7 @@
       "engine": "O25 V1",
       "model": "historical_same_competition_season_venue_frequency_v1",
       "market": "over_2_5",
-      "generated_at_utc": "2026-12-29T18:42:48.428328Z",
+      "generated_at_utc": "2026-12-29T18:49:41.431634Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 70.0,
@@ -8544,43 +8507,6 @@
           "history_cutoff_exclusive_utc": "2027-01-11T19:45:00Z",
           "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
         },
-        "m_1rktX3": {
-          "match_id": "m_1rktX3",
-          "competition_slug": "pt-primeira-liga",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-29T18:45:00Z",
-          "home_team": "Casa Pia AC",
-          "away_team": "Famalicão",
-          "market": "over_2_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_2_5_count": 2,
-              "matches_count": 7,
-              "sample_limit": 10,
-              "frequency_pct": 28.57
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_2_5_count": 6,
-              "matches_count": 7,
-              "sample_limit": 10,
-              "frequency_pct": 85.71
-            },
-            "combined_mean_pct": 57.14
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "below_threshold",
-          "selection_verdict": "neutral",
-          "selection_reason": "La moyenne est comprise entre 50 % inclus et 70 % exclu : NEUTRE.",
-          "selection_rule": "combined_mean_between_thresholds_neutral",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-29T18:45:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
         "m_3uE8H1": {
           "match_id": "m_3uE8H1",
           "competition_slug": "pt-primeira-liga",
@@ -9101,12 +9027,12 @@
         }
       },
       "quality": {
-        "fixtures_received": 122,
-        "fixtures_evaluated": 122,
+        "fixtures_received": 121,
+        "fixtures_evaluated": 121,
         "selection_candidates": 24,
-        "below_threshold": 98,
+        "below_threshold": 97,
         "selection_no_verdicts": 34,
-        "selection_neutral_verdicts": 64,
+        "selection_neutral_verdicts": 63,
         "insufficient_history": 0,
         "invalid_fixtures": 0
       },
@@ -9121,9 +9047,9 @@
       "fixture_quality": {
         "files_read": 12,
         "records_scanned": 122,
-        "fixtures_loaded": 122,
+        "fixtures_loaded": 121,
         "invalid_fixtures": 0,
-        "finished_or_past": 0,
+        "finished_or_past": 1,
         "duplicates": 0,
         "files_missing": 0
       }
@@ -9133,7 +9059,7 @@
       "engine": "BTTS V1",
       "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
       "market": "team_to_score",
-      "generated_at_utc": "2026-12-29T18:42:50.354943Z",
+      "generated_at_utc": "2026-12-29T18:49:42.943139Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 65.0,
@@ -13213,44 +13139,6 @@
           "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
           "history_sample_limit": 10
         },
-        "m_1rktX3": {
-          "match_id": "m_1rktX3",
-          "competition_slug": "pt-primeira-liga",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-29T18:45:00Z",
-          "home_team": "Casa Pia AC",
-          "away_team": "Famalicão",
-          "market": "team_to_score",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "team_scored_count": 2,
-              "matches_count": 7,
-              "sample_limit": 10,
-              "frequency_pct": 28.57
-            },
-            "away_team_away": {
-              "venue": "away",
-              "team_scored_count": 4,
-              "matches_count": 7,
-              "sample_limit": 10,
-              "frequency_pct": 57.14
-            },
-            "combined_mean_pct": 42.86
-          },
-          "selection_threshold_pct": 65.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "below_threshold",
-          "selection_verdict": "no",
-          "selection_reason": "La moyenne des deux fréquences historiques est strictement inférieure au seuil NON de 50 %.",
-          "selection_rule": "combined_mean_lt_no_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-29T18:45:00Z",
-          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-          "history_sample_limit": 10
-        },
         "m_3uE8H1": {
           "match_id": "m_3uE8H1",
           "competition_slug": "pt-primeira-liga",
@@ -13785,11 +13673,11 @@
         }
       },
       "quality": {
-        "fixtures_received": 122,
-        "fixtures_evaluated": 122,
+        "fixtures_received": 121,
+        "fixtures_evaluated": 121,
         "selection_candidates": 95,
-        "below_threshold": 27,
-        "selection_no_verdicts": 6,
+        "below_threshold": 26,
+        "selection_no_verdicts": 5,
         "selection_neutral_verdicts": 21,
         "insufficient_history": 0,
         "invalid_fixtures": 0
@@ -13805,9 +13693,9 @@
       "fixture_quality": {
         "files_read": 12,
         "records_scanned": 122,
-        "fixtures_loaded": 122,
+        "fixtures_loaded": 121,
         "invalid_fixtures": 0,
-        "finished_or_past": 0,
+        "finished_or_past": 1,
         "duplicates": 0,
         "files_missing": 0
       }
@@ -86236,14 +86124,14 @@
       "kickoff_utc": "2026-12-29T18:45:00Z",
       "home_team": "Casa Pia AC",
       "away_team": "Famalicão",
-      "historical": false,
+      "historical": true,
       "current_season": null,
       "actual": null,
       "engines": {
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       }
     },
@@ -88427,9 +88315,9 @@
     }
   ],
   "counts": {
-    "market_matches": 122,
+    "market_matches": 121,
     "indexed_v1_matches": 2437,
-    "historical_matches": 2315,
-    "future_matches": 122
+    "historical_matches": 2316,
+    "future_matches": 121
   }
 }
