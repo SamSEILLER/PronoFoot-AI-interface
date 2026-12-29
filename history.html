@@ -365,19 +365,6 @@ thead th.group-start{border-left:1px solid #ffffff35}
   }
   // Réévaluer les verdicts V1 à partir du score réel et du verdict archivé.
   // Cela évite qu'un champ "correct" absent ou obsolète masque les matchs terminés.
-  const v3AdjustedSource=Array.isArray(archive.v3AdjustedRecords)?archive.v3AdjustedRecords:[];
-  const v3AdjustedCounts=Object.fromEntries(MARKET_ORDER.map(market=>{
-   const counts={total:0,yes:0,neutral:0,no:0};
-   for(const item of v3AdjustedSource){
-    const prediction=item?.markets?.[market];
-    if(!prediction||prediction.status!=="available"||!["OUI","NON","NEUTRE"].includes(prediction.selection))continue;
-    counts.total++;
-    if(prediction.selection==="OUI")counts.yes++;
-    else if(prediction.selection==="NON")counts.no++;
-    else counts.neutral++;
-   }
-   return [market,counts];
-  }));
   const performanceRecords=[...performanceByKey.values()].map(record=>{
    if(record?.engine!=="v1"||!["yes","no"].includes(record.forecast)
     ||!Number.isInteger(record.actual?.home_score)||!Number.isInteger(record.actual?.away_score))return record;
@@ -490,9 +477,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
      const yesRate=yes.length?100*yesCorrect/yes.length:null;
      const noRate=no.length?100*noCorrect/no.length:null;
      const best=winners[index]?.id===row.id;
-     const v3Counts=row.id==="v3adj"?v3AdjustedCounts[market]:null;
-     const v3Summary=v3Counts&&v3Counts.total?'<small class="v3-availability" style="display:block;margin-top:3px;font-size:10px;font-weight:600;color:#526b80;line-height:1.35">'+fmtInt(v3Counts.total)+' pronostics · '+fmtInt(v3Counts.yes)+' OUI · '+fmtInt(v3Counts.neutral)+' NEUTRE · '+fmtInt(v3Counts.no)+' NON</small>':"";
-     tr+='<td class="success-combined '+(yesRate===null?"waiting":best?"best":"")+'">'+(yesRate===null?"—":'<span class="rate-value">'+fmtPct(yesRate)+'</span> · '+(yes.length?fmtInt(yesCorrect)+" / "+fmtInt(yes.length):"—"))+v3Summary+"</td>";
+     tr+='<td class="success-combined '+(yesRate===null?"waiting":best?"best":"")+'">'+(yesRate===null?"—":'<span class="rate-value">'+fmtPct(yesRate)+'</span> · '+(yes.length?fmtInt(yesCorrect)+" / "+fmtInt(yes.length):"—"))+"</td>";
      tr+='<td class="success-combined neutral-count '+(neutral.length?"":"waiting")+'">'+(neutral.length?fmtInt(neutral.length):"0")+"</td>";
      tr+='<td class="success-combined '+(noRate===null?"waiting":best?"best":"")+'">'+(noRate===null?"—":'<span class="rate-value">'+fmtPct(noRate)+'</span> · '+(no.length?fmtInt(noCorrect)+" / "+fmtInt(no.length):"—"))+"</td>";
     });
