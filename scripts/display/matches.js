@@ -361,7 +361,14 @@
       const bttsV2Index = new Map(Object.entries(bttsV2Data?.matches && typeof bttsV2Data.matches === "object" ? bttsV2Data.matches : {}));
       const historicalV2Index = new Map(Object.entries(historicalV2Data?.matches && typeof historicalV2Data.matches === "object" ? historicalV2Data.matches : {}));
       const historicalV3Index = new Map(Object.entries(historicalV3Data?.matches && typeof historicalV3Data.matches === "object" ? historicalV3Data.matches : {}));
-      const v3AdjustedIndex = new Map(Object.entries(v3AdjustedData?.matches && typeof v3AdjustedData.matches === "object" ? v3AdjustedData.matches : {}));
+      const v3AdjustedIndex = new Map();
+      const v3AdjustedRecords = v3AdjustedData?.matches && typeof v3AdjustedData.matches === "object" ? Object.values(v3AdjustedData.matches) : [];
+      v3AdjustedRecords.forEach(record => {
+        const id = String(record?.match_id || record?.id || "");
+        if (id) v3AdjustedIndex.set(id, record);
+        const providerId = String(record?.provider_match_id || "");
+        if (providerId) v3AdjustedIndex.set(providerId, record);
+      });
       const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
         .map(record => [String(record.match_id || ""), record]));
       const v1EngineResultsIndex = new Map((Array.isArray(v1Data?.matches) ? v1Data.matches : [])
@@ -1712,7 +1719,7 @@
           }
         };
 
-        const selectedPredictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || "");
+        const selectedPredictionKey = String(selectedDetailMatch.match_id || selectedDetailMatch.id || selectedDetailMatch.provider_match_id || "");
         renderFixedHistoricalEngine(pronostics, o15V1Index, selectedPredictionKey, "O15 V1", "+1,5 buts", 70, "over_1_5_count", [
           "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 70 %.",
           "NON : moyenne arithmétique strictement < 50 %.",
