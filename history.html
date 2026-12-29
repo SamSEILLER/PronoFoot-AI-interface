@@ -669,7 +669,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
     fetch("./data/v1-predictions.json",{cache:"no-store"}),
     fetch("./data/historical-v2-predictions.json",{cache:"no-store"}),
     fetch("./data/historical-v3-predictions.json",{cache:"no-store"}),
-    fetch("./data/v3-predictions.json",{cache:"no-store"}),
+    fetch("./data/specialized-engine-history-v3-adjusted.json",{cache:"no-store"}),
     fetch("./data/1x2-v1-predictions.json",{cache:"no-store"}).catch(()=>null)
    ]);
   if(!response.ok)throw new Error("Impossible de charger les archives.");
@@ -695,7 +695,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
     currentSeasonMatchIds.add(String(record.match_id));
    }
   }
-  for(const [id,item] of Object.entries(v3AdjustedArchive.matches||{})){
+  for(const [id,item] of Object.entries(v3AdjustedArchive.records||[])){
    if(item?.current_season===true)currentSeasonMatchIds.add(String(item.match_id||id));
   }
   // Les probabilités et verdicts V2 sont lus tels qu'archivés.
@@ -905,23 +905,19 @@ thead th.group-start{border-left:1px solid #ffffff35}
     match.byKey[key]=record;
    }
   }
-  // V3 ajusté : mêmes sorties pré-calculées que dans index.html, sans calcul navigateur.
-  for(const [matchId,item] of Object.entries(v3AdjustedArchive.matches||{})){
-   if(!item||!item.kickoff_utc||!item.home_team||!item.away_team)continue;
-   const id=String(item.match_id||matchId);
-   if(!groups.has(id))groups.set(id,{id,kickoff:item.kickoff_utc,home:item.home_team,away:item.away_team,season:item.season||"Non renseignée",records:[],byKey:{}});
+  // V3 ajusté : archive spécialisée indépendante, même format d'évaluation que V2 Conf.
+  for(const record of v3AdjustedArchive.records||[]){
+   if(record?.engine!=="v3adj"||!record.match_id||!record.kickoff_utc)continue;
+   if(isBeforeCommonArchiveStart(record.kickoff_utc))continue;
+   const id=String(record.match_id);
+   if(!groups.has(id))groups.set(id,{id,kickoff:record.kickoff_utc,home:record.home_team||"Équipe domicile",away:record.away_team||"Équipe extérieure",season:record.season||"Non renseignée",records:[],byKey:{}});
    const match=groups.get(id);
-   if(Date.parse(item.kickoff_utc)>Date.parse(match.kickoff))match.kickoff=item.kickoff_utc;
-   for(const market of ["o15","o25","btts"]){
-    const result=item.markets?.[market]||{};
-    const available=item.status==="available"&&result.status==="available"&&Number.isFinite(result.probability_yes)&&Number.isFinite(result.probability_no);
-    const threshold={o15:70,o25:70,btts:65}[market];
-    const forecast=!available?null:result.selection==="OUI"?"yes":result.selection==="NON"?"no":"neutral";
-    const record={market,engine:"v3adj",match_id:id,competition:item.competition_slug,season:item.season,home_team:item.home_team,away_team:item.away_team,kickoff_utc:item.kickoff_utc,forecast,probability_yes:available?result.probability_yes:null,probability_no:available?result.probability_no:null,snapshot_status:available?"available":"unavailable",actual:null,correct:null,selection_threshold_pct:threshold,no_threshold_pct:40,selection_rule:"oui_si_seuil_du_marche_non_si_probability_yes_lt_40_sinon_neutre",lambda_home:item.lambda_home,lambda_away:item.lambda_away,lambda_total:item.lambda_total,rest_adjustment:result.rest_adjustment||null,weather_adjustment:result.weather_adjustment||null,calibration_status:result.calibration_status||item.calibration_status||"experimental_not_calibrated",metric_type:"independent_poisson_probability_v3_adjusted"};
-    const key=market+":v3adj",existing=match.byKey[key];
-    if(existing){const index=match.records.indexOf(existing);if(index>=0)match.records[index]=record;}else match.records.push(record);
-    match.byKey[key]=record;
-   }
+   if(Date.parse(record.kickoff_utc)>Date.parse(match.kickoff))match.kickoff=record.kickoff_utc;
+   const key=record.market+":v3adj";
+   const existing=match.byKey[key];
+   if(existing){const index=match.records.indexOf(existing);if(index>=0)match.records[index]=record;}
+   else match.records.push(record);
+   match.byKey[key]=record;
   }
   const now=new Date();
   // Toutes les bornes calendaires sont calculées dans le fuseau Europe/Paris,
@@ -965,7 +961,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   const visibleRecords=state.matches.flatMap(match=>match.records);
   // Les performances utilisent le même périmètre que les compteurs : à partir du 27/12/2026 inclus.
   const allPerformanceRecords=visibleRecords;
-  renderDashboard({records:visibleRecords,performanceRecords:allPerformanceRecords,rawRecords:archive.records||[],v3AdjustedRecords:Object.values(v3AdjustedArchive.matches||{}),oneXTwoMatches:Object.values(oneXTwoArchive.matches||{})});
+  renderDashboard({records:visibleRecords,performanceRecords:allPerformanceRecords,rawRecords:archive.records||[],v3AdjustedRecords:v3AdjustedArchive.records||[],oneXTwoMatches:Object.values(oneXTwoArchive.matches||{})});
   const seasons=[...new Set(state.matches.map(m=>String(m.season)))].sort((a,b)=>b.localeCompare(a,"fr",{numeric:true}));
   for(const season of seasons){const option=document.createElement("option");option.value=season;option.textContent=season;$("season-filter").append(option);}
   render();
