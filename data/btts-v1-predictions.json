@@ -3,7 +3,7 @@
   "engine": "BTTS V1",
   "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
   "market": "team_to_score",
-  "generated_at_utc": "2026-12-28T19:48:18.805532Z",
+  "generated_at_utc": "2026-12-29T01:52:23.951115Z",
   "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
   "selection_parameters": {
     "minimum_frequency_pct": 65.0,
@@ -3969,44 +3969,6 @@
       "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
       "history_sample_limit": 10
     },
-    "m_4ev6zi": {
-      "match_id": "m_4ev6zi",
-      "competition_slug": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-28T20:45:00Z",
-      "home_team": "FC Porto",
-      "away_team": "Nacional",
-      "market": "team_to_score",
-      "historical_frequency": {
-        "home_team_home": {
-          "venue": "home",
-          "team_scored_count": 6,
-          "matches_count": 6,
-          "sample_limit": 10,
-          "frequency_pct": 100.0
-        },
-        "away_team_away": {
-          "venue": "away",
-          "team_scored_count": 4,
-          "matches_count": 7,
-          "sample_limit": 10,
-          "frequency_pct": 57.14
-        },
-        "combined_mean_pct": 78.57
-      },
-      "selection_threshold_pct": 65.0,
-      "selection_no_threshold_pct": 50.0,
-      "minimum_matches_per_side": 2,
-      "selection_status": "candidate",
-      "selection_verdict": "yes",
-      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 65 %.",
-      "selection_rule": "combined_mean_gte_threshold",
-      "metric_type": "historical_frequency_not_prediction_probability",
-      "calibration_status": "not_applicable_no_probability_model",
-      "history_cutoff_exclusive_utc": "2026-12-28T20:45:00Z",
-      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-      "history_sample_limit": 10
-    },
     "m_1rktX3": {
       "match_id": "m_1rktX3",
       "competition_slug": "pt-primeira-liga",
@@ -4503,9 +4465,9 @@
     }
   },
   "quality": {
-    "fixtures_received": 118,
-    "fixtures_evaluated": 118,
-    "selection_candidates": 95,
+    "fixtures_received": 117,
+    "fixtures_evaluated": 117,
+    "selection_candidates": 94,
     "below_threshold": 23,
     "selection_no_verdicts": 6,
     "selection_neutral_verdicts": 17,
@@ -4523,9 +4485,9 @@
   "fixture_quality": {
     "files_read": 12,
     "records_scanned": 120,
-    "fixtures_loaded": 118,
+    "fixtures_loaded": 117,
     "invalid_fixtures": 0,
-    "finished_or_past": 2,
+    "finished_or_past": 3,
     "duplicates": 0,
     "files_missing": 0
   }
