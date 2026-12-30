@@ -1478,7 +1478,7 @@
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>'+fmt(threshold)+' %</b> · λ dom. : '+fmt(lh)+' · λ ext. : '+fmt(la)+' · Poisson indépendant · non calibré</span></footer>'
             + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul</summary>'
             + '<div class="over15-poisson-title">CORRECTION PAR LA FORCE DES ADVERSAIRES</div>'
-            + '<p class="over15-poisson-caption">Chaque moyenne de buts marqués et encaissés est corrigée match par match selon l’écart de points par match (PPM) entre l’équipe et son adversaire avant la rencontre. Coefficients : très faible 0,80/1,20 ; faible 0,90/1,10 ; moyenne 1,00/1,00 ; forte 1,10/0,90 ; très forte 1,20/0,80.</p>'
+            + '<p class="over15-poisson-caption">Chaque moyenne de buts marqués et encaissés est corrigée match par match selon l’écart de points par match (PPM) entre l’équipe et son adversaire avant la rencontre. Coefficients : très faible 0,90/1,10 ; faible 0,95/1,05 ; moyenne 1,00/1,00 ; forte 1,05/0,95 ; très forte 1,10/0,90.</p>'
             + '<div class="over15-poisson-title">TAUX CORRIGÉS</div><div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><tbody>'+rows+'</tbody></table></div>'
             + '<div class="over15-poisson-title">FORMULE DE POISSON</div>'
             + (market==="o15" ? '<div class="over15-poisson-formula">P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)</div>' : market==="o25" ? '<div class="over15-poisson-formula">P(T ≥ 3) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)</div>' : '<div class="over15-poisson-formula">P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)</div>')
@@ -2513,11 +2513,11 @@
           '<div style="overflow-x:auto;margin-top:5px"><table style="width:100%;border-collapse:collapse;font-size:.66rem;text-align:center">' +
           '<thead><tr style="color:#48627b"><th style="padding:4px;text-align:left">Force adverse</th><th style="padding:4px">Écart de PPM</th><th style="padding:4px">Buts marqués</th><th style="padding:4px">Buts encaissés</th></tr></thead>' +
           '<tbody>' +
-          '<tr><td style="padding:4px;text-align:left">Très faible</td><td>≤ −0,50</td><td>× 0,80</td><td>× 1,20</td></tr>' +
-          '<tr><td style="padding:4px;text-align:left">Faible</td><td>−0,50 < Δ ≤ −0,20</td><td>× 0,90</td><td>× 1,10</td></tr>' +
-          '<tr><td style="padding:4px;text-align:left">Moyenne</td><td>−0,20 < Δ < +0,20</td><td>× 1,00</td><td>× 1,00</td></tr>' +
-          '<tr><td style="padding:4px;text-align:left">Forte</td><td>+0,20 ≤ Δ < +0,50</td><td>× 1,10</td><td>× 0,90</td></tr>' +
-          '<tr><td style="padding:4px;text-align:left">Très forte</td><td>≥ +0,50</td><td>× 1,20</td><td>× 0,80</td></tr>' +
+          '<tr><td style="padding:4px;text-align:left">Très faible</td><td>≤ −0,75</td><td>× 0,90</td><td>× 1,10</td></tr>' +
+          '<tr><td style="padding:4px;text-align:left">Faible</td><td>−0,75 < Δ ≤ −0,25</td><td>× 0,95</td><td>× 1,05</td></tr>' +
+          '<tr><td style="padding:4px;text-align:left">Moyenne</td><td>−0,25 < Δ < +0,25</td><td>× 1,00</td><td>× 1,00</td></tr>' +
+          '<tr><td style="padding:4px;text-align:left">Forte</td><td>+0,25 ≤ Δ < +0,75</td><td>× 1,05</td><td>× 0,95</td></tr>' +
+          '<tr><td style="padding:4px;text-align:left">Très forte</td><td>≥ +0,75</td><td>× 1,10</td><td>× 0,90</td></tr>' +
           '</tbody></table></div>' +
           '<b style="display:block;color:#48627b;margin-top:8px">Formules des moyennes corrigées</b>' +
           '<div style="padding:6px 8px;background:#fff;border:1px solid #dce5ed;border-radius:6px;margin-top:4px">' +
