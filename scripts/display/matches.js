@@ -1382,7 +1382,7 @@
           }
           const yes = marketRecord.probability_yes, no = marketRecord.probability_no;
           const decision = yes >= threshold ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
-          const samples = record.samples || {}, baselines = record.competition_baselines || {};
+          const samples = record.samples || {};
           const untested = record.tested_competition === false ? " · compétition non testée" : "";
           const lh = record.lambda_home, la = record.lambda_away, total = record.lambda_total ?? lh + la;
           const formula = market === "o15" ? "P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)"
@@ -1398,20 +1398,11 @@
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
             + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · λ dom. : ' + fmt(record.lambda_home) + ' · λ ext. : ' + fmt(record.lambda_away) + ' · matchs : ' + escapeHtml(String(samples.home_venue ?? "—")) + ' dom. / ' + escapeHtml(String(samples.away_venue ?? "—")) + ' ext.' + untested + '</span></footer>'
             + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul</summary>'
-            + '<div class="over15-poisson-title">λ LISSÉS SUR LA SAISON</div>'
-            + '<p class="over15-poisson-caption">Tous les matchs de la saison en cours (domicile pour l’équipe qui reçoit, extérieur pour l’équipe qui visite), mélangés à la moyenne du championnat qui compte pour 30 matchs. Moyennes du championnat : ' + fmt(baselines.home_goals_per_match) + ' but à domicile, ' + fmt(baselines.away_goals_per_match) + ' à l’extérieur.</p>'
-            + '<div class="over15-poisson-title" style="margin-top:10px">ÉTAPE 1 — FORCE DE CHAQUE ÉQUIPE</div>'
-            + '<div class="over15-poisson-formula">Moyenne lissée = (buts de l’équipe + 30 × moyenne du championnat) / (matchs de l’équipe + 30)</div>'
-            + '<p class="over15-poisson-caption">On la calcule pour les buts marqués et encaissés : à domicile pour l’équipe qui reçoit, à l’extérieur pour l’équipe qui visite. La moyenne du championnat porte sur ses 80 derniers matchs.</p>'
-            + '<div class="over15-poisson-title" style="margin-top:10px">ÉTAPE 2 — BUTS ATTENDUS (λ)</div>'
-            + '<div class="over15-poisson-formula">λ domicile = marqués (dom.) × encaissés (ext.) / moyenne domicile</div>'
-            + '<div class="over15-poisson-formula">λ extérieur = marqués (ext.) × encaissés (dom.) / moyenne extérieur</div>'
-            + '<div class="over15-poisson-title" style="margin-top:10px">ÉTAPE 3 — PROBABILITÉ (POISSON)</div>'
+            + '<p class="over15-poisson-caption">λ calculés sur la saison et rapprochés de la moyenne du championnat. Détail dans « λ lissés sur la saison », sous les buts attendus.</p>'
             + '<div class="over15-poisson-formula">' + formula + '</div>'
             + '<div class="over15-poisson-caption">' + caption + '</div>'
             + '<div class="over15-poisson-substitution">' + substitution + '</div>'
-            + '<div class="over15-poisson-result">Probabilité calculée : <b>' + fmt(yes) + ' %</b></div>'
-            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>OUI si P(OUI) ≥ ' + threshold + ' % ; NON si P(OUI) < 40 % ; sinon NEUTRE.</li><li>Poisson indépendant ; ni repos ni météo.</li><li>Recalculé jusqu’au coup d’envoi, puis figé.</li><li>Moteur en observation : pas meilleur que la moyenne du championnat lors des tests.</li></ul></details>';
+            + '<p class="over15-poisson-caption">Ni repos ni météo. Figé au coup d’envoi. Moteur en observation.</p></details>';
           target.appendChild(section);
         };
         const renderV3Adjusted = (target, matchId, market) => {
@@ -2347,6 +2338,41 @@
           'λ domicile corrigé = (attaque corrigée du recevant × défense corrigée du visiteur) ÷ moyenne buts domicile de la compétition.<br>' +
           'λ extérieur corrigé = (attaque corrigée du visiteur × défense corrigée du recevant) ÷ moyenne buts extérieur de la compétition.<br>' +
           'λ total corrigé = λ domicile corrigé + λ extérieur corrigé.</div></div></div></details>';
+        // Volet V4 Lissé : affiche les valeurs publiées par le moteur Python.
+        const v4Lambda = v4Index.get(predictionKey);
+        const v4Box = (color, title, rows, result) => '<div style="padding:11px;border:1px solid #dce8f3;border-radius:9px;background:#fff">' +
+          '<div style="font-size:.7rem;font-weight:750;color:' + color + ';margin-bottom:8px">⚽ ' + title + '</div>' + rows +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid #e8eef5"><b style="color:' + color + '">Résultat ' + title + '</b><b style="font-size:1.15rem;color:#183f68">' + formatLambda(result) + '</b></div></div>';
+        const v4Row = (label, total, matches, league) => {
+          const value = (total + 30 * league) / (matches + 30);
+          return '<div style="margin-bottom:6px"><span style="display:block;color:#71849a;font-size:.67rem">' + label + '</span><b style="font-size:1rem;color:#243f5b">' + formatLambda(value) + '</b>' +
+            '<span style="display:block;color:#71849a;font-size:.66rem">(' + total + ' buts + 30 × ' + formatLambda(league) + ') ÷ (' + matches + ' matchs + 30)</span></div>';
+        };
+        const v4LambdaBody = () => {
+          if (!v4Lambda || v4Lambda.status !== "available") return '<div style="padding:9px 10px;border-radius:8px;background:#f1f5f9;color:#60758a;font-size:.72rem">λ lissés indisponibles : il faut au moins 2 matchs à domicile pour le recevant et 2 à l’extérieur pour le visiteur cette saison.</div>';
+          const t = v4Lambda.team_totals, n = v4Lambda.samples || {}, b = v4Lambda.competition_baselines || {};
+          const lh = Number(b.home_goals_per_match), la = Number(b.away_goals_per_match);
+          const homeRows = t ? v4Row("Buts marqués du recevant (lissés)", t.home_scored, n.home_venue, lh) + v4Row("Buts encaissés du visiteur (lissés)", t.away_conceded, n.away_venue, lh) : "";
+          const awayRows = t ? v4Row("Buts marqués du visiteur (lissés)", t.away_scored, n.away_venue, la) + v4Row("Buts encaissés du recevant (lissés)", t.home_conceded, n.home_venue, la) : "";
+          return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:9px;margin-top:2px">' +
+            v4Box("#315f87", "λ domicile", homeRows, v4Lambda.lambda_home) + v4Box("#28715e", "λ extérieur", awayRows, v4Lambda.lambda_away) + '</div>' +
+            '<div style="margin-top:10px;padding:10px 11px;border-radius:9px;background:#edf4fb;display:flex;justify-content:space-between;align-items:center"><b style="color:#315477">λ total lissé</b><b style="font-size:1.25rem;color:#245b91">' + formatLambda(v4Lambda.lambda_total) + '</b></div>' +
+            '<div style="margin-top:9px;padding:9px 10px;border-radius:8px;background:#f1f5f9;color:#60758a;font-size:.69rem;line-height:1.55"><b style="color:#48627b">Calcul</b><br>' +
+            'Moyenne lissée = (buts de l’équipe + 30 × moyenne du championnat) ÷ (matchs de l’équipe + 30).<br>' +
+            'λ domicile = marqués du recevant × encaissés du visiteur ÷ moyenne domicile (' + formatLambda(lh) + ').<br>' +
+            'λ extérieur = marqués du visiteur × encaissés du recevant ÷ moyenne extérieur (' + formatLambda(la) + ').<br>' +
+            '• Matchs de la saison en cours : ' + Number(n.home_venue) + ' à domicile pour le recevant, ' + Number(n.away_venue) + ' à l’extérieur pour le visiteur.<br>' +
+            '• Moyennes du championnat sur ses 80 derniers matchs au maximum.<br>' +
+            '• Utilisés uniquement par V4 Lissé, moteur en observation.' + (v4Lambda.tested_competition === false ? '<br>• Compétition non testée.' : '') + '</div>';
+        };
+        const smoothedLambdaPanel = '<style>.v4-lambda-toggle::before{content:"+"}.v4-lambda-details[open] .v4-lambda-toggle::before{content:"−"}</style>' +
+          '<details class="v4-lambda-details" style="margin:12px 10px 0;padding:0;border:1px solid #d7e3ef;border-radius:11px;background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);color:#334b63;overflow:hidden">' +
+          '<summary style="display:flex;align-items:center;gap:8px;padding:12px 13px;cursor:pointer;list-style:none;font-size:.82rem;font-weight:750;color:#234e78">' +
+          '<span aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:7px;background:#e5eff9;color:#285985;font-size:.9rem">ƒ</span>' +
+          '<span style="flex:1">λ lissés sur la saison</span>' +
+          '<span style="font-size:.68rem;font-weight:650;padding:4px 7px;border-radius:20px;background:#e8f2fb;color:#315f87">V4 Lissé</span>' +
+          '<span class="v4-lambda-toggle" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#e8f0f8;color:#315f87;font-size:1.15rem;font-weight:700;line-height:1"></span></summary>' +
+          '<div style="padding:0 12px 13px;font-size:.76rem;line-height:1.5">' + v4LambdaBody() + '</div></details>';
         const teamQualityRank = count => count >= 5 ? 4 : count >= 3 ? 3 : count >= 2 ? 2 : count >= 1 ? 1 : 0;
         const competitionQualityRank = count => count >= 80 ? 4 : count >= 50 ? 3 : count >= 30 ? 2 : count >= 10 ? 1 : 0;
         const overallLambdaQualityRank = Math.min(
@@ -2461,6 +2487,7 @@
                 <div style="font-size:.9rem;color:var(--text-secondary,#64748b)">Estimation indisponible — historique pré-match insuffisant.</div>
               `}
               ${opponentStrengthPanel}
+              ${smoothedLambdaPanel}
             </div>
     </section>
             <div class="match-detail-accordions" aria-label="Données détaillées du match">
