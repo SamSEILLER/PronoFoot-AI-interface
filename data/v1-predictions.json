@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine": "v1",
-  "generated_at_utc": "2026-12-30T14:27:25.489327Z",
+  "generated_at_utc": "2026-12-30T21:21:07.804195Z",
   "description": "Source unique V1 : sorties spécialisées O1.5, O2.5 et BTTS, ainsi que les snapshots historiques et les scores réels V1. Les payloads de marché sont conservés sans recalcul.",
   "markets": {
     "over_1_5": {
@@ -9,7 +9,7 @@
       "engine": "O15 V1",
       "model": "historical_same_competition_season_venue_frequency_v1",
       "market": "over_1_5",
-      "generated_at_utc": "2026-12-30T14:27:16.414891Z",
+      "generated_at_utc": "2026-12-30T21:20:59.202230Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 70.0,
@@ -1910,265 +1910,6 @@
           "history_cutoff_exclusive_utc": "2027-01-04T19:45:00Z",
           "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
         },
-        "m_1TzP00": {
-          "match_id": "m_1TzP00",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Manchester United",
-          "away_team": "Sunderland",
-          "market": "over_1_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_1_5_count": 7,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 87.5
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_1_5_count": 7,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 77.78
-            },
-            "combined_mean_pct": 82.64
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
-        "m_0FhfPd": {
-          "match_id": "m_0FhfPd",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Coventry City",
-          "away_team": "Brentford",
-          "market": "over_1_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_1_5_count": 7,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 77.78
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_1_5_count": 7,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 87.5
-            },
-            "combined_mean_pct": 82.64
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
-        "m_1nVzv6": {
-          "match_id": "m_1nVzv6",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Crystal Palace",
-          "away_team": "AFC Bournemouth",
-          "market": "over_1_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_1_5_count": 8,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 100.0
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_1_5_count": 7,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 87.5
-            },
-            "combined_mean_pct": 93.75
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
-        "m_0nUyN8": {
-          "match_id": "m_0nUyN8",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Fulham",
-          "away_team": "Arsenal",
-          "market": "over_1_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_1_5_count": 7,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 87.5
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_1_5_count": 6,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 66.67
-            },
-            "combined_mean_pct": 77.09
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
-        "m_2o0l3S": {
-          "match_id": "m_2o0l3S",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Newcastle United",
-          "away_team": "Nottingham Forest",
-          "market": "over_1_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_1_5_count": 6,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 66.67
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_1_5_count": 9,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 100.0
-            },
-            "combined_mean_pct": 83.34
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
-        "m_4WWFml": {
-          "match_id": "m_4WWFml",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T20:15:00Z",
-          "home_team": "Ipswich Town",
-          "away_team": "Chelsea",
-          "market": "over_1_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_1_5_count": 7,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 87.5
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_1_5_count": 7,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 87.5
-            },
-            "combined_mean_pct": 87.5
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T20:15:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
-        "m_3ZYVIN": {
-          "match_id": "m_3ZYVIN",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T20:15:00Z",
-          "home_team": "Aston Villa",
-          "away_team": "Liverpool",
-          "market": "over_1_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_1_5_count": 7,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 77.78
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_1_5_count": 7,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 87.5
-            },
-            "combined_mean_pct": 82.64
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T20:15:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
         "m_14wGvq": {
           "match_id": "m_14wGvq",
           "competition_slug": "gb-premier-league",
@@ -4019,43 +3760,6 @@
           "history_cutoff_exclusive_utc": "2027-01-11T19:45:00Z",
           "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
         },
-        "m_30yDar": {
-          "match_id": "m_30yDar",
-          "competition_slug": "pt-primeira-liga",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T20:15:00Z",
-          "home_team": "Estoril",
-          "away_team": "Alverca",
-          "market": "over_1_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_1_5_count": 4,
-              "matches_count": 6,
-              "sample_limit": 10,
-              "frequency_pct": 66.67
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_1_5_count": 5,
-              "matches_count": 6,
-              "sample_limit": 10,
-              "frequency_pct": 83.33
-            },
-            "combined_mean_pct": 75.0
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T20:15:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
         "m_2ag6CZ": {
           "match_id": "m_2ag6CZ",
           "competition_slug": "pt-primeira-liga",
@@ -4502,9 +4206,9 @@
         }
       },
       "quality": {
-        "fixtures_received": 121,
-        "fixtures_evaluated": 121,
-        "selection_candidates": 100,
+        "fixtures_received": 113,
+        "fixtures_evaluated": 113,
+        "selection_candidates": 92,
         "below_threshold": 21,
         "selection_no_verdicts": 0,
         "selection_neutral_verdicts": 21,
@@ -4522,9 +4226,9 @@
       "fixture_quality": {
         "files_read": 12,
         "records_scanned": 121,
-        "fixtures_loaded": 121,
+        "fixtures_loaded": 113,
         "invalid_fixtures": 0,
-        "finished_or_past": 0,
+        "finished_or_past": 8,
         "duplicates": 0,
         "files_missing": 0
       }
@@ -4534,7 +4238,7 @@
       "engine": "O25 V1",
       "model": "historical_same_competition_season_venue_frequency_v1",
       "market": "over_2_5",
-      "generated_at_utc": "2026-12-30T14:27:16.695064Z",
+      "generated_at_utc": "2026-12-30T21:20:59.483343Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 70.0,
@@ -6435,265 +6139,6 @@
           "history_cutoff_exclusive_utc": "2027-01-04T19:45:00Z",
           "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
         },
-        "m_1TzP00": {
-          "match_id": "m_1TzP00",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Manchester United",
-          "away_team": "Sunderland",
-          "market": "over_2_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_2_5_count": 5,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 62.5
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_2_5_count": 4,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 44.44
-            },
-            "combined_mean_pct": 53.47
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "below_threshold",
-          "selection_verdict": "neutral",
-          "selection_reason": "La moyenne est comprise entre 50 % inclus et 70 % exclu : NEUTRE.",
-          "selection_rule": "combined_mean_between_thresholds_neutral",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
-        "m_0FhfPd": {
-          "match_id": "m_0FhfPd",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Coventry City",
-          "away_team": "Brentford",
-          "market": "over_2_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_2_5_count": 6,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 66.67
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_2_5_count": 3,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 37.5
-            },
-            "combined_mean_pct": 52.09
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "below_threshold",
-          "selection_verdict": "neutral",
-          "selection_reason": "La moyenne est comprise entre 50 % inclus et 70 % exclu : NEUTRE.",
-          "selection_rule": "combined_mean_between_thresholds_neutral",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
-        "m_1nVzv6": {
-          "match_id": "m_1nVzv6",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Crystal Palace",
-          "away_team": "AFC Bournemouth",
-          "market": "over_2_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_2_5_count": 6,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 75.0
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_2_5_count": 7,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 87.5
-            },
-            "combined_mean_pct": 81.25
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
-        "m_0nUyN8": {
-          "match_id": "m_0nUyN8",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Fulham",
-          "away_team": "Arsenal",
-          "market": "over_2_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_2_5_count": 4,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 50.0
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_2_5_count": 2,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 22.22
-            },
-            "combined_mean_pct": 36.11
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "below_threshold",
-          "selection_verdict": "no",
-          "selection_reason": "La moyenne des deux fréquences historiques est strictement inférieure au seuil NON de 50 %.",
-          "selection_rule": "combined_mean_lt_no_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
-        "m_2o0l3S": {
-          "match_id": "m_2o0l3S",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Newcastle United",
-          "away_team": "Nottingham Forest",
-          "market": "over_2_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_2_5_count": 6,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 66.67
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_2_5_count": 4,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 44.44
-            },
-            "combined_mean_pct": 55.55
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "below_threshold",
-          "selection_verdict": "neutral",
-          "selection_reason": "La moyenne est comprise entre 50 % inclus et 70 % exclu : NEUTRE.",
-          "selection_rule": "combined_mean_between_thresholds_neutral",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
-        "m_4WWFml": {
-          "match_id": "m_4WWFml",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T20:15:00Z",
-          "home_team": "Ipswich Town",
-          "away_team": "Chelsea",
-          "market": "over_2_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_2_5_count": 5,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 62.5
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_2_5_count": 6,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 75.0
-            },
-            "combined_mean_pct": 68.75
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "below_threshold",
-          "selection_verdict": "neutral",
-          "selection_reason": "La moyenne est comprise entre 50 % inclus et 70 % exclu : NEUTRE.",
-          "selection_rule": "combined_mean_between_thresholds_neutral",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T20:15:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
-        "m_3ZYVIN": {
-          "match_id": "m_3ZYVIN",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T20:15:00Z",
-          "home_team": "Aston Villa",
-          "away_team": "Liverpool",
-          "market": "over_2_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_2_5_count": 5,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 55.56
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_2_5_count": 4,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 50.0
-            },
-            "combined_mean_pct": 52.78
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "below_threshold",
-          "selection_verdict": "neutral",
-          "selection_reason": "La moyenne est comprise entre 50 % inclus et 70 % exclu : NEUTRE.",
-          "selection_rule": "combined_mean_between_thresholds_neutral",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T20:15:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
         "m_14wGvq": {
           "match_id": "m_14wGvq",
           "competition_slug": "gb-premier-league",
@@ -8544,43 +7989,6 @@
           "history_cutoff_exclusive_utc": "2027-01-11T19:45:00Z",
           "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
         },
-        "m_30yDar": {
-          "match_id": "m_30yDar",
-          "competition_slug": "pt-primeira-liga",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T20:15:00Z",
-          "home_team": "Estoril",
-          "away_team": "Alverca",
-          "market": "over_2_5",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "over_2_5_count": 2,
-              "matches_count": 6,
-              "sample_limit": 10,
-              "frequency_pct": 33.33
-            },
-            "away_team_away": {
-              "venue": "away",
-              "over_2_5_count": 5,
-              "matches_count": 6,
-              "sample_limit": 10,
-              "frequency_pct": 83.33
-            },
-            "combined_mean_pct": 58.33
-          },
-          "selection_threshold_pct": 70.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "below_threshold",
-          "selection_verdict": "neutral",
-          "selection_reason": "La moyenne est comprise entre 50 % inclus et 70 % exclu : NEUTRE.",
-          "selection_rule": "combined_mean_between_thresholds_neutral",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T20:15:00Z",
-          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
-        },
         "m_2ag6CZ": {
           "match_id": "m_2ag6CZ",
           "competition_slug": "pt-primeira-liga",
@@ -9027,12 +8435,12 @@
         }
       },
       "quality": {
-        "fixtures_received": 121,
-        "fixtures_evaluated": 121,
-        "selection_candidates": 27,
-        "below_threshold": 94,
-        "selection_no_verdicts": 33,
-        "selection_neutral_verdicts": 61,
+        "fixtures_received": 113,
+        "fixtures_evaluated": 113,
+        "selection_candidates": 26,
+        "below_threshold": 87,
+        "selection_no_verdicts": 32,
+        "selection_neutral_verdicts": 55,
         "insufficient_history": 0,
         "invalid_fixtures": 0
       },
@@ -9047,9 +8455,9 @@
       "fixture_quality": {
         "files_read": 12,
         "records_scanned": 121,
-        "fixtures_loaded": 121,
+        "fixtures_loaded": 113,
         "invalid_fixtures": 0,
-        "finished_or_past": 0,
+        "finished_or_past": 8,
         "duplicates": 0,
         "files_missing": 0
       }
@@ -9059,7 +8467,7 @@
       "engine": "BTTS V1",
       "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
       "market": "team_to_score",
-      "generated_at_utc": "2026-12-30T14:27:18.546784Z",
+      "generated_at_utc": "2026-12-30T21:21:01.228505Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 65.0,
@@ -11011,272 +10419,6 @@
           "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
           "history_sample_limit": 10
         },
-        "m_1TzP00": {
-          "match_id": "m_1TzP00",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Manchester United",
-          "away_team": "Sunderland",
-          "market": "team_to_score",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "team_scored_count": 5,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 62.5
-            },
-            "away_team_away": {
-              "venue": "away",
-              "team_scored_count": 7,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 77.78
-            },
-            "combined_mean_pct": 70.14
-          },
-          "selection_threshold_pct": 65.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 65 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-          "history_sample_limit": 10
-        },
-        "m_0FhfPd": {
-          "match_id": "m_0FhfPd",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Coventry City",
-          "away_team": "Brentford",
-          "market": "team_to_score",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "team_scored_count": 5,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 55.56
-            },
-            "away_team_away": {
-              "venue": "away",
-              "team_scored_count": 6,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 75.0
-            },
-            "combined_mean_pct": 65.28
-          },
-          "selection_threshold_pct": 65.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 65 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-          "history_sample_limit": 10
-        },
-        "m_1nVzv6": {
-          "match_id": "m_1nVzv6",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Crystal Palace",
-          "away_team": "AFC Bournemouth",
-          "market": "team_to_score",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "team_scored_count": 7,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 87.5
-            },
-            "away_team_away": {
-              "venue": "away",
-              "team_scored_count": 7,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 87.5
-            },
-            "combined_mean_pct": 87.5
-          },
-          "selection_threshold_pct": 65.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 65 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-          "history_sample_limit": 10
-        },
-        "m_0nUyN8": {
-          "match_id": "m_0nUyN8",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Fulham",
-          "away_team": "Arsenal",
-          "market": "team_to_score",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "team_scored_count": 6,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 75.0
-            },
-            "away_team_away": {
-              "venue": "away",
-              "team_scored_count": 8,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 88.89
-            },
-            "combined_mean_pct": 81.94
-          },
-          "selection_threshold_pct": 65.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 65 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-          "history_sample_limit": 10
-        },
-        "m_2o0l3S": {
-          "match_id": "m_2o0l3S",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T19:30:00Z",
-          "home_team": "Newcastle United",
-          "away_team": "Nottingham Forest",
-          "market": "team_to_score",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "team_scored_count": 6,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 66.67
-            },
-            "away_team_away": {
-              "venue": "away",
-              "team_scored_count": 6,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 66.67
-            },
-            "combined_mean_pct": 66.67
-          },
-          "selection_threshold_pct": 65.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 65 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T19:30:00Z",
-          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-          "history_sample_limit": 10
-        },
-        "m_4WWFml": {
-          "match_id": "m_4WWFml",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T20:15:00Z",
-          "home_team": "Ipswich Town",
-          "away_team": "Chelsea",
-          "market": "team_to_score",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "team_scored_count": 5,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 62.5
-            },
-            "away_team_away": {
-              "venue": "away",
-              "team_scored_count": 6,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 75.0
-            },
-            "combined_mean_pct": 68.75
-          },
-          "selection_threshold_pct": 65.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 65 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T20:15:00Z",
-          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-          "history_sample_limit": 10
-        },
-        "m_3ZYVIN": {
-          "match_id": "m_3ZYVIN",
-          "competition_slug": "gb-premier-league",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T20:15:00Z",
-          "home_team": "Aston Villa",
-          "away_team": "Liverpool",
-          "market": "team_to_score",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "team_scored_count": 7,
-              "matches_count": 9,
-              "sample_limit": 10,
-              "frequency_pct": 77.78
-            },
-            "away_team_away": {
-              "venue": "away",
-              "team_scored_count": 7,
-              "matches_count": 8,
-              "sample_limit": 10,
-              "frequency_pct": 87.5
-            },
-            "combined_mean_pct": 82.64
-          },
-          "selection_threshold_pct": 65.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 65 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T20:15:00Z",
-          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-          "history_sample_limit": 10
-        },
         "m_14wGvq": {
           "match_id": "m_14wGvq",
           "competition_slug": "gb-premier-league",
@@ -13177,44 +12319,6 @@
           "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
           "history_sample_limit": 10
         },
-        "m_30yDar": {
-          "match_id": "m_30yDar",
-          "competition_slug": "pt-primeira-liga",
-          "season": "2026/2027",
-          "kickoff_utc": "2026-12-30T20:15:00Z",
-          "home_team": "Estoril",
-          "away_team": "Alverca",
-          "market": "team_to_score",
-          "historical_frequency": {
-            "home_team_home": {
-              "venue": "home",
-              "team_scored_count": 3,
-              "matches_count": 6,
-              "sample_limit": 10,
-              "frequency_pct": 50.0
-            },
-            "away_team_away": {
-              "venue": "away",
-              "team_scored_count": 5,
-              "matches_count": 6,
-              "sample_limit": 10,
-              "frequency_pct": 83.33
-            },
-            "combined_mean_pct": 66.66
-          },
-          "selection_threshold_pct": 65.0,
-          "selection_no_threshold_pct": 50.0,
-          "minimum_matches_per_side": 2,
-          "selection_status": "candidate",
-          "selection_verdict": "yes",
-          "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 65 %.",
-          "selection_rule": "combined_mean_gte_threshold",
-          "metric_type": "historical_frequency_not_prediction_probability",
-          "calibration_status": "not_applicable_no_probability_model",
-          "history_cutoff_exclusive_utc": "2026-12-30T20:15:00Z",
-          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
-          "history_sample_limit": 10
-        },
         "m_2ag6CZ": {
           "match_id": "m_2ag6CZ",
           "competition_slug": "pt-primeira-liga",
@@ -13673,9 +12777,9 @@
         }
       },
       "quality": {
-        "fixtures_received": 121,
-        "fixtures_evaluated": 121,
-        "selection_candidates": 95,
+        "fixtures_received": 113,
+        "fixtures_evaluated": 113,
+        "selection_candidates": 87,
         "below_threshold": 26,
         "selection_no_verdicts": 5,
         "selection_neutral_verdicts": 21,
@@ -13693,9 +12797,9 @@
       "fixture_quality": {
         "files_read": 12,
         "records_scanned": 121,
-        "fixtures_loaded": 121,
+        "fixtures_loaded": 113,
         "invalid_fixtures": 0,
-        "finished_or_past": 0,
+        "finished_or_past": 8,
         "duplicates": 0,
         "files_missing": 0
       }
@@ -86229,14 +85333,14 @@
       "kickoff_utc": "2026-12-30T19:30:00Z",
       "home_team": "Manchester United",
       "away_team": "Sunderland",
-      "historical": false,
+      "historical": true,
       "current_season": null,
       "actual": null,
       "engines": {
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       }
     },
@@ -86247,14 +85351,14 @@
       "kickoff_utc": "2026-12-30T19:30:00Z",
       "home_team": "Coventry City",
       "away_team": "Brentford",
-      "historical": false,
+      "historical": true,
       "current_season": null,
       "actual": null,
       "engines": {
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       }
     },
@@ -86265,14 +85369,14 @@
       "kickoff_utc": "2026-12-30T19:30:00Z",
       "home_team": "Crystal Palace",
       "away_team": "AFC Bournemouth",
-      "historical": false,
+      "historical": true,
       "current_season": null,
       "actual": null,
       "engines": {
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       }
     },
@@ -86283,14 +85387,14 @@
       "kickoff_utc": "2026-12-30T19:30:00Z",
       "home_team": "Fulham",
       "away_team": "Arsenal",
-      "historical": false,
+      "historical": true,
       "current_season": null,
       "actual": null,
       "engines": {
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       }
     },
@@ -86301,14 +85405,14 @@
       "kickoff_utc": "2026-12-30T19:30:00Z",
       "home_team": "Newcastle United",
       "away_team": "Nottingham Forest",
-      "historical": false,
+      "historical": true,
       "current_season": null,
       "actual": null,
       "engines": {
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       }
     },
@@ -86319,14 +85423,14 @@
       "kickoff_utc": "2026-12-30T20:15:00Z",
       "home_team": "Ipswich Town",
       "away_team": "Chelsea",
-      "historical": false,
+      "historical": true,
       "current_season": null,
       "actual": null,
       "engines": {
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       }
     },
@@ -86337,14 +85441,14 @@
       "kickoff_utc": "2026-12-30T20:15:00Z",
       "home_team": "Aston Villa",
       "away_team": "Liverpool",
-      "historical": false,
+      "historical": true,
       "current_season": null,
       "actual": null,
       "engines": {
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       }
     },
@@ -86355,14 +85459,14 @@
       "kickoff_utc": "2026-12-30T20:15:00Z",
       "home_team": "Estoril",
       "away_team": "Alverca",
-      "historical": false,
+      "historical": true,
       "current_season": null,
       "actual": null,
       "engines": {
         "v1": {
           "prediction": null,
           "calculation_status": "unavailable",
-          "reason": "missing_team_ids_or_season"
+          "reason": "no_historical_snapshot_or_future_source"
         }
       }
     },
@@ -88402,9 +87506,9 @@
     }
   ],
   "counts": {
-    "market_matches": 121,
+    "market_matches": 113,
     "indexed_v1_matches": 2441,
-    "historical_matches": 2320,
-    "future_matches": 121
+    "historical_matches": 2328,
+    "future_matches": 113
   }
 }
