@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine": "v1",
-  "generated_at_utc": "2026-12-30T09:42:05.768973Z",
+  "generated_at_utc": "2026-12-30T09:49:01.836206Z",
   "description": "Source unique V1 : sorties spécialisées O1.5, O2.5 et BTTS, ainsi que les snapshots historiques et les scores réels V1. Les payloads de marché sont conservés sans recalcul.",
   "markets": {
     "over_1_5": {
@@ -9,7 +9,7 @@
       "engine": "O15 V1",
       "model": "historical_same_competition_season_venue_frequency_v1",
       "market": "over_1_5",
-      "generated_at_utc": "2026-12-30T09:41:56.499051Z",
+      "generated_at_utc": "2026-12-30T09:48:55.725986Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 70.0,
@@ -4534,7 +4534,7 @@
       "engine": "O25 V1",
       "model": "historical_same_competition_season_venue_frequency_v1",
       "market": "over_2_5",
-      "generated_at_utc": "2026-12-30T09:41:56.783118Z",
+      "generated_at_utc": "2026-12-30T09:48:55.940074Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 70.0,
@@ -9059,7 +9059,7 @@
       "engine": "BTTS V1",
       "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
       "market": "team_to_score",
-      "generated_at_utc": "2026-12-30T09:41:58.663180Z",
+      "generated_at_utc": "2026-12-30T09:48:57.197067Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 65.0,
@@ -23720,6 +23720,48 @@
       }
     },
     {
+      "match_id": "m_2MB1HN",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-08T18:45:00Z",
+      "home_team": "St.Truiden",
+      "away_team": "Lommel",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2GIpjC",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-08T18:45:00Z",
+      "home_team": "Westerlo",
+      "away_team": "Union St.Gilloise",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 5
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_2zuec4",
       "competition": "fr-ligue-2",
       "season": "2026/2027",
@@ -23899,48 +23941,6 @@
       "actual": {
         "home_score": 2,
         "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2MB1HN",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-08T18:45:00Z",
-      "home_team": "St.Truiden",
-      "away_team": "Lommel",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2GIpjC",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-08T18:45:00Z",
-      "home_team": "Westerlo",
-      "away_team": "Union St.Gilloise",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 5
       },
       "engines": {
         "v1": {
@@ -24161,6 +24161,27 @@
       }
     },
     {
+      "match_id": "m_3xB8vG",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-14T18:45:00Z",
+      "home_team": "Cercle Brugge",
+      "away_team": "St.Truiden",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 3
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_2AlvV1",
       "competition": "fr-ligue-2",
       "season": "2026/2027",
@@ -24340,27 +24361,6 @@
       "actual": {
         "home_score": 2,
         "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_3xB8vG",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-14T18:45:00Z",
-      "home_team": "Cercle Brugge",
-      "away_team": "St.Truiden",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 3
       },
       "engines": {
         "v1": {
@@ -24728,27 +24728,6 @@
       }
     },
     {
-      "match_id": "m_2x0fUS",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-15T19:30:00Z",
-      "home_team": "Sevilla",
-      "away_team": "Rayo Vallecano",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_0QiWVC",
       "competition": "pt-primeira-liga",
       "season": "2026/2027",
@@ -24760,6 +24739,27 @@
       "actual": {
         "home_score": 0,
         "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2x0fUS",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-15T19:30:00Z",
+      "home_team": "Sevilla",
+      "away_team": "Rayo Vallecano",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -25106,16 +25106,16 @@
       }
     },
     {
-      "match_id": "m_3ij3BA",
-      "competition": "es-la-liga",
+      "match_id": "m_41ObOu",
+      "competition": "pt-primeira-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-08-16T17:00:00Z",
-      "home_team": "Espanyol",
-      "away_team": "Levante",
+      "home_team": "Arouca",
+      "away_team": "Moreirense",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 3,
+        "home_score": 4,
         "away_score": 0
       },
       "engines": {
@@ -25127,16 +25127,16 @@
       }
     },
     {
-      "match_id": "m_41ObOu",
-      "competition": "pt-primeira-liga",
+      "match_id": "m_3ij3BA",
+      "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-08-16T17:00:00Z",
-      "home_team": "Arouca",
-      "away_team": "Moreirense",
+      "home_team": "Espanyol",
+      "away_team": "Levante",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 4,
+        "home_score": 3,
         "away_score": 0
       },
       "engines": {
@@ -25820,16 +25820,16 @@
       }
     },
     {
-      "match_id": "m_0HBFDr",
-      "competition": "fr-ligue-1",
+      "match_id": "m_1o7fmU",
+      "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-08-21T18:45:00Z",
-      "home_team": "Marseille",
-      "away_team": "Strasbourg",
+      "home_team": "Standard Liège",
+      "away_team": "RAAL La Louvière",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 4,
+        "home_score": 2,
         "away_score": 0
       },
       "engines": {
@@ -25841,16 +25841,16 @@
       }
     },
     {
-      "match_id": "m_1o7fmU",
-      "competition": "be-first-division-a",
+      "match_id": "m_0HBFDr",
+      "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2026-08-21T18:45:00Z",
-      "home_team": "Standard Liège",
-      "away_team": "RAAL La Louvière",
+      "home_team": "Marseille",
+      "away_team": "Strasbourg",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 2,
+        "home_score": 4,
         "away_score": 0
       },
       "engines": {
@@ -26114,6 +26114,27 @@
       }
     },
     {
+      "match_id": "m_0ZDrud",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-22T14:00:00Z",
+      "home_team": "Zulte Waregem",
+      "away_team": "SK Beveren",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 4,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_4XaKJV",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -26167,27 +26188,6 @@
       "actual": {
         "home_score": 2,
         "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_0ZDrud",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-22T14:00:00Z",
-      "home_team": "Zulte Waregem",
-      "away_team": "SK Beveren",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 4,
-        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -26282,27 +26282,6 @@
       }
     },
     {
-      "match_id": "m_4c9pFe",
-      "competition": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-22T16:30:00Z",
-      "home_team": "Brentford",
-      "away_team": "Tottenham Hotspur",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_1x7xSp",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -26335,6 +26314,27 @@
       "actual": {
         "home_score": 4,
         "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_4c9pFe",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-22T16:30:00Z",
+      "home_team": "Brentford",
+      "away_team": "Tottenham Hotspur",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -26398,6 +26398,69 @@
       "actual": {
         "home_score": 4,
         "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_0Yc9qU",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-22T18:45:00Z",
+      "home_team": "Royal Antwerp",
+      "away_team": "Genk",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 4,
+        "away_score": 4
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_11OK1D",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-22T18:45:00Z",
+      "home_team": "Genoa",
+      "away_team": "Napoli",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_0CS2ts",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-22T18:45:00Z",
+      "home_team": "Parma",
+      "away_team": "Cagliari",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -26492,58 +26555,16 @@
       }
     },
     {
-      "match_id": "m_0Yc9qU",
-      "competition": "be-first-division-a",
+      "match_id": "m_08TWUR",
+      "competition": "pt-primeira-liga",
       "season": "2026/2027",
-      "kickoff_utc": "2026-08-22T18:45:00Z",
-      "home_team": "Royal Antwerp",
-      "away_team": "Genk",
+      "kickoff_utc": "2026-08-22T19:30:00Z",
+      "home_team": "Sporting CP",
+      "away_team": "Alverca",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 4,
-        "away_score": 4
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_11OK1D",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-22T18:45:00Z",
-      "home_team": "Genoa",
-      "away_team": "Napoli",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_0CS2ts",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-22T18:45:00Z",
-      "home_team": "Parma",
-      "away_team": "Cagliari",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
+        "home_score": 3,
         "away_score": 1
       },
       "engines": {
@@ -26566,27 +26587,6 @@
       "actual": {
         "home_score": 1,
         "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_08TWUR",
-      "competition": "pt-primeira-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-22T19:30:00Z",
-      "home_team": "Sporting CP",
-      "away_team": "Alverca",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -26891,6 +26891,27 @@
       }
     },
     {
+      "match_id": "m_2Oa6al",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-23T13:00:00Z",
+      "home_team": "Angers",
+      "away_team": "Lille",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_3hAL4q",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -26923,27 +26944,6 @@
       "actual": {
         "home_score": 2,
         "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2Oa6al",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-23T13:00:00Z",
-      "home_team": "Angers",
-      "away_team": "Lille",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
-        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -27164,27 +27164,6 @@
       }
     },
     {
-      "match_id": "m_4BqUyD",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-23T18:45:00Z",
-      "home_team": "Rennes",
-      "away_team": "Paris Saint-Germain",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_0zsxRc",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -27227,17 +27206,17 @@
       }
     },
     {
-      "match_id": "m_1E6aT7",
-      "competition": "es-la-liga",
+      "match_id": "m_4BqUyD",
+      "competition": "fr-ligue-1",
       "season": "2026/2027",
-      "kickoff_utc": "2026-08-23T19:30:00Z",
-      "home_team": "Elche",
-      "away_team": "Barcelona",
+      "kickoff_utc": "2026-08-23T18:45:00Z",
+      "home_team": "Rennes",
+      "away_team": "Paris Saint-Germain",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 0,
-        "away_score": 5
+        "home_score": 2,
+        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -27259,6 +27238,27 @@
       "actual": {
         "home_score": 2,
         "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_1E6aT7",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-23T19:30:00Z",
+      "home_team": "Elche",
+      "away_team": "Barcelona",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 5
       },
       "engines": {
         "v1": {
@@ -27353,27 +27353,6 @@
       }
     },
     {
-      "match_id": "m_1a0IdN",
-      "competition": "fr-ligue-2",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-24T18:45:00Z",
-      "home_team": "Reims",
-      "away_team": "Annecy FC",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_0NvNLf",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -27385,6 +27364,27 @@
       "actual": {
         "home_score": 4,
         "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_1a0IdN",
+      "competition": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-24T18:45:00Z",
+      "home_team": "Reims",
+      "away_team": "Annecy FC",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -27731,27 +27731,6 @@
       }
     },
     {
-      "match_id": "m_4HsQJz",
-      "competition": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-28T19:00:00Z",
-      "home_team": "Crystal Palace",
-      "away_team": "Manchester City",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 4
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_2CVXle",
       "competition": "fr-ligue-1",
       "season": "2026/2027",
@@ -27763,6 +27742,27 @@
       "actual": {
         "home_score": 2,
         "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_4HsQJz",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-28T19:00:00Z",
+      "home_team": "Crystal Palace",
+      "away_team": "Manchester City",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 4
       },
       "engines": {
         "v1": {
@@ -28193,6 +28193,27 @@
       }
     },
     {
+      "match_id": "m_1xg2uy",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-29T14:00:00Z",
+      "home_team": "RAAL La Louvière",
+      "away_team": "KV Mechelen",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_48Rd6p",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -28225,27 +28246,6 @@
       "actual": {
         "home_score": 0,
         "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_1xg2uy",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-29T14:00:00Z",
-      "home_team": "RAAL La Louvière",
-      "away_team": "KV Mechelen",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -28361,48 +28361,6 @@
       }
     },
     {
-      "match_id": "m_2R0ffv",
-      "competition": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-29T16:30:00Z",
-      "home_team": "Tottenham Hotspur",
-      "away_team": "Newcastle United",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2yz0ic",
-      "competition": "de-bundesliga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-29T16:30:00Z",
-      "home_team": "Borussia Dortmund",
-      "away_team": "Hamburger SV",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_143GvL",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -28466,17 +28424,38 @@
       }
     },
     {
-      "match_id": "m_0xmQMb",
-      "competition": "es-la-liga",
+      "match_id": "m_2R0ffv",
+      "competition": "gb-premier-league",
       "season": "2026/2027",
-      "kickoff_utc": "2026-08-29T17:00:00Z",
-      "home_team": "Real Sociedad",
-      "away_team": "Espanyol",
+      "kickoff_utc": "2026-08-29T16:30:00Z",
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Newcastle United",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2yz0ic",
+      "competition": "de-bundesliga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-29T16:30:00Z",
+      "home_team": "Borussia Dortmund",
+      "away_team": "Hamburger SV",
       "historical": true,
       "current_season": true,
       "actual": {
         "home_score": 2,
-        "away_score": 1
+        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -28508,6 +28487,27 @@
       }
     },
     {
+      "match_id": "m_0xmQMb",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-29T17:00:00Z",
+      "home_team": "Real Sociedad",
+      "away_team": "Espanyol",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_1zLIp9",
       "competition": "fr-ligue-2",
       "season": "2026/2027",
@@ -28519,6 +28519,69 @@
       "actual": {
         "home_score": 3,
         "away_score": 3
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_13oGzD",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-29T18:45:00Z",
+      "home_team": "OH Leuven",
+      "away_team": "Standard Liège",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_1kHbDU",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-29T18:45:00Z",
+      "home_team": "Cercle Brugge",
+      "away_team": "Lommel",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2xDJfN",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-29T18:45:00Z",
+      "home_team": "Juventus",
+      "away_team": "Parma",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -28603,69 +28666,6 @@
       "actual": {
         "home_score": 2,
         "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_13oGzD",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-29T18:45:00Z",
-      "home_team": "OH Leuven",
-      "away_team": "Standard Liège",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_1kHbDU",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-29T18:45:00Z",
-      "home_team": "Cercle Brugge",
-      "away_team": "Lommel",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2xDJfN",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-29T18:45:00Z",
-      "home_team": "Juventus",
-      "away_team": "Parma",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -28991,6 +28991,27 @@
       }
     },
     {
+      "match_id": "m_1pNRoG",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-30T13:00:00Z",
+      "home_team": "Paris FC",
+      "away_team": "Nice",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_4CpwFk",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -29043,27 +29064,6 @@
       "current_season": true,
       "actual": {
         "home_score": 1,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_1pNRoG",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-30T13:00:00Z",
-      "home_team": "Paris FC",
-      "away_team": "Nice",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
         "away_score": 0
       },
       "engines": {
@@ -29327,27 +29327,6 @@
       }
     },
     {
-      "match_id": "m_1WMWmb",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-30T18:45:00Z",
-      "home_team": "Monaco",
-      "away_team": "Marseille",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_3tZTZj",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -29390,17 +29369,17 @@
       }
     },
     {
-      "match_id": "m_2NhJUV",
-      "competition": "es-la-liga",
+      "match_id": "m_1WMWmb",
+      "competition": "fr-ligue-1",
       "season": "2026/2027",
-      "kickoff_utc": "2026-08-30T19:30:00Z",
-      "home_team": "Celta Vigo",
-      "away_team": "Athletic Club",
+      "kickoff_utc": "2026-08-30T18:45:00Z",
+      "home_team": "Monaco",
+      "away_team": "Marseille",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 0,
-        "away_score": 2
+        "home_score": 2,
+        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -29422,6 +29401,27 @@
       "actual": {
         "home_score": 0,
         "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2NhJUV",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-30T19:30:00Z",
+      "home_team": "Celta Vigo",
+      "away_team": "Athletic Club",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -29516,27 +29516,6 @@
       }
     },
     {
-      "match_id": "m_22Gknx",
-      "competition": "fr-ligue-2",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-08-31T18:45:00Z",
-      "home_team": "Dijon",
-      "away_team": "Saint-Étienne",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 3
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_2We4l6",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -29548,6 +29527,27 @@
       "actual": {
         "home_score": 1,
         "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_22Gknx",
+      "competition": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-08-31T18:45:00Z",
+      "home_team": "Dijon",
+      "away_team": "Saint-Étienne",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 3
       },
       "engines": {
         "v1": {
@@ -30461,6 +30461,27 @@
       }
     },
     {
+      "match_id": "m_0DTEnz",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-05T14:00:00Z",
+      "home_team": "Sporting Charleroi",
+      "away_team": "Union St.Gilloise",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 3
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_0ANyvj",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -30556,27 +30577,6 @@
       "actual": {
         "home_score": 1,
         "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_0DTEnz",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-05T14:00:00Z",
-      "home_team": "Sporting Charleroi",
-      "away_team": "Union St.Gilloise",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 3
       },
       "engines": {
         "v1": {
@@ -30713,27 +30713,6 @@
       }
     },
     {
-      "match_id": "m_3LPR5J",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-05T16:30:00Z",
-      "home_team": "Rayo Vallecano",
-      "away_team": "Racing Santander",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_1GBuep",
       "competition": "de-bundesliga",
       "season": "2026/2027",
@@ -30745,6 +30724,27 @@
       "actual": {
         "home_score": 0,
         "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_3LPR5J",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-05T16:30:00Z",
+      "home_team": "Rayo Vallecano",
+      "away_team": "Racing Santander",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -30818,48 +30818,6 @@
       }
     },
     {
-      "match_id": "m_0GEPfT",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-05T18:45:00Z",
-      "home_team": "Le Havre",
-      "away_team": "Brest",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2QvPlu",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-05T18:45:00Z",
-      "home_team": "Nice",
-      "away_team": "Le Mans",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_2mHvxN",
       "competition": "be-first-division-a",
       "season": "2026/2027",
@@ -30912,6 +30870,48 @@
       "current_season": true,
       "actual": {
         "home_score": 2,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_0GEPfT",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-05T18:45:00Z",
+      "home_team": "Le Havre",
+      "away_team": "Brest",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2QvPlu",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-05T18:45:00Z",
+      "home_team": "Nice",
+      "away_team": "Le Mans",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
         "away_score": 1
       },
       "engines": {
@@ -31448,16 +31448,37 @@
       }
     },
     {
-      "match_id": "m_3zGtlu",
-      "competition": "gb-premier-league",
+      "match_id": "m_2aHFQW",
+      "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-09-06T13:00:00Z",
-      "home_team": "Everton",
-      "away_team": "Manchester United",
+      "home_team": "Parma",
+      "away_team": "Monza",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 2,
+        "home_score": 1,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_1Wbknf",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-06T13:00:00Z",
+      "home_team": "Frosinone",
+      "away_team": "Venezia",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
         "away_score": 2
       },
       "engines": {
@@ -31490,37 +31511,16 @@
       }
     },
     {
-      "match_id": "m_2aHFQW",
-      "competition": "it-serie-a",
+      "match_id": "m_3zGtlu",
+      "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-09-06T13:00:00Z",
-      "home_team": "Parma",
-      "away_team": "Monza",
+      "home_team": "Everton",
+      "away_team": "Manchester United",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 1,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_1Wbknf",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-06T13:00:00Z",
-      "home_team": "Frosinone",
-      "away_team": "Venezia",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
+        "home_score": 2,
         "away_score": 2
       },
       "engines": {
@@ -31700,6 +31700,27 @@
       }
     },
     {
+      "match_id": "m_4G7TMV",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-06T16:30:00Z",
+      "home_team": "Anderlecht",
+      "away_team": "Genk",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_0RgVtY",
       "competition": "es-la-liga",
       "season": "2026/2027",
@@ -31727,27 +31748,6 @@
       "kickoff_utc": "2026-09-06T16:30:00Z",
       "home_team": "Málaga",
       "away_team": "Levante",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_4G7TMV",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-06T16:30:00Z",
-      "home_team": "Anderlecht",
-      "away_team": "Genk",
       "historical": true,
       "current_season": true,
       "actual": {
@@ -31805,27 +31805,6 @@
       }
     },
     {
-      "match_id": "m_3VGnVW",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-06T18:45:00Z",
-      "home_team": "Marseille",
-      "away_team": "Paris FC",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 3
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_1Z7pxg",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -31837,6 +31816,27 @@
       "actual": {
         "home_score": 1,
         "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_3VGnVW",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-06T18:45:00Z",
+      "home_team": "Marseille",
+      "away_team": "Paris FC",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 3
       },
       "engines": {
         "v1": {
@@ -31931,27 +31931,6 @@
       }
     },
     {
-      "match_id": "m_4ZHTr6",
-      "competition": "fr-ligue-2",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-07T18:45:00Z",
-      "home_team": "Nantes",
-      "away_team": "Nancy",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_3JC9Op",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -31963,6 +31942,27 @@
       "actual": {
         "home_score": 1,
         "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_4ZHTr6",
+      "competition": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-07T18:45:00Z",
+      "home_team": "Nantes",
+      "away_team": "Nancy",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -32897,27 +32897,6 @@
       }
     },
     {
-      "match_id": "m_3RQ5Ya",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-11T18:45:00Z",
-      "home_team": "Rennes",
-      "away_team": "Marseille",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_3JUER5",
       "competition": "be-first-division-a",
       "season": "2026/2027",
@@ -32950,6 +32929,27 @@
       "actual": {
         "home_score": 2,
         "away_score": 4
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_3RQ5Ya",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-11T18:45:00Z",
+      "home_team": "Rennes",
+      "away_team": "Marseille",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -33296,6 +33296,27 @@
       }
     },
     {
+      "match_id": "m_4QjPnV",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-12T14:00:00Z",
+      "home_team": "SK Beveren",
+      "away_team": "St.Truiden",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_2UxunD",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -33391,27 +33412,6 @@
       "actual": {
         "home_score": 2,
         "away_score": 3
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_4QjPnV",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-12T14:00:00Z",
-      "home_team": "SK Beveren",
-      "away_team": "St.Truiden",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -33548,12 +33548,12 @@
       }
     },
     {
-      "match_id": "m_2XBrhq",
-      "competition": "es-la-liga",
+      "match_id": "m_1NBFKv",
+      "competition": "de-bundesliga",
       "season": "2026/2027",
       "kickoff_utc": "2026-09-12T16:30:00Z",
-      "home_team": "Athletic Club",
-      "away_team": "Elche",
+      "home_team": "1. FC Köln",
+      "away_team": "Werder Bremen",
       "historical": true,
       "current_season": true,
       "actual": {
@@ -33569,12 +33569,12 @@
       }
     },
     {
-      "match_id": "m_1NBFKv",
-      "competition": "de-bundesliga",
+      "match_id": "m_2XBrhq",
+      "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-09-12T16:30:00Z",
-      "home_team": "1. FC Köln",
-      "away_team": "Werder Bremen",
+      "home_team": "Athletic Club",
+      "away_team": "Elche",
       "historical": true,
       "current_season": true,
       "actual": {
@@ -33622,6 +33622,69 @@
       "actual": {
         "home_score": 2,
         "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_130DZF",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-12T18:45:00Z",
+      "home_team": "OH Leuven",
+      "away_team": "Cercle Brugge",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_3DrEUT",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-12T18:45:00Z",
+      "home_team": "Union St.Gilloise",
+      "away_team": "Lommel",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 5,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_44DUZe",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-12T18:45:00Z",
+      "home_team": "Atalanta",
+      "away_team": "Cagliari",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -33706,69 +33769,6 @@
       "actual": {
         "home_score": 0,
         "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_130DZF",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-12T18:45:00Z",
-      "home_team": "OH Leuven",
-      "away_team": "Cercle Brugge",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_3DrEUT",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-12T18:45:00Z",
-      "home_team": "Union St.Gilloise",
-      "away_team": "Lommel",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 5,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_44DUZe",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-12T18:45:00Z",
-      "home_team": "Atalanta",
-      "away_team": "Cagliari",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -34178,17 +34178,17 @@
       }
     },
     {
-      "match_id": "m_3cx8Ds",
-      "competition": "gb-premier-league",
+      "match_id": "m_2QHGW9",
+      "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-09-13T13:00:00Z",
-      "home_team": "Coventry City",
-      "away_team": "Brighton & Hove Albion",
+      "home_team": "Lecce",
+      "away_team": "Monza",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 0,
-        "away_score": 5
+        "home_score": 3,
+        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -34220,17 +34220,17 @@
       }
     },
     {
-      "match_id": "m_2QHGW9",
-      "competition": "it-serie-a",
+      "match_id": "m_3cx8Ds",
+      "competition": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2026-09-13T13:00:00Z",
-      "home_team": "Lecce",
-      "away_team": "Monza",
+      "home_team": "Coventry City",
+      "away_team": "Brighton & Hove Albion",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 3,
-        "away_score": 2
+        "home_score": 0,
+        "away_score": 5
       },
       "engines": {
         "v1": {
@@ -34388,16 +34388,16 @@
       }
     },
     {
-      "match_id": "m_3qaBUG",
-      "competition": "es-la-liga",
+      "match_id": "m_1veLk4",
+      "competition": "be-first-division-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-09-13T16:30:00Z",
-      "home_team": "Getafe",
-      "away_team": "Deportivo A Coruña",
+      "home_team": "Zulte Waregem",
+      "away_team": "Sporting Charleroi",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 1,
+        "home_score": 0,
         "away_score": 1
       },
       "engines": {
@@ -34409,16 +34409,16 @@
       }
     },
     {
-      "match_id": "m_1veLk4",
-      "competition": "be-first-division-a",
+      "match_id": "m_3qaBUG",
+      "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-09-13T16:30:00Z",
-      "home_team": "Zulte Waregem",
-      "away_team": "Sporting Charleroi",
+      "home_team": "Getafe",
+      "away_team": "Deportivo A Coruña",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 0,
+        "home_score": 1,
         "away_score": 1
       },
       "engines": {
@@ -34493,27 +34493,6 @@
       }
     },
     {
-      "match_id": "m_2voYlx",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-13T18:45:00Z",
-      "home_team": "Brest",
-      "away_team": "Paris Saint-Germain",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_2IjORv",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -34525,6 +34504,27 @@
       "actual": {
         "home_score": 3,
         "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2voYlx",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-13T18:45:00Z",
+      "home_team": "Brest",
+      "away_team": "Paris Saint-Germain",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -34703,27 +34703,6 @@
       }
     },
     {
-      "match_id": "m_1tJpHj",
-      "competition": "fr-ligue-2",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-14T18:45:00Z",
-      "home_team": "Red Star",
-      "away_team": "Metz",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_1ajKE0",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -34735,6 +34714,27 @@
       "actual": {
         "home_score": 5,
         "away_score": 3
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_1tJpHj",
+      "competition": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-14T18:45:00Z",
+      "home_team": "Red Star",
+      "away_team": "Metz",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -35522,27 +35522,6 @@
       }
     },
     {
-      "match_id": "m_0kZhZF",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-18T18:45:00Z",
-      "home_team": "Monaco",
-      "away_team": "Lens",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_4E0SKE",
       "competition": "be-first-division-a",
       "season": "2026/2027",
@@ -35570,6 +35549,27 @@
       "kickoff_utc": "2026-09-18T18:45:00Z",
       "home_team": "Monza",
       "away_team": "Sassuolo",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_0kZhZF",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-18T18:45:00Z",
+      "home_team": "Monaco",
+      "away_team": "Lens",
       "historical": true,
       "current_season": true,
       "actual": {
@@ -36026,6 +36026,27 @@
       }
     },
     {
+      "match_id": "m_11AyXg",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-19T14:00:00Z",
+      "home_team": "OH Leuven",
+      "away_team": "RAAL La Louvière",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_1qmxSV",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -36079,27 +36100,6 @@
       "actual": {
         "home_score": 2,
         "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_11AyXg",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-19T14:00:00Z",
-      "home_team": "OH Leuven",
-      "away_team": "RAAL La Louvière",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -36257,27 +36257,6 @@
       }
     },
     {
-      "match_id": "m_1v0Bty",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-19T16:30:00Z",
-      "home_team": "Celta Vigo",
-      "away_team": "Racing Santander",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 5,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_45nz4M",
       "competition": "de-bundesliga",
       "season": "2026/2027",
@@ -36289,6 +36268,27 @@
       "actual": {
         "home_score": 0,
         "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_1v0Bty",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-19T16:30:00Z",
+      "home_team": "Celta Vigo",
+      "away_team": "Racing Santander",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 5,
+        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -36330,6 +36330,69 @@
       "current_season": true,
       "actual": {
         "home_score": 2,
+        "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_3DwvqE",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-19T18:45:00Z",
+      "home_team": "Anderlecht",
+      "away_team": "Zulte Waregem",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2T0b1M",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-19T18:45:00Z",
+      "home_team": "Lommel",
+      "away_team": "KV Mechelen",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2a3JYp",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-19T18:45:00Z",
+      "home_team": "Venezia",
+      "away_team": "Lazio",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
         "away_score": 2
       },
       "engines": {
@@ -36414,69 +36477,6 @@
       "current_season": true,
       "actual": {
         "home_score": 3,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_3DwvqE",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-19T18:45:00Z",
-      "home_team": "Anderlecht",
-      "away_team": "Zulte Waregem",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2T0b1M",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-19T18:45:00Z",
-      "home_team": "Lommel",
-      "away_team": "KV Mechelen",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2a3JYp",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-19T18:45:00Z",
-      "home_team": "Venezia",
-      "away_team": "Lazio",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
         "away_score": 2
       },
       "engines": {
@@ -36908,6 +36908,69 @@
       }
     },
     {
+      "match_id": "m_44nuuz",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-20T13:00:00Z",
+      "home_team": "Parma",
+      "away_team": "Genoa",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_3BugBq",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-20T13:00:00Z",
+      "home_team": "Frosinone",
+      "away_team": "Como",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_1aMvWP",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-20T13:00:00Z",
+      "home_team": "Auxerre",
+      "away_team": "Brest",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_4ZdqnA",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -36960,69 +37023,6 @@
       "current_season": true,
       "actual": {
         "home_score": 0,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_1aMvWP",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-20T13:00:00Z",
-      "home_team": "Auxerre",
-      "away_team": "Brest",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_44nuuz",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-20T13:00:00Z",
-      "home_team": "Parma",
-      "away_team": "Genoa",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_3BugBq",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-20T13:00:00Z",
-      "home_team": "Frosinone",
-      "away_team": "Como",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
         "away_score": 0
       },
       "engines": {
@@ -37223,6 +37223,27 @@
       }
     },
     {
+      "match_id": "m_4bztiB",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-20T16:30:00Z",
+      "home_team": "Club Brugge",
+      "away_team": "Genk",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_18yHTu",
       "competition": "es-la-liga",
       "season": "2026/2027",
@@ -37255,27 +37276,6 @@
       "actual": {
         "home_score": 1,
         "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_4bztiB",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-20T16:30:00Z",
-      "home_team": "Club Brugge",
-      "away_team": "Genk",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -37370,27 +37370,6 @@
       }
     },
     {
-      "match_id": "m_2SY7ro",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-09-20T18:45:00Z",
-      "home_team": "Marseille",
-      "away_team": "Paris Saint-Germain",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_11rseX",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -37402,6 +37381,27 @@
       "actual": {
         "home_score": 3,
         "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2SY7ro",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-09-20T18:45:00Z",
+      "home_team": "Marseille",
+      "away_team": "Paris Saint-Germain",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -38042,27 +38042,6 @@
       }
     },
     {
-      "match_id": "m_14JcCL",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-09T18:45:00Z",
-      "home_team": "Lens",
-      "away_team": "Lyon",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_0SvN1v",
       "competition": "be-first-division-a",
       "season": "2026/2027",
@@ -38074,6 +38053,27 @@
       "actual": {
         "home_score": 1,
         "away_score": 3
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_14JcCL",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-09T18:45:00Z",
+      "home_team": "Lens",
+      "away_team": "Lyon",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -38399,6 +38399,27 @@
       }
     },
     {
+      "match_id": "m_0GvgcM",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-10T14:00:00Z",
+      "home_team": "Cercle Brugge",
+      "away_team": "Anderlecht",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_0V796s",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -38472,27 +38493,6 @@
       "current_season": true,
       "actual": {
         "home_score": 0,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_0GvgcM",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-10T14:00:00Z",
-      "home_team": "Cercle Brugge",
-      "away_team": "Anderlecht",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
         "away_score": 2
       },
       "engines": {
@@ -38609,16 +38609,16 @@
       }
     },
     {
-      "match_id": "m_4HSsqt",
-      "competition": "es-la-liga",
+      "match_id": "m_3QSifP",
+      "competition": "de-bundesliga",
       "season": "2026/2027",
       "kickoff_utc": "2026-10-10T16:30:00Z",
-      "home_team": "Barcelona",
-      "away_team": "Getafe",
+      "home_team": "RB Leipzig",
+      "away_team": "Eintracht Frankfurt",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 3,
+        "home_score": 6,
         "away_score": 0
       },
       "engines": {
@@ -38630,16 +38630,16 @@
       }
     },
     {
-      "match_id": "m_3QSifP",
-      "competition": "de-bundesliga",
+      "match_id": "m_4HSsqt",
+      "competition": "es-la-liga",
       "season": "2026/2027",
       "kickoff_utc": "2026-10-10T16:30:00Z",
-      "home_team": "RB Leipzig",
-      "away_team": "Eintracht Frankfurt",
+      "home_team": "Barcelona",
+      "away_team": "Getafe",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 6,
+        "home_score": 3,
         "away_score": 0
       },
       "engines": {
@@ -38735,6 +38735,69 @@
       }
     },
     {
+      "match_id": "m_2Mrz7V",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-10T18:45:00Z",
+      "home_team": "Zulte Waregem",
+      "away_team": "Gent",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_0mmlz2",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-10T18:45:00Z",
+      "home_team": "Genk",
+      "away_team": "Kortrijk",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_3F9r91",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-10T18:45:00Z",
+      "home_team": "Napoli",
+      "away_team": "Frosinone",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_3O9aDT",
       "competition": "fr-ligue-1",
       "season": "2026/2027",
@@ -38809,69 +38872,6 @@
       "actual": {
         "home_score": 3,
         "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2Mrz7V",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-10T18:45:00Z",
-      "home_team": "Zulte Waregem",
-      "away_team": "Gent",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_0mmlz2",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-10T18:45:00Z",
-      "home_team": "Genk",
-      "away_team": "Kortrijk",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_3F9r91",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-10T18:45:00Z",
-      "home_team": "Napoli",
-      "away_team": "Frosinone",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -39344,69 +39344,6 @@
       }
     },
     {
-      "match_id": "m_3pRsCX",
-      "competition": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-11T13:00:00Z",
-      "home_team": "Hull City",
-      "away_team": "Everton",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_0WdyE0",
-      "competition": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-11T13:00:00Z",
-      "home_team": "Crystal Palace",
-      "away_team": "Nottingham Forest",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_480LDf",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-11T13:00:00Z",
-      "home_team": "Nice",
-      "away_team": "Strasbourg",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_0iiE28",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -39439,6 +39376,69 @@
       "actual": {
         "home_score": 1,
         "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_480LDf",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-11T13:00:00Z",
+      "home_team": "Nice",
+      "away_team": "Strasbourg",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_3pRsCX",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-11T13:00:00Z",
+      "home_team": "Hull City",
+      "away_team": "Everton",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_0WdyE0",
+      "competition": "gb-premier-league",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-11T13:00:00Z",
+      "home_team": "Crystal Palace",
+      "away_team": "Nottingham Forest",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -39617,27 +39617,6 @@
       }
     },
     {
-      "match_id": "m_3PazTX",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-11T16:30:00Z",
-      "home_team": "Real Betis",
-      "away_team": "Osasuna",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 5,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_4C8yUu",
       "competition": "be-first-division-a",
       "season": "2026/2027",
@@ -39649,6 +39628,27 @@
       "actual": {
         "home_score": 5,
         "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_3PazTX",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-11T16:30:00Z",
+      "home_team": "Real Betis",
+      "away_team": "Osasuna",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 5,
+        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -39701,27 +39701,6 @@
       }
     },
     {
-      "match_id": "m_2U09kV",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-11T18:45:00Z",
-      "home_team": "Troyes",
-      "away_team": "Marseille",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_1xgLNq",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -39733,6 +39712,27 @@
       "actual": {
         "home_score": 1,
         "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2U09kV",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-11T18:45:00Z",
+      "home_team": "Troyes",
+      "away_team": "Marseille",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -39827,27 +39827,6 @@
       }
     },
     {
-      "match_id": "m_4IjfLC",
-      "competition": "fr-ligue-2",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-12T18:45:00Z",
-      "home_team": "Dijon",
-      "away_team": "Metz",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 4,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_0dRaIx",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -39859,6 +39838,27 @@
       "actual": {
         "home_score": 2,
         "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_4IjfLC",
+      "competition": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-12T18:45:00Z",
+      "home_team": "Dijon",
+      "away_team": "Metz",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 4,
+        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -41129,27 +41129,6 @@
       }
     },
     {
-      "match_id": "m_3pln58",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-16T18:45:00Z",
-      "home_team": "Le Mans",
-      "away_team": "Toulouse",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
-        "away_score": 3
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_4OrzRL",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -41161,6 +41140,27 @@
       "actual": {
         "home_score": 4,
         "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_3pln58",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-16T18:45:00Z",
+      "home_team": "Le Mans",
+      "away_team": "Toulouse",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 3
       },
       "engines": {
         "v1": {
@@ -41717,27 +41717,6 @@
       }
     },
     {
-      "match_id": "m_10CVCK",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-17T16:30:00Z",
-      "home_team": "Real Betis",
-      "away_team": "Barcelona",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 5
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_1IbEtF",
       "competition": "de-bundesliga",
       "season": "2026/2027",
@@ -41749,6 +41728,27 @@
       "actual": {
         "home_score": 6,
         "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_10CVCK",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-17T16:30:00Z",
+      "home_team": "Real Betis",
+      "away_team": "Barcelona",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 5
       },
       "engines": {
         "v1": {
@@ -41801,6 +41801,27 @@
       }
     },
     {
+      "match_id": "m_2DPqBk",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-17T18:45:00Z",
+      "home_team": "Roma",
+      "away_team": "Genoa",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_1kZJPW",
       "competition": "fr-ligue-1",
       "season": "2026/2027",
@@ -41833,27 +41854,6 @@
       "actual": {
         "home_score": 1,
         "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2DPqBk",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-17T18:45:00Z",
-      "home_team": "Roma",
-      "away_team": "Genoa",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -42242,6 +42242,48 @@
       }
     },
     {
+      "match_id": "m_1wPfwm",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-18T13:00:00Z",
+      "home_team": "Fiorentina",
+      "away_team": "Como",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 3
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2RULhx",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-18T13:00:00Z",
+      "home_team": "Angers",
+      "away_team": "Marseille",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 5
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_19HAaR",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -42295,48 +42337,6 @@
       "actual": {
         "home_score": 5,
         "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2RULhx",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-18T13:00:00Z",
-      "home_team": "Angers",
-      "away_team": "Marseille",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 5
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_1wPfwm",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-18T13:00:00Z",
-      "home_team": "Fiorentina",
-      "away_team": "Como",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 3
       },
       "engines": {
         "v1": {
@@ -42536,27 +42536,6 @@
       }
     },
     {
-      "match_id": "m_2VNJyu",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-18T18:45:00Z",
-      "home_team": "Lyon",
-      "away_team": "Nice",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_08dbQS",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -42568,6 +42547,27 @@
       "actual": {
         "home_score": 0,
         "away_score": 3
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2VNJyu",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-18T18:45:00Z",
+      "home_team": "Lyon",
+      "away_team": "Nice",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -42641,12 +42641,12 @@
       }
     },
     {
-      "match_id": "m_3d2phM",
-      "competition": "fr-ligue-2",
+      "match_id": "m_1exn1L",
+      "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-10-19T18:45:00Z",
-      "home_team": "Rodez",
-      "away_team": "Montpellier",
+      "home_team": "Parma",
+      "away_team": "Torino",
       "historical": true,
       "current_season": true,
       "actual": {
@@ -42662,12 +42662,12 @@
       }
     },
     {
-      "match_id": "m_1exn1L",
-      "competition": "it-serie-a",
+      "match_id": "m_3d2phM",
+      "competition": "fr-ligue-2",
       "season": "2026/2027",
       "kickoff_utc": "2026-10-19T18:45:00Z",
-      "home_team": "Parma",
-      "away_team": "Torino",
+      "home_team": "Rodez",
+      "away_team": "Montpellier",
       "historical": true,
       "current_season": true,
       "actual": {
@@ -43880,16 +43880,16 @@
       }
     },
     {
-      "match_id": "m_1rlN1U",
-      "competition": "fr-ligue-1",
+      "match_id": "m_0pSK27",
+      "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-10-23T18:45:00Z",
-      "home_team": "Brest",
-      "away_team": "Nice",
+      "home_team": "Torino",
+      "away_team": "Monza",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 1,
+        "home_score": 3,
         "away_score": 2
       },
       "engines": {
@@ -43901,16 +43901,16 @@
       }
     },
     {
-      "match_id": "m_0pSK27",
-      "competition": "it-serie-a",
+      "match_id": "m_1rlN1U",
+      "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2026-10-23T18:45:00Z",
-      "home_team": "Torino",
-      "away_team": "Monza",
+      "home_team": "Brest",
+      "away_team": "Nice",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 3,
+        "home_score": 1,
         "away_score": 2
       },
       "engines": {
@@ -44300,6 +44300,27 @@
       }
     },
     {
+      "match_id": "m_1hmK9X",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-24T14:00:00Z",
+      "home_team": "Royal Antwerp",
+      "away_team": "Sporting Charleroi",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_3VTlmY",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -44332,27 +44353,6 @@
       "actual": {
         "home_score": 0,
         "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_1hmK9X",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-24T14:00:00Z",
-      "home_team": "Royal Antwerp",
-      "away_team": "Sporting Charleroi",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -44468,27 +44468,6 @@
       }
     },
     {
-      "match_id": "m_0il15v",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-24T16:30:00Z",
-      "home_team": "Valencia",
-      "away_team": "Villarreal",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_4e2kal",
       "competition": "de-bundesliga",
       "season": "2026/2027",
@@ -44500,6 +44479,27 @@
       "actual": {
         "home_score": 1,
         "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_0il15v",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-24T16:30:00Z",
+      "home_team": "Valencia",
+      "away_team": "Villarreal",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -44542,48 +44542,6 @@
       "actual": {
         "home_score": 0,
         "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2L1RAf",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-24T18:45:00Z",
-      "home_team": "Lens",
-      "away_team": "Paris FC",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2HKvZ8",
-      "competition": "fr-ligue-2",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-24T18:45:00Z",
-      "home_team": "Saint-Étienne",
-      "away_team": "Nantes",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -44647,6 +44605,48 @@
       "actual": {
         "home_score": 2,
         "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2L1RAf",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-24T18:45:00Z",
+      "home_team": "Lens",
+      "away_team": "Paris FC",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2HKvZ8",
+      "competition": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-24T18:45:00Z",
+      "home_team": "Saint-Étienne",
+      "away_team": "Nantes",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -45140,6 +45140,69 @@
       }
     },
     {
+      "match_id": "m_1oY1KY",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-25T14:00:00Z",
+      "home_team": "Atalanta",
+      "away_team": "Frosinone",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 4,
+        "away_score": 4
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_1abIcT",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-25T14:00:00Z",
+      "home_team": "Genoa",
+      "away_team": "Venezia",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_4Z1eLV",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-25T14:00:00Z",
+      "home_team": "Monaco",
+      "away_team": "Lille",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_1f8upu",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -45214,69 +45277,6 @@
       "actual": {
         "home_score": 0,
         "away_score": 3
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_4Z1eLV",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-25T14:00:00Z",
-      "home_team": "Monaco",
-      "away_team": "Lille",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_1oY1KY",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-25T14:00:00Z",
-      "home_team": "Atalanta",
-      "away_team": "Frosinone",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 4,
-        "away_score": 4
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_1abIcT",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-25T14:00:00Z",
-      "home_team": "Genoa",
-      "away_team": "Venezia",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -45539,27 +45539,6 @@
       }
     },
     {
-      "match_id": "m_22ay5L",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-25T17:30:00Z",
-      "home_team": "Real Sociedad",
-      "away_team": "Levante",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_0I7QGl",
       "competition": "be-first-division-a",
       "season": "2026/2027",
@@ -45571,6 +45550,27 @@
       "actual": {
         "home_score": 4,
         "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_22ay5L",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-25T17:30:00Z",
+      "home_team": "Real Sociedad",
+      "away_team": "Levante",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -46904,6 +46904,27 @@
       }
     },
     {
+      "match_id": "m_1X9Ter",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-31T15:00:00Z",
+      "home_team": "KV Mechelen",
+      "away_team": "Genk",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_0IHgwr",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -46998,27 +47019,6 @@
       "current_season": true,
       "actual": {
         "home_score": 2,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_1X9Ter",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-31T15:00:00Z",
-      "home_team": "KV Mechelen",
-      "away_team": "Genk",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
         "away_score": 0
       },
       "engines": {
@@ -47156,27 +47156,6 @@
       }
     },
     {
-      "match_id": "m_0c2nEn",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-31T17:30:00Z",
-      "home_team": "Real Betis",
-      "away_team": "Málaga",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_4BXbtD",
       "competition": "de-bundesliga",
       "season": "2026/2027",
@@ -47188,6 +47167,27 @@
       "actual": {
         "home_score": 2,
         "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_0c2nEn",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-31T17:30:00Z",
+      "home_team": "Real Betis",
+      "away_team": "Málaga",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -47261,27 +47261,6 @@
       }
     },
     {
-      "match_id": "m_1Js4uf",
-      "competition": "fr-ligue-2",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-10-31T19:00:00Z",
-      "home_team": "Guingamp",
-      "away_team": "Saint-Étienne",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_0B1kqt",
       "competition": "us-mls",
       "season": "2026",
@@ -47324,16 +47303,16 @@
       }
     },
     {
-      "match_id": "m_4XOc3a",
-      "competition": "fr-ligue-1",
+      "match_id": "m_1Js4uf",
+      "competition": "fr-ligue-2",
       "season": "2026/2027",
-      "kickoff_utc": "2026-10-31T19:45:00Z",
-      "home_team": "Troyes",
-      "away_team": "Le Mans",
+      "kickoff_utc": "2026-10-31T19:00:00Z",
+      "home_team": "Guingamp",
+      "away_team": "Saint-Étienne",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 2,
+        "home_score": 3,
         "away_score": 0
       },
       "engines": {
@@ -47398,6 +47377,27 @@
       "actual": {
         "home_score": 3,
         "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_4XOc3a",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-10-31T19:45:00Z",
+      "home_team": "Troyes",
+      "away_team": "Le Mans",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -47681,27 +47681,6 @@
       }
     },
     {
-      "match_id": "m_0h9fte",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-11-01T14:00:00Z",
-      "home_team": "Strasbourg",
-      "away_team": "Auxerre",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 5,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_2mVrHa",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -47733,6 +47712,27 @@
       "current_season": true,
       "actual": {
         "home_score": 2,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_0h9fte",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-01T14:00:00Z",
+      "home_team": "Strasbourg",
+      "away_team": "Auxerre",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 5,
         "away_score": 1
       },
       "engines": {
@@ -47933,27 +47933,6 @@
       }
     },
     {
-      "match_id": "m_4fAP3c",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-11-01T17:30:00Z",
-      "home_team": "Elche",
-      "away_team": "Valencia",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_4CxQAt",
       "competition": "be-first-division-a",
       "season": "2026/2027",
@@ -47965,6 +47944,27 @@
       "actual": {
         "home_score": 2,
         "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_4fAP3c",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-01T17:30:00Z",
+      "home_team": "Elche",
+      "away_team": "Valencia",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -48038,12 +48038,12 @@
       }
     },
     {
-      "match_id": "m_22n8XS",
-      "competition": "fr-ligue-1",
+      "match_id": "m_0cwaNs",
+      "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-11-01T19:45:00Z",
-      "home_team": "Marseille",
-      "away_team": "Toulouse",
+      "home_team": "Juventus",
+      "away_team": "Napoli",
       "historical": true,
       "current_season": true,
       "actual": {
@@ -48059,12 +48059,12 @@
       }
     },
     {
-      "match_id": "m_0cwaNs",
-      "competition": "it-serie-a",
+      "match_id": "m_22n8XS",
+      "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2026-11-01T19:45:00Z",
-      "home_team": "Juventus",
-      "away_team": "Napoli",
+      "home_team": "Marseille",
+      "away_team": "Toulouse",
       "historical": true,
       "current_season": true,
       "actual": {
@@ -48269,6 +48269,27 @@
       }
     },
     {
+      "match_id": "m_4Z0Hkz",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-02T19:45:00Z",
+      "home_team": "Atalanta",
+      "away_team": "Parma",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 3
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_0xOQtL",
       "competition": "fr-ligue-1",
       "season": "2026/2027",
@@ -48322,27 +48343,6 @@
       "actual": {
         "home_score": 2,
         "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_4Z0Hkz",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-11-02T19:45:00Z",
-      "home_team": "Atalanta",
-      "away_team": "Parma",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
-        "away_score": 3
       },
       "engines": {
         "v1": {
@@ -49361,27 +49361,6 @@
       }
     },
     {
-      "match_id": "m_2vsKSO",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-11-06T19:45:00Z",
-      "home_team": "Toulouse",
-      "away_team": "Strasbourg",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_2AeM1n",
       "competition": "be-first-division-a",
       "season": "2026/2027",
@@ -49413,6 +49392,27 @@
       "current_season": true,
       "actual": {
         "home_score": 2,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2vsKSO",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-06T19:45:00Z",
+      "home_team": "Toulouse",
+      "away_team": "Strasbourg",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
         "away_score": 1
       },
       "engines": {
@@ -49802,6 +49802,27 @@
       }
     },
     {
+      "match_id": "m_49BmX0",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-07T15:00:00Z",
+      "home_team": "Westerlo",
+      "away_team": "Sporting Charleroi",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 5
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_2UcMLw",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -49834,27 +49855,6 @@
       "actual": {
         "home_score": 1,
         "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_49BmX0",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-11-07T15:00:00Z",
-      "home_team": "Westerlo",
-      "away_team": "Sporting Charleroi",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 5
       },
       "engines": {
         "v1": {
@@ -49949,27 +49949,6 @@
       }
     },
     {
-      "match_id": "m_2s2FJD",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-11-07T17:30:00Z",
-      "home_team": "Osasuna",
-      "away_team": "Athletic Club",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_01qGwO",
       "competition": "de-bundesliga",
       "season": "2026/2027",
@@ -49991,16 +49970,16 @@
       }
     },
     {
-      "match_id": "m_1ronn6",
-      "competition": "fr-ligue-1",
+      "match_id": "m_2s2FJD",
+      "competition": "es-la-liga",
       "season": "2026/2027",
-      "kickoff_utc": "2026-11-07T18:00:00Z",
-      "home_team": "Auxerre",
-      "away_team": "Paris FC",
+      "kickoff_utc": "2026-11-07T17:30:00Z",
+      "home_team": "Osasuna",
+      "away_team": "Athletic Club",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 0,
+        "home_score": 1,
         "away_score": 1
       },
       "engines": {
@@ -50022,6 +50001,27 @@
       "current_season": true,
       "actual": {
         "home_score": 1,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_1ronn6",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-07T18:00:00Z",
+      "home_team": "Auxerre",
+      "away_team": "Paris FC",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
         "away_score": 1
       },
       "engines": {
@@ -50663,6 +50663,69 @@
       }
     },
     {
+      "match_id": "m_2Cwjmd",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-08T14:00:00Z",
+      "home_team": "Monza",
+      "away_team": "Atalanta",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2CEago",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-08T14:00:00Z",
+      "home_team": "Genoa",
+      "away_team": "Milan",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_0mizTH",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-08T14:00:00Z",
+      "home_team": "Rennes",
+      "away_team": "Lille",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_0sKilh",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -50737,69 +50800,6 @@
       "actual": {
         "home_score": 1,
         "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_0mizTH",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-11-08T14:00:00Z",
-      "home_team": "Rennes",
-      "away_team": "Lille",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2Cwjmd",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-11-08T14:00:00Z",
-      "home_team": "Monza",
-      "away_team": "Atalanta",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2CEago",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-11-08T14:00:00Z",
-      "home_team": "Genoa",
-      "away_team": "Milan",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -51062,6 +51062,27 @@
       }
     },
     {
+      "match_id": "m_4Avmz7",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-08T17:30:00Z",
+      "home_team": "Union St.Gilloise",
+      "away_team": "Genk",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_1wSi73",
       "competition": "es-la-liga",
       "season": "2026/2027",
@@ -51093,27 +51114,6 @@
       "current_season": true,
       "actual": {
         "home_score": 2,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_4Avmz7",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-11-08T17:30:00Z",
-      "home_team": "Union St.Gilloise",
-      "away_team": "Genk",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
         "away_score": 0
       },
       "engines": {
@@ -51188,16 +51188,16 @@
       }
     },
     {
-      "match_id": "m_3xBldf",
-      "competition": "fr-ligue-1",
+      "match_id": "m_1TtlDk",
+      "competition": "it-serie-a",
       "season": "2026/2027",
       "kickoff_utc": "2026-11-08T19:45:00Z",
-      "home_team": "Lens",
-      "away_team": "Marseille",
+      "home_team": "Fiorentina",
+      "away_team": "Juventus",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 1,
+        "home_score": 2,
         "away_score": 2
       },
       "engines": {
@@ -51209,16 +51209,16 @@
       }
     },
     {
-      "match_id": "m_1TtlDk",
-      "competition": "it-serie-a",
+      "match_id": "m_3xBldf",
+      "competition": "fr-ligue-1",
       "season": "2026/2027",
       "kickoff_utc": "2026-11-08T19:45:00Z",
-      "home_team": "Fiorentina",
-      "away_team": "Juventus",
+      "home_team": "Lens",
+      "away_team": "Marseille",
       "historical": true,
       "current_season": true,
       "actual": {
-        "home_score": 2,
+        "home_score": 1,
         "away_score": 2
       },
       "engines": {
@@ -51524,27 +51524,6 @@
       }
     },
     {
-      "match_id": "m_3rtQqb",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-11-20T19:45:00Z",
-      "home_team": "Troyes",
-      "away_team": "Le Havre",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_0h4svj",
       "competition": "be-first-division-a",
       "season": "2026/2027",
@@ -51556,6 +51535,27 @@
       "actual": {
         "home_score": 1,
         "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_3rtQqb",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-11-20T19:45:00Z",
+      "home_team": "Troyes",
+      "away_team": "Le Havre",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -82256,6 +82256,27 @@
       }
     },
     {
+      "match_id": "m_1QPjLB",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-12T15:00:00Z",
+      "home_team": "Kortrijk",
+      "away_team": "Lommel",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_3jkanD",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -82309,27 +82330,6 @@
       "actual": {
         "home_score": 0,
         "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_1QPjLB",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-12T15:00:00Z",
-      "home_team": "Kortrijk",
-      "away_team": "Lommel",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -82466,27 +82466,6 @@
       }
     },
     {
-      "match_id": "m_4JNDaw",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-12T17:30:00Z",
-      "home_team": "Málaga",
-      "away_team": "Barcelona",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 0,
-        "away_score": 6
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_1EwoK6",
       "competition": "de-bundesliga",
       "season": "2026/2027",
@@ -82498,6 +82477,27 @@
       "actual": {
         "home_score": 2,
         "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_4JNDaw",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-12T17:30:00Z",
+      "home_team": "Málaga",
+      "away_team": "Barcelona",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 0,
+        "away_score": 6
       },
       "engines": {
         "v1": {
@@ -82540,6 +82540,69 @@
       "actual": {
         "home_score": 1,
         "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_1CvADY",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-12T19:45:00Z",
+      "home_team": "SK Beveren",
+      "away_team": "Cercle Brugge",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_4IDAhu",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-12T19:45:00Z",
+      "home_team": "Zulte Waregem",
+      "away_team": "Standard Liège",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 4,
+        "away_score": 2
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2QD1uW",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-12T19:45:00Z",
+      "home_team": "Como",
+      "away_team": "Bologna",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -82623,69 +82686,6 @@
       "current_season": true,
       "actual": {
         "home_score": 0,
-        "away_score": 1
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_1CvADY",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-12T19:45:00Z",
-      "home_team": "SK Beveren",
-      "away_team": "Cercle Brugge",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_4IDAhu",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-12T19:45:00Z",
-      "home_team": "Zulte Waregem",
-      "away_team": "Standard Liège",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 4,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2QD1uW",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-12T19:45:00Z",
-      "home_team": "Como",
-      "away_team": "Bologna",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
         "away_score": 1
       },
       "engines": {
@@ -82991,6 +82991,48 @@
       }
     },
     {
+      "match_id": "m_2dl7KK",
+      "competition": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-13T14:00:00Z",
+      "home_team": "Inter",
+      "away_team": "Torino",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 3,
+        "away_score": 3
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_4aNtHe",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-13T14:00:00Z",
+      "home_team": "Lorient",
+      "away_team": "Lille",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_1f2vOY",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -83044,48 +83086,6 @@
       "actual": {
         "home_score": 2,
         "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_4aNtHe",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T14:00:00Z",
-      "home_team": "Lorient",
-      "away_team": "Lille",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2dl7KK",
-      "competition": "it-serie-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T14:00:00Z",
-      "home_team": "Inter",
-      "away_team": "Torino",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 3,
-        "away_score": 3
       },
       "engines": {
         "v1": {
@@ -83285,27 +83285,6 @@
       }
     },
     {
-      "match_id": "m_0XSCpa",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T17:30:00Z",
-      "home_team": "Real Sociedad",
-      "away_team": "Getafe",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 2,
-        "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_1tQuZj",
       "competition": "be-first-division-a",
       "season": "2026/2027",
@@ -83317,6 +83296,27 @@
       "actual": {
         "home_score": 0,
         "away_score": 4
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_0XSCpa",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-13T17:30:00Z",
+      "home_team": "Real Sociedad",
+      "away_team": "Getafe",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 2,
+        "away_score": 0
       },
       "engines": {
         "v1": {
@@ -83411,27 +83411,6 @@
       }
     },
     {
-      "match_id": "m_2idWzA",
-      "competition": "fr-ligue-1",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-13T19:45:00Z",
-      "home_team": "Lyon",
-      "away_team": "Marseille",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 2
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_07uFXC",
       "competition": "it-serie-a",
       "season": "2026/2027",
@@ -83443,6 +83422,27 @@
       "actual": {
         "home_score": 1,
         "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_2idWzA",
+      "competition": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-13T19:45:00Z",
+      "home_team": "Lyon",
+      "away_team": "Marseille",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 2
       },
       "engines": {
         "v1": {
@@ -84669,6 +84669,27 @@
       }
     },
     {
+      "match_id": "m_2yjnsx",
+      "competition": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-19T15:00:00Z",
+      "home_team": "SK Beveren",
+      "away_team": "KV Mechelen",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 1
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
       "match_id": "m_1FZZzd",
       "competition": "gb-premier-league",
       "season": "2026/2027",
@@ -84722,27 +84743,6 @@
       "actual": {
         "home_score": 3,
         "away_score": 0
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
-      "match_id": "m_2yjnsx",
-      "competition": "be-first-division-a",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-19T15:00:00Z",
-      "home_team": "SK Beveren",
-      "away_team": "KV Mechelen",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 1
       },
       "engines": {
         "v1": {
@@ -84837,27 +84837,6 @@
       }
     },
     {
-      "match_id": "m_0go2rn",
-      "competition": "es-la-liga",
-      "season": "2026/2027",
-      "kickoff_utc": "2026-12-19T17:30:00Z",
-      "home_team": "Osasuna",
-      "away_team": "Villarreal",
-      "historical": true,
-      "current_season": true,
-      "actual": {
-        "home_score": 1,
-        "away_score": 3
-      },
-      "engines": {
-        "v1": {
-          "prediction": null,
-          "calculation_status": "unavailable",
-          "reason": "no_historical_snapshot_or_future_source"
-        }
-      }
-    },
-    {
       "match_id": "m_3PIyWy",
       "competition": "de-bundesliga",
       "season": "2026/2027",
@@ -84869,6 +84848,27 @@
       "actual": {
         "home_score": 2,
         "away_score": 0
+      },
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "no_historical_snapshot_or_future_source"
+        }
+      }
+    },
+    {
+      "match_id": "m_0go2rn",
+      "competition": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "home_team": "Osasuna",
+      "away_team": "Villarreal",
+      "historical": true,
+      "current_season": true,
+      "actual": {
+        "home_score": 1,
+        "away_score": 3
       },
       "engines": {
         "v1": {
