@@ -1402,7 +1402,16 @@
             + '<div class="over15-poisson-formula">' + formula + '</div>'
             + '<div class="over15-poisson-caption">' + caption + '</div>'
             + '<div class="over15-poisson-substitution">' + substitution + '</div>'
-            + '<p class="over15-poisson-caption">Ni repos ni météo. Figé au coup d’envoi. Moteur en observation.</p></details>';
+            + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
+            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
+            + '<li>OUI si P(OUI) ≥ ' + threshold + ' % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et ' + threshold + ' % exclu.</li>'
+            + '<li>Saison en cours uniquement, matchs terminés avant le coup d’envoi.</li>'
+            + '<li>Au moins 2 matchs à domicile pour le recevant et 2 à l’extérieur pour le visiteur.</li>'
+            + '<li>La moyenne du championnat (80 derniers matchs au maximum) compte pour 30 matchs.</li>'
+            + '<li>Poisson indépendant ; Dixon-Coles non appliqué. Aucun ajustement repos ou météo.</li>'
+            + '<li>Recalculé jusqu’au coup d’envoi, puis figé.</li>'
+            + '<li>Moteur en observation : lors des tests, pas meilleur que la moyenne du championnat. Championnats testés : Angleterre, Allemagne, Espagne, Italie, France (Ligue 1) et Portugal.</li>'
+            + '</ul></details>';
           target.appendChild(section);
         };
         const renderV3Adjusted = (target, matchId, market) => {
