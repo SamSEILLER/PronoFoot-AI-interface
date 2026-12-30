@@ -3,7 +3,7 @@
   "engine": "O25 V1",
   "model": "historical_same_competition_season_venue_frequency_v1",
   "market": "over_2_5",
-  "generated_at_utc": "2026-12-30T06:57:58.910504Z",
+  "generated_at_utc": "2026-12-30T07:10:34.228448Z",
   "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
   "selection_parameters": {
     "minimum_frequency_pct": 70.0,
@@ -348,6 +348,154 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2027-01-10T16:30:00Z",
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+    },
+    "m_3aF0uy": {
+      "match_id": "m_3aF0uy",
+      "competition_slug": "de-bundesliga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-12T17:30:00Z",
+      "home_team": "RB Leipzig",
+      "away_team": "VfB Stuttgart",
+      "market": "over_2_5",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "over_2_5_count": 6,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 85.71
+        },
+        "away_team_away": {
+          "venue": "away",
+          "over_2_5_count": 5,
+          "matches_count": 8,
+          "sample_limit": 10,
+          "frequency_pct": 62.5
+        },
+        "combined_mean_pct": 74.1
+      },
+      "selection_threshold_pct": 70.0,
+      "selection_no_threshold_pct": 50.0,
+      "minimum_matches_per_side": 2,
+      "selection_status": "candidate",
+      "selection_verdict": "yes",
+      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
+      "selection_rule": "combined_mean_gte_threshold",
+      "metric_type": "historical_frequency_not_prediction_probability",
+      "calibration_status": "not_applicable_no_probability_model",
+      "history_cutoff_exclusive_utc": "2027-01-12T17:30:00Z",
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+    },
+    "m_1QoaD6": {
+      "match_id": "m_1QoaD6",
+      "competition_slug": "de-bundesliga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-12T19:30:00Z",
+      "home_team": "Augsburg",
+      "away_team": "Borussia Mönchengladbach",
+      "market": "over_2_5",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "over_2_5_count": 6,
+          "matches_count": 8,
+          "sample_limit": 10,
+          "frequency_pct": 75.0
+        },
+        "away_team_away": {
+          "venue": "away",
+          "over_2_5_count": 8,
+          "matches_count": 8,
+          "sample_limit": 10,
+          "frequency_pct": 100.0
+        },
+        "combined_mean_pct": 87.5
+      },
+      "selection_threshold_pct": 70.0,
+      "selection_no_threshold_pct": 50.0,
+      "minimum_matches_per_side": 2,
+      "selection_status": "candidate",
+      "selection_verdict": "yes",
+      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
+      "selection_rule": "combined_mean_gte_threshold",
+      "metric_type": "historical_frequency_not_prediction_probability",
+      "calibration_status": "not_applicable_no_probability_model",
+      "history_cutoff_exclusive_utc": "2027-01-12T19:30:00Z",
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+    },
+    "m_1JmIPJ": {
+      "match_id": "m_1JmIPJ",
+      "competition_slug": "de-bundesliga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-12T19:30:00Z",
+      "home_team": "Mainz 05",
+      "away_team": "Hoffenheim",
+      "market": "over_2_5",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "over_2_5_count": 7,
+          "matches_count": 8,
+          "sample_limit": 10,
+          "frequency_pct": 87.5
+        },
+        "away_team_away": {
+          "venue": "away",
+          "over_2_5_count": 4,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 57.14
+        },
+        "combined_mean_pct": 72.32
+      },
+      "selection_threshold_pct": 70.0,
+      "selection_no_threshold_pct": 50.0,
+      "minimum_matches_per_side": 2,
+      "selection_status": "candidate",
+      "selection_verdict": "yes",
+      "selection_reason": "La moyenne des deux fréquences historiques atteint le seuil OUI de 70 %.",
+      "selection_rule": "combined_mean_gte_threshold",
+      "metric_type": "historical_frequency_not_prediction_probability",
+      "calibration_status": "not_applicable_no_probability_model",
+      "history_cutoff_exclusive_utc": "2027-01-12T19:30:00Z",
+      "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+    },
+    "m_3cYmOY": {
+      "match_id": "m_3cYmOY",
+      "competition_slug": "de-bundesliga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-12T19:30:00Z",
+      "home_team": "1. FC Köln",
+      "away_team": "Borussia Dortmund",
+      "market": "over_2_5",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "over_2_5_count": 5,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 71.43
+        },
+        "away_team_away": {
+          "venue": "away",
+          "over_2_5_count": 2,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 28.57
+        },
+        "combined_mean_pct": 50.0
+      },
+      "selection_threshold_pct": 70.0,
+      "selection_no_threshold_pct": 50.0,
+      "minimum_matches_per_side": 2,
+      "selection_status": "below_threshold",
+      "selection_verdict": "neutral",
+      "selection_reason": "La moyenne est comprise entre 50 % inclus et 70 % exclu : NEUTRE.",
+      "selection_rule": "combined_mean_between_thresholds_neutral",
+      "metric_type": "historical_frequency_not_prediction_probability",
+      "calibration_status": "not_applicable_no_probability_model",
+      "history_cutoff_exclusive_utc": "2027-01-12T19:30:00Z",
       "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
     },
     "m_1kJWrV": {
@@ -2434,9 +2582,9 @@
         "home_team_home": {
           "venue": "home",
           "over_2_5_count": 3,
-          "matches_count": 8,
+          "matches_count": 9,
           "sample_limit": 10,
-          "frequency_pct": 37.5
+          "frequency_pct": 33.33
         },
         "away_team_away": {
           "venue": "away",
@@ -2445,15 +2593,15 @@
           "sample_limit": 10,
           "frequency_pct": 62.5
         },
-        "combined_mean_pct": 50.0
+        "combined_mean_pct": 47.91
       },
       "selection_threshold_pct": 70.0,
       "selection_no_threshold_pct": 50.0,
       "minimum_matches_per_side": 2,
       "selection_status": "below_threshold",
-      "selection_verdict": "neutral",
-      "selection_reason": "La moyenne est comprise entre 50 % inclus et 70 % exclu : NEUTRE.",
-      "selection_rule": "combined_mean_between_thresholds_neutral",
+      "selection_verdict": "no",
+      "selection_reason": "La moyenne des deux fréquences historiques est strictement inférieure au seuil NON de 50 %.",
+      "selection_rule": "combined_mean_lt_no_threshold",
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2027-01-05T19:30:00Z",
@@ -2700,11 +2848,11 @@
         "away_team_away": {
           "venue": "away",
           "over_2_5_count": 6,
-          "matches_count": 8,
+          "matches_count": 9,
           "sample_limit": 10,
-          "frequency_pct": 75.0
+          "frequency_pct": 66.67
         },
-        "combined_mean_pct": 62.5
+        "combined_mean_pct": 58.34
       },
       "selection_threshold_pct": 70.0,
       "selection_no_threshold_pct": 50.0,
@@ -4348,29 +4496,29 @@
     }
   },
   "quality": {
-    "fixtures_received": 117,
-    "fixtures_evaluated": 117,
-    "selection_candidates": 24,
-    "below_threshold": 93,
-    "selection_no_verdicts": 32,
+    "fixtures_received": 121,
+    "fixtures_evaluated": 121,
+    "selection_candidates": 27,
+    "below_threshold": 94,
+    "selection_no_verdicts": 33,
     "selection_neutral_verdicts": 61,
     "insufficient_history": 0,
     "invalid_fixtures": 0
   },
   "history_quality": {
     "files_read": 12,
-    "records_scanned": 9941,
-    "finished_valid_matches": 9937,
+    "records_scanned": 9946,
+    "finished_valid_matches": 9942,
     "invalid_or_unfinished": 4,
     "duplicates": 0,
     "files_missing": 0
   },
   "fixture_quality": {
     "files_read": 12,
-    "records_scanned": 122,
-    "fixtures_loaded": 117,
+    "records_scanned": 121,
+    "fixtures_loaded": 121,
     "invalid_fixtures": 0,
-    "finished_or_past": 5,
+    "finished_or_past": 0,
     "duplicates": 0,
     "files_missing": 0
   }
