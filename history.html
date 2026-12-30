@@ -551,7 +551,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   const before=record.probability_yes_before_rest_adjustment;
   const applied=rest.applied_adjustment_pct;
   const after=record.probability_yes;
-  return '<details class="rest-history-details"><summary>Repos / ajustement</summary><div class="rest-history-body"><table><thead><tr><th>Équipe</th><th>Repos</th><th>Ajust.</th></tr></thead><tbody>'+row(record.home_team,teams.home||{})+row(record.away_team,teams.away||{})+'</tbody></table><p>Brut : '+signed(rest.raw_total_adjustment_pct)+' % · appliqué : '+signed(applied)+' %.</p>'+(Number.isFinite(Number(before))?'<p>Base : '+fmtPct(before)+' % → ajustée : '+fmtPct(after)+' %.</p>':'')+'<p>Plafond cumulé : −12 % à +5 %. Repos mesuré entre deux coups d’envoi.</p></div></details>';
+  return '<details class="rest-history-details"><summary>Repos / ajustement</summary><div class="rest-history-body"><table><thead><tr><th>Équipe</th><th>Repos</th><th>Ajust.</th></tr></thead><tbody>'+row(record.home_team,teams.home||{})+row(record.away_team,teams.away||{})+'</tbody></table><p>Brut : '+signed(rest.raw_total_adjustment_pct)+' % · appliqué : '+signed(applied)+' %.</p>'+(Number.isFinite(Number(before))?'<p>Base : '+fmtPct(before)+' % → ajustée : '+fmtPct(after)+' %.</p>':'')+'<p>Plafond cumulé : −12 %. Aucun bonus depuis le 30/12/2026. Repos mesuré entre deux coups d’envoi.</p></div></details>';
  }
  function prediction(record,showPercent,isBestO15=false){
   if(record?.engine==="1x2v1"){
