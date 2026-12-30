@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "O25 V2",
   "model": "shared_base_lambdas_independent_poisson_o25_v2",
-  "generated_at_utc": "2026-12-30T07:14:21.919475Z",
+  "generated_at_utc": "2026-12-30T07:17:07.084493Z",
   "scope": "same_competition_same_season_strictly_prior_matches",
   "selection": {
     "minimum_probability_pct": 70.0,
@@ -697,8 +697,8 @@
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 52.53,
-      "probability_no": 47.47,
+      "probability_yes": 52.79,
+      "probability_no": 47.21,
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
@@ -730,27 +730,19 @@
       "weather_adjustment": {
         "status": "available",
         "signals": {
-          "precipitation_mm_h": 0.2,
-          "precipitation_probability_pct": 34.0,
-          "wind_speed_kmh": 13.5,
-          "wind_gusts_kmh": 50.8,
-          "temperature_c": 1.3
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 9.0,
+          "wind_speed_kmh": 13.0,
+          "wind_gusts_kmh": 23.4,
+          "temperature_c": 2.4
         },
-        "factors": [
-          {
-            "criterion": "wind",
-            "source": "wind_gusts_10m",
-            "value": 50.8,
-            "adjustment_pct": -0.5,
-            "reason": "strongest_wind_signal_only"
-          }
-        ],
-        "raw_total_adjustment_pct": -0.5,
-        "applied_adjustment_pct": -0.5,
+        "factors": [],
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
         "maximum_penalty_pct": -2.0,
         "method": "conservative_proportional_probability_penalty",
-        "collection_stage": "J-7",
-        "retrieved_at_utc": "2026-12-25T07:23:57.391610+00:00",
+        "collection_stage": "J-2",
+        "retrieved_at_utc": "2026-12-30T07:14:54.253227+00:00",
         "forecast_time_utc": "2027-01-01T20:00:00+00:00",
         "location_status": "verified",
         "provider": "Open-Meteo",
@@ -2162,12 +2154,25 @@
       },
       "probability_yes_before_weather_adjustment": 41.96,
       "weather_adjustment": {
-        "status": "unevaluated",
-        "applied_adjustment_pct": 0.0,
-        "raw_total_adjustment_pct": 0.0,
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 27.0,
+          "wind_speed_kmh": 14.9,
+          "wind_gusts_kmh": 32.0,
+          "temperature_c": 4.2
+        },
         "factors": [],
-        "reason": "forecast_or_verified_stadium_location_unavailable",
-        "collection_stage": null
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-7",
+        "retrieved_at_utc": "2026-12-30T07:14:54.283418+00:00",
+        "forecast_time_utc": "2027-01-06T19:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
@@ -2241,12 +2246,25 @@
       },
       "probability_yes_before_weather_adjustment": 25.47,
       "weather_adjustment": {
-        "status": "unevaluated",
-        "applied_adjustment_pct": 0.0,
-        "raw_total_adjustment_pct": 0.0,
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 19.0,
+          "wind_speed_kmh": 10.9,
+          "wind_gusts_kmh": 24.1,
+          "temperature_c": 4.9
+        },
         "factors": [],
-        "reason": "forecast_or_verified_stadium_location_unavailable",
-        "collection_stage": null
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-7",
+        "retrieved_at_utc": "2026-12-30T07:14:54.493051+00:00",
+        "forecast_time_utc": "2027-01-06T19:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
@@ -2320,12 +2338,25 @@
       },
       "probability_yes_before_weather_adjustment": 82.33,
       "weather_adjustment": {
-        "status": "unevaluated",
-        "applied_adjustment_pct": 0.0,
-        "raw_total_adjustment_pct": 0.0,
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 19.0,
+          "wind_speed_kmh": 11.3,
+          "wind_gusts_kmh": 25.6,
+          "temperature_c": 4.6
+        },
         "factors": [],
-        "reason": "forecast_or_verified_stadium_location_unavailable",
-        "collection_stage": null
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-7",
+        "retrieved_at_utc": "2026-12-30T07:14:54.484690+00:00",
+        "forecast_time_utc": "2027-01-06T19:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
@@ -2399,12 +2430,25 @@
       },
       "probability_yes_before_weather_adjustment": 38.78,
       "weather_adjustment": {
-        "status": "unevaluated",
-        "applied_adjustment_pct": 0.0,
-        "raw_total_adjustment_pct": 0.0,
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 32.0,
+          "wind_speed_kmh": 14.5,
+          "wind_gusts_kmh": 37.1,
+          "temperature_c": 2.2
+        },
         "factors": [],
-        "reason": "forecast_or_verified_stadium_location_unavailable",
-        "collection_stage": null
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-7",
+        "retrieved_at_utc": "2026-12-30T07:14:54.686859+00:00",
+        "forecast_time_utc": "2027-01-06T20:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
@@ -6520,12 +6564,25 @@
       },
       "probability_yes_before_weather_adjustment": 63.0,
       "weather_adjustment": {
-        "status": "unevaluated",
-        "applied_adjustment_pct": 0.0,
-        "raw_total_adjustment_pct": 0.0,
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 3.0,
+          "wind_speed_kmh": 2.9,
+          "wind_gusts_kmh": 21.2,
+          "temperature_c": 4.5
+        },
         "factors": [],
-        "reason": "forecast_or_verified_stadium_location_unavailable",
-        "collection_stage": null
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-7",
+        "retrieved_at_utc": "2026-12-30T07:14:54.644965+00:00",
+        "forecast_time_utc": "2027-01-06T11:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
@@ -6599,12 +6656,25 @@
       },
       "probability_yes_before_weather_adjustment": 93.6,
       "weather_adjustment": {
-        "status": "unevaluated",
-        "applied_adjustment_pct": 0.0,
-        "raw_total_adjustment_pct": 0.0,
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 4.0,
+          "wind_speed_kmh": 4.7,
+          "wind_gusts_kmh": 17.3,
+          "temperature_c": 10.4
+        },
         "factors": [],
-        "reason": "forecast_or_verified_stadium_location_unavailable",
-        "collection_stage": null
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-7",
+        "retrieved_at_utc": "2026-12-30T07:14:54.876435+00:00",
+        "forecast_time_utc": "2027-01-06T14:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
@@ -6647,8 +6717,8 @@
       },
       "status": "available",
       "market": "over_2_5",
-      "probability_yes": 43.16,
-      "probability_no": 56.84,
+      "probability_yes": 42.73,
+      "probability_no": 57.27,
       "threshold_pct": 70.0,
       "selection": "NEUTRE",
       "calibration_status": "not_calibrated",
@@ -6678,12 +6748,33 @@
       },
       "probability_yes_before_weather_adjustment": 43.16,
       "weather_adjustment": {
-        "status": "unevaluated",
-        "applied_adjustment_pct": 0.0,
-        "raw_total_adjustment_pct": 0.0,
-        "factors": [],
-        "reason": "forecast_or_verified_stadium_location_unavailable",
-        "collection_stage": null
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0.2,
+          "precipitation_probability_pct": 30.0,
+          "wind_speed_kmh": 38.5,
+          "wind_gusts_kmh": 75.6,
+          "temperature_c": 10.5
+        },
+        "factors": [
+          {
+            "criterion": "wind",
+            "source": "wind_gusts_10m",
+            "value": 75.6,
+            "adjustment_pct": -1.0,
+            "reason": "strongest_wind_signal_only"
+          }
+        ],
+        "raw_total_adjustment_pct": -1.0,
+        "applied_adjustment_pct": -1.0,
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-7",
+        "retrieved_at_utc": "2026-12-30T07:14:54.879090+00:00",
+        "forecast_time_utc": "2027-01-06T14:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
@@ -6757,12 +6848,25 @@
       },
       "probability_yes_before_weather_adjustment": 87.57,
       "weather_adjustment": {
-        "status": "unevaluated",
-        "applied_adjustment_pct": 0.0,
-        "raw_total_adjustment_pct": 0.0,
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 0.0,
+          "wind_speed_kmh": 1.3,
+          "wind_gusts_kmh": 19.1,
+          "temperature_c": 3.5
+        },
         "factors": [],
-        "reason": "forecast_or_verified_stadium_location_unavailable",
-        "collection_stage": null
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-7",
+        "retrieved_at_utc": "2026-12-30T07:14:55.085870+00:00",
+        "forecast_time_utc": "2027-01-06T17:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
@@ -6836,12 +6940,25 @@
       },
       "probability_yes_before_weather_adjustment": 93.62,
       "weather_adjustment": {
-        "status": "unevaluated",
-        "applied_adjustment_pct": 0.0,
-        "raw_total_adjustment_pct": 0.0,
+        "status": "available",
+        "signals": {
+          "precipitation_mm_h": 0.0,
+          "precipitation_probability_pct": 0.0,
+          "wind_speed_kmh": 1.8,
+          "wind_gusts_kmh": 20.5,
+          "temperature_c": 5.6
+        },
         "factors": [],
-        "reason": "forecast_or_verified_stadium_location_unavailable",
-        "collection_stage": null
+        "raw_total_adjustment_pct": 0,
+        "applied_adjustment_pct": 0.0,
+        "maximum_penalty_pct": -2.0,
+        "method": "conservative_proportional_probability_penalty",
+        "collection_stage": "J-7",
+        "retrieved_at_utc": "2026-12-30T07:14:55.074450+00:00",
+        "forecast_time_utc": "2027-01-06T19:00:00+00:00",
+        "location_status": "verified",
+        "provider": "Open-Meteo",
+        "calibration_status": "experimental_not_calibrated"
       },
       "no_threshold_pct": 60.0,
       "no_rule": "NON si la probabilité de OUI est strictement inférieure à 40 % (probabilité de NON strictement supérieure à 60 %) ; OUI au seuil du marché ; sinon NEUTRE.",
