@@ -312,7 +312,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
    <tbody id="performance-body"><tr><td colspan="10" class="waiting">Chargement des performances…</td></tr></tbody>
  </table>
  </div>
-  <p class="performance-note">O15, O25 et BTTS affichent les résultats OUI / NON.</p>
+  <p class="performance-note">O15, O25 et BTTS affichent les résultats OUI / NON. Statistiques depuis le 30/12/2026.</p>
 </section>
 <section aria-label="Filtres et liste des matchs">
  <div class="filters">
@@ -398,10 +398,14 @@ thead th.group-start{border-left:1px solid #ffffff35}
   // Chaque moteur est évalué sur ses propres pronostics terminés et vérifiables.
   // Les archives des moteurs étant indépendantes, aucun match commun aux 4
   // moteurs n'est exigé pour afficher un taux de réussite individuel.
+  // Statistiques de réussite : uniquement les matchs à partir de la date de référence
+  // (30/12/2026 à 00:00, heure de Paris). L'historique complet reste affiché et archivé.
+  const STATS_START_UTC=Date.parse("2026-12-29T23:00:00Z");
+  const statsRecords=performanceRecords.filter(r=>Date.parse(r.kickoff_utc)>=STATS_START_UTC);
   const byMarketAndEngine={};
   for(const market of MARKET_ORDER){
    byMarketAndEngine[market]=Object.fromEntries(ENGINE_ORDER.map(id=>[id,
-    performanceRecords.filter(r=>r.market===market&&r.engine===id&&r.match_id)
+    statsRecords.filter(r=>r.market===market&&r.engine===id&&r.match_id)
    ]));
   }
   const rowsByEngine=ENGINE_ORDER.map(id=>({id,cells:MARKET_ORDER.map(market=>{
@@ -435,7 +439,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   // sont candidats au meilleur moteur. Aucun seuil arbitraire d'échantillon n'est appliqué.
   const yesStatsByMarket=Object.fromEntries(MARKET_ORDER.map(market=>[market,
    Object.fromEntries(ENGINE_ORDER.map(id=>{
-    const yes=performanceRecords.filter(r=>r.market===market&&r.engine===id&&r.forecast==="yes"&&typeof r.correct==="boolean");
+    const yes=statsRecords.filter(r=>r.market===market&&r.engine===id&&r.forecast==="yes"&&typeof r.correct==="boolean");
     const correct=yes.filter(r=>r.correct===true).length;
     return [id,{yesCount:yes.length,correct,rate:yes.length?100*correct/yes.length:null}];
    }))
@@ -468,10 +472,10 @@ thead th.group-start{border-left:1px solid #ffffff35}
     let tr='<tr><td><span class="engine-name">'+ENGINE_NAMES[row.id]+'</span></td>';
     row.cells.forEach((cell,index)=>{
      const market=MARKET_ORDER[index];
-     const yes=performanceRecords.filter(r=>r.market===market&&r.engine===row.id&&r.forecast==="yes"&&typeof r.correct==="boolean");
-     const no=performanceRecords.filter(r=>r.market===market&&r.engine===row.id&&r.forecast==="no"&&typeof r.correct==="boolean");
-     const neutral=performanceRecords.filter(r=>r.market===market&&r.engine===row.id&&r.forecast==="neutral"&&Number.isInteger(r.actual?.home_score)&&Number.isInteger(r.actual?.away_score));
-     const total=performanceRecords.filter(r=>r.market===market&&r.engine===row.id&&r.match_id).length;
+     const yes=statsRecords.filter(r=>r.market===market&&r.engine===row.id&&r.forecast==="yes"&&typeof r.correct==="boolean");
+     const no=statsRecords.filter(r=>r.market===market&&r.engine===row.id&&r.forecast==="no"&&typeof r.correct==="boolean");
+     const neutral=statsRecords.filter(r=>r.market===market&&r.engine===row.id&&r.forecast==="neutral"&&Number.isInteger(r.actual?.home_score)&&Number.isInteger(r.actual?.away_score));
+     const total=statsRecords.filter(r=>r.market===market&&r.engine===row.id&&r.match_id).length;
      const yesCorrect=yes.filter(r=>r.correct===true).length;
      const noCorrect=no.filter(r=>r.correct===true).length;
      const yesRate=yes.length?100*yesCorrect/yes.length:null;
