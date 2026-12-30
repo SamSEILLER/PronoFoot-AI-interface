@@ -369,8 +369,6 @@
         const providerId = String(record?.provider_match_id || "");
         if (providerId) v3AdjustedIndex.set(providerId, record);
       });
-      const engineResultsIndex = new Map((Array.isArray(unifiedResults?.matches) ? unifiedResults.matches : [])
-        .map(record => [String(record.match_id || ""), record]));
       const v1EngineResultsIndex = new Map((Array.isArray(v1Data?.matches) ? v1Data.matches : [])
         .map(record => [String(record.match_id || ""), record]));
       const teamDiagnosticsIndex = new Map(Object.entries(
@@ -379,10 +377,6 @@
       ));
       const predictionHistoryIndex = new Map((Array.isArray(predictionHistory?.records) ? predictionHistory.records : [])
         .map(record => [String(record.match_id || ""), record]));
-      const getPrecomputedV1Market = (marketKey) => {
-        const matchId = String(selectedDetailMatch?.match_id || selectedDetailMatch?.provider_match_id || selectedDetailMatch?.id || "");
-        return v1EngineResultsIndex.get(matchId)?.engines?.v1?.prediction?.[marketKey] || null;
-      };
       const matchAnalyticsIndex = new Map();
       (Array.isArray(matchAnalytics?.competitions) ? matchAnalytics.competitions : []).forEach((competition) => {
         const matchesById = new Map((Array.isArray(competition.matches) ? competition.matches : [])
@@ -1144,11 +1138,9 @@
         const matchSnapshot = selectedDetailMatch;
         const overview = detailPanel.querySelector('[data-detail-panel="overview"]');
         const oneXTwoPanel = detailPanel.querySelector('[data-detail-panel="one-x-two"]');
-        const experiment = detailPanel.querySelector('[data-detail-panel="experimentation"]');
         const pronostics = detailPanel.querySelector('[data-detail-panel="pronostics"]');
         const pronosticsOver25 = detailPanel.querySelector('[data-detail-panel="pronostics-over25"]');
         const pronosticsBtts = detailPanel.querySelector('[data-detail-panel="pronostics-btts"]');
-        const experimentOver25 = detailPanel.querySelector('[data-detail-panel="experimentation-over25"]');
         const odds = detailPanel.querySelector('[data-detail-panel="odds"]');
         const weather = detailPanel.querySelector('[data-detail-panel="weather"]');
         const teamStats = detailPanel.querySelector('[data-detail-panel="team-stats"]');
@@ -1156,123 +1148,12 @@
         renderMatchCompositions(selectedDetailMatch);
         if (overview) renderHistoryOverview(overview, selectedDetailMatch);
         if (oneXTwoPanel) oneXTwoPanel.innerHTML = '<p class="history-loading">Chargement du pronostic 1X2…</p>';
-        if (experiment) experiment.replaceChildren();
         if (pronostics) pronostics.replaceChildren();
         if (pronosticsOver25) pronosticsOver25.replaceChildren();
         if (pronosticsBtts) pronosticsBtts.replaceChildren();
-        if (experimentOver25) experimentOver25.replaceChildren();
         if (odds) renderOdds(odds, selectedDetailMatch);
         if (weather) renderWeather(weather, selectedDetailMatch);
         const analytics = matchAnalyticsIndex.get(String(selectedDetailMatch.competition_slug || ""));
-        const renderOver15Experiment = () => {
-          if (!experiment) return;
-          const sides = [
-            {id:String(selectedDetailMatch.home_team_id||""),name:selectedDetailMatch.home_team,side:"home"},
-            {id:String(selectedDetailMatch.away_team_id||""),name:selectedDetailMatch.away_team,side:"away"}
-          ];
-          const o15V1Record = o15V1Index.get(String(selectedDetailMatch.match_id || selectedDetailMatch.provider_match_id || selectedDetailMatch.id || ""));
-          const o15V1Frequency = o15V1Record?.historical_frequency || {};
-          const teamStats = sides.map((team,index) => {
-            const frequency = index===0 ? o15V1Frequency.home_team_home : o15V1Frequency.away_team_away;
-            const count = Number(frequency?.matches_count || 0);
-            const hits = Number(frequency?.over_count || 0);
-            const pct = typeof frequency?.frequency_pct === "number" && Number.isFinite(frequency.frequency_pct) ? frequency.frequency_pct : null;
-            return {name:team.name,over:hits,scoredAtLeastOne:hits,validCount:count,requestedCount:count,pct};
-          });
-          const cards = teamStats.map((team,index) =>
-            '<section class="over15-team-card">'
-              +'<div class="over15-team-heading"><strong>'+escapeHtml(team.name)+'</strong><span>'+(team.pct===null?'—':team.pct+' %')+'</span></div>'
-              +'<div class="over15-progress" role="img" aria-label="'+escapeHtml(team.name)+': '+(team.pct===null?'données insuffisantes':team.pct+' %')+'"><span style="width:'+(team.pct===null?0:team.pct)+'%"></span></div>'
-              +'<p>'+(team.validCount?team.over+' / '+team.validCount+' matchs avec au moins 2 buts':'Aucun score exploitable')
-              +'</p></section>'
-          );
-          const v1Html = (() => {
-            const homePct = teamStats[0]?.pct ?? null;
-            const awayPct = teamStats[1]?.pct ?? null;
-            const enough = teamStats.every(team=>team.validCount>=2 && team.pct!==null);
-            const mean = enough ? (homePct + awayPct) / 2 : null;
-            const verdict = !enough ? "unavailable" : mean >= 70 ? "yes" : mean < 50 ? "no" : "neutral";
-            const selected = verdict === "yes";
-            const v1Teams = teamStats.map((team,index) => ({
-              ...team,
-              sideLabel: index===0 ? "Équipe domicile" : "Équipe extérieure",
-              accepted: selected,
-              verdict
-            }));
-            const teamCards = v1Teams.map(team =>
-              '<section class="over15-v1-team '+(team.verdict==='yes'?'is-yes':team.verdict==='no'?'is-no':'is-neutral')+'">'
-                +'<div class="over15-v1-team-label">'+team.sideLabel+'</div>'
-                +'<div class="over15-v1-team-result"><span class="over15-v1-chip">'+(team.pct===null?'INDISPONIBLE':team.verdict.toUpperCase())+'</span></div>'
-                +'<small>'+(team.pct===null?'Critère indisponible':team.verdict==='yes'?'Moyenne ≥ 70 %':team.verdict==='no'?'Moyenne < 50 %':'Moyenne entre 50 % et moins de 70 % : NEUTRE')+'</small>'
-              +'</section>'
-            ).join("");
-            const v1Label = verdict === "unavailable" ? "INDISPONIBLE" : verdict.toUpperCase();
-            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>Moyenne ≥ 70 % : OUI · moyenne < 50 % : NON · sinon NEUTRE</span></header><div class="over15-v1-team-grid">'+teamCards+'</div></section>';
-          })();
-          
-          const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
-          const sampleDescription = sampleCounts.length===1
-            ? (sampleCounts[0]
-              ? "Part des matchs terminés avec au moins 2 buts parmi les "+sampleCounts[0]+" derniers matchs disponibles, dans la même compétition et la même saison."
-              : "Aucun match terminé avec un score exploitable n’est disponible dans la même compétition et la même saison.")
-            : "Part des matchs terminés avec au moins 2 buts parmi les derniers matchs disponibles, dans la même compétition et la même saison ("+teamStats.map(team=>team.validCount+" pour "+team.name).join(", ")+").";
-          experiment.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique du +1,5 buts</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+'</div></section>';
-        };
-        renderOver15Experiment();
-        const renderOver25Experiment = () => {
-          if (!experimentOver25) return;
-          const sides = [
-            {id:String(selectedDetailMatch.home_team_id||""),name:selectedDetailMatch.home_team,side:"home"},
-            {id:String(selectedDetailMatch.away_team_id||""),name:selectedDetailMatch.away_team,side:"away"}
-          ];
-          const precomputedMarket = getPrecomputedV1Market("over_2_5");
-          const teamStats = sides.map((team,index) => {
-            const frequency = index===0 ? precomputedMarket?.home_frequency : precomputedMarket?.away_frequency;
-            const count = Number(frequency?.matches || 0);
-            const hits = Number(frequency?.count || 0);
-            const pct = Number.isFinite(Number(frequency?.percentage)) ? Number(frequency.percentage) : null;
-            return {name:team.name,over:hits,scoredAtLeastOne:hits,validCount:count,requestedCount:count,pct};
-          });
-          const cards = teamStats.map(team =>
-            '<section class="over15-team-card">'
-              +'<div class="over15-team-heading"><strong>'+escapeHtml(team.name)+'</strong><span>'+(team.pct===null?'—':team.pct+' %')+'</span></div>'
-              +'<div class="over15-progress" role="img" aria-label="'+escapeHtml(team.name)+': '+(team.pct===null?'données insuffisantes':team.pct+' %')+'"><span style="width:'+(team.pct===null?0:team.pct)+'%"></span></div>'
-              +'<p>'+(team.validCount?team.over+' / '+team.validCount+' matchs avec au moins 3 buts':'Aucun score exploitable')
-              +'</p></section>'
-          );
-          const sufficient = teamStats.every(team=>team.validCount>=2 && team.pct!==null);
-          const v1Html = (() => {
-            const homePct = teamStats[0]?.pct ?? null;
-            const awayPct = teamStats[1]?.pct ?? null;
-            const mean = sufficient ? (homePct + awayPct) / 2 : null;
-            const verdict = !sufficient ? "unavailable" : mean >= 70 ? "yes" : mean < 50 ? "no" : "neutral";
-            const selected = verdict === "yes";
-            const v1Teams = teamStats.map((team,index) => ({
-              ...team,
-              sideLabel: index===0 ? "Équipe domicile" : "Équipe extérieure",
-              accepted: selected,
-              verdict
-            }));
-            const teamCards = v1Teams.map(team =>
-              '<section class="over15-v1-team '+(team.verdict==='yes'?'is-yes':team.verdict==='no'?'is-no':'is-neutral')+'">'
-                +'<div class="over15-v1-team-label">'+team.sideLabel+'</div>'
-                +'<div class="over15-v1-team-result"><span class="over15-v1-chip">'+(team.pct===null?'INDISPONIBLE':team.verdict.toUpperCase())+'</span></div>'
-                +'<small>'+(team.pct===null?'Critère indisponible':team.verdict==='yes'?'Moyenne ≥ 70 %':team.verdict==='no'?'Moyenne < 50 %':'Moyenne entre 50 % et moins de 70 % : NEUTRE')+'</small>'
-              +'</section>'
-            ).join("");
-            const v1Label = verdict === "unavailable" ? "INDISPONIBLE" : verdict.toUpperCase();
-            return '<section class="over15-v1-panel"><header><strong style="color:#111827">Moteur V1 · <span style="color:'+(v1Label==='OUI'?'#15803d':v1Label==='NON'?'#b91c1c':'#64748b')+'">'+v1Label+'</span></strong><span>OUI : moyenne ≥ 70 % · NON : moyenne < 50 % · sinon NEUTRE</span></header></section>';
-          })();
-          
-          const sampleCounts = [...new Set(teamStats.map(team=>team.validCount))];
-          const sampleDescription = sampleCounts.length===1
-            ? (sampleCounts[0]
-              ? "Part des matchs terminés avec au moins 3 buts parmi les "+sampleCounts[0]+" derniers matchs disponibles, dans la même compétition et la même saison."
-              : "Aucun match terminé avec un score exploitable n’est disponible dans la même compétition et la même saison.")
-            : "Part des matchs terminés avec au moins 3 buts parmi les derniers matchs disponibles, dans la même compétition et la même saison ("+teamStats.map(team=>team.validCount+" pour "+team.name).join(", ")+").";
-          experimentOver25.innerHTML = '<section class="over15-experiment"><div class="over15-experiment-intro"><div><h4>Fréquence historique du +2,5 buts</h4><p class="over15-experiment-note">'+escapeHtml(sampleDescription)+'</p></div><span class="over15-sample-tag">10 matchs max.</span></div><div class="over15-team-grid">'+cards.join("")+'</div><div class="over15-engine-container">'+v1Html+'</div></section>';
-        };
-        renderOver25Experiment();
         const renderFixedHistoricalEngine = (target, index, matchId, engineLabel, marketLabel, threshold, countField, infoText = "", exceptionOptions = {}) => {
           if (!target) return;
           const record = index.get(matchId);
@@ -1467,9 +1348,6 @@
           const yes = Number(marketRecord.probability_yes), no = Number(marketRecord.probability_no);
           const decision = yes >= threshold ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
           const lh = Number(record.lambda_home), la = Number(record.lambda_away);
-          const corrected = record.corrected_team_rates || {};
-          const rows = [["Domicile · buts marqués",corrected.home_scored_per_match],["Domicile · buts encaissés",corrected.home_conceded_per_match],["Extérieur · buts marqués",corrected.away_scored_per_match],["Extérieur · buts encaissés",corrected.away_conceded_per_match]]
-            .map(([label,value]) => '<tr><th>'+label+'</th><td>'+fmt(Number(value))+'</td></tr>').join("");
           section.innerHTML = '<header class="over15-v2-design-head"><strong>'+engineLabel+' · <span style="color:'+(decision==="OUI"?"#15803d":decision==="NON"?"#b91c1c":"#64748b")+'">'+decision+'</span> · <span style="color:#315f87">λ CORRIGÉS</span></strong><span>Poisson · '+marketLabel+'</span></header>'
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>'+fmt(yes)+' %</b></div><div class="no"><strong>NON</strong><b>'+fmt(no)+' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:'+Math.max(0,Math.min(100,yes))+'%"></span><span class="no" style="width:'+Math.max(0,Math.min(100,no))+'%"></span></div>'
@@ -1477,7 +1355,6 @@
             + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul</summary>'
             + '<div class="over15-poisson-title">CORRECTION PAR LA FORCE DES ADVERSAIRES</div>'
             + '<p class="over15-poisson-caption">Chaque moyenne de buts marqués et encaissés est corrigée match par match selon l’écart de points par match (PPM) entre l’équipe et son adversaire avant la rencontre. Coefficients : très faible 0,90/1,10 ; faible 0,95/1,05 ; moyenne 1,00/1,00 ; forte 1,05/0,95 ; très forte 1,10/0,90.</p>'
-            + '<div class="over15-poisson-title">TAUX CORRIGÉS</div><div style="overflow-x:auto"><table style="width:100%;font-size:10px;border-collapse:collapse"><tbody>'+rows+'</tbody></table></div>'
             + '<div class="over15-poisson-title">FORMULE DE POISSON</div>'
             + (market==="o15" ? '<div class="over15-poisson-formula">P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)</div>' : market==="o25" ? '<div class="over15-poisson-formula">P(T ≥ 3) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)</div>' : '<div class="over15-poisson-formula">P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)</div>')
             + '<div class="over15-poisson-result">Probabilité calculée : <b>'+fmt(yes)+' %</b></div>'
