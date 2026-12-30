@@ -1384,6 +1384,15 @@
           const decision = yes >= threshold ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
           const samples = record.samples || {}, baselines = record.competition_baselines || {};
           const untested = record.tested_competition === false ? " · compétition non testée" : "";
+          const lh = record.lambda_home, la = record.lambda_away, total = record.lambda_total ?? lh + la;
+          const formula = market === "o15" ? "P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)"
+            : market === "o25" ? "P(T ≥ 3) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)"
+            : "P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)";
+          const caption = market === "btts" ? "λ domicile = " + fmt(lh) + " · λ extérieur = " + fmt(la)
+            : "λtotal = λ domicile + λ extérieur = " + fmt(lh) + " + " + fmt(la) + " = " + fmt(total);
+          const substitution = market === "o15" ? "P(T ≥ 2) = 1 − e<sup>−" + fmt(total) + "</sup> × (1 + " + fmt(total) + ")"
+            : market === "o25" ? "P(T ≥ 3) = 1 − e<sup>−" + fmt(total) + "</sup> × (1 + " + fmt(total) + " + (" + fmt(total) + "² / 2))"
+            : "P(BTTS) = (1 − e<sup>−" + fmt(lh) + "</sup>) × (1 − e<sup>−" + fmt(la) + "</sup>)";
           section.innerHTML = header(decision, decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b")
             + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
             + '<div class="over15-v2-design-bar"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
@@ -1391,6 +1400,17 @@
             + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul</summary>'
             + '<div class="over15-poisson-title">λ LISSÉS SUR LA SAISON</div>'
             + '<p class="over15-poisson-caption">Tous les matchs de la saison en cours (domicile pour l’équipe qui reçoit, extérieur pour l’équipe qui visite), mélangés à la moyenne du championnat qui compte pour 30 matchs. Moyennes du championnat : ' + fmt(baselines.home_goals_per_match) + ' but à domicile, ' + fmt(baselines.away_goals_per_match) + ' à l’extérieur.</p>'
+            + '<div class="over15-poisson-title" style="margin-top:10px">ÉTAPE 1 — FORCE DE CHAQUE ÉQUIPE</div>'
+            + '<div class="over15-poisson-formula">Moyenne lissée = (buts de l’équipe + 30 × moyenne du championnat) / (matchs de l’équipe + 30)</div>'
+            + '<p class="over15-poisson-caption">On la calcule pour les buts marqués et encaissés : à domicile pour l’équipe qui reçoit, à l’extérieur pour l’équipe qui visite. La moyenne du championnat porte sur ses 80 derniers matchs.</p>'
+            + '<div class="over15-poisson-title" style="margin-top:10px">ÉTAPE 2 — BUTS ATTENDUS (λ)</div>'
+            + '<div class="over15-poisson-formula">λ domicile = marqués (dom.) × encaissés (ext.) / moyenne domicile</div>'
+            + '<div class="over15-poisson-formula">λ extérieur = marqués (ext.) × encaissés (dom.) / moyenne extérieur</div>'
+            + '<div class="over15-poisson-title" style="margin-top:10px">ÉTAPE 3 — PROBABILITÉ (POISSON)</div>'
+            + '<div class="over15-poisson-formula">' + formula + '</div>'
+            + '<div class="over15-poisson-caption">' + caption + '</div>'
+            + '<div class="over15-poisson-substitution">' + substitution + '</div>'
+            + '<div class="over15-poisson-result">Probabilité calculée : <b>' + fmt(yes) + ' %</b></div>'
             + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55"><li>OUI si P(OUI) ≥ ' + threshold + ' % ; NON si P(OUI) < 40 % ; sinon NEUTRE.</li><li>Poisson indépendant ; ni repos ni météo.</li><li>Recalculé jusqu’au coup d’envoi, puis figé.</li><li>Moteur en observation : pas meilleur que la moyenne du championnat lors des tests.</li></ul></details>';
           target.appendChild(section);
         };
