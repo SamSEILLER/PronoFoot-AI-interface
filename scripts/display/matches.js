@@ -1239,7 +1239,7 @@
             + '<div class="rest-adjustment-totals"><span>Ajustement brut : <b>' + (Number.isFinite(raw) ? signed(raw) + ' %' : '—') + '</b></span><span>Ajustement appliqué : <b>' + (Number.isFinite(applied) ? signed(applied) + ' %' : '—') + '</b></span></div>'
             + formula
             + '<p class="rest-adjustment-result">Nouvelle probabilité calculée après ajustement : <b>' + fmtPct(after) + ' %</b></p>'
-            + '<p class="rest-adjustment-method">Barème par équipe : &lt;24 h −8 % · 24 à &lt;48 h −5 % · 48 à &lt;72 h −2 % · 72 à &lt;96 h 0 % · 96 à &lt;120 h +1 % · 120 à 144 h +2 % · &gt;144 h +3 %. Cumul plafonné entre −12 % et +5 %.</p>'
+            + '<p class="rest-adjustment-method">Barème par équipe : &lt;24 h −8 % · 24 à &lt;48 h −5 % · 48 à &lt;72 h −2 % · 72 h ou plus 0 %. Aucun bonus pour un long repos. Cumul des deux équipes limité à −12 %.</p>'
             + '<p class="rest-adjustment-method">Repos mesuré entre les coups d’envoi précédents et le coup d’envoi cible (proxy, faute d’heure réelle de fin de match).</p></section>';
         };
         const renderWeatherAdjustmentDetails = (record, matchId, records) => {
@@ -1473,7 +1473,7 @@
             + '<div class="rest-adjustment-totals"><span>Ajustement brut : <b>'+fmt(restRaw)+' %</b></span><span>Ajustement appliqué : <b>'+fmt(restApplied)+' %</b></span></div>'
             + '<p class="rest-adjustment-formula">P ajustée = '+fmt(beforeRest)+' % × (1 + '+signed(restApplied)+' / 100) = <b>'+fmt(beforeWeather)+' %</b></p>'
             + '<p class="rest-adjustment-result">Nouvelle probabilité calculée après ajustement repos : <b>'+fmt(beforeWeather)+' %</b></p>'
-            + '<p class="rest-adjustment-method">Barème par équipe : &lt;24 h −8 % · 24 à &lt;48 h −5 % · 48 à &lt;72 h −2 % · 72 à &lt;96 h 0 % · 96 à &lt;120 h +1 % · 120 à 144 h +2 % · &gt;144 h +3 %. Cumul plafonné entre −12 % et +5 %.</p>'
+            + '<p class="rest-adjustment-method">Barème par équipe : &lt;24 h −8 % · 24 à &lt;48 h −5 % · 48 à &lt;72 h −2 % · 72 h ou plus 0 %. Aucun bonus pour un long repos. Cumul des deux équipes limité à −12 %.</p>'
             + '<p class="rest-adjustment-method">Repos mesuré entre les coups d’envoi précédents et le coup d’envoi cible (proxy, faute d’heure réelle de fin de match).</p></section>'
             + '<section class="weather-adjustment-detail"><div class="over15-poisson-title">MÉTÉO ET AJUSTEMENT EXPÉRIMENTAL</div><div class="weather-adjustment-meta">Prévision '+(weather.collection_stage||"Échéance inconnue")+' · relevée le '+retrieved+' · '+(weather.provider||"Open-Meteo")+' · '+weatherStatus+'</div>'
             + '<div class="rest-adjustment-table-wrap"><table class="rest-adjustment-table"><tbody>'
