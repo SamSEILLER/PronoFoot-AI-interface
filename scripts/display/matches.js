@@ -494,7 +494,7 @@
             if (previous.shots_status !== "available" || !Array.isArray(previous.shots?.periods)) return;
             anyGoalData = true;
             previous.shots.periods.flatMap(period => Array.isArray(period?.shots) ? period.shots : []).forEach(shot => {
-              if (String(shot?.event_type || "").toLowerCase() !== "goal"
+              if (String(shot?.event_type || "").toLowerCase() !== "goal" || shot.is_own_goal
                 || String(shot?.team_id || "") !== team.teamId || !shot?.player?.name) return;
               const key = normalizePlayerNameForMatch(shot.player.name);
               if (key) teamScorers.set(key,{name:shot.player.name,id:shot.player.id || null,team:team.name});
@@ -2093,7 +2093,8 @@
               const allShots = (match.shots?.periods || []).flatMap((period) => period.shots || []);
               if (match.shots_status === "available") matchesWithGoalEvents++;
               const goals = allShots
-                .filter((shot) => String(shot.team_id || "") === team.id && shot.event_type === "Goal")
+                // Un but contre son camp compte pour l'équipe adverse.
+                .filter((shot) => shot.event_type === "Goal" && (String(shot.team_id || "") === team.id) !== Boolean(shot.is_own_goal))
                 .sort((a,b) => Number(a.minute || 0)-Number(b.minute || 0) || Number(a.minute_added || 0)-Number(b.minute_added || 0));
               goals.forEach((shot) => {
                 const minute = Number(shot.minute || 0);
@@ -2111,9 +2112,11 @@
               const shotMetrics = (allStats?.groups || []).flatMap((group) => (group.items || []).map((stat) => ({
                 label: stat.title || stat.key || group.group_name, value: stat[side]
               }))).filter((stat) => stat.value !== undefined && stat.value !== null && stat.value !== "");
-              const wantedShots = shotMetrics.filter((stat) => /total shots|shots on target|shots inside box|shots outside box/i.test(stat.label));
+              const wantedShots = shotMetrics.filter((stat) => /total shots|shots on target|shots inside box|shots outside box/i.test(stat.label))
+                // PitchAPI répète certaines lignes dans plusieurs groupes.
+                .filter((stat, index, all) => all.findIndex((other) => other.label.toLowerCase() === stat.label.toLowerCase()) === index);
               const metricLabels = {
-                "total shots":"Tirs totaux", "shots on target":"Tirs cadrés*",
+                "total shots":"Tirs totaux", "shots on target":"Tirs cadrés",
                 "shots inside box":"Tirs dans la surface", "shots outside box":"Tirs hors surface"
               };
               const summaryMetrics = wantedShots.map((stat) => {
@@ -2123,7 +2126,7 @@
               const goalsHtml = goals.length
                 ? '<ul class="match-goals-list">'+goals.map((shot) => {
                     const minute = shot.minute_added ? shot.minute+'+'+shot.minute_added : (shot.minute ?? "—");
-                    return '<li><span class="match-goal-minute">'+escapeHtml(minute)+'\'</span><strong>'+escapeHtml(shot.player?.name || "Buteur non identifié")+'</strong></li>';
+                    return '<li><span class="match-goal-minute">'+escapeHtml(minute)+'\'</span><strong>'+escapeHtml(shot.player?.name || "Buteur non identifié")+(shot.is_own_goal ? " (contre son camp)" : "")+'</strong></li>';
                   }).join("")+'</ul>'
                 : '<p>Aucun but enregistré pour cette équipe dans cette rencontre.</p>';
               return '<article class="match-analytics-recent match-shots-match">'+summary+
@@ -2179,7 +2182,7 @@
             else Promise.resolve().then(() => drawGoalTimeChart(window.Chart));
             return '<section class="match-analytics-team match-shots-team"><header class="match-analytics-team-heading match-analytics-team-heading-clean"><h4>'+escapeHtml(team.name)+'</h4><span>'+recentFive.length+' matchs analysés</span></header>'+chartHtml+matchesHtml+'</section>';
           }).join("");
-          return '<div class="match-analytics-grid">'+teamSections+'</div><p class="match-analytics-note">Buteurs et minutes issus des événements de buts disponibles. Les tentatives de tirs individuelles ne sont plus affichées. *PitchAPI peut classer comme cadré un tir finalement bloqué ; ce compteur suit sa définition.</p>';
+          return '<div class="match-analytics-grid">'+teamSections+'</div><p class="match-analytics-note">Buteurs et minutes issus des événements de buts disponibles. Les tentatives de tirs individuelles ne sont plus affichées. Un tir bloqué par un défenseur n’est pas compté comme cadré.</p>';
         };
                 if (teamStats) {
           renderRecentTeamStats();
