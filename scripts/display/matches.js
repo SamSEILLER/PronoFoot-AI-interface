@@ -434,7 +434,7 @@
         .toLocaleLowerCase("fr").replace(/[^a-z0-9]+/g," ").trim();
       const getUnavailableGoalScorers = targetMatch => {
         const matchId = String(targetMatch?.match_id || targetMatch?.provider_match_id || targetMatch?.id || "");
-        const availability = (chatgptAvailabilityRecords || []).find(item => String(item.match_id || "") === matchId);
+        const availability = (absenceRecords || []).find(item => String(item.match_id || "") === matchId);
         if (!availability) return { points:0, unavailable:[], scorers:[], coverage:"unavailable" };
         const analytics = matchAnalyticsIndex.get(String(targetMatch?.competition_slug || ""));
         if (!analytics) return { points:0, unavailable:[], scorers:[], coverage:"unavailable" };
@@ -598,31 +598,15 @@
           if (selectedDetailMatch) renderMatchCompositions(selectedDetailMatch);
           return records;
         });
-      let chatgptAvailabilityRecords = null;
-      const chatgptAvailabilityPromise = Promise.all([
-        fetch("./data/player-availability.json?v=" + Date.now(), { cache:"no-store" })
-          .then(response => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-          .then(payload => Array.isArray(payload.records) ? payload.records : [])
-          .catch(error => { console.warn("Données agrégées de disponibilité ChatGPT indisponibles :", error); return null; }),
-        fetch("./data/player-availability/completed.json?v=" + Date.now(), { cache:"no-store" })
-          .then(response => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
-          .then(payload => Array.isArray(payload.matches) ? payload.matches : [])
-          .catch(error => { console.warn("completed.json ChatGPT indisponible :", error); return []; })
-      ])
-        .then(([baseRecords, completedMatches]) => {
-          if (baseRecords === null) {
-            chatgptAvailabilityRecords = completedMatches;
-          } else {
-            const merged = new Map(baseRecords.map(record => [String(record.match_id || ""), record]));
-            completedMatches.forEach(record => {
-              const id = String(record.match_id || "");
-              if (!id) return;
-              merged.set(id, { ...(merged.get(id) || {}), ...record });
-            });
-            chatgptAvailabilityRecords = Array.from(merged.values());
-          }
+      let absenceRecords = null;
+      const absencePromise = fetch("./data/absences.json?v=" + Date.now(), { cache:"no-store" })
+        .then(response => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+        .then(payload => Array.isArray(payload.records) ? payload.records : [])
+        .catch(error => { console.warn("Absences indisponibles :", error); return null; })
+        .then(records => {
+          absenceRecords = records;
           if (selectedDetailMatch) renderMatchCompositions(selectedDetailMatch);
-          return chatgptAvailabilityRecords;
+          return records;
         });
       let oddsEvents = null;
       const oddsDataPromise = fetch("./data/odds_latest.json?v=" + Date.now(), { cache:"no-store" })
@@ -960,11 +944,10 @@
           return node;
         };
         const formatDate = value => {
-          if (!value) return "Date inconnue";
-          const date = new Date(value);
+          const date = new Date(value || NaN);
           return Number.isFinite(date.getTime())
-            ? new Intl.DateTimeFormat("fr-FR", {dateStyle:"short",timeStyle:"short",timeZone:"Europe/Paris"}).format(date) + " (Paris)"
-            : "Date inconnue";
+            ? new Intl.DateTimeFormat("fr-FR", {dateStyle:"short",timeStyle:"short",timeZone:"Europe/Paris"}).format(date)
+            : "date inconnue";
         };
         const matchId = String(match.match_id || match.provider_match_id || match.id || "");
         const teams = [
@@ -973,207 +956,103 @@
         ];
         const records = compositionRecords === null ? [] : compositionRecords
           .filter(record => String(record.match_id || "") === matchId && record.provider === "PitchAPI")
-          .sort((a,b) => {
-            const priority = {"J-7":1,"J-2":2,"J-1":3,"J0":4};
-            return (priority[b.snapshot]||0) - (priority[a.snapshot]||0)
-              || Date.parse(b.collected_at_utc||0) - Date.parse(a.collected_at_utc||0);
-          });
-        const observation = chatgptAvailabilityRecords === null ? null
-          : chatgptAvailabilityRecords.find(record => String(record.match_id || "") === matchId) || null;
-        const lineupsOf = record => record?.lineups && typeof record.lineups === "object" ? record.lineups : {};
+          .sort((a,b) => Date.parse(b.collected_at_utc||0) - Date.parse(a.collected_at_utc||0));
         const hasPlayers = record => ["home","away"].some(side => {
-          const data=lineupsOf(record)[side] || {};
+          const data = record?.lineups?.[side] || {};
           return ["starters","subs"].some(key => Array.isArray(data[key]) && data[key].length);
         });
-        const latest = records.find(hasPlayers) || records[0] || null;
-        const latestLineups = lineupsOf(latest);
-        const normalizePlayerName = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr").replace(/[^a-z0-9]+/g," ").trim();
-        const coverage = observation?.coverage || {};
-        const currentFacts = Array.isArray(observation?.facts) ? observation.facts : [];
-        const historicalFacts = (Array.isArray(observation?.previous_observations) ? observation.previous_observations : [])
-          .flatMap(previous => (Array.isArray(previous?.facts) ? previous.facts : []).map(fact => ({
-            ...fact,
-            fact_checked_at_utc: fact.fact_checked_at_utc || previous.checked_at_utc
-          })));
-        const factMap = new Map();
-        [...historicalFacts, ...currentFacts].forEach(fact => {
-          const key = [fact.team_side, normalizePlayerName(fact.player_name)].join("|");
-          if (!fact.player_name || !fact.team_side) return;
-          const previous = factMap.get(key);
-          const currentDate = Date.parse(fact.fact_checked_at_utc || observation?.checked_at_utc || 0);
-          const previousDate = Date.parse(previous?.fact_checked_at_utc || observation?.checked_at_utc || 0);
-          if (!previous || currentDate >= previousDate) factMap.set(key, fact);
-        });
-        const facts = [...factMap.values()];
-        const factCount = facts.length;
-        const factsCoverage = coverage;
-        const hasBothStarters = latest && teams.every(t => {
-          const data=latestLineups[t.side] || {};
-          return Array.isArray(data.starters) && data.starters.length;
-        });
-        const isHistoricalXI = latest && teams.every(t => {
-          const data=latestLineups[t.side] || {};
-          return data.lineup_type==="lastStarting11" && data.confirmed!==true;
-        });
-        const compositionState = latest
-          ? (isHistoricalXI ? "Derniers onze connus" : latest.status === "provided" && hasBothStarters
-              ? "Compositions reçues" : hasPlayers(latest) ? "Compositions partielles" : "Aucun joueur communiqué")
-          : compositionRecords === null ? "Données indisponibles" : "Aucun instantané";
-        const updatedAt = latest?.collected_at_utc || compositionGeneratedAt;
-        const summary = el("div","composition-overview");
-        const state = el("div","composition-summary-item");
-        state.append(el("span","composition-summary-label","Compositions"),el("strong","composition-pill "+(hasPlayers(latest)?"is-partial":"is-muted"),compositionState));
-        const availability = el("div","composition-summary-item");
-        availability.append(el("span","composition-summary-label","Disponibilités"),el("strong","composition-pill "+(factCount?"is-info":"is-muted"),factCount
-          ? factCount+" information"+(factCount>1?"s":"")+" documentée"+(factCount>1?"s":"")
-          : observation ? "Aucune information documentée" : "Non recherchées"));
-        const updated = el("div","composition-summary-item");
-        updated.append(el("span","composition-summary-label","Dernière actualisation"),el("strong","composition-summary-value",formatDate(updatedAt)));
-        summary.append(state,availability,updated);
-        target.append(summary);
+        const latest = records.find(hasPlayers) || null;
 
-        const tabs=el("div","composition-tabs");
-        const compositionTab=el("button","composition-tab is-active","Compositions");
-        const availabilityTab=el("button","composition-tab","Disponibilités");
-        compositionTab.type=availabilityTab.type="button";
-        compositionTab.setAttribute("aria-pressed","true");
-        availabilityTab.setAttribute("aria-pressed","false");
-        tabs.append(compositionTab,availabilityTab);
-        const compositionsPanel=el("div","composition-tab-panel");
-        compositionsPanel.dataset.compositionView="lineups";
-        const availabilityPanel=el("div","composition-tab-panel");
-        availabilityPanel.dataset.compositionView="availability";
-        availabilityPanel.hidden=true;
-        const setTab = active => {
-          const showLineups=active==="lineups";
-          compositionsPanel.hidden=!showLineups;
-          availabilityPanel.hidden=showLineups;
-          compositionTab.classList.toggle("is-active",showLineups);
-          availabilityTab.classList.toggle("is-active",!showLineups);
-          compositionTab.setAttribute("aria-pressed",String(showLineups));
-          availabilityTab.setAttribute("aria-pressed",String(!showLineups));
+        const absence = absenceRecords === null ? null
+          : absenceRecords.find(record => String(record.match_id || "") === matchId) || null;
+        const facts = (Array.isArray(absence?.facts) ? absence.facts : [])
+          .filter(fact => fact?.player_name && fact?.team_side);
+        const out = facts.filter(fact => fact.status === "unavailable");
+        const doubts = facts.filter(fact => fact.status === "doubtful" || fact.status === "unknown");
+
+        const lineupKind = data => {
+          if (!Array.isArray(data?.starters) || !data.starters.length) return {label:"Pas encore publiée",css:"is-muted",title:"Titulaires"};
+          if (data.confirmed === true) return {label:"Officielle",css:"is-info",title:"Titulaires"};
+          if (data.lineup_type === "lastStarting11") return {label:"Dernier onze aligné",css:"is-muted",title:"Dernier onze aligné"};
+          return {label:"Probable",css:"is-partial",title:"Titulaires probables"};
         };
-        compositionTab.addEventListener("click",()=>setTab("lineups"));
-        availabilityTab.addEventListener("click",()=>setTab("availability"));
-        target.append(tabs,compositionsPanel,availabilityPanel);
+        const statusLine = el("p","composition-status-line",
+          absenceRecords === null ? "Absences temporairement indisponibles."
+          : absence ? out.length+" absent"+(out.length>1?"s":"")+" · "+doubts.length+" incertain"+(doubts.length>1?"s":"")+" · vérifié le "+formatDate(absence.checked_at_utc)
+          : "Absences : pas encore recherchées pour ce match.");
+        target.append(statusLine);
 
-        const unavailableBySide = new Map(teams.map(team => [team.side,new Set(facts
-          .filter(fact => fact.team_side===team.side && fact.status==="unavailable")
-          .map(fact => normalizePlayerName(fact.player_name))
-          .filter(Boolean))]));
-        const playerList = (parent,title,players,side,lineupType) => {
-          const details=el("details","composition-player-group");
-          details.open=title==="Titulaires" || title==="Dernier onze connu";
-          const displayTitle = title==="Titulaires" && lineupType==="lastStarting11" ? "Dernier onze connu" : title;
-          const summaryNode=el("summary","composition-player-group-heading",displayTitle+" ("+(Array.isArray(players)?players.length:0)+")");
-          details.append(summaryNode);
-          if (!Array.isArray(players) || !players.length) {
-            details.append(el("p","composition-empty","Aucun joueur communiqué par PitchAPI."));
-          } else {
-            const list=el("ul","composition-player-list");
-            players.forEach(player=>{
-              const person=player?.player && typeof player.player==="object" ? player.player : (player||{});
-              const name=person.name || person.player_name || "Joueur sans nom";
-              const meta=[person.number?"#"+person.number:"",person.position||"",person.role||person.type||""].filter(Boolean).join(" · ");
-              const item=el("li","composition-player");
-              const identity=el("span","composition-player-identity");
-              identity.append(el("strong","",name));
-              if(unavailableBySide.get(side)?.has(normalizePlayerName(name))) {
-                const availabilityFact=facts.find(fact=>fact.team_side===side&&fact.status==="unavailable"&&normalizePlayerName(fact.player_name)===normalizePlayerName(name));
-                const availabilityDate=availabilityFact?.published_at_utc ? " · source du "+availabilityFact.published_at_utc : "";
-                const availabilityReason=availabilityFact?.details ? " : "+availabilityFact.details : "";
-                const availabilityBadge=el("span","composition-player-unavailable","Indisponible · ChatGPT");
-                availabilityBadge.title="Signalé indisponible par ChatGPT"+availabilityDate+availabilityReason+". PitchAPI peut encore afficher ce joueur dans un ancien onze.";
-                identity.append(availabilityBadge);
-                item.classList.add("has-availability-conflict");
-              }
-              item.append(identity);
-              if(meta)item.append(el("span","composition-player-meta",meta));
-              list.append(item);
-            });
-            details.append(list);
-          }
+        const normalizePlayerName = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr").replace(/[^a-z0-9]+/g," ").trim();
+        const playerList = (parent,title,players,side,open) => {
+          if (!Array.isArray(players) || !players.length) return;
+          const details = el("details","composition-player-group");
+          details.open = open;
+          details.append(el("summary","composition-player-group-heading",title+" ("+players.length+")"));
+          const list = el("ul","composition-player-list");
+          players.forEach(player => {
+            const person = player?.player && typeof player.player === "object" ? player.player : (player || {});
+            const name = person.name || person.player_name || "Joueur sans nom";
+            const number = person.shirt_number || person.number;
+            const item = el("li","composition-player");
+            const identity = el("span","composition-player-identity");
+            identity.append(el("strong","",name));
+            const fact = facts.find(f => f.team_side === side && normalizePlayerName(f.player_name) === normalizePlayerName(name));
+            if (fact && fact.status !== "available") {
+              identity.append(el("span","composition-status-chip status-"+(fact.status === "unavailable" ? "unavailable" : "doubtful"),
+                fact.status === "unavailable" ? "Absent" : "Incertain"));
+              item.classList.add("has-availability-conflict");
+            }
+            item.append(identity);
+            if (number) item.append(el("span","composition-player-meta","#"+number));
+            list.append(item);
+          });
+          details.append(list);
           parent.append(details);
         };
-        if (compositionRecords===null) compositionsPanel.append(el("p","composition-empty","Les données PitchAPI sont temporairement indisponibles."));
-        else if (!latest) compositionsPanel.append(el("p","composition-empty","Aucun instantané PitchAPI pour ce match. L'absence de données ne signifie pas qu'un joueur est absent."));
-        else {
-          const cards=el("div","composition-team-grid");
-          teams.forEach(team=>{
-            const data=latestLineups[team.side] || {};
-            const card=el("section","composition-team-card");
-            const header=el("header","composition-team-heading");
-            const isLastKnown = data.lineup_type==="lastStarting11" && data.confirmed!==true;
-            const hasStarters = Array.isArray(data.starters)&&data.starters.length;
-            header.append(el("h4","",team.name),el("span","composition-pill "+(hasStarters?(isLastKnown?"is-muted":"is-partial"):"is-muted"),hasStarters?(isLastKnown?"Indicatif":"Partielle"):"En attente"));
-            const formation=el("p","composition-formation","Formation : "+(data.formation||"Non communiquée"));
-            card.append(header,formation);
-            if(isLastKnown) card.append(el("p","composition-source-note","PitchAPI fournit le dernier onze connu, pas une composition officielle confirmée."));
-            playerList(card,"Titulaires",data.starters,team.side,data.lineup_type);
-            playerList(card,"Remplaçants",data.subs,team.side,data.lineup_type);
-            card.append(el("p","composition-source-note","Source : PitchAPI · instantané "+(latest.snapshot||"inconnu")+" · "+formatDate(latest.collected_at_utc||compositionGeneratedAt)));
-            cards.append(card);
-          });
-          compositionsPanel.append(cards);
-          if(records.length>1){
-            const history=el("details","composition-history");
-            history.append(el("summary","","Chronologie des instantanés ("+records.length+")"));
-            records.forEach(record=>{
-              const row=el("div","composition-history-row");
-              const status=record.status==="provided"?"Joueurs reçus":record.status==="metadata_only"?"Métadonnées uniquement":record.status==="collection_error"?"Erreur de collecte":"Non communiqué";
-              row.append(el("strong","",record.snapshot||"Instantané"),el("span","",status),el("small","",formatDate(record.collected_at_utc||compositionGeneratedAt)));
-              history.append(row);
-            });
-            compositionsPanel.append(history);
-          }
-        }
-
-        const coverageLabel = value => ({
-          checked_no_issue:"Recherche effectuée — aucun problème signalé",
-          issues_found:"Informations trouvées",
-          partial:"Recherche partielle",
-          not_checked:"Non vérifié"
-        })[value] || "Non vérifié";
-        const categoryLabel = value => ({injury:"Blessure",suspension:"Suspension",coach_decision:"Décision de l'entraîneur",doubtful:"Incertain",return:"Retour",other:"Autre"})[value] || value || "Information";
-        const statusLabel = value => ({unavailable:"Indisponible",doubtful:"Incertain",available:"Disponible",unknown:"Statut inconnu"})[value] || value || "Statut inconnu";
-        const confidenceLabel = value => ({confirmed:"Confirmé",probable:"Probable",uncertain:"Incertain"})[value] || value || "";
-        if(chatgptAvailabilityRecords===null) availabilityPanel.append(el("p","composition-empty","Données ChatGPT temporairement indisponibles."));
-        else if(!observation) availabilityPanel.append(el("p","composition-empty","Aucune recherche ChatGPT importée pour ce match. Les informations ne sont pas considérées comme vérifiées."));
-        else {
-          availabilityPanel.append(el("h3","composition-availability-heading","Informations documentées"));
-          const grid=el("div","composition-team-grid");
-          teams.forEach(team=>{
-            const card=el("section","composition-team-card");
-            card.append(el("h4","composition-team-heading-title",team.name));
-            const coverageStatus=factsCoverage[team.side];
-            card.append(el("p","composition-coverage",coverageLabel(coverageStatus)));
-            const teamFacts=facts.filter(fact=>fact.team_side===team.side);
-            if(!teamFacts.length) card.append(el("p","composition-empty","Aucun joueur signalé dans les informations importées. Cela ne prouve pas l'absence d'indisponibilité."));
-            else {
-              const list=el("ul","composition-availability-list");
-              teamFacts.forEach(fact=>{
-                const item=el("li","composition-availability-item");
-                const top=el("div","composition-availability-top");
-                top.append(el("strong","",fact.player_name||"Joueur non identifié"),el("span","composition-status-chip status-"+(fact.confidence||fact.status||"unknown"),statusLabel(fact.status)));
-                item.append(top,el("p","composition-availability-meta",categoryLabel(fact.category)+" · "+confidenceLabel(fact.confidence)+(fact.fact_checked_at_utc || fact.published_at_utc || observation.checked_at_utc ? " · signalé le "+formatDate(fact.fact_checked_at_utc || fact.published_at_utc || observation.checked_at_utc) : "")));
-                if(fact.details)item.append(el("p","composition-availability-details",fact.details));
-                if(typeof fact.source_url==="string" && /^https?:\/\//i.test(fact.source_url)){
-                  const link=el("a","composition-source-link",fact.source_title||"Consulter la source");
-                  link.href=fact.source_url;link.target="_blank";link.rel="noopener noreferrer";item.append(link);
-                }
-                list.append(item);
-              });
-              card.append(list);
+        const reliability = value => ({confirmed:"confirmé",probable:"probable",uncertain:"à confirmer"})[value] || "";
+        const absenceList = (parent,title,items,css) => {
+          if (!items.length) return;
+          parent.append(el("h5","composition-absence-title "+css,title+" ("+items.length+")"));
+          const list = el("ul","composition-availability-list");
+          items.forEach(fact => {
+            const item = el("li","composition-availability-item");
+            const top = el("div","composition-availability-top");
+            top.append(el("strong","",fact.player_name));
+            if (/^https?:\/\//i.test(String(fact.source_url || ""))) {
+              const link = el("a","composition-source-link","source");
+              link.href = fact.source_url; link.target = "_blank"; link.rel = "noopener noreferrer";
+              link.title = fact.source_title || fact.source_url;
+              top.append(link);
             }
-            grid.append(card);
+            const kind = fact.category === "suspension" ? "Suspendu" : fact.category === "injury" ? "Blessé" : "";
+            item.append(top,el("p","composition-availability-meta",[kind,fact.details,reliability(fact.confidence)].filter(Boolean).join(" · ")));
+            list.append(item);
           });
-          availabilityPanel.append(grid);
-          (Array.isArray(observation.sources)?observation.sources:[]).forEach(source=>{
-            if(typeof source?.url!=="string" || !/^https?:\/\//i.test(source.url))return;
-            const link=el("a","composition-source-link",source.title||"Consulter la source");
-            link.href=source.url;link.target="_blank";link.rel="noopener noreferrer";availabilityPanel.append(link);
-          });
-        }
+          parent.append(list);
+        };
+
+        const grid = el("div","composition-team-grid");
+        teams.forEach(team => {
+          const data = latest?.lineups?.[team.side] || {};
+          const kind = lineupKind(data);
+          const card = el("section","composition-team-card");
+          const header = el("header","composition-team-heading");
+          header.append(el("h4","",team.name),el("span","composition-pill "+kind.css,kind.label));
+          card.append(header);
+          const teamOut = out.filter(f => f.team_side === team.side);
+          const teamDoubts = doubts.filter(f => f.team_side === team.side);
+          absenceList(card,"Absents",teamOut,"is-out");
+          absenceList(card,"Incertains",teamDoubts,"is-doubt");
+          if (absence && !teamOut.length && !teamDoubts.length) card.append(el("p","composition-empty","Aucune absence trouvée. Cela ne prouve pas que l’effectif est au complet."));
+          if (data.formation) card.append(el("p","composition-formation","Formation : "+data.formation));
+          playerList(card,kind.title,data.starters,team.side,true);
+          playerList(card,"Remplaçants",data.subs,team.side,false);
+          if (!Array.isArray(data.starters) || !data.starters.length) card.append(el("p","composition-empty","La composition apparaît en général à l’approche du match."));
+          grid.append(card);
+        });
+        target.append(grid);
+        if (latest) target.append(el("p","composition-source-note","Compositions : PitchAPI, relevé du "+formatDate(latest.collected_at_utc||compositionGeneratedAt)+" (heure de Paris). Absences : recherche sur le web, à vérifier avant le match."));
+        else if (compositionRecords === null) target.append(el("p","composition-source-note","Les compositions sont temporairement indisponibles."));
       };
 
       const renderDetailAccordions = () => {
