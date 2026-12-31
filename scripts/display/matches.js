@@ -285,7 +285,11 @@
       badges.forEach((text) => {
         const badge = document.createElement("span");
         badge.className = "match-stake-badge";
-        badge.textContent = text;
+        // Couleur et texte court ; le libellé complet reste en info-bulle.
+        const kind = ["Derby", "Maintien", "Titre", "Europe", "Absences"].find((name) => text.includes(name)) || "";
+        badge.dataset.kind = text.includes("en partie") ? "Partiel" : kind;
+        badge.title = text;
+        badge.textContent = text.replace("✅", "✓").replace(" : enjeu fort pour ", " · ");
         row.appendChild(badge);
       });
       card.appendChild(row);
