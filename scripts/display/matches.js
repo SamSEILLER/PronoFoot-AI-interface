@@ -186,6 +186,7 @@
 
   // Étiquettes d'enjeu : information seulement, aucun pourcentage n'est modifié.
   let stakesIndex = new Map();
+  let absenceIndex = new Map();
   const STAKE_LABELS = {
     titre: { icon: "🏆", name: "Titre", goal: "d’être champion" },
     europe: { icon: "🌍", name: "Europe", goal: "de finir européen" },
@@ -195,6 +196,12 @@
     const kickoff = new Date(match.kickoff_utc).getTime();
     if (!(kickoff > Date.now())) return null;
     return stakesIndex.get(String(match.id || match.match_id || match.provider_match_id || "")) || null;
+  };
+  const absenceBadgeText = (match) => {
+    const record = absenceIndex.get(String(match.id || match.match_id || match.provider_match_id || ""));
+    if (!record) return "";
+    const done = ["home", "away"].every((side) => ["checked_no_issue", "issues_found"].includes(record.coverage?.[side]));
+    return done ? "✅ Absences vérifiées" : "◐ Absences vérifiées en partie";
   };
   const stakeBadges = (record) => {
     const badges = record.derby ? ["🔥 Derby"] : [];
@@ -270,6 +277,8 @@
     card.setAttribute("aria-label", "Sélectionner le match " + match.home_team + " contre " + match.away_team);
     const stakeRecord = getStakes(match);
     const badges = stakeRecord ? stakeBadges(stakeRecord) : [];
+    const absenceBadge = absenceBadgeText(match);
+    if (absenceBadge) badges.push(absenceBadge);
     if (badges.length) {
       const row = document.createElement("div");
       row.className = "match-stakes";
@@ -387,8 +396,12 @@
     fetch("./data/match-stakes.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Étiquettes d’enjeu indisponibles.", error); return null; }),
+    fetch("./data/absences.json?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("Badge absences indisponible.", error); return null; }),
   ])
-     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, v1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data, v3AdjustedData, v4Data, stakesData]) => {
+     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, v1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data, v3AdjustedData, v4Data, stakesData, absenceData]) => {
+      absenceIndex = new Map((Array.isArray(absenceData?.records) ? absenceData.records : []).map((record) => [String(record.match_id || ""), record]));
       stakesIndex = new Map(Object.entries(stakesData?.matches && typeof stakesData.matches === "object" ? stakesData.matches : {}));
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
