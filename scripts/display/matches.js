@@ -184,6 +184,27 @@
     return "Journée " + (Math.min(homePlayed, awayPlayed) + 1);
   };
 
+  // Étiquettes d'enjeu : information seulement, aucun pourcentage n'est modifié.
+  let stakesIndex = new Map();
+  const STAKE_LABELS = {
+    titre: { icon: "🏆", name: "Titre", goal: "d’être champion" },
+    europe: { icon: "🌍", name: "Europe", goal: "de finir européen" },
+    maintien: { icon: "⚠️", name: "Maintien", goal: "de se maintenir" }
+  };
+  const getStakes = (match) => {
+    const kickoff = new Date(match.kickoff_utc).getTime();
+    if (!(kickoff > Date.now())) return null;
+    return stakesIndex.get(String(match.id || match.match_id || match.provider_match_id || "")) || null;
+  };
+  const stakeBadges = (record) => {
+    const badges = record.derby ? ["🔥 Derby"] : [];
+    Object.entries(STAKE_LABELS).forEach(([key, label]) => {
+      const teams = (record.stakes || []).filter((stake) => stake.objective === key).map((stake) => stake.team);
+      if (teams.length) badges.push(label.icon + " " + label.name + " : enjeu fort pour " + (teams.length > 1 ? "les deux équipes" : teams[0]));
+    });
+    return badges;
+  };
+
   const renderMatch = (match, standingsIndex) => {
     const kickoff = new Date(match.kickoff_utc);
     if (!match.home_team || !match.away_team || !Number.isFinite(kickoff.getTime())) return null;
@@ -247,6 +268,20 @@
     card.setAttribute("tabindex", "0");
     card.setAttribute("aria-pressed", String(matchKey === selectedMatchKey));
     card.setAttribute("aria-label", "Sélectionner le match " + match.home_team + " contre " + match.away_team);
+    const stakeRecord = getStakes(match);
+    const badges = stakeRecord ? stakeBadges(stakeRecord) : [];
+    if (badges.length) {
+      const row = document.createElement("div");
+      row.className = "match-stakes";
+      badges.forEach((text) => {
+        const badge = document.createElement("span");
+        badge.className = "match-stake-badge";
+        badge.textContent = text;
+        row.appendChild(badge);
+      });
+      card.appendChild(row);
+      card.setAttribute("aria-label", card.getAttribute("aria-label") + ". " + badges.join(". "));
+    }
     if (matchKey === selectedMatchKey) card.classList.add("is-selected");
     return fragment;
   };
@@ -349,8 +384,12 @@
     fetch("./data/v4-smoothed-predictions.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("V4 Lissé indisponible.", error); return null; }),
+    fetch("./data/match-stakes.json?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("Étiquettes d’enjeu indisponibles.", error); return null; }),
   ])
-     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, v1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data, v3AdjustedData, v4Data]) => {
+     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, v1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data, v3AdjustedData, v4Data, stakesData]) => {
+      stakesIndex = new Map(Object.entries(stakesData?.matches && typeof stakesData.matches === "object" ? stakesData.matches : {}));
       const matchRecords = matches;
       if (!Array.isArray(matchRecords)) throw new Error("Format de données inattendu");
 
@@ -2391,6 +2430,19 @@
         );
         const lambdaQualityLabels = ["Très faible", "Faible", "Moyenne", "Bonne", "Référence complète"];
         const lambdaCompetitionQuality = "Fiabilité globale : " + lambdaQualityLabels[overallLambdaQualityRank];
+        const stakesPanel = (() => {
+          const record = getStakes(match);
+          if (!record) return "";
+          const lines = (record.stakes || []).map((stake) => {
+            const label = STAKE_LABELS[stake.objective];
+            if (!label) return "";
+            return '<div style="margin-top:6px">' + label.icon + ' <b>' + escape(stake.team) + '</b> : ' + Math.round(stake.chance_if_win * 100) + ' % de chances ' + label.goal +
+              ' en cas de victoire, ' + Math.round(stake.chance_if_loss * 100) + ' % en cas de défaite.</div>';
+          }).join("");
+          return '<div class="match-stakes-panel" style="margin-top:12px;padding:10px 12px;border:1px solid #f0d9a8;border-radius:10px;background:#fffaf0;color:#4a4030;font-size:.76rem;line-height:1.5">' +
+            '<b>Enjeu du match</b>' + (record.derby ? '<div style="margin-top:6px">🔥 Derby</div>' : '') + lines +
+            '<div style="margin-top:6px;color:#81765f;font-size:.69rem">' + (lines ? 'Estimation par simulation de la fin de saison. ' : '') + 'Information seulement : les pourcentages des pronostics ne sont pas modifiés.</div></div>';
+        })();
         detailPanel.innerHTML = `
           <div class="match-detail-content">
             <div class="match-detail-top">
@@ -2402,6 +2454,7 @@
               <div class="match-detail-vs">VS</div>
               <div class="match-detail-team">${awayLogo ? '<img src="'+escape(awayLogo)+'" alt="Logo '+escape(match.away_team)+'">':""}<strong>${escape(match.away_team)}</strong><small class="match-team-position">${awayPosition ? "# "+awayPosition:"Classement indisponible"}</small></div>
             </div>
+            ${stakesPanel}
             <div class="match-detail-xg" style="display:block;width:100%;clear:both;margin-top:14px;padding:12px 0">
               <div style="display:block;text-align:center;margin-bottom:12px;font-size:.9rem;font-weight:700;letter-spacing:.02em;color:var(--text-primary,#172b4d)">Buts attendus</div>
               ${hasExpectedGoals ? `
