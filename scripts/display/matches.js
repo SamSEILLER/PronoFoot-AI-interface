@@ -1390,6 +1390,7 @@
             + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
             + '<li>OUI si P(OUI) ≥ ' + threshold + ' % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et ' + threshold + ' % exclu.</li>'
             + '<li>Absences relevées avant le coup d’envoi uniquement.</li>'
+            + '<li>Un absent n’est pénalisé que s’il a marqué lors des 6 derniers matchs de son équipe.</li>'
             + '<li>Un incertain compte pour moitié ; baisse limitée à 25 % ; au moins 5 buts enregistrés pour l’équipe.</li>'
             + '<li>Les absences de gardiens et de défenseurs ne sont pas prises en compte.</li>'
             + '<li>Moteur expérimental : coefficient non validé.</li>'
