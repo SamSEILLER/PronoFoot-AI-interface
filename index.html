@@ -867,7 +867,13 @@ main{
 }
 
 .upcoming-match-card > .match-stakes{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.match-stake-badge{padding:3px 9px;border:1px solid #f0d9a8;border-radius:20px;background:#fffaf0;color:#6b5220;font-size:11px;font-weight:750}
+.match-stake-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border:1px solid #dbe2ea;border-radius:20px;background:#f6f8fb;color:#475569;font-size:11px;font-weight:650;line-height:1.6}
+.match-stake-badge[data-kind="Absences"]{border-color:#bbe5cb;background:#effaf3;color:#166534}
+.match-stake-badge[data-kind="Partiel"]{border-style:dashed}
+.match-stake-badge[data-kind="Maintien"]{border-color:#fbd5ab;background:#fff5e9;color:#9a4a07}
+.match-stake-badge[data-kind="Titre"]{border-color:#f2df8f;background:#fefaE4;color:#7c5e04}
+.match-stake-badge[data-kind="Europe"]{border-color:#c3d6fb;background:#eef4ff;color:#1e48a8}
+.match-stake-badge[data-kind="Derby"]{border-color:#f8c4c4;background:#fff0f0;color:#a11d1d}
 
 /* Équipe B (extérieur) : nom aligné à gauche */
 .match-team-away{justify-content:flex-start!important;text-align:left!important}
@@ -3190,7 +3196,7 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
 
 <script src="./scripts/display/sidebar.js?v=20261231-absences" defer></script>
 <script src="./assets/chartjs-loader.js" defer></script>
-<script src="./scripts/display/matches.js?v=20261231-badge" defer></script>
+<script src="./scripts/display/matches.js?v=20261231-bulles" defer></script>
 
 <style>
 /* Accordéons de la fiche match : en-têtes bleus et chevrons centrés */
