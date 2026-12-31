@@ -632,6 +632,21 @@
       // Absent important : titulaire dans au moins la moitié des 10 dernières compos connues, ou buteur sur les 10 derniers matchs (accordéon Tirs).
       const playerKey = value => String(value || "").toLocaleLowerCase("fr").replace(/ø/g,"o").replace(/ł/g,"l").replace(/đ/g,"d").replace(/ı/g,"i").replace(/ß/g,"ss")
         .normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+      // Codes de poste PitchAPI : dizaine = ligne (1 gardien, 3 à 5 défense, 6 à 9 milieu, 10 et 11 attaque).
+      const positionName = code => {
+        const id = Number(code);
+        if (!(id > 0)) return "";
+        if (id < 20) return "Gardien";
+        if (id < 60 || id === 62 || id === 68) return "Défenseur";
+        if ([82, 83, 87, 88, 103, 107].includes(id)) return "Ailier";
+        if (id < 80) return "Milieu";
+        return id < 100 ? "Milieu offensif" : "Attaquant";
+      };
+      const mostFrequent = values => {
+        const counts = new Map();
+        values.filter(Boolean).forEach(value => counts.set(value, (counts.get(value) || 0) + 1));
+        return [...counts].sort((a,b) => b[1] - a[1])[0]?.[0] || "";
+      };
       const recentLineups = (team, kickoffUtc) => {
         const byMatch = new Map();
         const before = Date.parse(kickoffUtc);
@@ -642,7 +657,7 @@
           if (!Array.isArray(starters) || !starters.length || !(kickoff < before) || kickoff > Date.now()) return;
           const known = byMatch.get(record.match_id);
           const collected = Date.parse(record.collected_at_utc) || 0;
-          if (!known || collected > known.collected) byMatch.set(record.match_id, { kickoff, collected, names:new Set(starters.map(player => playerKey(player.name))) });
+          if (!known || collected > known.collected) byMatch.set(record.match_id, { kickoff, collected, names:new Map(starters.map(player => [playerKey(player.name), player])) });
         });
         return [...byMatch.values()].sort((a,b) => b.kickoff - a.kickoff).slice(0,10);
       };
@@ -680,19 +695,29 @@
           const shooting = recentShooting(match, side);
           const all = facts.map(fact => {
             const name = playerKey(fact.player_name);
-            const starts = lineups.filter(lineup => lineup.names.has(name)).length;
+            const seen = lineups.map(lineup => lineup.names.get(name)).filter(Boolean);
+            const starts = seen.length;
+            const number = seen.find(player => player.shirt_number)?.shirt_number || "";
+            const position = mostFrequent(seen.map(player => positionName(player.position_id)));
             const { goals, shots } = shooting.players.get(name) || { goals:0, shots:0 };
-            return { fact, starts, goals, shots, important:goals > 0 || (lineups.length >= 4 && starts * 2 >= lineups.length) };
+            return { fact, starts, number, position, goals, shots, important:goals > 0 || (lineups.length >= 4 && starts * 2 >= lineups.length) };
           });
           const others = all.filter(item => !item.important);
           const key = all.filter(item => item.important)
             .sort((a,b) => (a.fact.status === "doubtful") - (b.fact.status === "doubtful") || b.goals - a.goals || b.starts - a.starts);
           const checked = ["checked_no_issue","issues_found"].includes(record.coverage?.[side]);
-          const summary = '<div><strong class="absent-team">' + escapeHtml(team) + "</strong>" + (key.length ? "<ul>" + key.map(({fact, starts, goals}) => {
+          const teamGoals = [...shooting.players.values()].reduce((sum, player) => sum + player.goals, 0);
+          const keyGoals = key.reduce((sum, item) => sum + item.goals, 0);
+          const summary = '<div class="absent-side"><strong class="absent-team">' + escapeHtml(team) + "</strong>" + (key.length ? "<ul>" + key.map(({fact, starts, number, position, goals}) => {
             const out = fact.status === "unavailable";
-            const facts = [goals ? "⚽ " + goals + (goals > 1 ? " buts" : " but") : "", lineups.length ? "titulaire " + starts + "/" + lineups.length : ""].filter(Boolean).join(" · ");
-            return '<li><div><b>' + escapeHtml(fact.player_name) + '</b><span class="info-chip ' + (out ? "is-out" : "is-doubt") + '">' + (out ? (fact.confidence === "confirmed" ? "Absent" : "Absent probable") : "Incertain") + "</span></div><small>" + facts + "</small></li>";
-          }).join("") + "</ul>" : '<p class="info-note">' + (checked ? "Aucun absent important" : "Recherche incomplète") + "</p>") + "</div>";
+            const css = out ? "is-out" : "is-doubt";
+            const role = [position, lineups.length ? "titulaire " + starts + "/" + lineups.length : ""].filter(Boolean).join(" · ");
+            return '<li><span class="absent-number ' + css + '" aria-hidden="true">' + escapeHtml(number || fact.player_name.charAt(0)) + '</span>'
+              + '<span class="absent-player"><b>' + escapeHtml(fact.player_name) + "</b><small>" + escapeHtml(role) + "</small></span>"
+              + '<span class="absent-state"><span class="info-chip ' + css + '">' + (out ? (fact.confidence === "confirmed" ? "Absent" : "Absent probable") : "Incertain") + "</span>"
+              + (goals ? "<small>⚽ " + goals + (goals > 1 ? " buts" : " but") + "</small>" : "") + "</span></li>";
+          }).join("") + "</ul>" + (keyGoals && teamGoals ? '<p class="absent-weight">Ensemble : <b>' + keyGoals + " des " + teamGoals + " buts</b> de l’équipe</p>" : "")
+            : '<p class="info-note">' + (checked ? "✓ Aucun absent important" : "Recherche incomplète") + "</p>") + "</div>";
           const details = '<div><strong>' + escapeHtml(team) + "</strong><ul>" + key.map(({fact, goals, shots}) =>
             "<li><b>" + escapeHtml(fact.player_name) + "</b> : " + escapeHtml([fact.details, shots ? goals + (goals > 1 ? " buts" : " but") + " en " + shots + (shots > 1 ? " tirs" : " tir") : "aucun tir"].filter(Boolean).join(" · ")) + "</li>").join("")
             + (others.length ? "<li>Autres absents ou incertains : " + others.map(item => escapeHtml(item.fact.player_name)).join(", ") + "</li>" : "") + "</ul></div>";

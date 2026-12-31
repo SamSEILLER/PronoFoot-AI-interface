@@ -199,10 +199,17 @@ main{max-width:1900px;margin:0 auto;padding:15px 18px 24px}
 .stake-bar{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;align-items:center;gap:9px;margin-top:5px}
 .stake-bar i{display:block;height:9px;border-radius:9px;background:#e9eff6;overflow:hidden}.stake-bar em{display:block;height:100%;border-radius:9px}
 .stake-bar .is-win{background:#16a765}.stake-bar .is-loss{background:#e08a3c}.stake-bar b{text-align:right}
-.absent-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 28px}
-.absent-team{display:block;margin-bottom:4px;color:#285985}
-.absent-columns ul{margin:0;padding:0;list-style:none}.absent-columns li{padding:5px 0}.absent-columns .info-note{margin-top:5px}
-.absent-columns li>div{display:flex;align-items:center;justify-content:space-between;gap:8px}.absent-columns small{color:#5b6f88;font-size:11.5px}
+.absent-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.absent-side{min-width:0;padding:12px;border-radius:12px;background:#f1f6fc}
+.absent-team{display:block;margin-bottom:6px;color:#142b50}
+.absent-columns ul{margin:0;padding:0;list-style:none}
+.absent-columns li{display:flex;align-items:center;gap:10px;padding:7px 0}.absent-columns li+li{border-top:1px solid #dfe9f4}
+.absent-number{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800}
+.absent-number.is-out{background:#c43c3c;color:#fff}.absent-number.is-doubt{background:#fff;color:#8a4b08;box-shadow:inset 0 0 0 2px #e08a3c}
+.absent-player{flex:1;min-width:0}.absent-player b,.absent-player small{display:block;line-height:1.3}
+.absent-state{display:flex;flex-direction:column;align-items:flex-end;gap:3px}.absent-columns small{color:#4c6079;font-size:11.5px}.absent-state small{color:#142b50;font-weight:700}
+.absent-weight{margin:6px 0 0;padding-top:8px;border-top:1px solid #dfe9f4;font-size:12px;color:#4c6079}.absent-weight b{color:#142b50}
+.absent-columns .info-note{margin:4px 0}
 .info-more{margin-top:10px;font-size:12px;color:#4c6079}.info-more summary{width:max-content;margin:0 auto;padding:4px 10px;cursor:pointer;color:#285985;font-weight:650}
 .info-more ul{margin:4px 0 10px;padding-left:18px}.info-more p{margin:0}
 .goals-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;text-align:center}
@@ -3220,7 +3227,7 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
 
 <script src="./scripts/display/sidebar.js?v=20261231-absences" defer></script>
 <script src="./assets/chartjs-loader.js" defer></script>
-<script src="./scripts/display/matches.js?v=20261231-leger" defer></script>
+<script src="./scripts/display/matches.js?v=20261231-absents2" defer></script>
 <script src="./scripts/display/best-bets.js?v=20261231-gains" defer></script>
 
 <style>
