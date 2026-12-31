@@ -403,8 +403,12 @@
     fetch("./data/absences.json?v=" + Date.now(), { cache: "no-store" })
       .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
       .catch((error) => { console.warn("Badge absences indisponible.", error); return null; }),
+    fetch("./data/v5-predictions.json?v=" + Date.now(), { cache: "no-store" })
+      .then((response) => { if (!response.ok) throw new Error("HTTP " + response.status); return response.json(); })
+      .catch((error) => { console.warn("V5 absences indisponible.", error); return null; }),
   ])
-     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, v1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data, v3AdjustedData, v4Data, stakesData, absenceData]) => {
+     .then(([matches, standings, opponentStrengthData, o15V2Data, o25V2Data, v1Data, bttsV2Data, unifiedResults, teamDiagnosticsPayload, matchAnalytics, predictionHistory, historicalV2Data, historicalV3Data, v3AdjustedData, v4Data, stakesData, absenceData, v5Data]) => {
+      const v5Index = new Map(Object.entries(v5Data?.matches || {}));
       absenceIndex = new Map((Array.isArray(absenceData?.records) ? absenceData.records : []).map((record) => [String(record.match_id || ""), record]));
       stakesIndex = new Map(Object.entries(stakesData?.matches && typeof stakesData.matches === "object" ? stakesData.matches : {}));
       const matchRecords = matches;
@@ -2339,6 +2343,20 @@
             '<b>Enjeu du match</b>' + (record.derby ? '<div style="margin-top:6px">🔥 Derby</div>' : '') + lines +
             '<div style="margin-top:6px;color:#81765f;font-size:.69rem">' + (lines ? 'Estimation par simulation de la fin de saison. ' : '') + 'Information seulement : les pourcentages des pronostics ne sont pas modifiés.</div></div>';
         })();
+        const v5Panel = (() => {
+          const record = v5Index.get(String(match.id || match.match_id || match.provider_match_id || ""));
+          if (!record) return "";
+          const percent = (value) => Math.round(value) + " %";
+          const rows = [["o15", "Plus de 1,5 but"], ["o25", "Plus de 2,5 buts"], ["btts", "Les deux marquent"]].map(([key, label]) =>
+            '<tr><td style="padding:3px 0">' + label + '</td><td style="text-align:right">' + percent(record.v4.markets[key].probability_yes) +
+            '</td><td style="text-align:right"><b>' + percent(record.markets[key].probability_yes) + '</b></td></tr>').join("");
+          const absent = [...record.absent_scorers.home, ...record.absent_scorers.away].map((player) =>
+            escape(player.player_name) + " (" + player.goals + " but" + (player.goals > 1 ? "s" : "") + (player.weight < 1 ? ", incertain" : "") + ")");
+          return '<div style="margin-top:12px;padding:10px 12px;border:1px solid #bbe5cb;border-radius:10px;background:#f6fcf8;color:#2f4638;font-size:.76rem;line-height:1.5">' +
+            '<b>V5 : effet des absences (expérimental)</b>' +
+            '<table style="width:100%;border-collapse:collapse;margin-top:6px"><tr><th style="text-align:left">Pari</th><th style="text-align:right">V4</th><th style="text-align:right">V5</th></tr>' + rows + '</table>' +
+            '<div style="margin-top:6px">' + (absent.length ? "Buteurs absents : " + absent.join(", ") + "." : "Aucune correction : pas de buteur absent repéré.") + '</div></div>';
+        })();
         detailPanel.innerHTML = `
           <div class="match-detail-content">
             <div class="match-detail-top">
@@ -2351,6 +2369,7 @@
               <div class="match-detail-team">${awayLogo ? '<img src="'+escape(awayLogo)+'" alt="Logo '+escape(match.away_team)+'">':""}<strong>${escape(match.away_team)}</strong><small class="match-team-position">${awayPosition ? "# "+awayPosition:"Classement indisponible"}</small></div>
             </div>
             ${stakesPanel}
+            ${v5Panel}
             <div class="match-detail-xg" style="display:block;width:100%;clear:both;margin-top:14px;padding:12px 0">
               <div style="display:block;text-align:center;margin-bottom:12px;font-size:.9rem;font-weight:700;letter-spacing:.02em;color:var(--text-primary,#172b4d)">Buts attendus</div>
               ${hasExpectedGoals ? `
