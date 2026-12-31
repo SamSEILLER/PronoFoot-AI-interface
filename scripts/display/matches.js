@@ -1353,6 +1353,49 @@
             + '</ul></details>';
           target.appendChild(section);
         };
+        const renderV5Absences = (target, matchId, market) => {
+          if (!target) return;
+          const record = v5Index.get(matchId);
+          const section = document.createElement("section");
+          section.className = "over15-v2-design";
+          const marketLabel = market === "o15" ? "+1,5 buts" : market === "o25" ? "+2,5 buts" : "BTTS";
+          const engineLabel = (market === "o15" ? "O15" : market === "o25" ? "O25" : "BTTS") + " V5 ABSENCES";
+          const threshold = market === "btts" ? 65 : 70;
+          const fmt = value => Number.isFinite(Number(value)) ? Number(value).toFixed(2).replace(".", ",") : "—";
+          const header = (decision, color) => '<header class="over15-v2-design-head"><strong>' + engineLabel + ' · <span style="color:' + color + '">' + decision + '</span></strong><span>Poisson · ' + marketLabel + '</span></header>';
+          const yes = record?.markets?.[market]?.probability_yes, no = record?.markets?.[market]?.probability_no;
+          if (!Number.isFinite(yes) || !Number.isFinite(no)) {
+            section.innerHTML = header("INDISPONIBLE", "#64748b") + '<p class="match-detail-empty">V5 indisponible : absences non recherchées pour ce match, ou V4 Lissé non calculable.</p><footer class="over15-v2-design-foot"><span>Source : v5-predictions.json</span></footer>';
+            target.appendChild(section); return;
+          }
+          const decision = yes >= threshold ? "OUI" : yes < 40 ? "NON" : "NEUTRE";
+          const lh = record.lambda_home, la = record.lambda_away;
+          const absent = ["home", "away"].flatMap(side => (record.absent_scorers?.[side] || []).map(player =>
+            escapeHtml(player.player_name) + " (" + escapeHtml(String(player.goals)) + " but" + (player.goals > 1 ? "s" : "") + (player.weight < 1 ? ", incertain" : "") + ")"));
+          const partial = ["home", "away"].every(side => ["checked_no_issue", "issues_found"].includes(record.coverage?.[side])) ? "" : " · recherche partielle";
+          const formula = market === "o15" ? "P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)"
+            : market === "o25" ? "P(T ≥ 3) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)"
+            : "P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)";
+          section.innerHTML = header(decision, decision === "OUI" ? "#15803d" : decision === "NON" ? "#b91c1c" : "#64748b")
+            + '<div class="over15-v2-design-probs"><div class="yes"><strong>OUI</strong><b>' + fmt(yes) + ' %</b></div><div class="no"><strong>NON</strong><b>' + fmt(no) + ' %</b></div></div>'
+            + '<div class="over15-v2-design-bar"><span class="yes" style="width:' + Math.max(0, Math.min(100, yes)) + '%"></span><span class="no" style="width:' + Math.max(0, Math.min(100, no)) + '%"></span></div>'
+            + '<footer class="over15-v2-design-foot"><span>Seuil : <b>' + fmt(threshold) + ' %</b> · λ dom. : ' + fmt(lh) + ' · λ ext. : ' + fmt(la) + ' · V4 : ' + fmt(record.v4?.markets?.[market]?.probability_yes) + ' %' + partial + '</span></footer>'
+            + '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600">Comprendre le calcul</summary>'
+            + '<p class="over15-poisson-caption">λ de V4 Lissé, abaissés selon les buteurs absents.</p>'
+            + '<div class="over15-poisson-formula">λ V5 = λ V4 × (1 − 0,5 × part des buts des absents)</div>'
+            + '<div class="over15-poisson-caption">λ dom. : ' + fmt(record.v4?.lambda_home) + ' → ' + fmt(lh) + ' · λ ext. : ' + fmt(record.v4?.lambda_away) + ' → ' + fmt(la) + '</div>'
+            + '<div class="over15-poisson-caption">' + (absent.length ? "Buteurs absents : " + absent.join(", ") + "." : "Aucun buteur absent repéré : V5 égale V4.") + '</div>'
+            + '<div class="over15-poisson-formula">' + formula + '</div>'
+            + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
+            + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
+            + '<li>OUI si P(OUI) ≥ ' + threshold + ' % ; NON si P(OUI) < 40 % ; NEUTRE entre 40 % inclus et ' + threshold + ' % exclu.</li>'
+            + '<li>Absences relevées avant le coup d’envoi uniquement.</li>'
+            + '<li>Un incertain compte pour moitié ; baisse limitée à 25 % ; au moins 5 buts enregistrés pour l’équipe.</li>'
+            + '<li>Les absences de gardiens et de défenseurs ne sont pas prises en compte.</li>'
+            + '<li>Moteur expérimental : coefficient non validé.</li>'
+            + '</ul></details>';
+          target.appendChild(section);
+        };
         const renderV3Adjusted = (target, matchId, market) => {
           if (!target) return;
           const record = v3AdjustedIndex.get(matchId);
@@ -1601,6 +1644,7 @@
         renderHistoricalCorrectedV3(pronostics, selectedPredictionKey, "o15");
         renderV3Adjusted(pronostics, selectedPredictionKey, "o15");
         renderSmoothedV4(pronostics, selectedPredictionKey, "o15");
+        renderV5Absences(pronostics, selectedPredictionKey, "o15");
         renderFixedHistoricalEngine(pronosticsOver25, o25V1Index, selectedPredictionKey, "O25 V1", "+2,5 buts", 70, "over_2_5_count", [
           "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 70 %.",
           "NON : moyenne arithmétique strictement < 50 %.",
@@ -1615,6 +1659,7 @@
         renderHistoricalCorrectedV3(pronosticsOver25, selectedPredictionKey, "o25");
         renderV3Adjusted(pronosticsOver25, selectedPredictionKey, "o25");
         renderSmoothedV4(pronosticsOver25, selectedPredictionKey, "o25");
+        renderV5Absences(pronosticsOver25, selectedPredictionKey, "o25");
         renderFixedHistoricalEngine(pronosticsBtts, bttsV1Index, selectedPredictionKey, "BTTS V1 · équipe marque", "Équipe marque 1+ but", 65, "team_scored_count", [
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
@@ -1632,6 +1677,7 @@
         renderHistoricalCorrectedV3(pronosticsBtts, selectedPredictionKey, "btts");
         renderV3Adjusted(pronosticsBtts, selectedPredictionKey, "btts");
         renderSmoothedV4(pronosticsBtts, selectedPredictionKey, "btts");
+        renderV5Absences(pronosticsBtts, selectedPredictionKey, "btts");
 
         const renderRecentTeamStats = () => {
           if (!analytics) {
@@ -2343,20 +2389,6 @@
             '<b>Enjeu du match</b>' + (record.derby ? '<div style="margin-top:6px">🔥 Derby</div>' : '') + lines +
             '<div style="margin-top:6px;color:#81765f;font-size:.69rem">' + (lines ? 'Estimation par simulation de la fin de saison. ' : '') + 'Information seulement : les pourcentages des pronostics ne sont pas modifiés.</div></div>';
         })();
-        const v5Panel = (() => {
-          const record = v5Index.get(String(match.id || match.match_id || match.provider_match_id || ""));
-          if (!record) return "";
-          const percent = (value) => Math.round(value) + " %";
-          const rows = [["o15", "Plus de 1,5 but"], ["o25", "Plus de 2,5 buts"], ["btts", "Les deux marquent"]].map(([key, label]) =>
-            '<tr><td style="padding:3px 0">' + label + '</td><td style="text-align:right">' + percent(record.v4.markets[key].probability_yes) +
-            '</td><td style="text-align:right"><b>' + percent(record.markets[key].probability_yes) + '</b></td></tr>').join("");
-          const absent = [...record.absent_scorers.home, ...record.absent_scorers.away].map((player) =>
-            escape(player.player_name) + " (" + player.goals + " but" + (player.goals > 1 ? "s" : "") + (player.weight < 1 ? ", incertain" : "") + ")");
-          return '<div style="margin-top:12px;padding:10px 12px;border:1px solid #bbe5cb;border-radius:10px;background:#f6fcf8;color:#2f4638;font-size:.76rem;line-height:1.5">' +
-            '<b>V5 : effet des absences (expérimental)</b>' +
-            '<table style="width:100%;border-collapse:collapse;margin-top:6px"><tr><th style="text-align:left">Pari</th><th style="text-align:right">V4</th><th style="text-align:right">V5</th></tr>' + rows + '</table>' +
-            '<div style="margin-top:6px">' + (absent.length ? "Buteurs absents : " + absent.join(", ") + "." : "Aucune correction : pas de buteur absent repéré.") + '</div></div>';
-        })();
         detailPanel.innerHTML = `
           <div class="match-detail-content">
             <div class="match-detail-top">
@@ -2369,7 +2401,6 @@
               <div class="match-detail-team">${awayLogo ? '<img src="'+escape(awayLogo)+'" alt="Logo '+escape(match.away_team)+'">':""}<strong>${escape(match.away_team)}</strong><small class="match-team-position">${awayPosition ? "# "+awayPosition:"Classement indisponible"}</small></div>
             </div>
             ${stakesPanel}
-            ${v5Panel}
             <div class="match-detail-xg" style="display:block;width:100%;clear:both;margin-top:14px;padding:12px 0">
               <div style="display:block;text-align:center;margin-bottom:12px;font-size:.9rem;font-weight:700;letter-spacing:.02em;color:var(--text-primary,#172b4d)">Buts attendus</div>
               ${hasExpectedGoals ? `
