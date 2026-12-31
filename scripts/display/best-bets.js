@@ -1,10 +1,10 @@
 /* Étiquette « Meilleurs paris du jour » : +1,5 but, +2,5 buts et BTTS oui.
    Probabilité retenue = moyenne entre V5 (sinon V4 Lissé) et la cote Unibet sans sa marge.
-   Le moteur doit d'abord dire OUI : un pari NEUTRE ou NON est écarté, même avec une belle cote.
-   Valeur = probabilité retenue × cote − 1. Un pari par match, trois au maximum. */
+   Le moteur doit d'abord dire OUI : un pari NEUTRE ou NON est écarté. Les petites cotes sont gardées.
+   Valeur = probabilité retenue × cote − 1, utilisée pour classer les paris. Un pari par match, trois au maximum. */
 (() => {
   "use strict";
-  const MIN_VALUE = 0.03;
+  const STAKES = [20, 50, 100];
   const MAX_BETS = 3;
   // Mêmes seuils OUI que les cartes V4 et V5 de matches.js.
   const YES_THRESHOLDS = { o15: 70, o25: 70, btts: 65 };
@@ -54,11 +54,15 @@
       pick.textContent = bet.label + " à " + number(bet.odds, 2);
       const time = new Date(bet.event.kickoff_utc).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" });
       chip.append(pick, " " + bet.event.home_team + " – " + bet.event.away_team + " · " + time);
-      chip.title = "Probabilité retenue : " + number(bet.probability * 100, 1) + " % · Valeur : +" + number(bet.value * 100, 1) + " %";
+      chip.title = "Probabilité retenue : " + number(bet.probability * 100, 1) + " % · Valeur : " + (bet.value >= 0 ? "+" : "") + number(bet.value * 100, 1) + " %";
+      const gains = document.createElement("small");
+      gains.className = "best-bets-gains";
+      gains.textContent = "Bénéfice si gagné : " + STAKES.map((stake) => stake + " € → +" + number(stake * (bet.odds - 1), 2) + " €").join(" · ");
+      chip.append(gains);
       nodes.push(chip);
     });
     const note = document.createElement("small");
-    note.textContent = "En test, gain non garanti";
+    note.textContent = "En test, gain non garanti : si le pari est perdu, toute la mise est perdue";
     nodes.push(note);
     box.replaceChildren(...nodes);
     box.hidden = false;
@@ -77,7 +81,7 @@
           const v5Markets = v5?.matches?.[id]?.markets;
           return bestBet(event, v5Markets?.o25 ? v5Markets : v4.matches?.[id]?.markets);
         })
-        .filter((bet) => bet && bet.value >= MIN_VALUE)
+        .filter(Boolean)
         .sort((a, b) => b.value - a.value)
         .slice(0, MAX_BETS);
       render(bets, events.length ? "Aucun pari retenu aujourd'hui" : "Aucun match à venir avec cotes aujourd'hui");
