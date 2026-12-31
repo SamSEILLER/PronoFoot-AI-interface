@@ -1,10 +1,13 @@
 /* Étiquette « Meilleurs paris du jour » : +1,5 but, +2,5 buts et BTTS oui.
    Probabilité retenue = moyenne entre V5 (sinon V4 Lissé) et la cote Unibet sans sa marge.
+   Le moteur doit d'abord dire OUI : un pari NEUTRE ou NON est écarté, même avec une belle cote.
    Valeur = probabilité retenue × cote − 1. Un pari par match, trois au maximum. */
 (() => {
   "use strict";
   const MIN_VALUE = 0.03;
   const MAX_BETS = 3;
+  // Mêmes seuils OUI que les cartes V4 et V5 de matches.js.
+  const YES_THRESHOLDS = { o15: 70, o25: 70, btts: 65 };
   const box = document.getElementById("bestBets");
   if (!box) return;
 
@@ -26,8 +29,9 @@
     ["o25", "+2,5 buts", prices(event, "Totals", 2.5)],
     ["btts", "BTTS oui", prices(event, "Both Teams To Score", null)],
   ].flatMap(([key, label, price]) => {
-    const engine = Number(markets?.[key]?.probability_yes) / 100;
-    if (!price || !(engine > 0)) return [];
+    const enginePct = Number(markets?.[key]?.probability_yes);
+    if (!price || !(enginePct >= YES_THRESHOLDS[key])) return [];
+    const engine = enginePct / 100;
     const market = (1 / price.yes) / (1 / price.yes + 1 / price.no);
     const probability = (engine + market) / 2;
     return [{ event, label, odds: price.yes, probability, value: probability * price.yes - 1 }];
@@ -76,7 +80,7 @@
         .filter((bet) => bet && bet.value >= MIN_VALUE)
         .sort((a, b) => b.value - a.value)
         .slice(0, MAX_BETS);
-      render(bets, events.length ? "Aucune cote intéressante aujourd'hui" : "Aucun match à venir avec cotes aujourd'hui");
+      render(bets, events.length ? "Aucun pari retenu aujourd'hui" : "Aucun match à venir avec cotes aujourd'hui");
     })
     .catch((error) => {
       console.warn("Meilleurs paris du jour indisponibles :", error);
