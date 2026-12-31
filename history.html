@@ -541,7 +541,7 @@ thead th.group-start{border-left:1px solid #ffffff35}
   const home=frequency.home_team_home||{},away=frequency.away_team_away||{};
   const fmt=value=>Number.isFinite(value)?Number(value).toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" %":"indisponible";
   const threshold=Number.isFinite(record.selection_threshold_pct)?fmt(record.selection_threshold_pct):"non renseigné";
-  return "Fréquence domicile : "+fmt(home.frequency_pct)+" ("+(home.matches_count??"—")+" matchs) · fréquence extérieur : "+fmt(away.frequency_pct)+" ("+(away.matches_count??"—")+" matchs) · moyenne : "+fmt(frequency.combined_mean_pct)+" · règle : OUI ≥ "+threshold+" ; NON < 50 % ; sinon NEUTRE · seuil OUI : "+threshold+" · fréquence historique, pas une probabilité";
+  return "Fréquence domicile : "+fmt(home.frequency_pct)+" ("+(home.matches_count??"—")+" matchs) · fréquence extérieur : "+fmt(away.frequency_pct)+" ("+(away.matches_count??"—")+" matchs) · "+(String(record.selection_rule||"").startsWith("combined_product")?"produit des deux : ":"moyenne : ")+fmt(frequency.combined_mean_pct)+" · règle : OUI ≥ "+threshold+" ; NON < 50 % ; sinon NEUTRE · seuil OUI : "+threshold+" · fréquence historique, pas une probabilité";
  }
  function restHistoryDetails(record){
   const rest=record?.rest_adjustment;
@@ -802,7 +802,9 @@ thead th.group-start{border-left:1px solid #ffffff35}
     const existing=match.byKey[market+":v1"];
     // Une fois le match joué, la source unifiée n'a plus de pronostic : conserver
     // celui de l'archive et y rattacher seulement le score réel.
-    if(!enough&&existing?.forecast){
+    // BTTS V1 « produit » : le pronostic archivé avant le match fait foi.
+    const productArchived=market==="btts"&&String(existing?.selection_rule||"").startsWith("combined_product");
+    if((!enough||productArchived)&&existing?.forecast){
      if(actual){
       existing.actual=actual;
       existing.correct=["yes","no"].includes(existing.forecast)?existing.forecast===outcomeValue:null;

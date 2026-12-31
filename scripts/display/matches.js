@@ -1141,7 +1141,7 @@
             + (enough
               ? '<div class="over15-v2-design-probs fixed-team-columns"><div class="team-home"><strong>'+escapeHtml(selectedDetailMatch.home_team || "Équipe domicile")+'</strong><b>'+fmt(homePct)+'</b><span class="fixed-team-progress" role="img" aria-label="Progression '+fmt(homePct)+'"><i style="width:'+Math.max(0,Math.min(100,homePct))+'%"></i></span><small class="over15-historical-samples">'+homeHits+' / '+homeMatches+' matchs à domicile</small></div><div class="team-away"><strong>'+escapeHtml(selectedDetailMatch.away_team || "Équipe extérieure")+'</strong><b>'+fmt(awayPct)+'</b><span class="fixed-team-progress" role="img" aria-label="Progression '+fmt(awayPct)+'"><i style="width:'+Math.max(0,Math.min(100,awayPct))+'%"></i></span><small class="over15-historical-samples">'+awayHits+' / '+awayMatches+' matchs à l’extérieur</small></div></div>'
               : '<p class="match-detail-empty">Fréquences historiques par équipe indisponibles : échantillon insuffisant ou données manquantes.</p>')
-            + '<div class="over15-v1-mean" style="margin:10px 11px;padding:5px 15px;border-radius:10px;background:#f1f5f9;text-align:center"><span style="display:block;font-size:12px;color:#475569">Moyenne des deux fréquences historiques</span><strong style="display:block;font-size:22px;color:#0f172a">'+fmt(combined)+'</strong></div>'
+            + '<div class="over15-v1-mean" style="margin:10px 11px;padding:5px 15px;border-radius:10px;background:#f1f5f9;text-align:center"><span style="display:block;font-size:12px;color:#475569">'+(String(record?.selection_rule || "").startsWith("combined_product") ? "Les deux équipes marquent (fréquences multipliées)" : "Moyenne des deux fréquences historiques")+'</span><strong style="display:block;font-size:22px;color:#0f172a">'+fmt(combined)+'</strong></div>'
             + (Array.isArray(infoText) && infoText.length
               ? '<details class="engine-description over15-v2-poisson-details"><summary style="cursor:pointer;padding:11px 0;color:#334e68;font-size:13px;font-weight:600;list-style: disclosure-closed">Comprendre le moteur</summary><div class="o15-v1-rules-title">CRITÈRES ET CONDITIONS</div><ul class="o15-v1-rules-note">'+infoText.map(item => '<li>'+escapeHtml(item)+'</li>').join('')+'</ul></details>'
               : '<footer class="over15-v2-design-foot fixed-team-foot"><span>Seuil : <b>'+fixedThreshold.toFixed(2).replace(".",",")+' %</b></span><span>'+escapeHtml(selectionRule)+' · minimum '+minimum+' matchs par équipe</span></footer>');
@@ -1665,9 +1665,11 @@
           "Équipe à domicile : marque au moins 1 but dans ses matchs à domicile.",
           "Équipe à l’extérieur : marque au moins 1 but dans ses matchs à l’extérieur.",
           "Le but de l’adversaire n’est pas nécessaire.",
-          "OUI : moyenne arithmétique des deux fréquences de buts marqués ≥ 65 %.",
-          "NON : moyenne arithmétique strictement < 50 %.",
-          "NEUTRE : moyenne ≥ 50 % et < 65 % lorsque le OUI n’est pas validé.",
+          "Chance estimée que les deux marquent : les deux fréquences multipliées entre elles.",
+          "Cela suppose que les deux événements sont indépendants.",
+          "OUI : résultat ≥ 65 %.",
+          "NON : résultat strictement < 50 %.",
+          "NEUTRE : résultat ≥ 50 % et < 65 %.",
           "Minimum : 2 matchs par équipe.",
           "Maximum : 10 matchs par équipe (les 10 plus récents).",
           "Historique de la même compétition et de la même saison, avant le coup d’envoi.",
