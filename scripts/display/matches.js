@@ -678,25 +678,30 @@
           const facts = (record.facts || []).filter(fact => fact.team_side === side && ["unavailable","doubtful"].includes(fact.status));
           const lineups = recentLineups(team, match.kickoff_utc);
           const shooting = recentShooting(match, side);
-          const key = facts.map(fact => {
+          const all = facts.map(fact => {
             const name = playerKey(fact.player_name);
             const starts = lineups.filter(lineup => lineup.names.has(name)).length;
             const { goals, shots } = shooting.players.get(name) || { goals:0, shots:0 };
             return { fact, starts, goals, shots, important:goals > 0 || (lineups.length >= 4 && starts * 2 >= lineups.length) };
-          }).filter(item => item.important)
+          });
+          const others = all.filter(item => !item.important);
+          const key = all.filter(item => item.important)
             .sort((a,b) => (a.fact.status === "doubtful") - (b.fact.status === "doubtful") || b.goals - a.goals || b.starts - a.starts);
-          const others = facts.length - key.length;
           const checked = ["checked_no_issue","issues_found"].includes(record.coverage?.[side]);
-          return '<div><strong class="absent-team">' + escapeHtml(team) + "</strong>" + (key.length ? "<ul>" + key.map(({fact, starts, goals, shots}) => {
+          const summary = '<div><strong class="absent-team">' + escapeHtml(team) + "</strong>" + (key.length ? "<ul>" + key.map(({fact, starts, goals}) => {
             const out = fact.status === "unavailable";
-            const why = [shots ? (goals ? "⚽ " + goals + (goals > 1 ? " buts" : " but") : "0 but") + " en " + shots + (shots > 1 ? " tirs" : " tir") : "", lineups.length ? "titulaire " + starts + " fois sur " + lineups.length : ""].filter(Boolean).join(" · ");
-            return '<li><div><b>' + escapeHtml(fact.player_name) + '</b><span class="info-chip ' + (out ? "is-out" : "is-doubt") + '">' + (out ? (fact.confidence === "confirmed" ? "Absent" : "Absent probable") : "Incertain") + "</span></div>"
-              + "<small>" + escapeHtml([fact.details === "Incertain" ? "" : fact.details, why].filter(Boolean).join(" · ")) + "</small></li>";
-          }).join("") + "</ul>" : '<p class="info-note">' + (checked ? "Aucun absent important repéré." : "Recherche incomplète.") + "</p>")
-            + (others > 0 ? '<p class="info-note">+ ' + others + (others > 1 ? " autres joueurs absents ou incertains" : " autre joueur absent ou incertain") + "</p>" : "") + "</div>";
+            const facts = [goals ? "⚽ " + goals + (goals > 1 ? " buts" : " but") : "", lineups.length ? "titulaire " + starts + "/" + lineups.length : ""].filter(Boolean).join(" · ");
+            return '<li><div><b>' + escapeHtml(fact.player_name) + '</b><span class="info-chip ' + (out ? "is-out" : "is-doubt") + '">' + (out ? (fact.confidence === "confirmed" ? "Absent" : "Absent probable") : "Incertain") + "</span></div><small>" + facts + "</small></li>";
+          }).join("") + "</ul>" : '<p class="info-note">' + (checked ? "Aucun absent important" : "Recherche incomplète") + "</p>") + "</div>";
+          const details = '<div><strong>' + escapeHtml(team) + "</strong><ul>" + key.map(({fact, goals, shots}) =>
+            "<li><b>" + escapeHtml(fact.player_name) + "</b> : " + escapeHtml([fact.details, shots ? goals + (goals > 1 ? " buts" : " but") + " en " + shots + (shots > 1 ? " tirs" : " tir") : "aucun tir"].filter(Boolean).join(" · ")) + "</li>").join("")
+            + (others.length ? "<li>Autres absents ou incertains : " + others.map(item => escapeHtml(item.fact.player_name)).join(", ") + "</li>" : "") + "</ul></div>";
+          return { summary, details };
         };
-        box.innerHTML = title + '<div class="absent-columns">' + column("home", match.home_team) + column("away", match.away_team) + "</div>"
-          + '<p class="info-note">Important = titulaire dans au moins la moitié des compos récentes connues (officielles ou probables), ou buteur. Buts et tirs : 10 derniers matchs de l’équipe en championnat. Un joueur blessé depuis longtemps n’est donc pas compté ici. Liste complète dans « Composition d’équipe ».</p>';
+        const sides = [column("home", match.home_team), column("away", match.away_team)];
+        box.innerHTML = title + '<div class="absent-columns">' + sides.map(side => side.summary).join("") + "</div>"
+          + '<details class="info-more"><summary>Détails</summary>' + sides.map(side => side.details).join("")
+          + "<p>Important = titulaire dans au moins la moitié des compos récentes connues (officielles ou probables), ou buteur. Buts et tirs : 10 derniers matchs en championnat. Un joueur blessé depuis longtemps est donc classé dans « Autres ».</p></details>";
       });
       let oddsEvents = null;
       const oddsDataPromise = fetch("./data/odds_latest.json?v=" + Date.now(), { cache:"no-store" })
@@ -2462,7 +2467,7 @@
               bar("S’il gagne", stake.chance_if_win, "is-win") + bar("S’il perd", stake.chance_if_loss, "is-loss") + '</div>';
           }).join("");
           return '<section class="match-info-card match-stakes-panel"><h4>Enjeu du match' + (record.derby ? ' <span class="info-chip is-out">🔥 Derby</span>' : '') + '</h4>' + lines +
-            '<p class="info-note">' + (lines ? 'Estimation par simulation de la fin de saison. ' : '') + 'Information seulement : les pronostics ne sont pas modifiés.</p></section>';
+            '<p class="info-note">' + (lines ? 'Estimation, ' : '') + 'sans effet sur les pronostics</p></section>';
         })();
         renderKeyAbsences(match); // remplit le bloc une fois les compos et les absences chargées
         detailPanel.innerHTML = `
@@ -2487,7 +2492,7 @@
                   <div><span>${escape(match.away_team)}</span><b>${xgAway}</b></div>
                 </div>
                 <div class="goals-split" aria-hidden="true"><i style="flex:${Number(lambdaHome) || 0}"></i><i style="flex:${Number(lambdaAway) || 0}"></i></div>
-                <p class="info-note">Moyenne de buts prévue (λ). Matchs utilisés : ${Number(xgSamples.home_venue || 0)}/5 à domicile · ${Number(xgSamples.away_venue || 0)}/5 à l’extérieur · ${xgCompetitionMatches}/80 du championnat</p>
+${Number(xgSamples.home_venue || 0) < 5 || Number(xgSamples.away_venue || 0) < 5 || Number(xgCompetitionMatches) < 80 ? '<p class="info-note">Peu de matchs utilisés : ' + Number(xgSamples.home_venue || 0) + '/5 à domicile · ' + Number(xgSamples.away_venue || 0) + '/5 à l’extérieur · ' + Number(xgCompetitionMatches || 0) + '/80 du championnat</p>' : ""}
                 <style>.lambda-calculation-toggle{background:none!important}.lambda-calculation-details .lambda-calculation-toggle::before{content:"+"}.lambda-calculation-details[open] .lambda-calculation-toggle::before{content:"−"}</style>
                 <details class="lambda-calculation-details" style="margin:12px 10px 0;padding:0;border:1px solid #d7e3ef;border-radius:11px;background:linear-gradient(180deg,#f8fbff 0%,#ffffff 100%);color:#334b63;overflow:hidden">
                   <summary style="display:flex;align-items:center;gap:8px;padding:12px 13px;cursor:pointer;list-style:none;font-size:.82rem;font-weight:750;color:#234e78">
