@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "engine": "v1",
-  "generated_at_utc": "2027-01-01T00:31:27.486972Z",
+  "generated_at_utc": "2027-01-01T07:54:46.709981Z",
   "description": "Source unique V1 : sorties spécialisées O1.5, O2.5 et BTTS, ainsi que les snapshots historiques et les scores réels V1. Les payloads de marché sont conservés sans recalcul.",
   "markets": {
     "over_1_5": {
@@ -9,7 +9,7 @@
       "engine": "O15 V1",
       "model": "historical_same_competition_season_venue_frequency_v1",
       "market": "over_1_5",
-      "generated_at_utc": "2027-01-01T00:31:14.931789Z",
+      "generated_at_utc": "2027-01-01T07:54:36.460990Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 70.0,
@@ -650,6 +650,43 @@
           "metric_type": "historical_frequency_not_prediction_probability",
           "calibration_status": "not_applicable_no_probability_model",
           "history_cutoff_exclusive_utc": "2027-01-13T19:30:00Z",
+          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+        },
+        "m_4fqNej": {
+          "match_id": "m_4fqNej",
+          "competition_slug": "de-bundesliga",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-14T19:30:00Z",
+          "home_team": "Schalke 04",
+          "away_team": "Werder Bremen",
+          "market": "over_1_5",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "over_1_5_count": 2,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 28.57
+            },
+            "away_team_away": {
+              "venue": "away",
+              "over_1_5_count": 6,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 85.71
+            },
+            "combined_mean_pct": 57.14
+          },
+          "selection_threshold_pct": 70.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "below_threshold",
+          "selection_verdict": "neutral",
+          "selection_reason": "La moyenne est comprise entre 50 % inclus et 70 % exclu : NEUTRE.",
+          "selection_rule": "combined_mean_between_thresholds_neutral",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-14T19:30:00Z",
           "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
         },
         "m_1kJWrV": {
@@ -4354,12 +4391,12 @@
         }
       },
       "quality": {
-        "fixtures_received": 117,
-        "fixtures_evaluated": 117,
+        "fixtures_received": 118,
+        "fixtures_evaluated": 118,
         "selection_candidates": 95,
-        "below_threshold": 22,
+        "below_threshold": 23,
         "selection_no_verdicts": 0,
-        "selection_neutral_verdicts": 22,
+        "selection_neutral_verdicts": 23,
         "insufficient_history": 0,
         "invalid_fixtures": 0
       },
@@ -4373,8 +4410,8 @@
       },
       "fixture_quality": {
         "files_read": 12,
-        "records_scanned": 117,
-        "fixtures_loaded": 117,
+        "records_scanned": 118,
+        "fixtures_loaded": 118,
         "invalid_fixtures": 0,
         "finished_or_past": 0,
         "duplicates": 0,
@@ -4386,7 +4423,7 @@
       "engine": "O25 V1",
       "model": "historical_same_competition_season_venue_frequency_v1",
       "market": "over_2_5",
-      "generated_at_utc": "2027-01-01T00:31:15.211595Z",
+      "generated_at_utc": "2027-01-01T07:54:36.697727Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 70.0,
@@ -5027,6 +5064,43 @@
           "metric_type": "historical_frequency_not_prediction_probability",
           "calibration_status": "not_applicable_no_probability_model",
           "history_cutoff_exclusive_utc": "2027-01-13T19:30:00Z",
+          "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
+        },
+        "m_4fqNej": {
+          "match_id": "m_4fqNej",
+          "competition_slug": "de-bundesliga",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-14T19:30:00Z",
+          "home_team": "Schalke 04",
+          "away_team": "Werder Bremen",
+          "market": "over_2_5",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "over_2_5_count": 1,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 14.29
+            },
+            "away_team_away": {
+              "venue": "away",
+              "over_2_5_count": 4,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 57.14
+            },
+            "combined_mean_pct": 35.72
+          },
+          "selection_threshold_pct": 70.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "below_threshold",
+          "selection_verdict": "no",
+          "selection_reason": "La moyenne des deux fréquences historiques est strictement inférieure au seuil NON de 50 %.",
+          "selection_rule": "combined_mean_lt_no_threshold",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-14T19:30:00Z",
           "history_scope": "same_competition_same_season_venue_last_10_strictly_before_kickoff"
         },
         "m_1kJWrV": {
@@ -8731,11 +8805,11 @@
         }
       },
       "quality": {
-        "fixtures_received": 117,
-        "fixtures_evaluated": 117,
+        "fixtures_received": 118,
+        "fixtures_evaluated": 118,
         "selection_candidates": 28,
-        "below_threshold": 89,
-        "selection_no_verdicts": 32,
+        "below_threshold": 90,
+        "selection_no_verdicts": 33,
         "selection_neutral_verdicts": 57,
         "insufficient_history": 0,
         "invalid_fixtures": 0
@@ -8750,8 +8824,8 @@
       },
       "fixture_quality": {
         "files_read": 12,
-        "records_scanned": 117,
-        "fixtures_loaded": 117,
+        "records_scanned": 118,
+        "fixtures_loaded": 118,
         "invalid_fixtures": 0,
         "finished_or_past": 0,
         "duplicates": 0,
@@ -8763,7 +8837,7 @@
       "engine": "BTTS V1",
       "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
       "market": "team_to_score",
-      "generated_at_utc": "2027-01-01T00:31:17.037081Z",
+      "generated_at_utc": "2027-01-01T07:54:38.199430Z",
       "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
       "selection_parameters": {
         "minimum_frequency_pct": 65.0,
@@ -9437,6 +9511,45 @@
           "metric_type": "historical_frequency_not_prediction_probability",
           "calibration_status": "not_applicable_no_probability_model",
           "history_cutoff_exclusive_utc": "2027-01-13T19:30:00Z",
+          "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
+          "history_sample_limit": 10
+        },
+        "m_4fqNej": {
+          "match_id": "m_4fqNej",
+          "competition_slug": "de-bundesliga",
+          "season": "2026/2027",
+          "kickoff_utc": "2027-01-14T19:30:00Z",
+          "home_team": "Schalke 04",
+          "away_team": "Werder Bremen",
+          "market": "team_to_score",
+          "historical_frequency": {
+            "home_team_home": {
+              "venue": "home",
+              "team_scored_count": 1,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 14.29
+            },
+            "away_team_away": {
+              "venue": "away",
+              "team_scored_count": 5,
+              "matches_count": 7,
+              "sample_limit": 10,
+              "frequency_pct": 71.43
+            },
+            "combined_mean_pct": 10.21,
+            "combination": "product"
+          },
+          "selection_threshold_pct": 65.0,
+          "selection_no_threshold_pct": 50.0,
+          "minimum_matches_per_side": 2,
+          "selection_status": "below_threshold",
+          "selection_verdict": "no",
+          "selection_reason": "Le produit des deux fréquences historiques est strictement inférieur au seuil NON de 50 %.",
+          "selection_rule": "combined_product_lt_no_threshold",
+          "metric_type": "historical_frequency_not_prediction_probability",
+          "calibration_status": "not_applicable_no_probability_model",
+          "history_cutoff_exclusive_utc": "2027-01-14T19:30:00Z",
           "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
           "history_sample_limit": 10
         },
@@ -13342,11 +13455,11 @@
         }
       },
       "quality": {
-        "fixtures_received": 117,
-        "fixtures_evaluated": 117,
+        "fixtures_received": 118,
+        "fixtures_evaluated": 118,
         "selection_candidates": 34,
-        "below_threshold": 83,
-        "selection_no_verdicts": 40,
+        "below_threshold": 84,
+        "selection_no_verdicts": 41,
         "selection_neutral_verdicts": 43,
         "insufficient_history": 0,
         "invalid_fixtures": 0
@@ -13361,8 +13474,8 @@
       },
       "fixture_quality": {
         "files_read": 12,
-        "records_scanned": 117,
-        "fixtures_loaded": 117,
+        "records_scanned": 118,
+        "fixtures_loaded": 118,
         "invalid_fixtures": 0,
         "finished_or_past": 0,
         "duplicates": 0,
@@ -88164,12 +88277,30 @@
           "reason": "missing_team_ids_or_season"
         }
       }
+    },
+    {
+      "match_id": "m_4fqNej",
+      "competition": "de-bundesliga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-14T19:30:00Z",
+      "home_team": "Schalke 04",
+      "away_team": "Werder Bremen",
+      "historical": false,
+      "current_season": null,
+      "actual": null,
+      "engines": {
+        "v1": {
+          "prediction": null,
+          "calculation_status": "unavailable",
+          "reason": "missing_team_ids_or_season"
+        }
+      }
     }
   ],
   "counts": {
-    "market_matches": 117,
-    "indexed_v1_matches": 2445,
+    "market_matches": 118,
+    "indexed_v1_matches": 2446,
     "historical_matches": 2328,
-    "future_matches": 117
+    "future_matches": 118
   }
 }

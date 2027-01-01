@@ -2,7 +2,7 @@
   "schema_version": 2,
   "engine": "historical_v2",
   "model": "base_v2_lambdas_independent_poisson",
-  "generated_at_utc": "2027-01-01T00:31:18.613428Z",
+  "generated_at_utc": "2027-01-01T07:54:39.496262Z",
   "method": "last_run_pre_kickoff_base_v2_lambdas_then_market_specific_poisson_probability",
   "selection_rules": "none",
   "adjustments": "none",
@@ -6078,6 +6078,53 @@
         }
       }
     },
+    "m_4fqNej": {
+      "match_id": "m_4fqNej",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "de-bundesliga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-14T19:30:00Z",
+      "home_team": "Schalke 04",
+      "away_team": "Werder Bremen",
+      "lambda_status": "estimated",
+      "status": "available",
+      "lambda_home": 0.3716,
+      "lambda_away": 0.8496,
+      "lambda_total": 1.2212,
+      "lambda_samples": {
+        "home_venue": 5,
+        "away_venue": 5,
+        "competition": 80
+      },
+      "competition_baselines": {
+        "home_goals_per_match": 1.9375,
+        "away_goals_per_match": 1.4125
+      },
+      "team_rates": {
+        "home_scored_per_match": 0.4,
+        "home_conceded_per_match": 1.0,
+        "away_scored_per_match": 1.2,
+        "away_conceded_per_match": 1.8
+      },
+      "team_reference_matches": 5,
+      "competition_reference_matches": 80,
+      "history_cutoff_exclusive_utc": "2027-01-14T19:30:00Z",
+      "markets": {
+        "o15": {
+          "probability_yes": 34.5,
+          "probability_no": 65.5
+        },
+        "o25": {
+          "probability_yes": 12.51,
+          "probability_no": 87.49
+        },
+        "btts": {
+          "probability_yes": 17.77,
+          "probability_no": 82.23
+        }
+      }
+    },
     "m_1P1IvS": {
       "match_id": "m_1P1IvS",
       "match_category": "future",
@@ -7349,14 +7396,14 @@
     }
   },
   "quality": {
-    "fixtures_loaded": 153,
-    "fixtures_with_probabilities": 153,
+    "fixtures_loaded": 154,
+    "fixtures_with_probabilities": 154,
     "fixtures_without_base_lambdas": 0,
     "historical_fixtures_loaded": 0,
     "historical_fixtures_with_probabilities": 0,
     "historical_fixtures_without_probabilities": 0,
-    "future_fixtures_loaded": 117,
-    "future_fixtures_with_probabilities": 117,
+    "future_fixtures_loaded": 118,
+    "future_fixtures_with_probabilities": 118,
     "future_fixtures_without_base_lambdas": 0,
     "previous_future_snapshots_retained": 36,
     "retained_snapshots_with_actual_score": 36,
