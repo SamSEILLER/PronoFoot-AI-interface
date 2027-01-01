@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "model": "opponent_strength_corrected_lambdas_v2_moderate",
-  "generated_at_utc": "2027-01-01T00:31:19.236227Z",
+  "generated_at_utc": "2027-01-01T07:52:12.390719Z",
   "matches": {
     "m_14wGvq": {
       "match_id": "m_14wGvq",
@@ -1064,6 +1064,35 @@
         "home_conceded_per_match": 0.83,
         "away_scored_per_match": 2.17,
         "away_conceded_per_match": 1.66
+      },
+      "competition_baselines": {
+        "home_goals_per_match": 1.9375,
+        "away_goals_per_match": 1.4125
+      },
+      "samples": {
+        "home_venue": 5,
+        "away_venue": 5,
+        "competition": 80
+      },
+      "method": "corrected_home_scored_times_corrected_away_conceded_divided_by_base_home_competition_average_and_corrected_away_scored_times_corrected_home_conceded_divided_by_base_away_competition_average"
+    },
+    "m_4fqNej": {
+      "match_id": "m_4fqNej",
+      "competition_slug": "de-bundesliga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-14T19:30:00Z",
+      "home_team": "Schalke 04",
+      "away_team": "Werder Bremen",
+      "status": "estimated",
+      "model": "opponent_strength_corrected_lambdas_v2_moderate",
+      "lambda_home": 0.3491,
+      "lambda_away": 0.8185,
+      "lambda_total": 1.1677,
+      "corrected_team_rates": {
+        "home_scored_per_match": 0.38,
+        "home_conceded_per_match": 0.94,
+        "away_scored_per_match": 1.23,
+        "away_conceded_per_match": 1.78
       },
       "competition_baselines": {
         "home_goals_per_match": 1.9375,
@@ -3398,8 +3427,8 @@
     }
   },
   "quality": {
-    "fixtures_loaded": 117,
-    "fixtures_with_records": 117,
+    "fixtures_loaded": 118,
+    "fixtures_with_records": 118,
     "fixtures_skipped": 0
   }
 }

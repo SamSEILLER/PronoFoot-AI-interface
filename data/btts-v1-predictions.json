@@ -3,7 +3,7 @@
   "engine": "BTTS V1",
   "model": "historical_same_competition_season_venue_team_scoring_frequency_v1",
   "market": "team_to_score",
-  "generated_at_utc": "2027-01-01T00:31:17.037081Z",
+  "generated_at_utc": "2027-01-01T07:52:08.793410Z",
   "source": "data/processed/matches/*.json + data/processed/matches_future/*.json",
   "selection_parameters": {
     "minimum_frequency_pct": 65.0,
@@ -677,6 +677,45 @@
       "metric_type": "historical_frequency_not_prediction_probability",
       "calibration_status": "not_applicable_no_probability_model",
       "history_cutoff_exclusive_utc": "2027-01-13T19:30:00Z",
+      "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
+      "history_sample_limit": 10
+    },
+    "m_4fqNej": {
+      "match_id": "m_4fqNej",
+      "competition_slug": "de-bundesliga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-14T19:30:00Z",
+      "home_team": "Schalke 04",
+      "away_team": "Werder Bremen",
+      "market": "team_to_score",
+      "historical_frequency": {
+        "home_team_home": {
+          "venue": "home",
+          "team_scored_count": 1,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 14.29
+        },
+        "away_team_away": {
+          "venue": "away",
+          "team_scored_count": 5,
+          "matches_count": 7,
+          "sample_limit": 10,
+          "frequency_pct": 71.43
+        },
+        "combined_mean_pct": 10.21,
+        "combination": "product"
+      },
+      "selection_threshold_pct": 65.0,
+      "selection_no_threshold_pct": 50.0,
+      "minimum_matches_per_side": 2,
+      "selection_status": "below_threshold",
+      "selection_verdict": "no",
+      "selection_reason": "Le produit des deux fréquences historiques est strictement inférieur au seuil NON de 50 %.",
+      "selection_rule": "combined_product_lt_no_threshold",
+      "metric_type": "historical_frequency_not_prediction_probability",
+      "calibration_status": "not_applicable_no_probability_model",
+      "history_cutoff_exclusive_utc": "2027-01-14T19:30:00Z",
       "history_scope": "up_to_10_most_recent_same_competition_same_season_venue_matches_strictly_before_kickoff",
       "history_sample_limit": 10
     },
@@ -4582,11 +4621,11 @@
     }
   },
   "quality": {
-    "fixtures_received": 117,
-    "fixtures_evaluated": 117,
+    "fixtures_received": 118,
+    "fixtures_evaluated": 118,
     "selection_candidates": 34,
-    "below_threshold": 83,
-    "selection_no_verdicts": 40,
+    "below_threshold": 84,
+    "selection_no_verdicts": 41,
     "selection_neutral_verdicts": 43,
     "insufficient_history": 0,
     "invalid_fixtures": 0
@@ -4601,8 +4640,8 @@
   },
   "fixture_quality": {
     "files_read": 12,
-    "records_scanned": 117,
-    "fixtures_loaded": 117,
+    "records_scanned": 118,
+    "fixtures_loaded": 118,
     "invalid_fixtures": 0,
     "finished_or_past": 0,
     "duplicates": 0,

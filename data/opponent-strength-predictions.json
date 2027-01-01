@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "model": "opponent_ppm_goal_correction_v2_moderate",
-  "generated_at_utc": "2027-01-01T00:31:19.090250Z",
+  "generated_at_utc": "2027-01-01T07:52:12.289926Z",
   "matches": {
     "m_14wGvq": {
       "match_id": "m_14wGvq",
@@ -2555,6 +2555,75 @@
       "team_reference_matches": 5,
       "ppm_history_scope": "all_eligible_same_season_matches_before_each_historical_kickoff",
       "history_cutoff_exclusive_utc": "2027-01-13T19:30:00Z"
+    },
+    "m_4fqNej": {
+      "match_id": "m_4fqNej",
+      "competition_slug": "de-bundesliga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-14T19:30:00Z",
+      "home_team": "Schalke 04",
+      "away_team": "Werder Bremen",
+      "status": "estimated",
+      "model": "opponent_ppm_goal_correction_v2_moderate",
+      "home": {
+        "status": "estimated",
+        "played": 5,
+        "points_per_match": 0.9286,
+        "goals_scored_corrected_per_match": 0.38,
+        "goals_conceded_corrected_per_match": 0.94,
+        "low_sample_opponents_count": 0,
+        "low_sample_opponents": []
+      },
+      "away": {
+        "status": "estimated",
+        "played": 5,
+        "points_per_match": 1.3571,
+        "goals_scored_corrected_per_match": 1.23,
+        "goals_conceded_corrected_per_match": 1.78,
+        "low_sample_opponents_count": 0,
+        "low_sample_opponents": []
+      },
+      "current_ppm": {
+        "home": {
+          "played": 14,
+          "points": 13,
+          "ppm": 0.9286
+        },
+        "away": {
+          "played": 14,
+          "points": 19,
+          "ppm": 1.3571
+        }
+      },
+      "low_sample_warning": false,
+      "warnings": [],
+      "method": "last_5_home_and_away_venue_matches_corrected_match_by_match_using_full_pre_match_season_ppm",
+      "coefficients": {
+        "very_weak": {
+          "goals_scored": 0.9,
+          "goals_conceded": 1.1
+        },
+        "weak": {
+          "goals_scored": 0.95,
+          "goals_conceded": 1.05
+        },
+        "average": {
+          "goals_scored": 1.0,
+          "goals_conceded": 1.0
+        },
+        "strong": {
+          "goals_scored": 1.05,
+          "goals_conceded": 0.95
+        },
+        "very_strong": {
+          "goals_scored": 1.1,
+          "goals_conceded": 0.9
+        }
+      },
+      "sample_warning_threshold_matches": 3,
+      "team_reference_matches": 5,
+      "ppm_history_scope": "all_eligible_same_season_matches_before_each_historical_kickoff",
+      "history_cutoff_exclusive_utc": "2027-01-14T19:30:00Z"
     },
     "m_1kJWrV": {
       "match_id": "m_1kJWrV",
@@ -8078,8 +8147,8 @@
     }
   },
   "quality": {
-    "fixtures_loaded": 117,
-    "fixtures_with_records": 117,
+    "fixtures_loaded": 118,
+    "fixtures_with_records": 118,
     "fixtures_skipped": 0
   }
 }
