@@ -2,7 +2,7 @@
   "schema_version": 2,
   "engine": "historical_v2",
   "model": "base_v2_lambdas_independent_poisson",
-  "generated_at_utc": "2027-01-01T16:42:49.572912Z",
+  "generated_at_utc": "2027-01-01T22:44:41.921456Z",
   "method": "last_run_pre_kickoff_base_v2_lambdas_then_market_specific_poisson_probability",
   "selection_rules": "none",
   "adjustments": "none",
@@ -1494,7 +1494,6 @@
     "m_14wGvq": {
       "match_id": "m_14wGvq",
       "match_category": "future",
-      "current_season": true,
       "competition_slug": "gb-premier-league",
       "season": "2026/2027",
       "kickoff_utc": "2027-01-01T20:00:00Z",
@@ -1502,41 +1501,42 @@
       "away_team": "Everton",
       "lambda_status": "estimated",
       "status": "available",
-      "lambda_home": 2.7119,
-      "lambda_away": 0.2188,
-      "lambda_total": 2.9307,
+      "lambda_home": 1.8667,
+      "lambda_away": 0.2,
+      "lambda_total": 2.0667,
       "lambda_samples": {
         "home_venue": 5,
         "away_venue": 5,
         "competition": 80
       },
       "competition_baselines": {
-        "home_goals_per_match": 1.475,
-        "away_goals_per_match": 1.4625
+        "home_goals_per_match": 1.5,
+        "away_goals_per_match": 1.2
       },
       "team_rates": {
-        "home_scored_per_match": 2.0,
+        "home_scored_per_match": 1.4,
         "home_conceded_per_match": 0.4,
-        "away_scored_per_match": 0.8,
-        "away_conceded_per_match": 2.0
+        "away_scored_per_match": 0.6,
+        "away_conceded_per_match": 2
       },
       "team_reference_matches": 5,
       "competition_reference_matches": 80,
       "history_cutoff_exclusive_utc": "2027-01-01T20:00:00Z",
       "markets": {
         "o15": {
-          "probability_yes": 79.03,
-          "probability_no": 20.97
+          "probability_yes": 61.17,
+          "probability_no": 38.83
         },
         "o25": {
-          "probability_yes": 56.11,
-          "probability_no": 43.89
+          "probability_yes": 34.14,
+          "probability_no": 65.86
         },
         "btts": {
-          "probability_yes": 18.35,
-          "probability_no": 81.65
+          "probability_yes": 15.32,
+          "probability_no": 84.68
         }
-      }
+      },
+      "current_season": true
     },
     "m_1jQfBs": {
       "match_id": "m_1jQfBs",
@@ -7402,10 +7402,10 @@
     "historical_fixtures_loaded": 0,
     "historical_fixtures_with_probabilities": 0,
     "historical_fixtures_without_probabilities": 0,
-    "future_fixtures_loaded": 118,
-    "future_fixtures_with_probabilities": 118,
+    "future_fixtures_loaded": 117,
+    "future_fixtures_with_probabilities": 117,
     "future_fixtures_without_base_lambdas": 0,
-    "previous_future_snapshots_retained": 36,
+    "previous_future_snapshots_retained": 37,
     "retained_snapshots_with_actual_score": 36,
     "retroactive_historical_calculations": 0
   }
