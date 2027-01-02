@@ -1,6 +1,7 @@
 /* Étiquette « Meilleurs paris du jour » : +1,5 but, +2,5 buts et BTTS oui.
    Probabilité retenue = moyenne entre V5 (sinon V4 Lissé) et la cote Unibet sans sa marge.
-   Le moteur doit d'abord dire OUI : un pari NEUTRE ou NON est écarté. Les petites cotes sont gardées.
+   V5 décide s'il a des données d'absences ; sinon il est ignoré et V4 Lissé décide seul.
+   Ce moteur doit dire OUI, et ni V2 ni V3 ne doit dire NON. Les petites cotes sont gardées.
    Valeur = probabilité retenue × cote − 1, utilisée pour classer les paris. Un pari par match, trois au maximum. */
 (() => {
   "use strict";
@@ -24,13 +25,13 @@
     return yes > 1 && no > 1 ? { yes, no } : null;
   };
 
-  const bestBet = (event, markets) => [
+  const bestBet = (event, markets, refused) => [
     ["o15", "+1,5 but", prices(event, "Totals", 1.5)],
     ["o25", "+2,5 buts", prices(event, "Totals", 2.5)],
     ["btts", "BTTS oui", prices(event, "Both Teams To Score", null)],
   ].flatMap(([key, label, price]) => {
     const enginePct = Number(markets?.[key]?.probability_yes);
-    if (!price || !(enginePct >= YES_THRESHOLDS[key])) return [];
+    if (!price || !(enginePct >= YES_THRESHOLDS[key]) || refused(key)) return [];
     const engine = enginePct / 100;
     const market = (1 / price.yes) / (1 / price.yes + 1 / price.no);
     const probability = (engine + market) / 2;
@@ -68,8 +69,11 @@
     box.hidden = false;
   };
 
-  Promise.all([load("odds_latest"), load("v4-smoothed-predictions"), load("v5-predictions").catch(() => null)])
-    .then(([odds, v4, v5]) => {
+  Promise.all([load("odds_latest"), load("v4-smoothed-predictions"), load("v5-predictions").catch(() => null),
+    load("v3-predictions"), load("o15-v2-predictions"), load("o25-v2-predictions"), load("btts-v2-predictions")])
+    .then(([odds, v4, v5, v3, o15V2, o25V2, bttsV2]) => {
+      const v2 = { o15: o15V2, o25: o25V2, btts: bttsV2 };
+      const absencesKnown = (match) => ["home", "away"].some((side) => ["checked_no_issue", "issues_found"].includes(match?.coverage?.[side]));
       const now = new Date();
       const events = (odds.events || []).filter((event) => {
         const kickoff = new Date(event.kickoff_utc);
@@ -78,8 +82,10 @@
       const bets = events
         .map((event) => {
           const id = event.pitchapi_match_id;
-          const v5Markets = v5?.matches?.[id]?.markets;
-          return bestBet(event, v5Markets?.o25 ? v5Markets : v4.matches?.[id]?.markets);
+          const v5Match = v5?.matches?.[id];
+          const markets = absencesKnown(v5Match) && v5Match.markets?.o25 ? v5Match.markets : v4.matches?.[id]?.markets;
+          const refused = (key) => v2[key].matches?.[id]?.selection === "NON" || v3.matches?.[id]?.markets?.[key]?.selection === "NON";
+          return bestBet(event, markets, refused);
         })
         .filter(Boolean)
         .sort((a, b) => b.value - a.value)
