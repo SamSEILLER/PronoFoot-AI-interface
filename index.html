@@ -216,9 +216,18 @@ main{max-width:1900px;margin:0 auto;padding:15px 18px 24px}
 .goals-row span{display:block;color:#5b6f88;font-size:12px;line-height:1.25}.goals-row b{font-size:28px;line-height:1.3;color:#142b50}
 .goals-row .goals-total b{color:#2563eb}
 .goals-split{display:flex;gap:3px;height:9px;margin-top:9px}.goals-split i{min-width:4px;border-radius:9px;background:#285b99}.goals-split i+i{background:#9dbbe0}
-.best-bets{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 14px;padding:10px 16px;background:#effcf5;border:1px solid #b5ebcf;border-radius:11px}
-.best-bets[hidden]{display:none}.best-bets-empty,.best-bets small{color:var(--muted)}
-.best-bets-chip{padding:5px 11px;background:#fff;border:1px solid #b5ebcf;border-radius:9px}.best-bets-chip b{color:#007a43}.best-bets-gains{display:block}
+.best-bets{margin:0 0 14px;padding:12px 16px;background:#effcf5;border:1px solid #b5ebcf;border-radius:11px}
+.best-bets[hidden],.best-bets-row[hidden]{display:none!important}
+.best-bets-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}.best-bets-empty,.best-bets small{color:#4c6079}
+.best-bets-list{margin:9px 0 0;padding:0;list-style:none;counter-reset:pari;background:#fff;border:1px solid #b5ebcf;border-radius:9px;overflow:hidden}
+.best-bets-row{counter-increment:pari;display:grid;grid-template-columns:24px minmax(0,2.2fr) minmax(0,1.1fr) 92px 78px minmax(0,2.4fr);align-items:center;gap:12px;padding:7px 14px}
+.best-bets-row+.best-bets-row{border-top:1px solid #e3f4eb}.best-bets-row::before{content:counter(pari);font-weight:800;color:#007a43}
+.best-bets-row b,.best-bets-row>span:not(.best-bets-gains) small{display:block;line-height:1.3}.best-bets-row small{font-size:12px}
+.best-bets-pick b{color:#007a43}.best-bets-value b{color:#a1521d}.best-bets-value.is-good b{color:#007a43}
+.best-bets-gains{display:flex;flex-wrap:wrap;gap:2px 14px}
+.best-bets-more{margin-top:9px;padding:6px 14px;border:1px solid #b5ebcf;border-radius:9px;background:#fff;color:#007a43;font:inherit;font-weight:700;cursor:pointer}
+.best-bets-note{display:block;margin-top:8px;font-size:12px}
+@media(max-width:760px){.best-bets-row{grid-template-columns:20px minmax(0,1fr) auto auto;gap:4px 12px}.best-bets-match{grid-column:2/-1}.best-bets-pick{grid-column:2}.best-bets-gains{grid-column:2/-1}}
 .filter-label{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:750;white-space:nowrap;margin-right:7px}
 .filter-btn{min-width:0;min-height:54px;display:flex;align-items:center;gap:10px;padding:6px 16px;background:#fbfdff;border:1px solid var(--line);border-radius:9px;color:var(--ink);font-weight:650;white-space:nowrap;box-shadow:0 2px 5px #1a3b5906;transition:background .18s ease,box-shadow .18s ease,transform .18s ease}
 .filter-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.2}
@@ -3227,8 +3236,8 @@ p.history-data-meta{margin:8px 2px 0!important;color:#555555!important;font-weig
 
 <script src="./scripts/display/sidebar.js?v=20261231-absences" defer></script>
 <script src="./assets/chartjs-loader.js" defer></script>
-<script src="./scripts/display/matches.js?v=20261231-absents2" defer></script>
-<script src="./scripts/display/best-bets.js?v=20270102-accord" defer></script>
+<script src="./scripts/display/matches.js?v=20270102-v5" defer></script>
+<script src="./scripts/display/best-bets.js?v=20270102-classement" defer></script>
 
 <style>
 /* Accordéons de la fiche match : en-têtes bleus et chevrons centrés */

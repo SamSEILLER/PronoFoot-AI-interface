@@ -1454,7 +1454,10 @@
         };
         const renderV5Absences = (target, matchId, market) => {
           if (!target) return;
-          const record = v5Index.get(matchId);
+          // Absences non recherchées : avant le match, V5 reprend V4 Lissé (affichage seulement, History n'est pas touché).
+          const v4Record = v4Index.get(matchId);
+          const copied = !v5Index.has(matchId) && v4Record?.markets && Date.parse(selectedDetailMatch?.kickoff_utc) > Date.now();
+          const record = copied ? { ...v4Record, v4:v4Record } : v5Index.get(matchId);
           const section = document.createElement("section");
           section.className = "over15-v2-design";
           const marketLabel = market === "o15" ? "+1,5 buts" : market === "o25" ? "+2,5 buts" : "BTTS";
@@ -1471,7 +1474,7 @@
           const lh = record.lambda_home, la = record.lambda_away;
           const absent = ["home", "away"].flatMap(side => (record.absent_scorers?.[side] || []).map(player =>
             escapeHtml(player.player_name) + " (" + escapeHtml(String(player.goals)) + " but" + (player.goals > 1 ? "s" : "") + (player.weight < 1 ? ", incertain" : "") + ")"));
-          const partial = ["home", "away"].every(side => ["checked_no_issue", "issues_found"].includes(record.coverage?.[side])) ? "" : " · recherche partielle";
+          const partial = copied ? " · absences non recherchées" : ["home", "away"].every(side => ["checked_no_issue", "issues_found"].includes(record.coverage?.[side])) ? "" : " · recherche partielle";
           const formula = market === "o15" ? "P(T ≥ 2) = 1 − e<sup>−λtotal</sup> × (1 + λtotal)"
             : market === "o25" ? "P(T ≥ 3) = 1 − e<sup>−λtotal</sup> × (1 + λtotal + λtotal² / 2)"
             : "P(BTTS) = (1 − e<sup>−λdom</sup>) × (1 − e<sup>−λext</sup>)";
@@ -1483,7 +1486,7 @@
             + '<p class="over15-poisson-caption">λ de V4 Lissé, abaissés selon les buteurs absents.</p>'
             + '<div class="over15-poisson-formula">λ V5 = λ V4 × (1 − 0,5 × part des buts des absents)</div>'
             + '<div class="over15-poisson-caption">λ dom. : ' + fmt(record.v4?.lambda_home) + ' → ' + fmt(lh) + ' · λ ext. : ' + fmt(record.v4?.lambda_away) + ' → ' + fmt(la) + '</div>'
-            + '<div class="over15-poisson-caption">' + (absent.length ? "Buteurs absents : " + absent.join(", ") + "." : "Aucun buteur absent repéré : V5 égale V4.") + '</div>'
+            + '<div class="over15-poisson-caption">' + (absent.length ? "Buteurs absents : " + absent.join(", ") + "." : copied ? "Absences non recherchées : V5 reprend le prono de V4 Lissé." : "Aucun buteur absent repéré : V5 égale V4.") + '</div>'
             + '<div class="over15-poisson-formula">' + formula + '</div>'
             + '<div class="over15-poisson-title" style="margin-top:10px">CRITÈRES ET CONDITIONS</div>'
             + '<ul style="margin:7px 0 0;padding-left:22px;text-align:left;color:#52677f;font-size:10px;line-height:1.55">'
