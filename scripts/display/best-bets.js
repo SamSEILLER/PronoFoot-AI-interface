@@ -1,12 +1,14 @@
 /* Classement des paris du jour : +1,5 but, +2,5 buts et BTTS oui, un pari par match.
    V4 Lissé décide, corrigé par V5 quand les absences du match ont été recherchées.
-   Ce moteur doit dire OUI, et ni V2 ni V3 ne doit dire NON. Les petites cotes sont gardées.
+   Ce moteur doit dire OUI, et ni V2 ni V3 ne doit dire NON. La cote doit dépasser 1,15.
    Probabilité retenue = moyenne entre ce moteur et la cote Unibet sans sa marge.
    Valeur = probabilité retenue × cote − 1 : elle classe les matchs, du plus au moins intéressant. */
 (() => {
   "use strict";
   const STAKES = [20, 50, 100];
   const VISIBLE = 5;
+  // En dessous, le gain est trop petit ; un pari sans cote connue ni estimée est masqué aussi.
+  const MIN_ODDS = 1.15;
   // Mêmes seuils OUI que les cartes V4 et V5 de matches.js.
   const YES_THRESHOLDS = { o15: 70, o25: 70, btts: 65 };
   // Marge moyenne d'Unibet mesurée sur les 30 vraies cotes +1,5 but relevées.
@@ -59,13 +61,12 @@
       ["btts", "BTTS oui", btts ? price(btts.yes, btts.no) : null],
     ].flatMap(([key, label, known]) => {
       const engine = Number(markets?.[key]?.probability_yes);
-      if (!(engine >= YES_THRESHOLDS[key]) || refused(key)) return [];
-      const value = known ? (engine / 100 + known.market) / 2 * known.odds - 1 : null;
+      if (!(engine >= YES_THRESHOLDS[key]) || refused(key) || !(known?.odds > MIN_ODDS)) return [];
+      const value = (engine / 100 + known.market) / 2 * known.odds - 1;
       return [{ event, label, engine, known, value }];
     }).sort(byInterest)[0];
   };
-  // Sans cote, la valeur est inconnue : ces paris passent en dernier, du plus au moins probable.
-  const byInterest = (a, b) => (b.value ?? -Infinity) - (a.value ?? -Infinity) || b.engine - a.engine;
+  const byInterest = (a, b) => b.value - a.value || b.engine - a.engine;
 
   const element = (tag, css, text) => {
     const node = document.createElement(tag);
@@ -82,14 +83,10 @@
     pick.append(element("b", "", bet.label), element("small", "", bet.source + " : " + number(bet.engine, 0) + " %"));
     const odds = element("span", "best-bets-odds");
     const gains = element("span", "best-bets-gains");
-    if (bet.known) {
-      odds.append(element("b", "", (bet.known.estimated ? "≈ " : "") + number(bet.known.odds, 2)), element("small", "", bet.known.estimated ? "cote estimée" : "cote Unibet"));
-      STAKES.forEach((stake) => gains.append(element("small", "", stake + " € → +" + number(stake * (bet.known.odds - 1), 2) + " €")));
-    } else {
-      odds.append(element("b", "", "?"), element("small", "", "cote inconnue"));
-    }
-    const value = element("span", "best-bets-value" + (bet.value >= 0 && bet.value !== null ? " is-good" : ""));
-    value.append(element("b", "", bet.value === null ? "—" : signed(bet.value * 100, 1) + " %"), element("small", "", "valeur"));
+    odds.append(element("b", "", (bet.known.estimated ? "≈ " : "") + number(bet.known.odds, 2)), element("small", "", bet.known.estimated ? "cote estimée" : "cote Unibet"));
+    STAKES.forEach((stake) => gains.append(element("small", "", stake + " € → +" + number(stake * (bet.known.odds - 1), 2) + " €")));
+    const value = element("span", "best-bets-value" + (bet.value >= 0 ? " is-good" : ""));
+    value.append(element("b", "", signed(bet.value * 100, 1) + " %"), element("small", "", "valeur"));
     item.append(match, pick, odds, value, gains);
     return item;
   };
@@ -101,7 +98,7 @@
     if (!bets.length) {
       head.append(element("span", "best-bets-empty", message));
     } else {
-      const good = bets.filter((bet) => bet.value !== null && bet.value >= 0).length;
+      const good = bets.filter((bet) => bet.value >= 0).length;
       head.append(element("span", "best-bets-empty", bets.length + (bets.length > 1 ? " matchs valides · " : " match valide · ")
         + (good ? good + (good > 1 ? " cotes paient" : " cote paie") + " assez" : "aucune cote ne paie assez aujourd'hui")));
       const list = element("ol", "best-bets-list");
@@ -122,7 +119,7 @@
         nodes.push(more);
       }
     }
-    nodes.push(element("small", "best-bets-note", "Valeur négative = la cote ne paie pas assez. ≈ = cote estimée, à vérifier sur Unibet. Montants = bénéfice si gagné ; sinon toute la mise est perdue. En test, gain non garanti."));
+    nodes.push(element("small", "best-bets-note", "Cotes au-dessus de 1,15 seulement. Valeur négative = la cote ne paie pas assez. ≈ = cote estimée, à vérifier sur Unibet. Montants = bénéfice si gagné ; sinon toute la mise est perdue. En test, gain non garanti."));
     box.replaceChildren(...nodes);
     box.hidden = false;
   };
