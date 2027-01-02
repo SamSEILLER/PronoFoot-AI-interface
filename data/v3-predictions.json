@@ -2,7 +2,7 @@
   "schema_version": 1,
   "engine": "v3_adjusted",
   "model": "v3_hist_corrected_lambdas_plus_v2_rest_and_experimental_weather_adjustments",
-  "generated_at_utc": "2027-01-02T06:44:18.218344Z",
+  "generated_at_utc": "2027-01-02T07:31:33.134055Z",
   "source": "historical-v3-predictions.json",
   "selection": {
     "o15": {
@@ -27,200 +27,6 @@
     "weather": "existing_v2_experimental_weather_adjustment"
   },
   "matches": {
-    "m_14wGvq": {
-      "match_id": "m_14wGvq",
-      "match_category": "future",
-      "current_season": true,
-      "competition_slug": "gb-premier-league",
-      "season": "2026/2027",
-      "kickoff_utc": "2027-01-01T20:00:00Z",
-      "home_team": "Leeds United",
-      "away_team": "Everton",
-      "source_engine": "historical_v3",
-      "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-01T16:42:50.745573Z",
-      "source_lambdas": {
-        "lambda_home": 2.5639,
-        "lambda_away": 0.2326,
-        "lambda_total": 2.7965
-      },
-      "status": "available",
-      "lambda_home": 2.5639,
-      "lambda_away": 0.2326,
-      "lambda_total": 2.7965,
-      "markets": {
-        "o15": {
-          "status": "available",
-          "market": "over_1_5",
-          "probability_yes": 75.29,
-          "probability_no": 24.71,
-          "threshold_pct": 70.0,
-          "selection": "OUI",
-          "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 76.83,
-          "rest_adjustment": {
-            "status": "available",
-            "teams": {
-              "home": {
-                "rest_hours": 72.5,
-                "adjustment_pct": 0.0,
-                "status": "available"
-              },
-              "away": {
-                "rest_hours": 71.75,
-                "adjustment_pct": -2.0,
-                "status": "available"
-              }
-            },
-            "raw_total_adjustment_pct": -2.0,
-            "applied_adjustment_pct": -2.0,
-            "limits_pct": {
-              "minimum": -12.0,
-              "maximum": 0.0
-            },
-            "method": "proportional_probability_adjustment_before_selection",
-            "measurement_basis": "hours_between_previous_and_target_kickoffs"
-          },
-          "probability_yes_before_weather_adjustment": 75.29,
-          "weather_adjustment": {
-            "status": "available",
-            "signals": {
-              "precipitation_mm_h": 0.0,
-              "precipitation_probability_pct": 0.0,
-              "wind_speed_kmh": 9.7,
-              "wind_gusts_kmh": 20.2,
-              "temperature_c": 1.9
-            },
-            "factors": [],
-            "raw_total_adjustment_pct": 0,
-            "applied_adjustment_pct": 0.0,
-            "maximum_penalty_pct": -2.0,
-            "method": "conservative_proportional_probability_penalty",
-            "collection_stage": "J-1",
-            "retrieved_at_utc": "2026-12-31T09:34:49.171973+00:00",
-            "forecast_time_utc": "2027-01-01T20:00:00+00:00",
-            "location_status": "verified",
-            "provider": "Open-Meteo",
-            "calibration_status": "experimental_not_calibrated"
-          }
-        },
-        "o25": {
-          "status": "available",
-          "market": "over_2_5",
-          "probability_yes": 51.91,
-          "probability_no": 48.09,
-          "threshold_pct": 70.0,
-          "selection": "NEUTRE",
-          "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 52.97,
-          "rest_adjustment": {
-            "status": "available",
-            "teams": {
-              "home": {
-                "rest_hours": 72.5,
-                "adjustment_pct": 0.0,
-                "status": "available"
-              },
-              "away": {
-                "rest_hours": 71.75,
-                "adjustment_pct": -2.0,
-                "status": "available"
-              }
-            },
-            "raw_total_adjustment_pct": -2.0,
-            "applied_adjustment_pct": -2.0,
-            "limits_pct": {
-              "minimum": -12.0,
-              "maximum": 0.0
-            },
-            "method": "proportional_probability_adjustment_before_selection",
-            "measurement_basis": "hours_between_previous_and_target_kickoffs"
-          },
-          "probability_yes_before_weather_adjustment": 51.91,
-          "weather_adjustment": {
-            "status": "available",
-            "signals": {
-              "precipitation_mm_h": 0.0,
-              "precipitation_probability_pct": 0.0,
-              "wind_speed_kmh": 9.7,
-              "wind_gusts_kmh": 20.2,
-              "temperature_c": 1.9
-            },
-            "factors": [],
-            "raw_total_adjustment_pct": 0,
-            "applied_adjustment_pct": 0.0,
-            "maximum_penalty_pct": -2.0,
-            "method": "conservative_proportional_probability_penalty",
-            "collection_stage": "J-1",
-            "retrieved_at_utc": "2026-12-31T09:34:49.171973+00:00",
-            "forecast_time_utc": "2027-01-01T20:00:00+00:00",
-            "location_status": "verified",
-            "provider": "Open-Meteo",
-            "calibration_status": "experimental_not_calibrated"
-          }
-        },
-        "btts": {
-          "status": "available",
-          "market": "btts",
-          "probability_yes": 18.77,
-          "probability_no": 81.23,
-          "threshold_pct": 65.0,
-          "selection": "NON",
-          "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 19.15,
-          "rest_adjustment": {
-            "status": "available",
-            "teams": {
-              "home": {
-                "rest_hours": 72.5,
-                "adjustment_pct": 0.0,
-                "status": "available"
-              },
-              "away": {
-                "rest_hours": 71.75,
-                "adjustment_pct": -2.0,
-                "status": "available"
-              }
-            },
-            "raw_total_adjustment_pct": -2.0,
-            "applied_adjustment_pct": -2.0,
-            "limits_pct": {
-              "minimum": -12.0,
-              "maximum": 0.0
-            },
-            "method": "proportional_probability_adjustment_before_selection",
-            "measurement_basis": "hours_between_previous_and_target_kickoffs"
-          },
-          "probability_yes_before_weather_adjustment": 18.77,
-          "weather_adjustment": {
-            "status": "available",
-            "signals": {
-              "precipitation_mm_h": 0.0,
-              "precipitation_probability_pct": 0.0,
-              "wind_speed_kmh": 9.7,
-              "wind_gusts_kmh": 20.2,
-              "temperature_c": 1.9
-            },
-            "factors": [],
-            "raw_total_adjustment_pct": 0,
-            "applied_adjustment_pct": 0.0,
-            "maximum_penalty_pct": -2.0,
-            "method": "conservative_proportional_probability_penalty",
-            "collection_stage": "J-1",
-            "retrieved_at_utc": "2026-12-31T09:34:49.171973+00:00",
-            "forecast_time_utc": "2027-01-01T20:00:00+00:00",
-            "location_status": "verified",
-            "provider": "Open-Meteo",
-            "calibration_status": "experimental_not_calibrated"
-          }
-        }
-      },
-      "adjustment_order": [
-        "rest",
-        "weather"
-      ],
-      "calibration_status": "experimental_not_calibrated"
-    },
     "m_1kJWrV": {
       "match_id": "m_1kJWrV",
       "match_category": "future",
@@ -232,7 +38,7 @@
       "away_team": "Atlético Madrid",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.8173,
         "lambda_away": 2.4924,
@@ -450,7 +256,7 @@
       "away_team": "Valencia",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.8104,
         "lambda_away": 2.3688,
@@ -644,7 +450,7 @@
       "away_team": "Osasuna",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.461,
         "lambda_away": 0.9688,
@@ -862,7 +668,7 @@
       "away_team": "Barcelona",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.2572,
         "lambda_away": 2.709,
@@ -1056,7 +862,7 @@
       "away_team": "Marseille",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.94,
         "lambda_away": 1.5338,
@@ -1250,7 +1056,7 @@
       "away_team": "Angers",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.8479,
         "lambda_away": 0.4032,
@@ -1444,7 +1250,7 @@
       "away_team": "Auxerre",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.5275,
         "lambda_away": 0.6416,
@@ -1638,7 +1444,7 @@
       "away_team": "Nice",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.9096,
         "lambda_away": 0.9373,
@@ -1832,7 +1638,7 @@
       "away_team": "Rennes",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 3.1595,
         "lambda_away": 1.7293,
@@ -2026,7 +1832,7 @@
       "away_team": "Sochaux",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.1889,
         "lambda_away": 0.7773,
@@ -2220,7 +2026,7 @@
       "away_team": "Pau",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.8311,
         "lambda_away": 1.7655,
@@ -2414,7 +2220,7 @@
       "away_team": "Laval",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.6503,
         "lambda_away": 1.2393,
@@ -2608,7 +2414,7 @@
       "away_team": "Red Star",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.012,
         "lambda_away": 2.0345,
@@ -2802,7 +2608,7 @@
       "away_team": "Guingamp",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.4031,
         "lambda_away": 0.9072,
@@ -2996,7 +2802,7 @@
       "away_team": "Nantes",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.9302,
         "lambda_away": 0.8759,
@@ -3190,7 +2996,7 @@
       "away_team": "Boulogne",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.9813,
         "lambda_away": 0.5571,
@@ -3408,26 +3214,26 @@
       "away_team": "Manchester United",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 3.8725,
+        "lambda_home": 3.808,
         "lambda_away": 0.2499,
-        "lambda_total": 4.1225
+        "lambda_total": 4.0579
       },
       "status": "available",
-      "lambda_home": 3.8725,
+      "lambda_home": 3.808,
       "lambda_away": 0.2499,
-      "lambda_total": 4.1225,
+      "lambda_total": 4.0579,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 89.87,
-          "probability_no": 10.13,
+          "probability_yes": 89.43,
+          "probability_no": 10.57,
           "threshold_pct": 70.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 91.7,
+          "probability_yes_before_rest_adjustment": 91.26,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -3451,7 +3257,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 89.87,
+          "probability_yes_before_weather_adjustment": 89.43,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -3477,12 +3283,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 76.37,
-          "probability_no": 23.63,
+          "probability_yes": 75.49,
+          "probability_no": 24.51,
           "threshold_pct": 70.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 77.93,
+          "probability_yes_before_rest_adjustment": 77.03,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -3506,7 +3312,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 76.37,
+          "probability_yes_before_weather_adjustment": 75.49,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -3532,12 +3338,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 21.22,
-          "probability_no": 78.78,
+          "probability_yes": 21.19,
+          "probability_no": 78.81,
           "threshold_pct": 65.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 21.65,
+          "probability_yes_before_rest_adjustment": 21.62,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -3561,7 +3367,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 21.22,
+          "probability_yes_before_weather_adjustment": 21.19,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -3602,26 +3408,26 @@
       "away_team": "Coventry City",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 2.5637,
+        "lambda_home": 2.5209,
         "lambda_away": 0.3337,
-        "lambda_total": 2.8973
+        "lambda_total": 2.8546
       },
       "status": "available",
-      "lambda_home": 2.5637,
+      "lambda_home": 2.5209,
       "lambda_away": 0.3337,
-      "lambda_total": 2.8973,
+      "lambda_total": 2.8546,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 75.36,
-          "probability_no": 24.64,
+          "probability_yes": 74.7,
+          "probability_no": 25.3,
           "threshold_pct": 70.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 78.5,
+          "probability_yes_before_rest_adjustment": 77.81,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -3645,7 +3451,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 75.36,
+          "probability_yes_before_weather_adjustment": 74.7,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -3671,12 +3477,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 53.13,
-          "probability_no": 46.87,
+          "probability_yes": 52.18,
+          "probability_no": 47.82,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 55.34,
+          "probability_yes_before_rest_adjustment": 54.35,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -3700,7 +3506,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 53.13,
+          "probability_yes_before_weather_adjustment": 52.18,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -3726,12 +3532,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 25.14,
-          "probability_no": 74.86,
+          "probability_yes": 25.05,
+          "probability_no": 74.95,
           "threshold_pct": 65.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 26.19,
+          "probability_yes_before_rest_adjustment": 26.09,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -3755,7 +3561,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 25.14,
+          "probability_yes_before_weather_adjustment": 25.05,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -3796,26 +3602,26 @@
       "away_team": "Crystal Palace",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 2.8068,
+        "lambda_home": 2.76,
         "lambda_away": 1.3474,
-        "lambda_total": 4.1542
+        "lambda_total": 4.1074
       },
       "status": "available",
-      "lambda_home": 2.8068,
+      "lambda_home": 2.76,
       "lambda_away": 1.3474,
-      "lambda_total": 4.1542,
+      "lambda_total": 4.1074,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 88.23,
-          "probability_no": 11.77,
+          "probability_yes": 87.94,
+          "probability_no": 12.06,
           "threshold_pct": 70.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 91.91,
+          "probability_yes_before_rest_adjustment": 91.6,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -3839,7 +3645,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 88.23,
+          "probability_yes_before_weather_adjustment": 87.94,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -3865,12 +3671,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 75.23,
-          "probability_no": 24.77,
+          "probability_yes": 74.61,
+          "probability_no": 25.39,
           "threshold_pct": 70.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 78.36,
+          "probability_yes_before_rest_adjustment": 77.72,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -3894,7 +3700,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 75.23,
+          "probability_yes_before_weather_adjustment": 74.61,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -3920,12 +3726,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 66.76,
-          "probability_no": 33.24,
+          "probability_yes": 66.55,
+          "probability_no": 33.45,
           "threshold_pct": 65.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 69.54,
+          "probability_yes_before_rest_adjustment": 69.32,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -3949,7 +3755,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 66.76,
+          "probability_yes_before_weather_adjustment": 66.55,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -3990,26 +3796,26 @@
       "away_team": "Ipswich Town",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 3.4617,
+        "lambda_home": 3.404,
         "lambda_away": 0.4463,
-        "lambda_total": 3.908
+        "lambda_total": 3.8503
       },
       "status": "available",
-      "lambda_home": 3.4617,
+      "lambda_home": 3.404,
       "lambda_away": 0.4463,
-      "lambda_total": 3.908,
+      "lambda_total": 3.8503,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 86.53,
-          "probability_no": 13.47,
+          "probability_yes": 86.09,
+          "probability_no": 13.91,
           "threshold_pct": 70.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 90.14,
+          "probability_yes_before_rest_adjustment": 89.68,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -4033,7 +3839,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 86.53,
+          "probability_yes_before_weather_adjustment": 86.09,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -4059,12 +3865,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 71.82,
-          "probability_no": 28.18,
+          "probability_yes": 70.95,
+          "probability_no": 29.05,
           "threshold_pct": 70.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 74.81,
+          "probability_yes_before_rest_adjustment": 73.91,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -4088,7 +3894,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 71.82,
+          "probability_yes_before_weather_adjustment": 70.95,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -4114,12 +3920,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 33.48,
-          "probability_no": 66.52,
+          "probability_yes": 33.41,
+          "probability_no": 66.59,
           "threshold_pct": 65.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 34.87,
+          "probability_yes_before_rest_adjustment": 34.8,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -4143,7 +3949,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 33.48,
+          "probability_yes_before_weather_adjustment": 33.41,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -4184,26 +3990,26 @@
       "away_team": "Fulham",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 1.7301,
+        "lambda_home": 1.7013,
         "lambda_away": 0.6813,
-        "lambda_total": 2.4114
+        "lambda_total": 2.3826
       },
       "status": "available",
-      "lambda_home": 1.7301,
+      "lambda_home": 1.7013,
       "lambda_away": 0.6813,
-      "lambda_total": 2.4114,
+      "lambda_total": 2.3826,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 66.62,
-          "probability_no": 33.38,
+          "probability_yes": 66.03,
+          "probability_no": 33.97,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 69.4,
+          "probability_yes_before_rest_adjustment": 68.78,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -4227,7 +4033,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 66.62,
+          "probability_yes_before_weather_adjustment": 66.03,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -4253,12 +4059,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 41.6,
-          "probability_no": 58.4,
+          "probability_yes": 40.87,
+          "probability_no": 59.13,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 43.33,
+          "probability_yes_before_rest_adjustment": 42.57,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -4282,7 +4088,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 41.6,
+          "probability_yes_before_weather_adjustment": 40.87,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -4308,12 +4114,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 39.02,
-          "probability_no": 60.98,
+          "probability_yes": 38.77,
+          "probability_no": 61.23,
           "threshold_pct": 65.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 40.65,
+          "probability_yes_before_rest_adjustment": 40.39,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -4337,7 +4143,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 39.02,
+          "probability_yes_before_weather_adjustment": 38.77,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -4378,26 +4184,26 @@
       "away_team": "Hull City",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 0.8298,
+        "lambda_home": 0.816,
         "lambda_away": 0.9682,
-        "lambda_total": 1.798
+        "lambda_total": 1.7842
       },
       "status": "available",
-      "lambda_home": 0.8298,
+      "lambda_home": 0.816,
       "lambda_away": 0.9682,
-      "lambda_total": 1.798,
+      "lambda_total": 1.7842,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 52.59,
-          "probability_no": 47.41,
+          "probability_yes": 52.18,
+          "probability_no": 47.82,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 53.66,
+          "probability_yes_before_rest_adjustment": 53.24,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -4421,7 +4227,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 52.59,
+          "probability_yes_before_weather_adjustment": 52.18,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -4447,12 +4253,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 26.34,
-          "probability_no": 73.66,
+          "probability_yes": 25.99,
+          "probability_no": 74.01,
           "threshold_pct": 70.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 26.88,
+          "probability_yes_before_rest_adjustment": 26.52,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -4476,7 +4282,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 26.34,
+          "probability_yes_before_weather_adjustment": 25.99,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -4502,12 +4308,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 34.27,
-          "probability_no": 65.73,
+          "probability_yes": 33.91,
+          "probability_no": 66.09,
           "threshold_pct": 65.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 34.97,
+          "probability_yes_before_rest_adjustment": 34.6,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -4531,7 +4337,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 34.27,
+          "probability_yes_before_weather_adjustment": 33.91,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -4572,26 +4378,26 @@
       "away_team": "Aston Villa",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 0.8457,
+        "lambda_home": 0.8316,
         "lambda_away": 1.2449,
-        "lambda_total": 2.0906
+        "lambda_total": 2.0765
       },
       "status": "available",
-      "lambda_home": 0.8457,
+      "lambda_home": 0.8316,
       "lambda_away": 1.2449,
-      "lambda_total": 2.0906,
+      "lambda_total": 2.0765,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 59.33,
-          "probability_no": 40.67,
+          "probability_yes": 58.97,
+          "probability_no": 41.03,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 61.8,
+          "probability_yes_before_rest_adjustment": 61.43,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -4615,7 +4421,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 59.33,
+          "probability_yes_before_weather_adjustment": 58.97,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -4641,12 +4447,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 33.39,
-          "probability_no": 66.61,
+          "probability_yes": 33.02,
+          "probability_no": 66.98,
           "threshold_pct": 70.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 34.78,
+          "probability_yes_before_rest_adjustment": 34.4,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -4670,7 +4476,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 33.39,
+          "probability_yes_before_weather_adjustment": 33.02,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -4696,12 +4502,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 39.01,
-          "probability_no": 60.99,
+          "probability_yes": 38.59,
+          "probability_no": 61.41,
           "threshold_pct": 65.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 40.64,
+          "probability_yes_before_rest_adjustment": 40.2,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -4725,7 +4531,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 39.01,
+          "probability_yes_before_weather_adjustment": 38.59,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -4766,7 +4572,7 @@
       "away_team": "Genoa",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.4297,
         "lambda_away": 0.4427,
@@ -4960,7 +4766,7 @@
       "away_team": "Venezia",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.3026,
         "lambda_away": 0.2347,
@@ -5154,7 +4960,7 @@
       "away_team": "Lazio",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.4633,
         "lambda_away": 4.4751,
@@ -5348,7 +5154,7 @@
       "away_team": "Frosinone",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 4.1752,
         "lambda_away": 1.0841,
@@ -5587,7 +5393,7 @@
       "away_team": "Milan",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.8033,
         "lambda_away": 0.8185,
@@ -5781,7 +5587,7 @@
       "away_team": "Santa Clara",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.7843,
         "lambda_away": 1.4241,
@@ -5975,7 +5781,7 @@
       "away_team": "Sevilla",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.2767,
         "lambda_away": 0.4729,
@@ -6169,7 +5975,7 @@
       "away_team": "Getafe",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 3.3086,
         "lambda_away": 0.0,
@@ -6363,7 +6169,7 @@
       "away_team": "Athletic Club",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.7941,
         "lambda_away": 2.9923,
@@ -6581,7 +6387,7 @@
       "away_team": "Elche",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.9569,
         "lambda_away": 1.8094,
@@ -6775,7 +6581,7 @@
       "away_team": "Deportivo A Coruña",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.6383,
         "lambda_away": 0.646,
@@ -7014,7 +6820,7 @@
       "away_team": "Lyon",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.3875,
         "lambda_away": 0.8422,
@@ -7208,7 +7014,7 @@
       "away_team": "Strasbourg",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.9034,
         "lambda_away": 0.458,
@@ -7402,7 +7208,7 @@
       "away_team": "Le Havre",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 3.2861,
         "lambda_away": 1.0717,
@@ -7596,7 +7402,7 @@
       "away_team": "Paris Saint-Germain",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.8347,
         "lambda_away": 2.428,
@@ -7790,26 +7596,26 @@
       "away_team": "Newcastle United",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 0.4258,
+        "lambda_home": 0.4187,
         "lambda_away": 2.1114,
-        "lambda_total": 2.5371
+        "lambda_total": 2.5301
       },
       "status": "available",
-      "lambda_home": 0.4258,
+      "lambda_home": 0.4187,
       "lambda_away": 2.1114,
-      "lambda_total": 2.5371,
+      "lambda_total": 2.5301,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 72.03,
-          "probability_no": 27.97,
+          "probability_yes": 71.88,
+          "probability_no": 28.12,
           "threshold_pct": 70.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 72.03,
+          "probability_yes_before_rest_adjustment": 71.88,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -7833,7 +7639,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 72.03,
+          "probability_yes_before_weather_adjustment": 71.88,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -7859,12 +7665,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 46.57,
-          "probability_no": 53.43,
+          "probability_yes": 46.39,
+          "probability_no": 53.61,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 46.57,
+          "probability_yes_before_rest_adjustment": 46.39,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -7888,7 +7694,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 46.57,
+          "probability_yes_before_weather_adjustment": 46.39,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -7914,12 +7720,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 30.48,
-          "probability_no": 69.52,
+          "probability_yes": 30.07,
+          "probability_no": 69.93,
           "threshold_pct": 65.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 30.48,
+          "probability_yes_before_rest_adjustment": 30.07,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -7943,7 +7749,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 30.48,
+          "probability_yes_before_weather_adjustment": 30.07,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -7984,26 +7790,26 @@
       "away_team": "Tottenham Hotspur",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 1.0033,
+        "lambda_home": 0.9865,
         "lambda_away": 0.8944,
-        "lambda_total": 1.8977
+        "lambda_total": 1.881
       },
       "status": "available",
-      "lambda_home": 1.0033,
+      "lambda_home": 0.9865,
       "lambda_away": 0.8944,
-      "lambda_total": 1.8977,
+      "lambda_total": 1.881,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 56.56,
-          "probability_no": 43.44,
+          "probability_yes": 56.08,
+          "probability_no": 43.92,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 56.56,
+          "probability_yes_before_rest_adjustment": 56.08,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -8027,7 +7833,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 56.56,
+          "probability_yes_before_weather_adjustment": 56.08,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -8053,12 +7859,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 29.57,
-          "probability_no": 70.43,
+          "probability_yes": 29.11,
+          "probability_no": 70.89,
           "threshold_pct": 70.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 29.57,
+          "probability_yes_before_rest_adjustment": 29.11,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -8082,7 +7888,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 29.57,
+          "probability_yes_before_weather_adjustment": 29.11,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -8108,12 +7914,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 37.44,
-          "probability_no": 62.56,
+          "probability_yes": 37.07,
+          "probability_no": 62.93,
           "threshold_pct": 65.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 37.44,
+          "probability_yes_before_rest_adjustment": 37.07,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -8137,7 +7943,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 37.44,
+          "probability_yes_before_weather_adjustment": 37.07,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -8178,7 +7984,7 @@
       "away_team": "Sassuolo",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 3.0135,
         "lambda_away": 0.4994,
@@ -8372,7 +8178,7 @@
       "away_team": "Atalanta",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.9841,
         "lambda_away": 2.9007,
@@ -8566,7 +8372,7 @@
       "away_team": "Lecce",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.7952,
         "lambda_away": 0.1723,
@@ -8760,7 +8566,7 @@
       "away_team": "Napoli",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.4498,
         "lambda_away": 1.4674,
@@ -8954,7 +8760,7 @@
       "away_team": "Juventus",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.0026,
         "lambda_away": 1.0866,
@@ -9148,7 +8954,7 @@
       "away_team": "Académico Viseu",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.5635,
         "lambda_away": 1.412,
@@ -9366,7 +9172,7 @@
       "away_team": "Rio Ave",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.0363,
         "lambda_away": 0.4065,
@@ -9560,7 +9366,7 @@
       "away_team": "Deportivo Alavés",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.8326,
         "lambda_away": 1.9312,
@@ -9754,7 +9560,7 @@
       "away_team": "Saint-Étienne",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.0699,
         "lambda_away": 2.1355,
@@ -9969,7 +9775,7 @@
       "away_team": "Nancy",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.5266,
         "lambda_away": 2.653,
@@ -10184,7 +9990,7 @@
       "away_team": "Marítimo",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.8432,
         "lambda_away": 0.8395,
@@ -10378,26 +10184,26 @@
       "away_team": "Hull City",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 1.3749,
+        "lambda_home": 1.352,
         "lambda_away": 0.7713,
-        "lambda_total": 2.1462
+        "lambda_total": 2.1233
       },
       "status": "available",
-      "lambda_home": 1.3749,
+      "lambda_home": 1.352,
       "lambda_away": 0.7713,
-      "lambda_total": 2.1462,
+      "lambda_total": 2.1233,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 62.89,
-          "probability_no": 37.11,
+          "probability_yes": 62.32,
+          "probability_no": 37.68,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 63.21,
+          "probability_yes_before_rest_adjustment": 62.63,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -10421,7 +10227,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 63.21,
+          "probability_yes_before_weather_adjustment": 62.63,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -10454,12 +10260,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 36.1,
-          "probability_no": 63.9,
+          "probability_yes": 35.49,
+          "probability_no": 64.51,
           "threshold_pct": 70.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 36.28,
+          "probability_yes_before_rest_adjustment": 35.67,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -10483,7 +10289,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 36.28,
+          "probability_yes_before_weather_adjustment": 35.67,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -10516,12 +10322,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 39.97,
-          "probability_no": 60.03,
+          "probability_yes": 39.65,
+          "probability_no": 60.35,
           "threshold_pct": 65.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 40.17,
+          "probability_yes_before_rest_adjustment": 39.85,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -10545,7 +10351,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 40.17,
+          "probability_yes_before_weather_adjustment": 39.85,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -10593,31 +10399,31 @@
       "away_team": "Aston Villa",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 0.9909,
+        "lambda_home": 0.9744,
         "lambda_away": 2.4503,
-        "lambda_total": 3.4412
+        "lambda_total": 3.4247
       },
       "status": "available",
-      "lambda_home": 0.9909,
+      "lambda_home": 0.9744,
       "lambda_away": 2.4503,
-      "lambda_total": 3.4412,
+      "lambda_total": 3.4247,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 85.78,
-          "probability_no": 14.22,
+          "probability_yes": 85.59,
+          "probability_no": 14.41,
           "threshold_pct": 70.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 85.78,
+          "probability_yes_before_rest_adjustment": 85.59,
           "rest_adjustment": {
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 167.25,
+                "rest_hours": 95.5,
                 "adjustment_pct": 0.0,
                 "status": "available"
               },
@@ -10636,7 +10442,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 85.78,
+          "probability_yes_before_weather_adjustment": 85.59,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -10662,17 +10468,17 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 66.81,
-          "probability_no": 33.19,
+          "probability_yes": 66.5,
+          "probability_no": 33.5,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 66.81,
+          "probability_yes_before_rest_adjustment": 66.5,
           "rest_adjustment": {
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 167.25,
+                "rest_hours": 95.5,
                 "adjustment_pct": 0.0,
                 "status": "available"
               },
@@ -10691,7 +10497,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 66.81,
+          "probability_yes_before_weather_adjustment": 66.5,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -10717,17 +10523,17 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 57.45,
-          "probability_no": 42.55,
+          "probability_yes": 56.89,
+          "probability_no": 43.11,
           "threshold_pct": 65.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 57.45,
+          "probability_yes_before_rest_adjustment": 56.89,
           "rest_adjustment": {
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 167.25,
+                "rest_hours": 95.5,
                 "adjustment_pct": 0.0,
                 "status": "available"
               },
@@ -10746,7 +10552,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 57.45,
+          "probability_yes_before_weather_adjustment": 56.89,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -10787,26 +10593,26 @@
       "away_team": "Brentford",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 0.888,
+        "lambda_home": 0.8732,
         "lambda_away": 1.2218,
-        "lambda_total": 2.1098
+        "lambda_total": 2.095
       },
       "status": "available",
-      "lambda_home": 0.888,
+      "lambda_home": 0.8732,
       "lambda_away": 1.2218,
-      "lambda_total": 2.1098,
+      "lambda_total": 2.095,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 62.29,
-          "probability_no": 37.71,
+          "probability_yes": 61.91,
+          "probability_no": 38.09,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 62.29,
+          "probability_yes_before_rest_adjustment": 61.91,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -10830,7 +10636,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 62.29,
+          "probability_yes_before_weather_adjustment": 61.91,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -10856,12 +10662,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 35.3,
-          "probability_no": 64.7,
+          "probability_yes": 34.9,
+          "probability_no": 65.1,
           "threshold_pct": 70.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 35.3,
+          "probability_yes_before_rest_adjustment": 34.9,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -10885,7 +10691,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 35.3,
+          "probability_yes_before_weather_adjustment": 34.9,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -10911,12 +10717,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 41.51,
-          "probability_no": 58.49,
+          "probability_yes": 41.08,
+          "probability_no": 58.92,
           "threshold_pct": 65.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 41.51,
+          "probability_yes_before_rest_adjustment": 41.08,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -10940,7 +10746,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 41.51,
+          "probability_yes_before_weather_adjustment": 41.08,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -10981,26 +10787,26 @@
       "away_team": "AFC Bournemouth",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 2.2106,
+        "lambda_home": 2.1737,
         "lambda_away": 0.4028,
-        "lambda_total": 2.6134
+        "lambda_total": 2.5765
       },
       "status": "available",
-      "lambda_home": 2.2106,
+      "lambda_home": 2.1737,
       "lambda_away": 0.4028,
-      "lambda_total": 2.6134,
+      "lambda_total": 2.5765,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 73.15,
-          "probability_no": 26.85,
+          "probability_yes": 72.44,
+          "probability_no": 27.56,
           "threshold_pct": 70.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 73.52,
+          "probability_yes_before_rest_adjustment": 72.8,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -11024,7 +10830,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 73.52,
+          "probability_yes_before_weather_adjustment": 72.8,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -11058,12 +10864,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 48.25,
-          "probability_no": 51.75,
+          "probability_yes": 47.33,
+          "probability_no": 52.67,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 48.49,
+          "probability_yes_before_rest_adjustment": 47.57,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -11087,7 +10893,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 48.49,
+          "probability_yes_before_weather_adjustment": 47.57,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -11121,12 +10927,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 29.37,
-          "probability_no": 70.63,
+          "probability_yes": 29.23,
+          "probability_no": 70.77,
           "threshold_pct": 65.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 29.52,
+          "probability_yes_before_rest_adjustment": 29.38,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -11150,7 +10956,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 29.52,
+          "probability_yes_before_weather_adjustment": 29.38,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -11199,26 +11005,26 @@
       "away_team": "Liverpool",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 1.1548,
+        "lambda_home": 1.1356,
         "lambda_away": 1.5491,
-        "lambda_total": 2.704
+        "lambda_total": 2.6847
       },
       "status": "available",
-      "lambda_home": 1.1548,
+      "lambda_home": 1.1356,
       "lambda_away": 1.5491,
-      "lambda_total": 2.704,
+      "lambda_total": 2.6847,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 74.82,
-          "probability_no": 25.18,
+          "probability_yes": 74.48,
+          "probability_no": 25.52,
           "threshold_pct": 70.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 75.2,
+          "probability_yes_before_rest_adjustment": 74.85,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -11242,7 +11048,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 75.2,
+          "probability_yes_before_weather_adjustment": 74.85,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -11275,12 +11081,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 50.48,
-          "probability_no": 49.52,
+          "probability_yes": 50.01,
+          "probability_no": 49.99,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 50.73,
+          "probability_yes_before_rest_adjustment": 50.26,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -11304,7 +11110,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 50.73,
+          "probability_yes_before_weather_adjustment": 50.26,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -11337,12 +11143,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 53.67,
-          "probability_no": 46.33,
+          "probability_yes": 53.19,
+          "probability_no": 46.81,
           "threshold_pct": 65.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 53.94,
+          "probability_yes_before_rest_adjustment": 53.46,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -11366,7 +11172,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 53.94,
+          "probability_yes_before_weather_adjustment": 53.46,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -11414,7 +11220,7 @@
       "away_team": "Monza",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.4832,
         "lambda_away": 1.1699,
@@ -11608,7 +11414,7 @@
       "away_team": "Roma",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.1197,
         "lambda_away": 1.9799,
@@ -11802,7 +11608,7 @@
       "away_team": "Fiorentina",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.3634,
         "lambda_away": 1.0654,
@@ -12017,26 +11823,26 @@
       "away_team": "Coventry City",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 1.0887,
+        "lambda_home": 1.0705,
         "lambda_away": 1.1323,
-        "lambda_total": 2.221
+        "lambda_total": 2.2028
       },
       "status": "available",
-      "lambda_home": 1.0887,
+      "lambda_home": 1.0705,
       "lambda_away": 1.1323,
-      "lambda_total": 2.221,
+      "lambda_total": 2.2028,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 65.05,
-          "probability_no": 34.95,
+          "probability_yes": 64.61,
+          "probability_no": 35.39,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 65.05,
+          "probability_yes_before_rest_adjustment": 64.61,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -12060,7 +11866,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 65.05,
+          "probability_yes_before_weather_adjustment": 64.61,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -12086,12 +11892,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 38.29,
-          "probability_no": 61.71,
+          "probability_yes": 37.8,
+          "probability_no": 62.2,
           "threshold_pct": 70.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 38.29,
+          "probability_yes_before_rest_adjustment": 37.8,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -12115,7 +11921,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 38.29,
+          "probability_yes_before_weather_adjustment": 37.8,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -12141,12 +11947,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 44.96,
-          "probability_no": 55.04,
+          "probability_yes": 44.54,
+          "probability_no": 55.46,
           "threshold_pct": 65.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 44.96,
+          "probability_yes_before_rest_adjustment": 44.54,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -12170,7 +11976,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 44.96,
+          "probability_yes_before_weather_adjustment": 44.54,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -12211,26 +12017,26 @@
       "away_team": "Tottenham Hotspur",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 0.4186,
+        "lambda_home": 0.4116,
         "lambda_away": 1.4367,
-        "lambda_total": 1.8553
+        "lambda_total": 1.8483
       },
       "status": "available",
-      "lambda_home": 0.4186,
+      "lambda_home": 0.4116,
       "lambda_away": 1.4367,
-      "lambda_total": 1.8553,
+      "lambda_total": 1.8483,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 55.34,
-          "probability_no": 44.66,
+          "probability_yes": 55.14,
+          "probability_no": 44.86,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 55.34,
+          "probability_yes_before_rest_adjustment": 55.14,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -12254,7 +12060,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 55.34,
+          "probability_yes_before_weather_adjustment": 55.14,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -12280,12 +12086,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 28.42,
-          "probability_no": 71.58,
+          "probability_yes": 28.23,
+          "probability_no": 71.77,
           "threshold_pct": 70.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 28.42,
+          "probability_yes_before_rest_adjustment": 28.23,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -12309,7 +12115,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 28.42,
+          "probability_yes_before_weather_adjustment": 28.23,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -12335,12 +12141,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 26.07,
-          "probability_no": 73.93,
+          "probability_yes": 25.72,
+          "probability_no": 74.28,
           "threshold_pct": 65.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 26.07,
+          "probability_yes_before_rest_adjustment": 25.72,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -12364,7 +12170,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 26.07,
+          "probability_yes_before_weather_adjustment": 25.72,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -12405,26 +12211,26 @@
       "away_team": "Chelsea",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 1.3924,
+        "lambda_home": 1.3692,
         "lambda_away": 2.9409,
-        "lambda_total": 4.3333
+        "lambda_total": 4.3101
       },
       "status": "available",
-      "lambda_home": 1.3924,
+      "lambda_home": 1.3692,
       "lambda_away": 2.9409,
-      "lambda_total": 4.3333,
+      "lambda_total": 4.3101,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 93.0,
-          "probability_no": 7.0,
+          "probability_yes": 92.87,
+          "probability_no": 7.13,
           "threshold_pct": 70.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 93.0,
+          "probability_yes_before_rest_adjustment": 92.87,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -12448,7 +12254,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 93.0,
+          "probability_yes_before_weather_adjustment": 92.87,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -12474,12 +12280,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 80.68,
-          "probability_no": 19.32,
+          "probability_yes": 80.39,
+          "probability_no": 19.61,
           "threshold_pct": 70.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 80.68,
+          "probability_yes_before_rest_adjustment": 80.39,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -12503,7 +12309,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 80.68,
+          "probability_yes_before_weather_adjustment": 80.39,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -12529,12 +12335,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 71.18,
-          "probability_no": 28.82,
+          "probability_yes": 70.63,
+          "probability_no": 29.37,
           "threshold_pct": 65.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 71.18,
+          "probability_yes_before_rest_adjustment": 70.63,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -12558,7 +12364,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 71.18,
+          "probability_yes_before_weather_adjustment": 70.63,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -12599,31 +12405,31 @@
       "away_team": "Manchester City",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 1.8906,
+        "lambda_home": 2.2289,
         "lambda_away": 0.336,
-        "lambda_total": 2.2266
+        "lambda_total": 2.5649
       },
       "status": "available",
-      "lambda_home": 1.8906,
+      "lambda_home": 2.2289,
       "lambda_away": 0.336,
-      "lambda_total": 2.2266,
+      "lambda_total": 2.5649,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 65.19,
-          "probability_no": 34.81,
+          "probability_yes": 72.58,
+          "probability_no": 27.42,
           "threshold_pct": 70.0,
-          "selection": "NEUTRE",
+          "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 65.19,
+          "probability_yes_before_rest_adjustment": 72.58,
           "rest_adjustment": {
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 192.75,
+                "rest_hours": 120.25,
                 "adjustment_pct": 0.0,
                 "status": "available"
               },
@@ -12642,7 +12448,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 65.19,
+          "probability_yes_before_weather_adjustment": 72.58,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -12668,17 +12474,17 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 38.44,
-          "probability_no": 61.56,
+          "probability_yes": 47.27,
+          "probability_no": 52.73,
           "threshold_pct": 70.0,
-          "selection": "NON",
+          "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 38.44,
+          "probability_yes_before_rest_adjustment": 47.27,
           "rest_adjustment": {
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 192.75,
+                "rest_hours": 120.25,
                 "adjustment_pct": 0.0,
                 "status": "available"
               },
@@ -12697,7 +12503,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 38.44,
+          "probability_yes_before_weather_adjustment": 47.27,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -12723,17 +12529,17 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 24.23,
-          "probability_no": 75.77,
+          "probability_yes": 25.47,
+          "probability_no": 74.53,
           "threshold_pct": 65.0,
           "selection": "NON",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 24.23,
+          "probability_yes_before_rest_adjustment": 25.47,
           "rest_adjustment": {
             "status": "available",
             "teams": {
               "home": {
-                "rest_hours": 192.75,
+                "rest_hours": 120.25,
                 "adjustment_pct": 0.0,
                 "status": "available"
               },
@@ -12752,7 +12558,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 24.23,
+          "probability_yes_before_weather_adjustment": 25.47,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -12793,7 +12599,7 @@
       "away_team": "Torino",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.7545,
         "lambda_away": 1.0922,
@@ -12987,7 +12793,7 @@
       "away_team": "Bologna",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.088,
         "lambda_away": 2.8595,
@@ -13181,7 +12987,7 @@
       "away_team": "Parma",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.6768,
         "lambda_away": 1.6297,
@@ -13399,7 +13205,7 @@
       "away_team": "Como",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.2848,
         "lambda_away": 2.2483,
@@ -13593,7 +13399,7 @@
       "away_team": "Inter",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 3.0011,
         "lambda_away": 2.1563,
@@ -13787,26 +13593,26 @@
       "away_team": "Newcastle United",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
-        "lambda_home": 0.621,
+        "lambda_home": 0.6107,
         "lambda_away": 2.5007,
-        "lambda_total": 3.1217
+        "lambda_total": 3.1114
       },
       "status": "available",
-      "lambda_home": 0.621,
+      "lambda_home": 0.6107,
       "lambda_away": 2.5007,
-      "lambda_total": 3.1217,
+      "lambda_total": 3.1114,
       "markets": {
         "o15": {
           "status": "available",
           "market": "over_1_5",
-          "probability_yes": 81.83,
-          "probability_no": 18.17,
+          "probability_yes": 81.69,
+          "probability_no": 18.31,
           "threshold_pct": 70.0,
           "selection": "OUI",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 81.83,
+          "probability_yes_before_rest_adjustment": 81.69,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -13830,7 +13636,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 81.83,
+          "probability_yes_before_weather_adjustment": 81.69,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -13856,12 +13662,12 @@
         "o25": {
           "status": "available",
           "market": "over_2_5",
-          "probability_yes": 60.35,
-          "probability_no": 39.65,
+          "probability_yes": 60.13,
+          "probability_no": 39.87,
           "threshold_pct": 70.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 60.35,
+          "probability_yes_before_rest_adjustment": 60.13,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -13885,7 +13691,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 60.35,
+          "probability_yes_before_weather_adjustment": 60.13,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -13911,12 +13717,12 @@
         "btts": {
           "status": "available",
           "market": "btts",
-          "probability_yes": 42.46,
-          "probability_no": 57.54,
+          "probability_yes": 41.95,
+          "probability_no": 58.05,
           "threshold_pct": 65.0,
           "selection": "NEUTRE",
           "calibration_status": "experimental_not_calibrated",
-          "probability_yes_before_rest_adjustment": 42.46,
+          "probability_yes_before_rest_adjustment": 41.95,
           "rest_adjustment": {
             "status": "available",
             "teams": {
@@ -13940,7 +13746,7 @@
             "method": "proportional_probability_adjustment_before_selection",
             "measurement_basis": "hours_between_previous_and_target_kickoffs"
           },
-          "probability_yes_before_weather_adjustment": 42.46,
+          "probability_yes_before_weather_adjustment": 41.95,
           "weather_adjustment": {
             "status": "available",
             "signals": {
@@ -13981,7 +13787,7 @@
       "away_team": "Udinese",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.2034,
         "lambda_away": 1.4359,
@@ -14175,7 +13981,7 @@
       "away_team": "Cagliari",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.7309,
         "lambda_away": 0.6299,
@@ -14369,7 +14175,7 @@
       "away_team": "Mainz 05",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.1157,
         "lambda_away": 2.106,
@@ -14563,7 +14369,7 @@
       "away_team": "Getafe",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.6117,
         "lambda_away": 0.0,
@@ -14757,7 +14563,7 @@
       "away_team": "RB Leipzig",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 3.2157,
         "lambda_away": 2.5688,
@@ -14912,7 +14718,7 @@
       "away_team": "Elversberg",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.8831,
         "lambda_away": 1.2292,
@@ -15067,7 +14873,7 @@
       "away_team": "Freiburg",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.6516,
         "lambda_away": 1.0382,
@@ -15222,7 +15028,7 @@
       "away_team": "Schalke 04",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.3646,
         "lambda_away": 0.6743,
@@ -15377,7 +15183,7 @@
       "away_team": "Augsburg",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.162,
         "lambda_away": 2.7101,
@@ -15532,7 +15338,7 @@
       "away_team": "Bayern München",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.0277,
         "lambda_away": 1.7416,
@@ -15687,7 +15493,7 @@
       "away_team": "Racing Santander",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.449,
         "lambda_away": 1.7709,
@@ -15842,7 +15648,7 @@
       "away_team": "Rayo Vallecano",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.6622,
         "lambda_away": 0.8432,
@@ -15997,7 +15803,7 @@
       "away_team": "Levante",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.7948,
         "lambda_away": 0.3654,
@@ -16152,7 +15958,7 @@
       "away_team": "Frosinone",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 3.7366,
         "lambda_away": 0.9809,
@@ -16307,7 +16113,7 @@
       "away_team": "Milan",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.8976,
         "lambda_away": 0.9046,
@@ -16462,7 +16268,7 @@
       "away_team": "Genoa",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.2999,
         "lambda_away": 0.6187,
@@ -16617,7 +16423,7 @@
       "away_team": "Union Berlin",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.706,
         "lambda_away": 0.7448,
@@ -16772,7 +16578,7 @@
       "away_team": "Bayer Leverkusen",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.1995,
         "lambda_away": 1.567,
@@ -16927,7 +16733,7 @@
       "away_team": "Real Sociedad",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 3.0525,
         "lambda_away": 1.336,
@@ -17082,7 +16888,7 @@
       "away_team": "Málaga",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.6318,
         "lambda_away": 1.1147,
@@ -17237,7 +17043,7 @@
       "away_team": "Real Betis",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.3833,
         "lambda_away": 1.4,
@@ -17392,7 +17198,7 @@
       "away_team": "Villarreal",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.6344,
         "lambda_away": 0.9189,
@@ -17547,7 +17353,7 @@
       "away_team": "Barcelona",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.9662,
         "lambda_away": 1.9608,
@@ -17702,7 +17508,7 @@
       "away_team": "Lazio",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.4105,
         "lambda_away": 0.4652,
@@ -17857,7 +17663,7 @@
       "away_team": "Venezia",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.5998,
         "lambda_away": 0.2783,
@@ -18012,7 +17818,7 @@
       "away_team": "Lecce",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.8624,
         "lambda_away": 1.6574,
@@ -18167,7 +17973,7 @@
       "away_team": "Atalanta",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.255,
         "lambda_away": 1.9093,
@@ -18322,7 +18128,7 @@
       "away_team": "Juventus",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.1211,
         "lambda_away": 0.8243,
@@ -18477,7 +18283,7 @@
       "away_team": "Marítimo",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.0309,
         "lambda_away": 0.757,
@@ -18632,7 +18438,7 @@
       "away_team": "Gil Vicente",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.2475,
         "lambda_away": 1.5619,
@@ -18787,7 +18593,7 @@
       "away_team": "Benfica",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.8788,
         "lambda_away": 1.1651,
@@ -18942,7 +18748,7 @@
       "away_team": "Casa Pia AC",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.9865,
         "lambda_away": 1.4893,
@@ -19097,7 +18903,7 @@
       "away_team": "Moreirense",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.5456,
         "lambda_away": 2.5785,
@@ -19252,7 +19058,7 @@
       "away_team": "FC Porto",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.2587,
         "lambda_away": 2.5544,
@@ -19407,7 +19213,7 @@
       "away_team": "Celta Vigo",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.9797,
         "lambda_away": 0.1777,
@@ -19562,7 +19368,7 @@
       "away_team": "Sassuolo",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.4709,
         "lambda_away": 0.471,
@@ -19717,7 +19523,7 @@
       "away_team": "Napoli",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.7661,
         "lambda_away": 1.8798,
@@ -19872,7 +19678,7 @@
       "away_team": "Vitória de Guimarães",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.2287,
         "lambda_away": 0.5467,
@@ -20027,7 +19833,7 @@
       "away_team": "Estoril",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.4112,
         "lambda_away": 0.7563,
@@ -20182,7 +19988,7 @@
       "away_team": "VfB Stuttgart",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 3.4089,
         "lambda_away": 1.1681,
@@ -20337,7 +20143,7 @@
       "away_team": "Borussia Mönchengladbach",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 2.4301,
         "lambda_away": 1.679,
@@ -20492,7 +20298,7 @@
       "away_team": "Hoffenheim",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.9805,
         "lambda_away": 2.5568,
@@ -20647,7 +20453,7 @@
       "away_team": "Borussia Dortmund",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.0581,
         "lambda_away": 0.4197,
@@ -20802,7 +20608,7 @@
       "away_team": "Eintracht Frankfurt",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 3.1794,
         "lambda_away": 1.5196,
@@ -20957,7 +20763,7 @@
       "away_team": "Hamburger SV",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.5329,
         "lambda_away": 0.7952,
@@ -21112,7 +20918,7 @@
       "away_team": "Paderborn",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.8204,
         "lambda_away": 1.4734,
@@ -21267,7 +21073,7 @@
       "away_team": "Bayer Leverkusen",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 1.9534,
         "lambda_away": 1.2751,
@@ -21422,7 +21228,7 @@
       "away_team": "Werder Bremen",
       "source_engine": "historical_v3",
       "corrected_lambda_source": "corrected-lambdas-predictions.json",
-      "snapshot_at_utc": "2027-01-02T06:44:18.218344Z",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
       "source_lambdas": {
         "lambda_home": 0.3491,
         "lambda_away": 0.8185,
@@ -21565,12 +21371,1872 @@
         "weather"
       ],
       "calibration_status": "experimental_not_calibrated"
+    },
+    "m_4HG7Cn": {
+      "match_id": "m_4HG7Cn",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "be-first-division-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-15T19:45:00Z",
+      "home_team": "SK Beveren",
+      "away_team": "Club Brugge",
+      "source_engine": "historical_v3",
+      "corrected_lambda_source": "corrected-lambdas-predictions.json",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
+      "source_lambdas": {
+        "lambda_home": 1.4841,
+        "lambda_away": 2.352,
+        "lambda_total": 3.8361
+      },
+      "status": "available",
+      "lambda_home": 1.4841,
+      "lambda_away": 2.352,
+      "lambda_total": 3.8361,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 89.56,
+          "probability_no": 10.44,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 89.56,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 480.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 487.25,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 89.56,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 73.69,
+          "probability_no": 26.31,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 73.69,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 480.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 487.25,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 73.69,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 69.97,
+          "probability_no": 30.03,
+          "threshold_pct": 65.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 69.97,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 480.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 487.25,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 69.97,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_40zAdH": {
+      "match_id": "m_40zAdH",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "de-bundesliga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-15T19:30:00Z",
+      "home_team": "VfB Stuttgart",
+      "away_team": "Mainz 05",
+      "source_engine": "historical_v3",
+      "corrected_lambda_source": "corrected-lambdas-predictions.json",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
+      "source_lambdas": {
+        "lambda_home": 1.5723,
+        "lambda_away": 2.0223,
+        "lambda_total": 3.5946
+      },
+      "status": "available",
+      "lambda_home": 1.5723,
+      "lambda_away": 2.0223,
+      "lambda_total": 3.5946,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 87.38,
+          "probability_no": 12.62,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 87.38,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 629.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 653.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 87.38,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 69.63,
+          "probability_no": 30.37,
+          "threshold_pct": 70.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 69.63,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 629.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 653.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 69.63,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 68.76,
+          "probability_no": 31.24,
+          "threshold_pct": 65.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 68.76,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 629.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 653.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 68.76,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_44PAGh": {
+      "match_id": "m_44PAGh",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "es-la-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-15T20:00:00Z",
+      "home_team": "Levante",
+      "away_team": "Espanyol",
+      "source_engine": "historical_v3",
+      "corrected_lambda_source": "corrected-lambdas-predictions.json",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
+      "source_lambdas": {
+        "lambda_home": 0.8761,
+        "lambda_away": 1.7892,
+        "lambda_total": 2.6653
+      },
+      "status": "available",
+      "lambda_home": 0.8761,
+      "lambda_away": 1.7892,
+      "lambda_total": 2.6653,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 74.5,
+          "probability_no": 25.5,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 74.5,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 626.5,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 652.75,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 74.5,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 49.78,
+          "probability_no": 50.22,
+          "threshold_pct": 70.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 49.78,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 626.5,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 652.75,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 49.78,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 48.61,
+          "probability_no": 51.39,
+          "threshold_pct": 65.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 48.61,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 626.5,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 652.75,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 48.61,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_3YXEfX": {
+      "match_id": "m_3YXEfX",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "fr-ligue-1",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-15T19:45:00Z",
+      "home_team": "Marseille",
+      "away_team": "Lille",
+      "source_engine": "historical_v3",
+      "corrected_lambda_source": "corrected-lambdas-predictions.json",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
+      "source_lambdas": {
+        "lambda_home": 1.9635,
+        "lambda_away": 1.1978,
+        "lambda_total": 3.1613
+      },
+      "status": "available",
+      "lambda_home": 1.9635,
+      "lambda_away": 1.1978,
+      "lambda_total": 3.1613,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 82.37,
+          "probability_no": 17.63,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 82.37,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 792.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 797.75,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 82.37,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 61.2,
+          "probability_no": 38.8,
+          "threshold_pct": 70.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 61.2,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 792.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 797.75,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 61.2,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 60.01,
+          "probability_no": 39.99,
+          "threshold_pct": 65.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 60.01,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 792.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 797.75,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 60.01,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_3h261A": {
+      "match_id": "m_3h261A",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-15T19:00:00Z",
+      "home_team": "Laval",
+      "away_team": "Guingamp",
+      "source_engine": "historical_v3",
+      "corrected_lambda_source": "corrected-lambdas-predictions.json",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
+      "source_lambdas": {
+        "lambda_home": 1.5415,
+        "lambda_away": 1.3057,
+        "lambda_total": 2.8472
+      },
+      "status": "available",
+      "lambda_home": 1.5415,
+      "lambda_away": 1.3057,
+      "lambda_total": 2.8472,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 77.68,
+          "probability_no": 22.32,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 77.68,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 77.68,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 54.17,
+          "probability_no": 45.83,
+          "threshold_pct": 70.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 54.17,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 54.17,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 57.3,
+          "probability_no": 42.7,
+          "threshold_pct": 65.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 57.3,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 57.3,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_3cj0UQ": {
+      "match_id": "m_3cj0UQ",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-15T19:00:00Z",
+      "home_team": "Dijon",
+      "away_team": "Dunkerque",
+      "source_engine": "historical_v3",
+      "corrected_lambda_source": "corrected-lambdas-predictions.json",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
+      "source_lambdas": {
+        "lambda_home": 2.2765,
+        "lambda_away": 1.61,
+        "lambda_total": 3.8865
+      },
+      "status": "available",
+      "lambda_home": 2.2765,
+      "lambda_away": 1.61,
+      "lambda_total": 3.8865,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 89.97,
+          "probability_no": 10.03,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 89.97,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 89.97,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 74.48,
+          "probability_no": 25.52,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 74.48,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 74.48,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 71.8,
+          "probability_no": 28.2,
+          "threshold_pct": 65.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 71.8,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 71.8,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_0hWhPx": {
+      "match_id": "m_0hWhPx",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-15T19:00:00Z",
+      "home_team": "Montpellier",
+      "away_team": "Clermont Foot",
+      "source_engine": "historical_v3",
+      "corrected_lambda_source": "corrected-lambdas-predictions.json",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
+      "source_lambdas": {
+        "lambda_home": 2.0059,
+        "lambda_away": 1.2072,
+        "lambda_total": 3.2131
+      },
+      "status": "available",
+      "lambda_home": 2.0059,
+      "lambda_away": 1.2072,
+      "lambda_total": 3.2131,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 83.05,
+          "probability_no": 16.95,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 83.05,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 767.25,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 83.05,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 62.28,
+          "probability_no": 37.72,
+          "threshold_pct": 70.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 62.28,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 767.25,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 62.28,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 60.67,
+          "probability_no": 39.33,
+          "threshold_pct": 65.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 60.67,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 767.25,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 60.67,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_1eYwv4": {
+      "match_id": "m_1eYwv4",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-15T19:00:00Z",
+      "home_team": "Nancy",
+      "away_team": "Grenoble",
+      "source_engine": "historical_v3",
+      "corrected_lambda_source": "corrected-lambdas-predictions.json",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
+      "source_lambdas": {
+        "lambda_home": 0.7234,
+        "lambda_away": 0.0632,
+        "lambda_total": 0.7866
+      },
+      "status": "available",
+      "lambda_home": 0.7234,
+      "lambda_away": 0.0632,
+      "lambda_total": 0.7866,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 18.64,
+          "probability_no": 81.36,
+          "threshold_pct": 70.0,
+          "selection": "NON",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 18.64,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 822.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 18.64,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 4.55,
+          "probability_no": 95.45,
+          "threshold_pct": 70.0,
+          "selection": "NON",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 4.55,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 822.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 4.55,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 3.15,
+          "probability_no": 96.85,
+          "threshold_pct": 65.0,
+          "selection": "NON",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 3.15,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 822.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 3.15,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_32uJsU": {
+      "match_id": "m_32uJsU",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "fr-ligue-2",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-15T19:00:00Z",
+      "home_team": "Sochaux",
+      "away_team": "Rodez",
+      "source_engine": "historical_v3",
+      "corrected_lambda_source": "corrected-lambdas-predictions.json",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
+      "source_lambdas": {
+        "lambda_home": 1.0667,
+        "lambda_away": 1.3399,
+        "lambda_total": 2.4066
+      },
+      "status": "available",
+      "lambda_home": 1.0667,
+      "lambda_away": 1.3399,
+      "lambda_total": 2.4066,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 69.3,
+          "probability_no": 30.7,
+          "threshold_pct": 70.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 69.3,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 767.25,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 69.3,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 43.2,
+          "probability_no": 56.8,
+          "threshold_pct": 70.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 43.2,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 767.25,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 43.2,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 48.41,
+          "probability_no": 51.59,
+          "threshold_pct": 65.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 48.41,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 767.25,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 840.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 48.41,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_2DFCBa": {
+      "match_id": "m_2DFCBa",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-15T17:30:00Z",
+      "home_team": "Parma",
+      "away_team": "Inter",
+      "source_engine": "historical_v3",
+      "corrected_lambda_source": "corrected-lambdas-predictions.json",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
+      "source_lambdas": {
+        "lambda_home": 0.9509,
+        "lambda_away": 3.6937,
+        "lambda_total": 4.6445
+      },
+      "status": "available",
+      "lambda_home": 0.9509,
+      "lambda_away": 3.6937,
+      "lambda_total": 4.6445,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 94.57,
+          "probability_no": 5.43,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 94.57,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 651.5,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 669.75,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 94.57,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 84.2,
+          "probability_no": 15.8,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 84.2,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 651.5,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 669.75,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 84.2,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 59.83,
+          "probability_no": 40.17,
+          "threshold_pct": 65.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 59.83,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 651.5,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 669.75,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 59.83,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_0aqWal": {
+      "match_id": "m_0aqWal",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "it-serie-a",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-15T19:45:00Z",
+      "home_team": "Atalanta",
+      "away_team": "Roma",
+      "source_engine": "historical_v3",
+      "corrected_lambda_source": "corrected-lambdas-predictions.json",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
+      "source_lambdas": {
+        "lambda_home": 3.0153,
+        "lambda_away": 4.3592,
+        "lambda_total": 7.3746
+      },
+      "status": "available",
+      "lambda_home": 3.0153,
+      "lambda_away": 4.3592,
+      "lambda_total": 7.3746,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 99.47,
+          "probability_no": 0.53,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 99.47,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 624.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 648.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 99.47,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 97.77,
+          "probability_no": 2.23,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 97.77,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 624.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 648.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 97.77,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 93.88,
+          "probability_no": 6.12,
+          "threshold_pct": 65.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 93.88,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 624.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 648.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 93.88,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
+    },
+    "m_138oYD": {
+      "match_id": "m_138oYD",
+      "match_category": "future",
+      "current_season": true,
+      "competition_slug": "pt-primeira-liga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-15T20:15:00Z",
+      "home_team": "Alverca",
+      "away_team": "FC Porto",
+      "source_engine": "historical_v3",
+      "corrected_lambda_source": "corrected-lambdas-predictions.json",
+      "snapshot_at_utc": "2027-01-02T07:31:33.134055Z",
+      "source_lambdas": {
+        "lambda_home": 1.2217,
+        "lambda_away": 1.4413,
+        "lambda_total": 2.663
+      },
+      "status": "available",
+      "lambda_home": 1.2217,
+      "lambda_away": 1.4413,
+      "lambda_total": 2.663,
+      "markets": {
+        "o15": {
+          "status": "available",
+          "market": "over_1_5",
+          "probability_yes": 74.45,
+          "probability_no": 25.55,
+          "threshold_pct": 70.0,
+          "selection": "OUI",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 74.45,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 384.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 431.5,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 74.45,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "o25": {
+          "status": "available",
+          "market": "over_2_5",
+          "probability_yes": 49.73,
+          "probability_no": 50.27,
+          "threshold_pct": 70.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 49.73,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 384.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 431.5,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 49.73,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        },
+        "btts": {
+          "status": "available",
+          "market": "btts",
+          "probability_yes": 53.84,
+          "probability_no": 46.16,
+          "threshold_pct": 65.0,
+          "selection": "NEUTRE",
+          "calibration_status": "experimental_not_calibrated",
+          "probability_yes_before_rest_adjustment": 53.84,
+          "rest_adjustment": {
+            "status": "available",
+            "teams": {
+              "home": {
+                "rest_hours": 384.0,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              },
+              "away": {
+                "rest_hours": 431.5,
+                "adjustment_pct": 0.0,
+                "status": "available"
+              }
+            },
+            "raw_total_adjustment_pct": 0.0,
+            "applied_adjustment_pct": 0.0,
+            "limits_pct": {
+              "minimum": -12.0,
+              "maximum": 0.0
+            },
+            "method": "proportional_probability_adjustment_before_selection",
+            "measurement_basis": "hours_between_previous_and_target_kickoffs"
+          },
+          "probability_yes_before_weather_adjustment": 53.84,
+          "weather_adjustment": {
+            "status": "unevaluated",
+            "applied_adjustment_pct": 0.0,
+            "raw_total_adjustment_pct": 0.0,
+            "factors": [],
+            "reason": "forecast_or_verified_stadium_location_unavailable",
+            "collection_stage": null
+          }
+        }
+      },
+      "adjustment_order": [
+        "rest",
+        "weather"
+      ],
+      "calibration_status": "experimental_not_calibrated"
     }
   },
   "quality": {
-    "available": 118,
+    "available": 129,
     "unavailable": 0,
-    "future": 118,
+    "future": 129,
     "historical": 0
   }
 }
